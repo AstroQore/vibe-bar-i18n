@@ -11589,7 +11589,7 @@
       "comment": "Hook state for Codex when its trust record for the hook exists."
     },
     "workbench.library.hook.alsoRunBy": {
-      "value": "{agents} also run hooks from this file (skipping a command it already has from its own file)",
+      "value": "Also run hooks from this file: {agents}. A command an agent already has in its own file is skipped.",
       "comment": "Note on a hook target file that other agents also read; agents is a list the client formats.",
       "placeholders": {
         "agents": "string"
@@ -11685,7 +11685,7 @@
       "comment": "Empty state of the managed blocks section."
     },
     "workbench.library.instructions.compatReaders": {
-      "value": "{agents} also reads this file while its compatibility setting is on; if both files lead to the shared instructions, it reads them twice. Vibe Bar does not change that setting.",
+      "value": "Also read this file while a compatibility setting is on: {agents}. If both files lead to the shared instructions, the instructions are read twice. Vibe Bar does not change that setting.",
       "comment": "Note on an instruction file another agent reads through a compatibility setting; agents is a list the client formats.",
       "placeholders": {
         "agents": "string"
@@ -12162,10 +12162,6 @@
     },
     "workbench.sessions.convert.error.sourceNotVerified": {
       "value": "The session's log could not be verified; refresh the list and try again.",
-      "comment": "Session converter refusal shown in the convert error."
-    },
-    "workbench.sessions.convert.error.sourceUnreadable": {
-      "value": "The session's log could not be read.",
       "comment": "Session converter refusal shown in the convert error."
     },
     "workbench.sessions.convert.error.noWorkingDirectory": {
@@ -12699,10 +12695,6 @@
       "value": "Use an https:// URL without a query. Plain http:// is allowed only for localhost, 127.0.0.1 and [::1].",
       "comment": "Validation error under the base URL field."
     },
-    "settings.models.key.saved": {
-      "value": "Key saved in the Keychain.",
-      "comment": "API key field state."
-    },
     "settings.models.key.missing": {
       "value": "No key saved. A model server on this Mac can run without one.",
       "comment": "API key field state when no key is saved."
@@ -13098,7 +13090,7 @@
       "comment": "Title of the project suggestions panel."
     },
     "workbench.sessions.insights.project.intro": {
-      "value": "Accepting files the session under that project in Vibe Bar only. The session's own files are not changed.",
+      "value": "Accepting a suggestion assigns the session to that project in Vibe Bar only. The agent's session files are not changed.",
       "comment": "Intro of the project suggestions panel."
     },
     "workbench.sessions.insights.project.suggestion": {

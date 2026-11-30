@@ -8994,12 +8994,6 @@ public enum L10n {
                 /// Key: `settings.models.key.remove`
                 /// en: "Remove key"
                 public static var remove: String { L10nSupport.string("settings.models.key.remove") }
-
-                /// API key field state.
-                ///
-                /// Key: `settings.models.key.saved`
-                /// en: "Key saved in the Keychain."
-                public static var saved: String { L10nSupport.string("settings.models.key.saved") }
             }
 
             public enum Protocols {
@@ -12493,7 +12487,7 @@ public enum L10n {
                 /// Note on a hook target file that other agents also read; agents is a list the client formats.
                 ///
                 /// Key: `workbench.library.hook.alsoRunBy`
-                /// en: "{agents} also run hooks from this file (skipping a command it already has from its own file)"
+                /// en: "Also run hooks from this file: {agents}. A command an agent already has in its own file is skipped."
                 public static func alsoRunBy(agents: String) -> String {
                     L10nSupport.format("workbench.library.hook.alsoRunBy", agents)
                 }
@@ -12721,7 +12715,7 @@ public enum L10n {
                 /// Note on an instruction file another agent reads through a compatibility setting; agents is a list the client formats.
                 ///
                 /// Key: `workbench.library.instructions.compatReaders`
-                /// en: "{agents} also reads this file while its compatibility setting is on; if both files lead to the shared instructions, it reads them twice. Vibe Bar does not change that setting."
+                /// en: "Also read this file while a compatibility setting is on: {agents}. If both files lead to the shared instructions, the instructions are read twice. Vibe Bar does not change that setting."
                 public static func compatReaders(agents: String) -> String {
                     L10nSupport.format("workbench.library.instructions.compatReaders", agents)
                 }
@@ -13573,12 +13567,6 @@ public enum L10n {
                     /// en: "The session's log could not be verified; refresh the list and try again."
                     public static var sourceNotVerified: String { L10nSupport.string("workbench.sessions.convert.error.sourceNotVerified") }
 
-                    /// Session converter refusal shown in the convert error.
-                    ///
-                    /// Key: `workbench.sessions.convert.error.sourceUnreadable`
-                    /// en: "The session's log could not be read."
-                    public static var sourceUnreadable: String { L10nSupport.string("workbench.sessions.convert.error.sourceUnreadable") }
-
                     /// Session converter refusal shown in the convert error. folder is a folder name such as ~/.codex/sessions.
                     ///
                     /// Key: `workbench.sessions.convert.error.targetDirectoryMissing`
@@ -14148,7 +14136,7 @@ public enum L10n {
                     /// Intro of the project suggestions panel.
                     ///
                     /// Key: `workbench.sessions.insights.project.intro`
-                    /// en: "Accepting files the session under that project in Vibe Bar only. The session's own files are not changed."
+                    /// en: "Accepting a suggestion assigns the session to that project in Vibe Bar only. The agent's session files are not changed."
                     public static var intro: String { L10nSupport.string("workbench.sessions.insights.project.intro") }
 
                     /// Empty state of the project suggestions panel.
@@ -20296,7 +20284,6 @@ enum L10nCatalogFacts {
         "settings.models.intro",
         "settings.models.key.missing",
         "settings.models.key.remove",
-        "settings.models.key.saved",
         "settings.models.privacyModeBlocks",
         "settings.models.protocols.anthropicMessages",
         "settings.models.protocols.geminiGenerateContent",
@@ -21010,7 +20997,6 @@ enum L10nCatalogFacts {
         "workbench.sessions.convert.error.noWorkingDirectory",
         "workbench.sessions.convert.error.nothingToConvert",
         "workbench.sessions.convert.error.sourceNotVerified",
-        "workbench.sessions.convert.error.sourceUnreadable",
         "workbench.sessions.convert.error.targetDirectoryMissing",
         "workbench.sessions.convert.error.targetExists",
         "workbench.sessions.convert.error.targetPathRejected",
@@ -23239,7 +23225,6 @@ enum L10nCatalogFacts {
         "settings.models.intro": 0,
         "settings.models.key.missing": 0,
         "settings.models.key.remove": 0,
-        "settings.models.key.saved": 0,
         "settings.models.privacyModeBlocks": 0,
         "settings.models.protocols.anthropicMessages": 0,
         "settings.models.protocols.geminiGenerateContent": 0,
@@ -23953,7 +23938,6 @@ enum L10nCatalogFacts {
         "workbench.sessions.convert.error.noWorkingDirectory": 0,
         "workbench.sessions.convert.error.nothingToConvert": 0,
         "workbench.sessions.convert.error.sourceNotVerified": 0,
-        "workbench.sessions.convert.error.sourceUnreadable": 0,
         "workbench.sessions.convert.error.targetDirectoryMissing": 1,
         "workbench.sessions.convert.error.targetExists": 0,
         "workbench.sessions.convert.error.targetPathRejected": 0,

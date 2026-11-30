@@ -1714,14 +1714,6 @@
         },
         {
           "member": "convertError(_:)",
-          "case": ".sourceUnreadable",
-          "key": "workbench.sessions.convert.error.sourceUnreadable",
-          "status": "added",
-          "swift": "L10n.Workbench.Sessions.Convert.Error.sourceUnreadable",
-          "typescript": "t(\"workbench.sessions.convert.error.sourceUnreadable\")"
-        },
-        {
-          "member": "convertError(_:)",
           "case": ".noWorkingDirectory",
           "key": "workbench.sessions.convert.error.noWorkingDirectory",
           "status": "added",
@@ -1789,6 +1781,15 @@
           "status": "added",
           "swift": "L10n.Workbench.Sessions.Convert.Error.verificationFailed",
           "typescript": "t(\"workbench.sessions.convert.error.verificationFailed\")"
+        },
+        {
+          "member": "convertError(_:)",
+          "case": ".sourceUnreadable",
+          "key": "workbench.sessions.transcript.readFailed",
+          "status": "reused",
+          "swift": "L10n.Workbench.Sessions.Transcript.readFailed",
+          "typescript": "t(\"workbench.sessions.transcript.readFailed\")",
+          "note": "Same 'log could not be read' fact; zh 无法读取该会话的日志。"
         }
       ]
     },
@@ -2712,10 +2713,11 @@
         },
         {
           "member": "keySaved",
-          "key": "settings.models.key.saved",
-          "status": "added",
-          "swift": "L10n.Settings.Models.Key.saved",
-          "typescript": "t(\"settings.models.key.saved\")"
+          "key": "settings.misc.apiKeySaved",
+          "status": "reused",
+          "swift": "L10n.Settings.Misc.apiKeySaved",
+          "typescript": "t(\"settings.misc.apiKeySaved\")",
+          "note": "Same confirmation under a credential field; zh API key 已保存到 Keychain。"
         },
         {
           "member": "keyMissing",

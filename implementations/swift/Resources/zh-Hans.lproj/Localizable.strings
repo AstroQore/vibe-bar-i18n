@@ -3882,9 +3882,6 @@
 /* Button that deletes the endpoint's key. */
 "settings.models.key.remove" = "移除密钥";
 
-/* API key field state. */
-"settings.models.key.saved" = "密钥已保存在 Keychain 中。";
-
 /* Note in Models settings while privacy mode is on. */
 "settings.models.privacyModeBlocks" = "隐私模式已开启，不会发送任何内容（包括测试连接）。";
 
@@ -5467,7 +5464,7 @@
 "workbench.library.hook.allTools" = "所有工具";
 
 /* Note on a hook target file that other agents also read; agents is a list the client formats. */
-"workbench.library.hook.alsoRunBy" = "%@ 也会运行此文件里的 hooks（自身文件已有同一命令时跳过）";
+"workbench.library.hook.alsoRunBy" = "以下 agent 也会运行此文件里的 hooks：%@。某个 agent 自身文件中已有的同一命令会被跳过。";
 
 /* Hook state for Codex after writing; 'Review hooks' is Codex's own menu item and stays in English. */
 "workbench.library.hook.codexAwaiting" = "已写入，等待你在 Codex 里批准（启动 Codex 并选择 Review hooks）";
@@ -5566,7 +5563,7 @@
 "workbench.library.instructions" = "AGENTS.md";
 
 /* Note on an instruction file another agent reads through a compatibility setting; agents is a list the client formats. */
-"workbench.library.instructions.compatReaders" = "%@ 在兼容开关开启时也会读取此文件；若两处都链到共享指令，内容会被读取两次。Vibe Bar 不会修改该开关。";
+"workbench.library.instructions.compatReaders" = "以下 agent 在兼容开关开启时也会读取此文件：%@。若两处都链到共享指令，指令会被读取两次。Vibe Bar 不会修改该开关。";
 
 /* Note under a definition listing fields only one agent understands; fields is a list the client formats. */
 "workbench.library.keptFor" = "仅为 %1$@ 保留：%2$@";
@@ -5975,9 +5972,6 @@
 
 /* Session converter refusal shown in the convert error. */
 "workbench.sessions.convert.error.sourceNotVerified" = "无法核验该会话日志，请刷新列表后重试。";
-
-/* Session converter refusal shown in the convert error. */
-"workbench.sessions.convert.error.sourceUnreadable" = "无法读取该会话日志。";
 
 /* Session converter refusal shown in the convert error. folder is a folder name such as ~/.codex/sessions. */
 "workbench.sessions.convert.error.targetDirectoryMissing" = "目标 harness 的 %@ 目录尚不存在，请先运行一次。";

@@ -1333,7 +1333,6 @@ export type MessageKey =
   | "settings.models.intro"
   | "settings.models.key.missing"
   | "settings.models.key.remove"
-  | "settings.models.key.saved"
   | "settings.models.privacyModeBlocks"
   | "settings.models.protocols.anthropicMessages"
   | "settings.models.protocols.geminiGenerateContent"
@@ -2047,7 +2046,6 @@ export type MessageKey =
   | "workbench.sessions.convert.error.noWorkingDirectory"
   | "workbench.sessions.convert.error.nothingToConvert"
   | "workbench.sessions.convert.error.sourceNotVerified"
-  | "workbench.sessions.convert.error.sourceUnreadable"
   | "workbench.sessions.convert.error.targetDirectoryMissing"
   | "workbench.sessions.convert.error.targetExists"
   | "workbench.sessions.convert.error.targetPathRejected"
@@ -4176,7 +4174,6 @@ export interface MessageParams {
   "settings.models.intro": undefined;
   "settings.models.key.missing": undefined;
   "settings.models.key.remove": undefined;
-  "settings.models.key.saved": undefined;
   "settings.models.privacyModeBlocks": undefined;
   "settings.models.protocols.anthropicMessages": undefined;
   "settings.models.protocols.geminiGenerateContent": undefined;
@@ -4890,7 +4887,6 @@ export interface MessageParams {
   "workbench.sessions.convert.error.noWorkingDirectory": undefined;
   "workbench.sessions.convert.error.nothingToConvert": undefined;
   "workbench.sessions.convert.error.sourceNotVerified": undefined;
-  "workbench.sessions.convert.error.sourceUnreadable": undefined;
   "workbench.sessions.convert.error.targetDirectoryMissing": { "folder": string };
   "workbench.sessions.convert.error.targetExists": undefined;
   "workbench.sessions.convert.error.targetPathRejected": undefined;
@@ -7020,7 +7016,6 @@ export const messages: {
     "settings.models.intro": "Optional. Lets Vibe Bar features ask a model you configure. Off by default: nothing is sent until you turn this on, add an endpoint, route a use to it and allow a kind of data.",
     "settings.models.key.missing": "No key saved. A model server on this Mac can run without one.",
     "settings.models.key.remove": "Remove key",
-    "settings.models.key.saved": "Key saved in the Keychain.",
     "settings.models.privacyModeBlocks": "Privacy mode is on, so nothing is sent — connection tests included.",
     "settings.models.protocols.anthropicMessages": "Anthropic-compatible (Messages)",
     "settings.models.protocols.geminiGenerateContent": "Google Gemini (generateContent)",
@@ -7562,7 +7557,7 @@ export const messages: {
     "workbench.library.hook.action.unchanged": "Already up to date",
     "workbench.library.hook.action.update": "Update the entry Vibe Bar wrote",
     "workbench.library.hook.allTools": "every tool",
-    "workbench.library.hook.alsoRunBy": "{agents} also run hooks from this file (skipping a command it already has from its own file)",
+    "workbench.library.hook.alsoRunBy": "Also run hooks from this file: {agents}. A command an agent already has in its own file is skipped.",
     "workbench.library.hook.codexAwaiting": "Written — waiting for your approval in Codex (start Codex and choose Review hooks)",
     "workbench.library.hook.codexRecorded": "Codex has a review record here; it asks again if the command changed",
     "workbench.library.hook.codexReview": "Codex runs it only after you trust it: the next time Codex starts it asks you to review new or changed hooks. Vibe Bar never approves hooks for you.",
@@ -7595,7 +7590,7 @@ export const messages: {
     "workbench.library.hooks": "Hooks",
     "workbench.library.hooksFound": "Hooks already in each agent's file. Nothing here is run; credential-like text is hidden.",
     "workbench.library.instructions": "AGENTS.md",
-    "workbench.library.instructions.compatReaders": "{agents} also reads this file while its compatibility setting is on; if both files lead to the shared instructions, it reads them twice. Vibe Bar does not change that setting.",
+    "workbench.library.instructions.compatReaders": "Also read this file while a compatibility setting is on: {agents}. If both files lead to the shared instructions, the instructions are read twice. Vibe Bar does not change that setting.",
     "workbench.library.keptFor": "Kept only for {agent}: {fields}",
     "workbench.library.linkInstructions": "Link shared instructions",
     "workbench.library.linkMissing": "Link removed",
@@ -7734,7 +7729,6 @@ export const messages: {
     "workbench.sessions.convert.error.noWorkingDirectory": "The session recorded no working directory to resume it in.",
     "workbench.sessions.convert.error.nothingToConvert": "The session has no user message to carry over.",
     "workbench.sessions.convert.error.sourceNotVerified": "The session's log could not be verified; refresh the list and try again.",
-    "workbench.sessions.convert.error.sourceUnreadable": "The session's log could not be read.",
     "workbench.sessions.convert.error.targetDirectoryMissing": "The target harness's {folder} folder does not exist yet; run it once first.",
     "workbench.sessions.convert.error.targetExists": "A session file with the new name already exists; nothing was written.",
     "workbench.sessions.convert.error.targetPathRejected": "The target session folder is not a plain folder inside the harness's own directory.",
@@ -7832,7 +7826,7 @@ export const messages: {
     "workbench.sessions.insights.project.accept": "Accept",
     "workbench.sessions.insights.project.button": "Projects ({count})",
     "workbench.sessions.insights.project.ignore": "Ignore",
-    "workbench.sessions.insights.project.intro": "Accepting files the session under that project in Vibe Bar only. The session's own files are not changed.",
+    "workbench.sessions.insights.project.intro": "Accepting a suggestion assigns the session to that project in Vibe Bar only. The agent's session files are not changed.",
     "workbench.sessions.insights.project.none": "No suggestions for the sessions in the list.",
     "workbench.sessions.insights.project.reason.model": "Picked by the decision model from its title and paths.",
     "workbench.sessions.insights.project.reason.nameMentioned": "Its title or first prompt names this project.",
@@ -9859,7 +9853,6 @@ export const messages: {
     "settings.models.intro": "可选功能。让 Vibe Bar 的功能调用你自己配置的模型。默认关闭：只有在你打开开关、添加端点、为用途选择端点并允许某类数据外发之后，才会发送内容。",
     "settings.models.key.missing": "尚未保存密钥。本机上的模型服务可以不填。",
     "settings.models.key.remove": "移除密钥",
-    "settings.models.key.saved": "密钥已保存在 Keychain 中。",
     "settings.models.privacyModeBlocks": "隐私模式已开启，不会发送任何内容（包括测试连接）。",
     "settings.models.protocols.anthropicMessages": "Anthropic 兼容（Messages）",
     "settings.models.protocols.geminiGenerateContent": "Google Gemini（generateContent）",
@@ -10401,7 +10394,7 @@ export const messages: {
     "workbench.library.hook.action.unchanged": "已是最新",
     "workbench.library.hook.action.update": "更新 Vibe Bar 写入的条目",
     "workbench.library.hook.allTools": "所有工具",
-    "workbench.library.hook.alsoRunBy": "{agents} 也会运行此文件里的 hooks（自身文件已有同一命令时跳过）",
+    "workbench.library.hook.alsoRunBy": "以下 agent 也会运行此文件里的 hooks：{agents}。某个 agent 自身文件中已有的同一命令会被跳过。",
     "workbench.library.hook.codexAwaiting": "已写入，等待你在 Codex 里批准（启动 Codex 并选择 Review hooks）",
     "workbench.library.hook.codexRecorded": "Codex 在此位置有审阅记录；命令变化时会再次询问",
     "workbench.library.hook.codexReview": "Codex 只会在你信任后运行它：Codex 下次启动时会请你审阅新增或改动的 hooks。Vibe Bar 不会替你批准。",
@@ -10434,7 +10427,7 @@ export const messages: {
     "workbench.library.hooks": "Hooks",
     "workbench.library.hooksFound": "各 agent 文件里已有的 hooks。这里不会运行任何命令；疑似凭据的文本已隐藏。",
     "workbench.library.instructions": "AGENTS.md",
-    "workbench.library.instructions.compatReaders": "{agents} 在兼容开关开启时也会读取此文件；若两处都链到共享指令，内容会被读取两次。Vibe Bar 不会修改该开关。",
+    "workbench.library.instructions.compatReaders": "以下 agent 在兼容开关开启时也会读取此文件：{agents}。若两处都链到共享指令，指令会被读取两次。Vibe Bar 不会修改该开关。",
     "workbench.library.keptFor": "仅为 {agent} 保留：{fields}",
     "workbench.library.linkInstructions": "链接共享指令",
     "workbench.library.linkMissing": "链接已移除",
@@ -10573,7 +10566,6 @@ export const messages: {
     "workbench.sessions.convert.error.noWorkingDirectory": "该会话没有记录可续接的工作目录。",
     "workbench.sessions.convert.error.nothingToConvert": "该会话没有可迁移的用户消息。",
     "workbench.sessions.convert.error.sourceNotVerified": "无法核验该会话日志，请刷新列表后重试。",
-    "workbench.sessions.convert.error.sourceUnreadable": "无法读取该会话日志。",
     "workbench.sessions.convert.error.targetDirectoryMissing": "目标 harness 的 {folder} 目录尚不存在，请先运行一次。",
     "workbench.sessions.convert.error.targetExists": "同名会话文件已存在，未写入任何内容。",
     "workbench.sessions.convert.error.targetPathRejected": "目标会话目录不是 harness 自身目录下的普通文件夹。",

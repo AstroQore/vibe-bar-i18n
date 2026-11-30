@@ -7413,7 +7413,7 @@
       "value": "Codex 在此位置有审阅记录；命令变化时会再次询问"
     },
     "workbench.library.hook.alsoRunBy": {
-      "value": "{agents} 也会运行此文件里的 hooks（自身文件已有同一命令时跳过）"
+      "value": "以下 agent 也会运行此文件里的 hooks：{agents}。某个 agent 自身文件中已有的同一命令会被跳过。"
     },
     "workbench.library.hook.modified": {
       "value": "这个条目已被你改动或删除，归你所有；点它的圆圈即可放弃管理，文件内容保持原样。"
@@ -7476,7 +7476,7 @@
       "value": "还没有受管内容块。"
     },
     "workbench.library.instructions.compatReaders": {
-      "value": "{agents} 在兼容开关开启时也会读取此文件；若两处都链到共享指令，内容会被读取两次。Vibe Bar 不会修改该开关。"
+      "value": "以下 agent 在兼容开关开启时也会读取此文件：{agents}。若两处都链到共享指令，指令会被读取两次。Vibe Bar 不会修改该开关。"
     },
     "workbench.library.provided.section": {
       "value": "由 agent 自己加载"
@@ -7756,9 +7756,6 @@
     },
     "workbench.sessions.convert.error.sourceNotVerified": {
       "value": "无法核验该会话日志，请刷新列表后重试。"
-    },
-    "workbench.sessions.convert.error.sourceUnreadable": {
-      "value": "无法读取该会话日志。"
     },
     "workbench.sessions.convert.error.noWorkingDirectory": {
       "value": "该会话没有记录可续接的工作目录。"
@@ -8122,9 +8119,6 @@
     },
     "settings.models.field.urlRejected": {
       "value": "请使用不带查询参数的 https:// 地址。http:// 仅允许 localhost、127.0.0.1 和 [::1]。"
-    },
-    "settings.models.key.saved": {
-      "value": "密钥已保存在 Keychain 中。"
     },
     "settings.models.key.missing": {
       "value": "尚未保存密钥。本机上的模型服务可以不填。"
