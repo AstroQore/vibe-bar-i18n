@@ -2496,7 +2496,9 @@ export type MessageKey =
   | "workbench.skills.diagnostics.run"
   | "workbench.skills.diagnostics.running"
   | "workbench.skills.diagnostics.scanned"
+  | "workbench.skills.diagnostics.scannedPartial"
   | "workbench.skills.diagnostics.title"
+  | "workbench.skills.diagnostics.windowTooShort"
   | "workbench.skills.discover"
   | "workbench.skills.discover.availableEmpty"
   | "workbench.skills.discover.availableTitle"
@@ -2751,6 +2753,8 @@ export type MessageKey =
   | "workbench.usage.hero.cacheHelp"
   | "workbench.usage.hero.costDetail"
   | "workbench.usage.hero.costUnpriced"
+  | "workbench.usage.hero.failed"
+  | "workbench.usage.hero.failedHelp"
   | "workbench.usage.hero.projectsDetail"
   | "workbench.usage.hero.sessionsDetail"
   | "workbench.usage.hero.tokensDetail"
@@ -2778,7 +2782,11 @@ export type MessageKey =
   | "workbench.usage.recent.showing"
   | "workbench.usage.recent.title"
   | "workbench.usage.recent.tokens"
+  | "workbench.usage.requests.failedOnly"
+  | "workbench.usage.requests.failedOnlyHelp"
+  | "workbench.usage.requests.failedUnlisted"
   | "workbench.usage.requests.matches"
+  | "workbench.usage.requests.noFailed"
   | "workbench.usage.requests.noMatches"
   | "workbench.usage.requests.searchFurther"
   | "workbench.usage.requests.searchHelp"
@@ -5337,7 +5345,9 @@ export interface MessageParams {
   "workbench.skills.diagnostics.run": undefined;
   "workbench.skills.diagnostics.running": undefined;
   "workbench.skills.diagnostics.scanned": { "count": number; "days": number };
+  "workbench.skills.diagnostics.scannedPartial": { "count": number; "since": string };
   "workbench.skills.diagnostics.title": undefined;
+  "workbench.skills.diagnostics.windowTooShort": { "days": number };
   "workbench.skills.discover": undefined;
   "workbench.skills.discover.availableEmpty": undefined;
   "workbench.skills.discover.availableTitle": undefined;
@@ -5592,6 +5602,8 @@ export interface MessageParams {
   "workbench.usage.hero.cacheHelp": undefined;
   "workbench.usage.hero.costDetail": undefined;
   "workbench.usage.hero.costUnpriced": undefined;
+  "workbench.usage.hero.failed": { "count": number };
+  "workbench.usage.hero.failedHelp": undefined;
   "workbench.usage.hero.projectsDetail": { "name": string; "share": string };
   "workbench.usage.hero.sessionsDetail": { "median": string; "p90": string };
   "workbench.usage.hero.tokensDetail": { "input": string; "output": string };
@@ -5619,7 +5631,11 @@ export interface MessageParams {
   "workbench.usage.recent.showing": { "shown": string; "total": string };
   "workbench.usage.recent.title": undefined;
   "workbench.usage.recent.tokens": { "input": string; "output": string; "cache": string };
+  "workbench.usage.requests.failedOnly": undefined;
+  "workbench.usage.requests.failedOnlyHelp": undefined;
+  "workbench.usage.requests.failedUnlisted": { "count": number };
   "workbench.usage.requests.matches": { "count": string };
+  "workbench.usage.requests.noFailed": undefined;
   "workbench.usage.requests.noMatches": undefined;
   "workbench.usage.requests.searchFurther": undefined;
   "workbench.usage.requests.searchHelp": undefined;
@@ -7004,9 +7020,9 @@ export const messages: {
     "settings.models.insights.notificationsNote": "Once per turn, and not while you are looking at that session. Uses the same macOS permission as quota alerts.",
     "settings.models.insights.projectAttribution": "Project suggestions for sessions outside projects",
     "settings.models.insights.rulesOnly": "Rules only",
-    "settings.models.insights.sends.memory": "May send memory note text — Memory notes. Embeddings stay off: no configured protocol offers them.",
+    "settings.models.insights.sends.memory": "May send memory note text — Memory notes — including when agents use memory through MCP (memory.search, memory.context, memory.save), within the same daily cap. Embeddings stay off: no configured protocol offers them.",
     "settings.models.insights.sends.projectAttribution": "May send a session's title, the paths it used and project folder paths (home shown as ~) — Metadata only.",
-    "settings.models.insights.sends.sessionStatus": "May send the end of an agent's last message (at most 600 characters, secrets and emails masked) — Session excerpts.",
+    "settings.models.insights.sends.sessionStatus": "May send the end of an agent's last message (at most 600 characters, secrets and emails masked) — Session excerpts. Turn-end notifications use the same judgement, so this is also used when only notifications are on.",
     "settings.models.insights.sends.skillOverlap": "May send skill names and descriptions — Metadata only.",
     "settings.models.insights.sends.workCategory": "May send titles, project folder names, branch names and action counts — Metadata only.",
     "settings.models.insights.sessionStatus": "Session status (“waiting for me”)",
@@ -8179,7 +8195,9 @@ export const messages: {
     "workbench.skills.diagnostics.run": "Diagnose",
     "workbench.skills.diagnostics.running": "Reading usage…",
     "workbench.skills.diagnostics.scanned": "Usage from {count, plural, one {# session} other {# sessions}} in the last {days, plural, one {# day} other {# days}}.",
+    "workbench.skills.diagnostics.scannedPartial": "Usage from {count, plural, one {# session} other {# sessions}} since {since} only; the window held more than one scan reads.",
     "workbench.skills.diagnostics.title": "Skill diagnostics",
+    "workbench.skills.diagnostics.windowTooShort": "Usage covers only {days, plural, one {# day} other {# days}}, too short to say a skill was never triggered.",
     "workbench.skills.discover": "Discover",
     "workbench.skills.discover.availableEmpty": "Scan the configured repositories, or install a skills.sh result, to list what is available.",
     "workbench.skills.discover.availableTitle": "Available skills",
@@ -8434,6 +8452,8 @@ export const messages: {
     "workbench.usage.hero.cacheHelp": "Prompt tokens served from the provider's prompt cache. Hit rate = cache read ÷ (fresh input + cache read + cache write).",
     "workbench.usage.hero.costDetail": "At effective prices",
     "workbench.usage.hero.costUnpriced": "Plus unpriced usage",
+    "workbench.usage.hero.failed": "{count, plural, one {# failed} other {# failed}}",
+    "workbench.usage.hero.failedHelp": "Requests the harness logged as failed in this range. They are not in the request, token or cost figures.",
     "workbench.usage.hero.projectsDetail": "Top: {name} · {share}",
     "workbench.usage.hero.sessionsDetail": "Median {median} · p90 {p90} tokens",
     "workbench.usage.hero.tokensDetail": "Prompt {input} · Out {output}",
@@ -8461,7 +8481,11 @@ export const messages: {
     "workbench.usage.recent.showing": "Showing {shown} of {total}",
     "workbench.usage.recent.title": "Recent sessions",
     "workbench.usage.recent.tokens": "In {input} · Out {output} · Cache {cache}",
+    "workbench.usage.requests.failedOnly": "Failed only",
+    "workbench.usage.requests.failedOnlyHelp": "List only the requests the harness logged as failed. They carry no tokens or cost and are never in the totals above. The search and the export apply to this list.",
+    "workbench.usage.requests.failedUnlisted": "{count, plural, one {# failed request on an older day is counted but cannot be listed} other {# failed requests on older days are counted but cannot be listed}}: those days are kept as daily totals only.",
     "workbench.usage.requests.matches": "{count} matches loaded",
+    "workbench.usage.requests.noFailed": "No failed request in this range",
     "workbench.usage.requests.noMatches": "No request in this range matches the search",
     "workbench.usage.requests.searchFurther": "Search further",
     "workbench.usage.requests.searchHelp": "Matches the model, the harness, the project and the session's title. Codex and ChatGPT Work requests carry no session id, so their session titles cannot be matched.",
@@ -9841,9 +9865,9 @@ export const messages: {
     "settings.models.insights.notificationsNote": "每一轮只通知一次；正在查看该会话时不通知。与额度提醒共用 macOS 通知权限。",
     "settings.models.insights.projectAttribution": "项目外会话的归属建议",
     "settings.models.insights.rulesOnly": "仅规则",
-    "settings.models.insights.sends.memory": "可能发送记忆笔记文本——记忆笔记。向量检索保持关闭：当前协议均无向量接口。",
+    "settings.models.insights.sends.memory": "可能发送记忆笔记文本——记忆笔记——包括 agent 通过 MCP 使用记忆时（memory.search、memory.context、memory.save），同样受每日上限约束。向量检索保持关闭：当前协议均无向量接口。",
     "settings.models.insights.sends.projectAttribution": "可能发送会话标题、使用过的路径与项目文件夹路径（主目录显示为 ~）——仅元数据。",
-    "settings.models.insights.sends.sessionStatus": "可能发送 agent 最后一条消息的结尾（最多 600 字符，密钥与邮箱已遮蔽）——会话摘录。",
+    "settings.models.insights.sends.sessionStatus": "可能发送 agent 最后一条消息的结尾（最多 600 字符，密钥与邮箱已遮蔽）——会话摘录。轮次结束通知使用同一判断，因此只开通知时也会用到。",
     "settings.models.insights.sends.skillOverlap": "可能发送 skill 名称与描述——仅元数据。",
     "settings.models.insights.sends.workCategory": "可能发送标题、项目文件夹名、分支名与操作计数——仅元数据。",
     "settings.models.insights.sessionStatus": "会话状态（“等我处理”）",
@@ -11016,7 +11040,9 @@ export const messages: {
     "workbench.skills.diagnostics.run": "诊断",
     "workbench.skills.diagnostics.running": "正在读取使用记录…",
     "workbench.skills.diagnostics.scanned": "使用记录来自最近 {days, plural, other {# 天}}的 {count, plural, other {# 个会话}}。",
+    "workbench.skills.diagnostics.scannedPartial": "使用记录只来自 {since} 以来的 {count, plural, other {# 个会话}}；窗口内会话多于单次扫描上限。",
     "workbench.skills.diagnostics.title": "Skill 诊断",
+    "workbench.skills.diagnostics.windowTooShort": "使用记录只覆盖 {days, plural, other {# 天}}，不足以判断 skill 是否从未被触发。",
     "workbench.skills.discover": "发现",
     "workbench.skills.discover.availableEmpty": "扫描已配置的仓库，或安装一条 skills.sh 结果，即可列出可用技能。",
     "workbench.skills.discover.availableTitle": "可用技能",
@@ -11271,6 +11297,8 @@ export const messages: {
     "workbench.usage.hero.cacheHelp": "由服务商提示词缓存提供的输入 token。命中率 = 缓存读取 ÷（新输入 + 缓存读取 + 缓存写入）。",
     "workbench.usage.hero.costDetail": "按生效价格计",
     "workbench.usage.hero.costUnpriced": "另有未计价用量",
+    "workbench.usage.hero.failed": "{count, plural, other {# 次失败}}",
+    "workbench.usage.hero.failedHelp": "此范围内 harness 记录为失败的请求。它们不计入请求数、token 与费用。",
     "workbench.usage.hero.projectsDetail": "最多：{name} · {share}",
     "workbench.usage.hero.sessionsDetail": "中位 {median} · p90 {p90} token",
     "workbench.usage.hero.tokensDetail": "提示词 {input} · 输出 {output}",
@@ -11298,7 +11326,11 @@ export const messages: {
     "workbench.usage.recent.showing": "显示 {shown}/{total}",
     "workbench.usage.recent.title": "最近会话",
     "workbench.usage.recent.tokens": "输入 {input} · 输出 {output} · 缓存 {cache}",
+    "workbench.usage.requests.failedOnly": "只看失败",
+    "workbench.usage.requests.failedOnlyHelp": "只列出 harness 记录为失败的请求。失败请求不含 token 与费用，也从不计入上方的合计。搜索与导出都作用于这份列表。",
+    "workbench.usage.requests.failedUnlisted": "另有 {count, plural, other {# 条失败请求}}在更早的日期：这些日期只保留每日合计，只有计数，无法逐条列出。",
     "workbench.usage.requests.matches": "已加载 {count} 条匹配",
+    "workbench.usage.requests.noFailed": "此范围内没有失败的请求",
     "workbench.usage.requests.noMatches": "此范围内没有匹配搜索的请求",
     "workbench.usage.requests.searchFurther": "继续搜索",
     "workbench.usage.requests.searchHelp": "匹配模型、harness、项目与会话标题。Codex 与 ChatGPT Work 的请求不带会话 ID，无法按会话标题匹配。",

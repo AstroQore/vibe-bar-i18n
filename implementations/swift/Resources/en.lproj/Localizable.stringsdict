@@ -1227,6 +1227,38 @@
 			<string>%2$lld days</string>
 		</dict>
 	</dict>
+	<key>workbench.skills.diagnostics.scannedPartial</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Usage from %1$#@count@ since %2$@ only; the window held more than one scan reads.</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld session</string>
+			<key>other</key>
+			<string>%1$lld sessions</string>
+		</dict>
+	</dict>
+	<key>workbench.skills.diagnostics.windowTooShort</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Usage covers only %#@days@, too short to say a skill was never triggered.</string>
+		<key>days</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld day</string>
+			<key>other</key>
+			<string>%lld days</string>
+		</dict>
+	</dict>
 	<key>workbench.skills.discover.installs</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -1542,6 +1574,22 @@
 			<string>%lld days</string>
 		</dict>
 	</dict>
+	<key>workbench.usage.hero.failed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld failed</string>
+			<key>other</key>
+			<string>%lld failed</string>
+		</dict>
+	</dict>
 	<key>workbench.usage.range.customHelp</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -1556,6 +1604,22 @@
 			<string>%lld day, local calendar</string>
 			<key>other</key>
 			<string>%lld days, local calendar</string>
+		</dict>
+	</dict>
+	<key>workbench.usage.requests.failedUnlisted</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@: those days are kept as daily totals only.</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld failed request on an older day is counted but cannot be listed</string>
+			<key>other</key>
+			<string>%lld failed requests on older days are counted but cannot be listed</string>
 		</dict>
 	</dict>
 	<key>workbench.usage.shape.bin</key>

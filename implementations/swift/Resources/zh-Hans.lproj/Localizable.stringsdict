@@ -1071,6 +1071,34 @@
 			<string>%2$lld 天</string>
 		</dict>
 	</dict>
+	<key>workbench.skills.diagnostics.scannedPartial</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>使用记录只来自 %2$@ 以来的 %1$#@count@；窗口内会话多于单次扫描上限。</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%1$lld 个会话</string>
+		</dict>
+	</dict>
+	<key>workbench.skills.diagnostics.windowTooShort</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>使用记录只覆盖 %#@days@，不足以判断 skill 是否从未被触发。</string>
+		<key>days</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld 天</string>
+		</dict>
+	</dict>
 	<key>workbench.skills.discover.installs</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -1346,6 +1374,20 @@
 			<string>%lld 天</string>
 		</dict>
 	</dict>
+	<key>workbench.usage.hero.failed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld 次失败</string>
+		</dict>
+	</dict>
 	<key>workbench.usage.range.customHelp</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -1358,6 +1400,20 @@
 			<string>lld</string>
 			<key>other</key>
 			<string>%lld 天，按本地日历</string>
+		</dict>
+	</dict>
+	<key>workbench.usage.requests.failedUnlisted</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>另有 %#@count@在更早的日期：这些日期只保留每日合计，只有计数，无法逐条列出。</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld 条失败请求</string>
 		</dict>
 	</dict>
 	<key>workbench.usage.shape.bin</key>

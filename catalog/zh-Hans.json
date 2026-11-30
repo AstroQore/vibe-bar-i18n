@@ -8469,7 +8469,7 @@
       "value": "记忆引擎使用决策模型"
     },
     "settings.models.insights.sends.sessionStatus": {
-      "value": "可能发送 agent 最后一条消息的结尾（最多 600 字符，密钥与邮箱已遮蔽）——会话摘录。"
+      "value": "可能发送 agent 最后一条消息的结尾（最多 600 字符，密钥与邮箱已遮蔽）——会话摘录。轮次结束通知使用同一判断，因此只开通知时也会用到。"
     },
     "settings.models.insights.sends.workCategory": {
       "value": "可能发送标题、项目文件夹名、分支名与操作计数——仅元数据。"
@@ -8481,7 +8481,7 @@
       "value": "可能发送会话标题、使用过的路径与项目文件夹路径（主目录显示为 ~）——仅元数据。"
     },
     "settings.models.insights.sends.memory": {
-      "value": "可能发送记忆笔记文本——记忆笔记。向量检索保持关闭：当前协议均无向量接口。"
+      "value": "可能发送记忆笔记文本——记忆笔记——包括 agent 通过 MCP 使用记忆时（memory.search、memory.context、memory.save），同样受每日上限约束。向量检索保持关闭：当前协议均无向量接口。"
     },
     "settings.models.insights.notifications": {
       "value": "会话开始等我处理时发送通知"
@@ -8506,6 +8506,30 @@
     },
     "session.notification.waitingReply": {
       "value": "{harness} 等你回复"
+    },
+    "workbench.skills.diagnostics.scannedPartial": {
+      "value": "使用记录只来自 {since} 以来的 {count, plural, other {# 个会话}}；窗口内会话多于单次扫描上限。"
+    },
+    "workbench.skills.diagnostics.windowTooShort": {
+      "value": "使用记录只覆盖 {days, plural, other {# 天}}，不足以判断 skill 是否从未被触发。"
+    },
+    "workbench.usage.requests.failedOnly": {
+      "value": "只看失败"
+    },
+    "workbench.usage.requests.failedOnlyHelp": {
+      "value": "只列出 harness 记录为失败的请求。失败请求不含 token 与费用，也从不计入上方的合计。搜索与导出都作用于这份列表。"
+    },
+    "workbench.usage.requests.noFailed": {
+      "value": "此范围内没有失败的请求"
+    },
+    "workbench.usage.requests.failedUnlisted": {
+      "value": "另有 {count, plural, other {# 条失败请求}}在更早的日期：这些日期只保留每日合计，只有计数，无法逐条列出。"
+    },
+    "workbench.usage.hero.failed": {
+      "value": "{count, plural, other {# 次失败}}"
+    },
+    "workbench.usage.hero.failedHelp": {
+      "value": "此范围内 harness 记录为失败的请求。它们不计入请求数、token 与费用。"
     }
   }
 }

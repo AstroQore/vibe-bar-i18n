@@ -8953,7 +8953,7 @@ public enum L10n {
                     /// What a session intelligence feature may send; the closing phrase names its data class (settings.models.data.*).
                     ///
                     /// Key: `settings.models.insights.sends.memory`
-                    /// en: "May send memory note text — Memory notes. Embeddings stay off: no configured protocol offers them."
+                    /// en: "May send memory note text — Memory notes — including when agents use memory through MCP (memory.search, memory.context, memory.save), within the same daily cap. Embeddings stay off: no configured protocol offers them."
                     public static var memory: String { L10nSupport.string("settings.models.insights.sends.memory") }
 
                     /// What a session intelligence feature may send; the closing phrase names its data class (settings.models.data.*).
@@ -8965,7 +8965,7 @@ public enum L10n {
                     /// What a session intelligence feature may send; the closing phrase names its data class (settings.models.data.*).
                     ///
                     /// Key: `settings.models.insights.sends.sessionStatus`
-                    /// en: "May send the end of an agent's last message (at most 600 characters, secrets and emails masked) — Session excerpts."
+                    /// en: "May send the end of an agent's last message (at most 600 characters, secrets and emails masked) — Session excerpts. Turn-end notifications use the same judgement, so this is also used when only notifications are on."
                     public static var sessionStatus: String { L10nSupport.string("settings.models.insights.sends.sessionStatus") }
 
                     /// What a session intelligence feature may send; the closing phrase names its data class (settings.models.data.*).
@@ -16676,11 +16676,27 @@ public enum L10n {
                     L10nSupport.localizedFormat("workbench.skills.diagnostics.scanned", count, days)
                 }
 
+                /// Caption over diagnostics findings when the scan hit its session cap; since is a formatted date.
+                ///
+                /// Key: `workbench.skills.diagnostics.scannedPartial`
+                /// en: "Usage from {count, plural, one {# session} other {# sessions}} since {since} only; the window held more than one scan reads."
+                public static func scannedPartial(count: Int, since: String) -> String {
+                    L10nSupport.localizedFormat("workbench.skills.diagnostics.scannedPartial", count, since)
+                }
+
                 /// Title of the skill diagnostics section, also the settings label for that feature.
                 ///
                 /// Key: `workbench.skills.diagnostics.title`
                 /// en: "Skill diagnostics"
                 public static var title: String { L10nSupport.string("workbench.skills.diagnostics.title") }
+
+                /// Caption over diagnostics findings when the scanned history is shorter than the never-triggered window.
+                ///
+                /// Key: `workbench.skills.diagnostics.windowTooShort`
+                /// en: "Usage covers only {days, plural, one {# day} other {# days}}, too short to say a skill was never triggered."
+                public static func windowTooShort(days: Int) -> String {
+                    L10nSupport.localizedFormat("workbench.skills.diagnostics.windowTooShort", days)
+                }
 
                 public enum Finding {
                     /// Skill diagnostics finding; characters is always above 1,024.
@@ -18268,6 +18284,20 @@ public enum L10n {
                 /// en: "Plus unpriced usage"
                 public static var costUnpriced: String { L10nSupport.string("workbench.usage.hero.costUnpriced") }
 
+                /// Usage hero card caption: failed requests in the range.
+                ///
+                /// Key: `workbench.usage.hero.failed`
+                /// en: "{count, plural, one {# failed} other {# failed}}"
+                public static func failed(count: Int) -> String {
+                    L10nSupport.localizedFormat("workbench.usage.hero.failed", count)
+                }
+
+                /// Tooltip on the failed-request caption.
+                ///
+                /// Key: `workbench.usage.hero.failedHelp`
+                /// en: "Requests the harness logged as failed in this range. They are not in the request, token or cost figures."
+                public static var failedHelp: String { L10nSupport.string("workbench.usage.hero.failedHelp") }
+
                 /// Usage page hero tile under the project count. {name} is a directory name, {share} a percentage.
                 ///
                 /// Key: `workbench.usage.hero.projectsDetail`
@@ -18458,6 +18488,26 @@ public enum L10n {
             }
 
             public enum Requests {
+                /// Toggle over the request log that lists only failed requests.
+                ///
+                /// Key: `workbench.usage.requests.failedOnly`
+                /// en: "Failed only"
+                public static var failedOnly: String { L10nSupport.string("workbench.usage.requests.failedOnly") }
+
+                /// Tooltip on the Failed only toggle.
+                ///
+                /// Key: `workbench.usage.requests.failedOnlyHelp`
+                /// en: "List only the requests the harness logged as failed. They carry no tokens or cost and are never in the totals above. The search and the export apply to this list."
+                public static var failedOnlyHelp: String { L10nSupport.string("workbench.usage.requests.failedOnlyHelp") }
+
+                /// Note under the failed-request list for failures on days kept only as daily totals.
+                ///
+                /// Key: `workbench.usage.requests.failedUnlisted`
+                /// en: "{count, plural, one {# failed request on an older day is counted but cannot be listed} other {# failed requests on older days are counted but cannot be listed}}: those days are kept as daily totals only."
+                public static func failedUnlisted(count: Int) -> String {
+                    L10nSupport.localizedFormat("workbench.usage.requests.failedUnlisted", count)
+                }
+
                 /// Request log caption during a search; count is a formatted number.
                 ///
                 /// Key: `workbench.usage.requests.matches`
@@ -18465,6 +18515,12 @@ public enum L10n {
                 public static func matches(count: String) -> String {
                     L10nSupport.format("workbench.usage.requests.matches", count)
                 }
+
+                /// Request log empty state with Failed only on.
+                ///
+                /// Key: `workbench.usage.requests.noFailed`
+                /// en: "No failed request in this range"
+                public static var noFailed: String { L10nSupport.string("workbench.usage.requests.noFailed") }
 
                 /// Request log empty state during a search.
                 ///
@@ -21447,7 +21503,9 @@ enum L10nCatalogFacts {
         "workbench.skills.diagnostics.run",
         "workbench.skills.diagnostics.running",
         "workbench.skills.diagnostics.scanned",
+        "workbench.skills.diagnostics.scannedPartial",
         "workbench.skills.diagnostics.title",
+        "workbench.skills.diagnostics.windowTooShort",
         "workbench.skills.discover",
         "workbench.skills.discover.availableEmpty",
         "workbench.skills.discover.availableTitle",
@@ -21702,6 +21760,8 @@ enum L10nCatalogFacts {
         "workbench.usage.hero.cacheHelp",
         "workbench.usage.hero.costDetail",
         "workbench.usage.hero.costUnpriced",
+        "workbench.usage.hero.failed",
+        "workbench.usage.hero.failedHelp",
         "workbench.usage.hero.projectsDetail",
         "workbench.usage.hero.sessionsDetail",
         "workbench.usage.hero.tokensDetail",
@@ -21729,7 +21789,11 @@ enum L10nCatalogFacts {
         "workbench.usage.recent.showing",
         "workbench.usage.recent.title",
         "workbench.usage.recent.tokens",
+        "workbench.usage.requests.failedOnly",
+        "workbench.usage.requests.failedOnlyHelp",
+        "workbench.usage.requests.failedUnlisted",
         "workbench.usage.requests.matches",
+        "workbench.usage.requests.noFailed",
         "workbench.usage.requests.noMatches",
         "workbench.usage.requests.searchFurther",
         "workbench.usage.requests.searchHelp",
@@ -21876,6 +21940,8 @@ enum L10nCatalogFacts {
         "workbench.skills.diagnostics.finding.neverTriggered",
         "workbench.skills.diagnostics.finding.oftenAbandoned",
         "workbench.skills.diagnostics.scanned",
+        "workbench.skills.diagnostics.scannedPartial",
+        "workbench.skills.diagnostics.windowTooShort",
         "workbench.skills.discover.installs",
         "workbench.skills.import.apply",
         "workbench.skills.modifiedCount",
@@ -21895,7 +21961,9 @@ enum L10nCatalogFacts {
         "workbench.usage.count.uses",
         "workbench.usage.heatmap.cell",
         "workbench.usage.hero.activeDetail",
+        "workbench.usage.hero.failed",
         "workbench.usage.range.customHelp",
+        "workbench.usage.requests.failedUnlisted",
         "workbench.usage.shape.bin",
         "workbench.usage.shape.samples",
         "workbench.usage.skills.harnessUses",
@@ -24388,7 +24456,9 @@ enum L10nCatalogFacts {
         "workbench.skills.diagnostics.run": 0,
         "workbench.skills.diagnostics.running": 0,
         "workbench.skills.diagnostics.scanned": 2,
+        "workbench.skills.diagnostics.scannedPartial": 2,
         "workbench.skills.diagnostics.title": 0,
+        "workbench.skills.diagnostics.windowTooShort": 1,
         "workbench.skills.discover": 0,
         "workbench.skills.discover.availableEmpty": 0,
         "workbench.skills.discover.availableTitle": 0,
@@ -24643,6 +24713,8 @@ enum L10nCatalogFacts {
         "workbench.usage.hero.cacheHelp": 0,
         "workbench.usage.hero.costDetail": 0,
         "workbench.usage.hero.costUnpriced": 0,
+        "workbench.usage.hero.failed": 1,
+        "workbench.usage.hero.failedHelp": 0,
         "workbench.usage.hero.projectsDetail": 2,
         "workbench.usage.hero.sessionsDetail": 2,
         "workbench.usage.hero.tokensDetail": 2,
@@ -24670,7 +24742,11 @@ enum L10nCatalogFacts {
         "workbench.usage.recent.showing": 2,
         "workbench.usage.recent.title": 0,
         "workbench.usage.recent.tokens": 3,
+        "workbench.usage.requests.failedOnly": 0,
+        "workbench.usage.requests.failedOnlyHelp": 0,
+        "workbench.usage.requests.failedUnlisted": 1,
         "workbench.usage.requests.matches": 1,
+        "workbench.usage.requests.noFailed": 0,
         "workbench.usage.requests.noMatches": 0,
         "workbench.usage.requests.searchFurther": 0,
         "workbench.usage.requests.searchHelp": 0,

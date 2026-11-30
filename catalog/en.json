@@ -13214,7 +13214,7 @@
       "comment": "Session intelligence feature toggle for the memory engine."
     },
     "settings.models.insights.sends.sessionStatus": {
-      "value": "May send the end of an agent's last message (at most 600 characters, secrets and emails masked) — Session excerpts.",
+      "value": "May send the end of an agent's last message (at most 600 characters, secrets and emails masked) — Session excerpts. Turn-end notifications use the same judgement, so this is also used when only notifications are on.",
       "comment": "What a session intelligence feature may send; the closing phrase names its data class (settings.models.data.*)."
     },
     "settings.models.insights.sends.workCategory": {
@@ -13230,7 +13230,7 @@
       "comment": "What a session intelligence feature may send; the closing phrase names its data class (settings.models.data.*)."
     },
     "settings.models.insights.sends.memory": {
-      "value": "May send memory note text — Memory notes. Embeddings stay off: no configured protocol offers them.",
+      "value": "May send memory note text — Memory notes — including when agents use memory through MCP (memory.search, memory.context, memory.save), within the same daily cap. Embeddings stay off: no configured protocol offers them.",
       "comment": "What a session intelligence feature may send; the closing phrase names its data class (settings.models.data.*)."
     },
     "settings.models.insights.notifications": {
@@ -13273,6 +13273,51 @@
       "placeholders": {
         "harness": "string"
       }
+    },
+    "workbench.skills.diagnostics.scannedPartial": {
+      "value": "Usage from {count, plural, one {# session} other {# sessions}} since {since} only; the window held more than one scan reads.",
+      "comment": "Caption over diagnostics findings when the scan hit its session cap; since is a formatted date.",
+      "placeholders": {
+        "count": "int",
+        "since": "string"
+      }
+    },
+    "workbench.skills.diagnostics.windowTooShort": {
+      "value": "Usage covers only {days, plural, one {# day} other {# days}}, too short to say a skill was never triggered.",
+      "comment": "Caption over diagnostics findings when the scanned history is shorter than the never-triggered window.",
+      "placeholders": {
+        "days": "int"
+      }
+    },
+    "workbench.usage.requests.failedOnly": {
+      "value": "Failed only",
+      "comment": "Toggle over the request log that lists only failed requests."
+    },
+    "workbench.usage.requests.failedOnlyHelp": {
+      "value": "List only the requests the harness logged as failed. They carry no tokens or cost and are never in the totals above. The search and the export apply to this list.",
+      "comment": "Tooltip on the Failed only toggle."
+    },
+    "workbench.usage.requests.noFailed": {
+      "value": "No failed request in this range",
+      "comment": "Request log empty state with Failed only on."
+    },
+    "workbench.usage.requests.failedUnlisted": {
+      "value": "{count, plural, one {# failed request on an older day is counted but cannot be listed} other {# failed requests on older days are counted but cannot be listed}}: those days are kept as daily totals only.",
+      "comment": "Note under the failed-request list for failures on days kept only as daily totals.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "workbench.usage.hero.failed": {
+      "value": "{count, plural, one {# failed} other {# failed}}",
+      "comment": "Usage hero card caption: failed requests in the range.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "workbench.usage.hero.failedHelp": {
+      "value": "Requests the harness logged as failed in this range. They are not in the request, token or cost figures.",
+      "comment": "Tooltip on the failed-request caption."
     }
   }
 }
