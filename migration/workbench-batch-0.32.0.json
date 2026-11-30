@@ -1,5 +1,5 @@
 {
-  "$comment": "Hand-off table for AstroQore/vibe-bar: every member of the stop-gap bilingual copy files, the catalogue key that replaces it from 0.32.0, and the typed call to write instead. `case` names the switch branch or condition when one member maps to several keys; the client keeps that switch and calls one key per branch. `arguments` lists the parameters in declaration order (the order the typed APIs use) with their catalogue type; int means pass the raw number, string means pass the value the client already formats. `status: reused` points at a key that existed before 0.32.0; `sharedInBatch` at a key another member of this batch added. Nothing generated reads this file; delete it once the copy files are gone.",
+  "$comment": "Hand-off table for AstroQore/vibe-bar: every member of the stop-gap bilingual copy files, the catalogue key that replaces it from 0.32.0, and the typed call to write instead. `case` names the switch branch or condition when one member maps to several keys; the client keeps that switch and calls one key per branch. `noCatalogKey` lists the members that hold no copy (dispatchers, symbol names) so every member of each file appears here. `onlyOn` marks entries whose source is not on origin/main yet. `arguments` lists the parameters in declaration order (the order the typed APIs use) with their catalogue type; int means pass the raw number, string means pass the value the client already formats. `status: reused` points at a key that existed before 0.32.0; `sharedInBatch` at a key another member of this batch added. Nothing generated reads this file; delete it once the copy files are gone.",
   "catalogVersion": "0.32.0",
   "files": {
     "Sources/VibeBarApp/Views/Workbench/SkillUpdateStrings.swift": {
@@ -1353,6 +1353,12 @@
           "swift": "L10n.Settings.QuotaAlerts.muteDetail",
           "typescript": "t(\"settings.quotaAlerts.muteDetail\")"
         }
+      ],
+      "noCatalogKey": [
+        {
+          "member": "QuotaCountdownText.compact(for:now:)",
+          "why": "Dispatcher: returns L10n.Quota.Window.notStartedShort for a not-started bucket, else the countdown formatter. Keep it; only the string it returns moves."
+        }
       ]
     },
     "Sources/VibeBarApp/Views/Workbench/SessionPageStrings.swift": {
@@ -1791,6 +1797,12 @@
           "typescript": "t(\"workbench.sessions.transcript.readFailed\")",
           "note": "Same 'log could not be read' fact; zh 无法读取该会话的日志。"
         }
+      ],
+      "noCatalogKey": [
+        {
+          "member": "name(_:) (private)",
+          "why": "Returns the glossary names Codex / Claude Code passed as {harness}; not copy."
+        }
       ]
     },
     "Sources/VibeBarApp/Views/Workbench/MemoryStrings.swift": {
@@ -2153,7 +2165,7 @@
     },
     "Sources/VibeBarApp/Views/Workbench/UsagePageStrings.swift": {
       "type": "UsagePageStrings",
-      "readFrom": "origin/main",
+      "readFrom": "origin/main + feat/session-only-harness-usage @ 9259fe2 (usage-harnesses worktree, unmerged)",
       "entries": [
         {
           "member": "requestSearchPlaceholder",
@@ -2560,6 +2572,77 @@
           "status": "added",
           "swift": "L10n.Workbench.Usage.Quota.countHelp",
           "typescript": "t(\"workbench.usage.quota.countHelp\")"
+        },
+        {
+          "member": "requestFailedOnly",
+          "key": "workbench.usage.requests.failedOnly",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Requests.failedOnly",
+          "typescript": "t(\"workbench.usage.requests.failedOnly\")",
+          "onlyOn": "feat/session-only-harness-usage (not on origin/main yet)"
+        },
+        {
+          "member": "requestFailedOnlyHelp",
+          "key": "workbench.usage.requests.failedOnlyHelp",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Requests.failedOnlyHelp",
+          "typescript": "t(\"workbench.usage.requests.failedOnlyHelp\")",
+          "onlyOn": "feat/session-only-harness-usage (not on origin/main yet)"
+        },
+        {
+          "member": "requestFailedBadge",
+          "key": "workbench.sessions.step.failed",
+          "status": "reused",
+          "swift": "L10n.Workbench.Sessions.Step.failed",
+          "typescript": "t(\"workbench.sessions.step.failed\")",
+          "onlyOn": "feat/session-only-harness-usage (not on origin/main yet)",
+          "note": "Same 'Failed' status; zh 失败."
+        },
+        {
+          "member": "requestNoFailed",
+          "key": "workbench.usage.requests.noFailed",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Requests.noFailed",
+          "typescript": "t(\"workbench.usage.requests.noFailed\")",
+          "onlyOn": "feat/session-only-harness-usage (not on origin/main yet)"
+        },
+        {
+          "member": "requestFailedUnlisted(count:)",
+          "key": "workbench.usage.requests.failedUnlisted",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Requests.failedUnlisted(count: …)",
+          "typescript": "t(\"workbench.usage.requests.failedUnlisted\", { count })",
+          "arguments": {
+            "count": "int"
+          },
+          "onlyOn": "feat/session-only-harness-usage (not on origin/main yet)",
+          "note": "Takes the raw Int (the source passed a formatted string)."
+        },
+        {
+          "member": "heroFailed(count:)",
+          "key": "workbench.usage.hero.failed",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Hero.failed(count: …)",
+          "typescript": "t(\"workbench.usage.hero.failed\", { count })",
+          "arguments": {
+            "count": "int"
+          },
+          "onlyOn": "feat/session-only-harness-usage (not on origin/main yet)",
+          "note": "Takes the raw Int (the source passed a formatted string)."
+        },
+        {
+          "member": "heroFailedHelp",
+          "key": "workbench.usage.hero.failedHelp",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Hero.failedHelp",
+          "typescript": "t(\"workbench.usage.hero.failedHelp\")",
+          "onlyOn": "feat/session-only-harness-usage (not on origin/main yet)"
+        }
+      ],
+      "noCatalogKey": [
+        {
+          "member": "speedColumnHelp(base:)",
+          "why": "Joins an existing catalogue sentence and workbench.usage.requests.speed.kindsHelp with a blank line (two paragraphs). Keep the join in the client."
         }
       ]
     },
@@ -3225,6 +3308,28 @@
           },
           "note": "status = status ?? 0"
         }
+      ],
+      "noCatalogKey": [
+        {
+          "member": "protocolName(_:)",
+          "why": "Switch over ModelWireProtocol returning settings.models.protocols.* — keep the switch."
+        },
+        {
+          "member": "kindName(_:)",
+          "why": "Switch over DecisionProviderKind returning settings.models.decision.kind.* — keep the switch."
+        },
+        {
+          "member": "dataClassName(_:)",
+          "why": "Switch over ModelDataClass returning settings.models.data.* names — keep the switch."
+        },
+        {
+          "member": "dataClassDetail(_:)",
+          "why": "Switch over ModelDataClass returning settings.models.data.*Detail — keep the switch."
+        },
+        {
+          "member": "error(_:)",
+          "why": "Forwards to errorCategory(_:status:). errorCategory's default branch returns the raw category string and has no key."
+        }
       ]
     },
     "Sources/VibeBarApp/Views/Workbench/SessionInsightStrings.swift": {
@@ -3809,6 +3914,33 @@
           "arguments": {
             "harness": "string"
           }
+        },
+        {
+          "member": "skillsScannedPartial(count:since:)",
+          "key": "workbench.skills.diagnostics.scannedPartial",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Diagnostics.scannedPartial(count: …, since: …)",
+          "typescript": "t(\"workbench.skills.diagnostics.scannedPartial\", { count, since })",
+          "arguments": {
+            "count": "int",
+            "since": "string"
+          }
+        },
+        {
+          "member": "skillsWindowTooShort(days:)",
+          "key": "workbench.skills.diagnostics.windowTooShort",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Diagnostics.windowTooShort(days: …)",
+          "typescript": "t(\"workbench.skills.diagnostics.windowTooShort\", { days })",
+          "arguments": {
+            "days": "int"
+          }
+        }
+      ],
+      "noCatalogKey": [
+        {
+          "member": "statusSymbol(_:)",
+          "why": "SF Symbol names, not copy; never in the catalogue."
         }
       ]
     }

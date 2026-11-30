@@ -3847,13 +3847,13 @@
 "settings.models.insights.rulesOnly" = "仅规则";
 
 /* What a session intelligence feature may send; the closing phrase names its data class (settings.models.data.*). */
-"settings.models.insights.sends.memory" = "可能发送记忆笔记文本——记忆笔记。向量检索保持关闭：当前协议均无向量接口。";
+"settings.models.insights.sends.memory" = "可能发送记忆笔记文本——记忆笔记——包括 agent 通过 MCP 使用记忆时（memory.search、memory.context、memory.save），同样受每日上限约束。向量检索保持关闭：当前协议均无向量接口。";
 
 /* What a session intelligence feature may send; the closing phrase names its data class (settings.models.data.*). */
 "settings.models.insights.sends.projectAttribution" = "可能发送会话标题、使用过的路径与项目文件夹路径（主目录显示为 ~）——仅元数据。";
 
 /* What a session intelligence feature may send; the closing phrase names its data class (settings.models.data.*). */
-"settings.models.insights.sends.sessionStatus" = "可能发送 agent 最后一条消息的结尾（最多 600 字符，密钥与邮箱已遮蔽）——会话摘录。";
+"settings.models.insights.sends.sessionStatus" = "可能发送 agent 最后一条消息的结尾（最多 600 字符，密钥与邮箱已遮蔽）——会话摘录。轮次结束通知使用同一判断，因此只开通知时也会用到。";
 
 /* What a session intelligence feature may send; the closing phrase names its data class (settings.models.data.*). */
 "settings.models.insights.sends.skillOverlap" = "可能发送 skill 名称与描述——仅元数据。";
@@ -7938,6 +7938,9 @@
 /* Usage page hero tile under the cost when some usage had no price; the value carries a +. */
 "workbench.usage.hero.costUnpriced" = "另有未计价用量";
 
+/* Tooltip on the failed-request caption. */
+"workbench.usage.hero.failedHelp" = "此范围内 harness 记录为失败的请求。它们不计入请求数、token 与费用。";
+
 /* Usage page hero tile under the project count. {name} is a directory name, {share} a percentage. */
 "workbench.usage.hero.projectsDetail" = "最多：%1$@ · %2$@";
 
@@ -8016,8 +8019,17 @@
 /* Usage page recent-session row token breakdown. Values are compact token counts. */
 "workbench.usage.recent.tokens" = "输入 %1$@ · 输出 %2$@ · 缓存 %3$@";
 
+/* Toggle over the request log that lists only failed requests. */
+"workbench.usage.requests.failedOnly" = "只看失败";
+
+/* Tooltip on the Failed only toggle. */
+"workbench.usage.requests.failedOnlyHelp" = "只列出 harness 记录为失败的请求。失败请求不含 token 与费用，也从不计入上方的合计。搜索与导出都作用于这份列表。";
+
 /* Request log caption during a search; count is a formatted number. */
 "workbench.usage.requests.matches" = "已加载 %@ 条匹配";
+
+/* Request log empty state with Failed only on. */
+"workbench.usage.requests.noFailed" = "此范围内没有失败的请求";
 
 /* Request log empty state during a search. */
 "workbench.usage.requests.noMatches" = "此范围内没有匹配搜索的请求";
