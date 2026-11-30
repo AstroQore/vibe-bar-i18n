@@ -2907,6 +2907,86 @@ public enum L10n {
             L10nSupport.format("quota.usedPercent", percent)
         }
 
+        public enum Alert {
+            public enum LowBalance {
+                /// Notification body; both values are currency amounts the client formats.
+                ///
+                /// Key: `quota.alert.lowBalance.body`
+                /// en: "Balance {amount}, at or below your {threshold} alert."
+                public static func body(amount: String, threshold: String) -> String {
+                    L10nSupport.format("quota.alert.lowBalance.body", amount, threshold)
+                }
+
+                /// Low-balance notification body in privacy mode, without amounts.
+                ///
+                /// Key: `quota.alert.lowBalance.bodyPrivate`
+                /// en: "The balance is at or below the amount you set."
+                public static var bodyPrivate: String { L10nSupport.string("quota.alert.lowBalance.bodyPrivate") }
+
+                /// Notification title when a provider wallet balance falls to the alert amount.
+                ///
+                /// Key: `quota.alert.lowBalance.title`
+                /// en: "{provider}: balance low"
+                public static func title(provider: String) -> String {
+                    L10nSupport.format("quota.alert.lowBalance.title", provider)
+                }
+            }
+
+            public enum ResetCredits {
+                /// Notification body; when is a compact duration the client formats.
+                ///
+                /// Key: `quota.alert.resetCredits.body`
+                /// en: "Reset credits expiring soon: {count}. The first lapses in {when}."
+                public static func body(count: Int, when: String) -> String {
+                    L10nSupport.format("quota.alert.resetCredits.body", count, when)
+                }
+
+                /// Notification title when manual reset credits are about to expire.
+                ///
+                /// Key: `quota.alert.resetCredits.title`
+                /// en: "{provider}: reset credits expiring"
+                public static func title(provider: String) -> String {
+                    L10nSupport.format("quota.alert.resetCredits.title", provider)
+                }
+            }
+
+            public enum UnusedBeforeReset {
+                /// Notification body for the unused-before-reset alert.
+                ///
+                /// Key: `quota.alert.unusedBeforeReset.body`
+                /// en: "{percent}% of it is still unused."
+                public static func body(percent: Int) -> String {
+                    L10nSupport.format("quota.alert.unusedBeforeReset.body", percent)
+                }
+
+                /// Notification title when a long window is about to reset with much unused.
+                ///
+                /// Key: `quota.alert.unusedBeforeReset.title`
+                /// en: "{provider}: {window} renews soon"
+                public static func title(provider: String, window: String) -> String {
+                    L10nSupport.format("quota.alert.unusedBeforeReset.title", provider, window)
+                }
+            }
+
+            public enum UsageThreshold {
+                /// Notification body for a usage-threshold alert.
+                ///
+                /// Key: `quota.alert.usageThreshold.body`
+                /// en: "Past your {threshold}% alert."
+                public static func body(threshold: Int) -> String {
+                    L10nSupport.format("quota.alert.usageThreshold.body", threshold)
+                }
+
+                /// Notification title when a quota window passes a usage threshold; window is the window's display name.
+                ///
+                /// Key: `quota.alert.usageThreshold.title`
+                /// en: "{provider}: {window} {percent}% used"
+                public static func title(provider: String, window: String, percent: Int) -> String {
+                    L10nSupport.format("quota.alert.usageThreshold.title", provider, window, percent)
+                }
+            }
+        }
+
         public enum Bridge {
             /// Empty state of the CodexBar bridge card when every bridged provider is one Vibe Bar already reads natively
             ///
@@ -2947,6 +3027,30 @@ public enum L10n {
             /// Key: `quota.bucket.noResetInfo`
             /// en: "No reset info"
             public static var noResetInfo: String { L10nSupport.string("quota.bucket.noResetInfo") }
+        }
+
+        public enum Capacity {
+            /// Window-size estimate under a quota bar; tokens is a compact number and cost a currency amount, both formatted by the client.
+            ///
+            /// Key: `quota.capacity.estimate`
+            /// en: "Whole window ≈ {tokens} tokens · ≈ {cost} (this Mac's usage only)"
+            public static func estimate(tokens: String, cost: String) -> String {
+                L10nSupport.format("quota.capacity.estimate", tokens, cost)
+            }
+
+            /// Window-size estimate when no price is known; tokens is a compact number the client formats.
+            ///
+            /// Key: `quota.capacity.estimateTokensOnly`
+            /// en: "Whole window ≈ {tokens} tokens (this Mac's usage only)"
+            public static func estimateTokensOnly(tokens: String) -> String {
+                L10nSupport.format("quota.capacity.estimateTokensOnly", tokens)
+            }
+
+            /// Tooltip on the window-size estimate.
+            ///
+            /// Key: `quota.capacity.help`
+            /// en: "Requests this Mac logged since the window began, divided by the share of the window used, at API list prices. Use on the web, in the desktop app, in cloud tasks or on other machines draws on the same allowance unseen, so the real window is at least this large."
+            public static var help: String { L10nSupport.string("quota.capacity.help") }
         }
 
         public enum Chat {
@@ -4468,6 +4572,24 @@ public enum L10n {
                 L10nSupport.format("quota.window.elapsedOfWindow", elapsed, window, value)
             }
 
+            /// Quota bar caption for a window that has not begun counting.
+            ///
+            /// Key: `quota.window.notStarted`
+            /// en: "Not started · starts on first use"
+            public static var notStarted: String { L10nSupport.string("quota.window.notStarted") }
+
+            /// Tooltip on a not-started quota window.
+            ///
+            /// Key: `quota.window.notStartedHelp`
+            /// en: "This window has not begun. It starts counting at your next request, so there is no reset to count down to."
+            public static var notStartedHelp: String { L10nSupport.string("quota.window.notStartedHelp") }
+
+            /// Compact form of quota.window.notStarted for the mini window and other tight surfaces.
+            ///
+            /// Key: `quota.window.notStartedShort`
+            /// en: "Not started"
+            public static var notStartedShort: String { L10nSupport.string("quota.window.notStartedShort") }
+
             /// Window progress line once the reset time has passed but no refresh has landed; value is the used/left figure
             ///
             /// Key: `quota.window.resetsSoon`
@@ -5020,6 +5142,26 @@ public enum L10n {
         /// Key: `resetJournal.unknown`
         /// en: "Reset · type uncertain"
         public static var unknown: String { L10nSupport.string("resetJournal.unknown") }
+    }
+
+    public enum Session {
+        public enum Notification {
+            /// Notification title when a session waits for a permission approval; harness is a harness name.
+            ///
+            /// Key: `session.notification.waitingApproval`
+            /// en: "{harness} needs your approval"
+            public static func waitingApproval(harness: String) -> String {
+                L10nSupport.format("session.notification.waitingApproval", harness)
+            }
+
+            /// Notification title when a session waits for the user's reply; harness is a harness name.
+            ///
+            /// Key: `session.notification.waitingReply`
+            /// en: "{harness} is waiting for your reply"
+            public static func waitingReply(harness: String) -> String {
+                L10nSupport.format("session.notification.waitingReply", harness)
+            }
+        }
     }
 
     public enum Settings {
@@ -7547,6 +7689,44 @@ public enum L10n {
             public static var whatAgentsMayDo: String { L10nSupport.string("settings.mcp.whatAgentsMayDo") }
         }
 
+        public enum Memory {
+            /// Toggle in memory settings.
+            ///
+            /// Key: `settings.memory.allowWrite`
+            /// en: "Allow agents to write memory"
+            public static var allowWrite: String { L10nSupport.string("settings.memory.allowWrite") }
+
+            /// Help under the write toggle; memory.save and the others are MCP tool names and stay as spelled.
+            ///
+            /// Key: `settings.memory.allowWriteDetail`
+            /// en: "memory.save, verify, supersede and forget. They write only into the bound vault: new notes under notes/, named front-matter fields, hub blocks and the brief."
+            public static var allowWriteDetail: String { L10nSupport.string("settings.memory.allowWriteDetail") }
+
+            /// Toggle in memory settings.
+            ///
+            /// Key: `settings.memory.dailyBrief`
+            /// en: "Write the daily brief"
+            public static var dailyBrief: String { L10nSupport.string("settings.memory.dailyBrief") }
+
+            /// Help under the daily brief toggle.
+            ///
+            /// Key: `settings.memory.dailyBriefDetail`
+            /// en: "_system/BRIEF.md and hub blocks, once a day, on the generator Mac only. Segregated domains get their own brief inside their folder."
+            public static var dailyBriefDetail: String { L10nSupport.string("settings.memory.dailyBriefDetail") }
+
+            /// Memory settings note while no vault is bound.
+            ///
+            /// Key: `settings.memory.openPage`
+            /// en: "Bind a vault on the Workbench Memory page."
+            public static var openPage: String { L10nSupport.string("settings.memory.openPage") }
+
+            /// Settings section title for shared memory.
+            ///
+            /// Key: `settings.memory.title`
+            /// en: "Shared memory"
+            public static var title: String { L10nSupport.string("settings.memory.title") }
+        }
+
         public enum MetaAI {
             /// Explanation on the Meta AI settings page, covering both of its SubProviders: Muse Code (the CLI) and Muse (the personal agent at muse.ai). Replaces settings.metaAIIntro, which named Muse Code only.
             ///
@@ -8345,6 +8525,634 @@ public enum L10n {
             }
         }
 
+        public enum Models {
+            /// Note in Models settings while demo mode is on.
+            ///
+            /// Key: `settings.models.demoModeNote`
+            /// en: "Demo mode: nothing is sent and connection tests are simulated."
+            public static var demoModeNote: String { L10nSupport.string("settings.models.demoModeNote") }
+
+            /// Data disclosure under the master toggle.
+            ///
+            /// Key: `settings.models.disclosure`
+            /// en: "What leaves this Mac: only the text a feature puts in a request, sent to the base URL you entered, with that endpoint's key. Keys stay in the Keychain. Requests and responses are never written to disk or to logs."
+            public static var disclosure: String { L10nSupport.string("settings.models.disclosure") }
+
+            /// Master toggle in Models settings.
+            ///
+            /// Key: `settings.models.enable`
+            /// en: "Use models"
+            public static var enable: String { L10nSupport.string("settings.models.enable") }
+
+            /// Intro paragraph of the Models settings section.
+            ///
+            /// Key: `settings.models.intro`
+            /// en: "Optional. Lets Vibe Bar features ask a model you configure. Off by default: nothing is sent until you turn this on, add an endpoint, route a use to it and allow a kind of data."
+            public static var intro: String { L10nSupport.string("settings.models.intro") }
+
+            /// Note in Models settings while privacy mode is on.
+            ///
+            /// Key: `settings.models.privacyModeBlocks`
+            /// en: "Privacy mode is on, so nothing is sent — connection tests included."
+            public static var privacyModeBlocks: String { L10nSupport.string("settings.models.privacyModeBlocks") }
+
+            public enum Budget {
+                /// Budget field label.
+                ///
+                /// Key: `settings.models.budget.concurrency`
+                /// en: "Concurrent requests"
+                public static var concurrency: String { L10nSupport.string("settings.models.budget.concurrency") }
+
+                /// Budget state when the daily budget is spent.
+                ///
+                /// Key: `settings.models.budget.exhausted`
+                /// en: "Today's budget is used up. Calls are refused until tomorrow."
+                public static var exhausted: String { L10nSupport.string("settings.models.budget.exhausted") }
+
+                /// Last model-call error; reason is a settings.models.error.* label, time a formatted time.
+                ///
+                /// Key: `settings.models.budget.lastError`
+                /// en: "Last error: {reason} · {time}"
+                public static func lastError(reason: String, time: String) -> String {
+                    L10nSupport.format("settings.models.budget.lastError", reason, time)
+                }
+
+                /// Budget field label.
+                ///
+                /// Key: `settings.models.budget.requests`
+                /// en: "Requests per day"
+                public static var requests: String { L10nSupport.string("settings.models.budget.requests") }
+
+                /// Budget field label.
+                ///
+                /// Key: `settings.models.budget.timeout`
+                /// en: "Timeout (seconds)"
+                public static var timeout: String { L10nSupport.string("settings.models.budget.timeout") }
+
+                /// Heading of the budget fields.
+                ///
+                /// Key: `settings.models.budget.title`
+                /// en: "Daily Budget"
+                public static var title: String { L10nSupport.string("settings.models.budget.title") }
+
+                /// Today's usage under the budget; both values are formatted numbers.
+                ///
+                /// Key: `settings.models.budget.today`
+                /// en: "Today: {requests} requests · {tokens} tokens"
+                public static func today(requests: String, tokens: String) -> String {
+                    L10nSupport.format("settings.models.budget.today", requests, tokens)
+                }
+
+                /// Budget field label.
+                ///
+                /// Key: `settings.models.budget.tokens`
+                /// en: "Tokens per day"
+                public static var tokens: String { L10nSupport.string("settings.models.budget.tokens") }
+            }
+
+            public enum Data {
+                /// Intro of the data-class switches.
+                ///
+                /// Key: `settings.models.data.intro`
+                /// en: "Every request names the kind of data it carries. A kind that is off is never sent."
+                public static var intro: String { L10nSupport.string("settings.models.data.intro") }
+
+                /// Data class switch.
+                ///
+                /// Key: `settings.models.data.memoryNote`
+                /// en: "Memory notes"
+                public static var memoryNote: String { L10nSupport.string("settings.models.data.memoryNote") }
+
+                /// Help under the Memory notes switch.
+                ///
+                /// Key: `settings.models.data.memoryNoteDetail`
+                /// en: "Notes Vibe Bar derived and you can read in the app."
+                public static var memoryNoteDetail: String { L10nSupport.string("settings.models.data.memoryNoteDetail") }
+
+                /// Data class switch.
+                ///
+                /// Key: `settings.models.data.metadataOnly`
+                /// en: "Metadata only"
+                public static var metadataOnly: String { L10nSupport.string("settings.models.data.metadataOnly") }
+
+                /// Help under the Metadata only switch.
+                ///
+                /// Key: `settings.models.data.metadataOnlyDetail`
+                /// en: "Counts, tool names, model IDs and times — no text you or an agent wrote."
+                public static var metadataOnlyDetail: String { L10nSupport.string("settings.models.data.metadataOnlyDetail") }
+
+                /// Data class switch.
+                ///
+                /// Key: `settings.models.data.sessionExcerpt`
+                /// en: "Session excerpts"
+                public static var sessionExcerpt: String { L10nSupport.string("settings.models.data.sessionExcerpt") }
+
+                /// Help under the Session excerpts switch.
+                ///
+                /// Key: `settings.models.data.sessionExcerptDetail`
+                /// en: "Text quoted from your agent session logs."
+                public static var sessionExcerptDetail: String { L10nSupport.string("settings.models.data.sessionExcerptDetail") }
+
+                /// Heading of the data-class switches.
+                ///
+                /// Key: `settings.models.data.title`
+                /// en: "Data That May Be Sent"
+                public static var title: String { L10nSupport.string("settings.models.data.title") }
+            }
+
+            public enum Decision {
+                /// Button that adds a decision model provider.
+                ///
+                /// Key: `settings.models.decision.add`
+                /// en: "Add Provider"
+                public static var add: String { L10nSupport.string("settings.models.decision.add") }
+
+                /// Decision provider note.
+                ///
+                /// Key: `settings.models.decision.calibrated`
+                /// en: "Calibrated probabilities."
+                public static var calibrated: String { L10nSupport.string("settings.models.decision.calibrated") }
+
+                /// Empty state of the decision model list.
+                ///
+                /// Key: `settings.models.decision.empty`
+                /// en: "No decision models yet."
+                public static var empty: String { L10nSupport.string("settings.models.decision.empty") }
+
+                /// Picker label: which generative endpoint the fallback uses.
+                ///
+                /// Key: `settings.models.decision.fallbackEndpoint`
+                /// en: "Uses endpoint"
+                public static var fallbackEndpoint: String { L10nSupport.string("settings.models.decision.fallbackEndpoint") }
+
+                /// Intro of the decision model list.
+                ///
+                /// Key: `settings.models.decision.intro`
+                /// en: "Models that return typed judgments — a choice, a yes/no probability, or a score — instead of text. Without one, the generative fallback approximates them with an endpoint above."
+                public static var intro: String { L10nSupport.string("settings.models.decision.intro") }
+
+                /// Decision provider note.
+                ///
+                /// Key: `settings.models.decision.notCalibrated`
+                /// en: "Probabilities are the model's own estimates, not calibrated."
+                public static var notCalibrated: String { L10nSupport.string("settings.models.decision.notCalibrated") }
+
+                /// Heading of the decision model list.
+                ///
+                /// Key: `settings.models.decision.title`
+                /// en: "Decision Models"
+                public static var title: String { L10nSupport.string("settings.models.decision.title") }
+
+                public enum Kind {
+                    /// Decision provider kind that approximates judgments with a generative endpoint.
+                    ///
+                    /// Key: `settings.models.decision.kind.fallback`
+                    /// en: "Generative fallback"
+                    public static var fallback: String { L10nSupport.string("settings.models.decision.kind.fallback") }
+
+                    /// Decision provider kind; a product name.
+                    ///
+                    /// Key: `settings.models.decision.kind.gemini`
+                    /// en: "Gemini Decisions"
+                    public static var gemini: String { L10nSupport.string("settings.models.decision.kind.gemini") }
+
+                    /// Decision provider kind; a product name.
+                    ///
+                    /// Key: `settings.models.decision.kind.openAI`
+                    /// en: "OpenAI Decisions"
+                    public static var openAI: String { L10nSupport.string("settings.models.decision.kind.openAI") }
+
+                    /// Decision provider kind; product names stay as spelled.
+                    ///
+                    /// Key: `settings.models.decision.kind.typeSafe`
+                    /// en: "TypeSafe (Jev)"
+                    public static var typeSafe: String { L10nSupport.string("settings.models.decision.kind.typeSafe") }
+                }
+            }
+
+            public enum Error {
+                /// Model-call error category label.
+                ///
+                /// Key: `settings.models.error.authentication`
+                /// en: "API key rejected"
+                public static var authentication: String { L10nSupport.string("settings.models.error.authentication") }
+
+                /// Model-call error category label.
+                ///
+                /// Key: `settings.models.error.cancelled`
+                /// en: "Cancelled"
+                public static var cancelled: String { L10nSupport.string("settings.models.error.cancelled") }
+
+                /// Model-call error category label.
+                ///
+                /// Key: `settings.models.error.contextLengthExceeded`
+                /// en: "Input too long"
+                public static var contextLengthExceeded: String { L10nSupport.string("settings.models.error.contextLengthExceeded") }
+
+                /// Model-call error category label; status is the HTTP status code.
+                ///
+                /// Key: `settings.models.error.http`
+                /// en: "Request failed (HTTP {status})"
+                public static func http(status: Int) -> String {
+                    L10nSupport.format("settings.models.error.http", status)
+                }
+
+                /// Model-call error category label.
+                ///
+                /// Key: `settings.models.error.invalidRequest`
+                /// en: "Invalid request"
+                public static var invalidRequest: String { L10nSupport.string("settings.models.error.invalidRequest") }
+
+                /// Model-call error category label.
+                ///
+                /// Key: `settings.models.error.invalidResponse`
+                /// en: "Unreadable response"
+                public static var invalidResponse: String { L10nSupport.string("settings.models.error.invalidResponse") }
+
+                /// Model-call error category label.
+                ///
+                /// Key: `settings.models.error.modelNotFound`
+                /// en: "Model not found"
+                public static var modelNotFound: String { L10nSupport.string("settings.models.error.modelNotFound") }
+
+                /// Model-call error category label.
+                ///
+                /// Key: `settings.models.error.redirectRefused`
+                /// en: "Redirect refused"
+                public static var redirectRefused: String { L10nSupport.string("settings.models.error.redirectRefused") }
+
+                /// Model-call error category label.
+                ///
+                /// Key: `settings.models.error.refused`
+                /// en: "Declined by the model"
+                public static var refused: String { L10nSupport.string("settings.models.error.refused") }
+
+                /// Model-call error category label.
+                ///
+                /// Key: `settings.models.error.responseTooLarge`
+                /// en: "Response too large"
+                public static var responseTooLarge: String { L10nSupport.string("settings.models.error.responseTooLarge") }
+
+                /// Model-call error category label; status is the HTTP status code.
+                ///
+                /// Key: `settings.models.error.server`
+                /// en: "Server error (HTTP {status})"
+                public static func server(status: Int) -> String {
+                    L10nSupport.format("settings.models.error.server", status)
+                }
+
+                /// Model-call error category label.
+                ///
+                /// Key: `settings.models.error.timeout`
+                /// en: "Timed out"
+                public static var timeout: String { L10nSupport.string("settings.models.error.timeout") }
+            }
+
+            public enum Field {
+                /// Endpoint field label.
+                ///
+                /// Key: `settings.models.field.apiKey`
+                /// en: "API key"
+                public static var apiKey: String { L10nSupport.string("settings.models.field.apiKey") }
+
+                /// Endpoint field label; stays as spelled.
+                ///
+                /// Key: `settings.models.field.baseURL`
+                /// en: "Base URL"
+                public static var baseURL: String { L10nSupport.string("settings.models.field.baseURL") }
+
+                /// Endpoint field label.
+                ///
+                /// Key: `settings.models.field.modelID`
+                /// en: "Model ID"
+                public static var modelID: String { L10nSupport.string("settings.models.field.modelID") }
+
+                /// Endpoint field label.
+                ///
+                /// Key: `settings.models.field.protocol`
+                /// en: "Protocol"
+                public static var `protocol`: String { L10nSupport.string("settings.models.field.protocol") }
+
+                /// Validation error under the base URL field.
+                ///
+                /// Key: `settings.models.field.urlRejected`
+                /// en: "Use an https:// URL without a query. Plain http:// is allowed only for localhost, 127.0.0.1 and [::1]."
+                public static var urlRejected: String { L10nSupport.string("settings.models.field.urlRejected") }
+            }
+
+            public enum Generative {
+                /// Button that adds a generative endpoint.
+                ///
+                /// Key: `settings.models.generative.add`
+                /// en: "Add Endpoint"
+                public static var add: String { L10nSupport.string("settings.models.generative.add") }
+
+                /// Default name of a new endpoint; protocolName is one of the settings.models.protocol.* labels.
+                ///
+                /// Key: `settings.models.generative.defaultName`
+                /// en: "{protocolName} endpoint"
+                public static func defaultName(protocolName: String) -> String {
+                    L10nSupport.format("settings.models.generative.defaultName", protocolName)
+                }
+
+                /// Empty state of the generative endpoint list.
+                ///
+                /// Key: `settings.models.generative.empty`
+                /// en: "No endpoints yet."
+                public static var empty: String { L10nSupport.string("settings.models.generative.empty") }
+
+                /// Intro of the generative endpoint list; the URL is a public endpoint and stays as written.
+                ///
+                /// Key: `settings.models.generative.intro`
+                /// en: "Models that answer with text. Gemini's OpenAI-compatible entry works as OpenAI-compatible with the base URL https://generativelanguage.googleapis.com/v1beta/openai."
+                public static var intro: String { L10nSupport.string("settings.models.generative.intro") }
+
+                /// Heading of the generative endpoint list.
+                ///
+                /// Key: `settings.models.generative.title`
+                /// en: "Generative Endpoints"
+                public static var title: String { L10nSupport.string("settings.models.generative.title") }
+            }
+
+            public enum Insights {
+                /// Stepper label.
+                ///
+                /// Key: `settings.models.insights.dailyCap`
+                /// en: "Requests per feature per day"
+                public static var dailyCap: String { L10nSupport.string("settings.models.insights.dailyCap") }
+
+                /// Intro of the session intelligence group.
+                ///
+                /// Key: `settings.models.insights.intro`
+                /// en: "Each feature works from rules on this Mac. When the model layer is on, routed for decisions and allowed the feature's data class, it also asks the decision model for the few cases its rules cannot settle."
+                public static var intro: String { L10nSupport.string("settings.models.insights.intro") }
+
+                /// Session intelligence feature toggle for the memory engine.
+                ///
+                /// Key: `settings.models.insights.memory`
+                /// en: "Memory engine uses the decision model"
+                public static var memory: String { L10nSupport.string("settings.models.insights.memory") }
+
+                /// State of the session intelligence group.
+                ///
+                /// Key: `settings.models.insights.modelReady`
+                /// en: "Decision model available"
+                public static var modelReady: String { L10nSupport.string("settings.models.insights.modelReady") }
+
+                /// Toggle for session-waiting notifications.
+                ///
+                /// Key: `settings.models.insights.notifications`
+                /// en: "Notify when a session starts waiting for me"
+                public static var notifications: String { L10nSupport.string("settings.models.insights.notifications") }
+
+                /// Help under the notifications toggle.
+                ///
+                /// Key: `settings.models.insights.notificationsNote`
+                /// en: "Once per turn, and not while you are looking at that session. Uses the same macOS permission as quota alerts."
+                public static var notificationsNote: String { L10nSupport.string("settings.models.insights.notificationsNote") }
+
+                /// Session intelligence feature toggle.
+                ///
+                /// Key: `settings.models.insights.projectAttribution`
+                /// en: "Project suggestions for sessions outside projects"
+                public static var projectAttribution: String { L10nSupport.string("settings.models.insights.projectAttribution") }
+
+                /// State of the session intelligence group.
+                ///
+                /// Key: `settings.models.insights.rulesOnly`
+                /// en: "Rules only"
+                public static var rulesOnly: String { L10nSupport.string("settings.models.insights.rulesOnly") }
+
+                /// Session intelligence feature toggle.
+                ///
+                /// Key: `settings.models.insights.sessionStatus`
+                /// en: "Session status (“waiting for me”)"
+                public static var sessionStatus: String { L10nSupport.string("settings.models.insights.sessionStatus") }
+
+                /// Heading of the session intelligence group in Models settings.
+                ///
+                /// Key: `settings.models.insights.title`
+                /// en: "Session intelligence"
+                public static var title: String { L10nSupport.string("settings.models.insights.title") }
+
+                /// Today's request count for a feature.
+                ///
+                /// Key: `settings.models.insights.today`
+                /// en: "Today: {count}"
+                public static func today(count: Int) -> String {
+                    L10nSupport.format("settings.models.insights.today", count)
+                }
+
+                /// Session intelligence feature toggle.
+                ///
+                /// Key: `settings.models.insights.workCategory`
+                /// en: "Work categories and spend by category"
+                public static var workCategory: String { L10nSupport.string("settings.models.insights.workCategory") }
+
+                public enum Sends {
+                    /// What a session intelligence feature may send; the closing phrase names its data class (settings.models.data.*).
+                    ///
+                    /// Key: `settings.models.insights.sends.memory`
+                    /// en: "May send memory note text — Memory notes. Embeddings stay off: no configured protocol offers them."
+                    public static var memory: String { L10nSupport.string("settings.models.insights.sends.memory") }
+
+                    /// What a session intelligence feature may send; the closing phrase names its data class (settings.models.data.*).
+                    ///
+                    /// Key: `settings.models.insights.sends.projectAttribution`
+                    /// en: "May send a session's title, the paths it used and project folder paths (home shown as ~) — Metadata only."
+                    public static var projectAttribution: String { L10nSupport.string("settings.models.insights.sends.projectAttribution") }
+
+                    /// What a session intelligence feature may send; the closing phrase names its data class (settings.models.data.*).
+                    ///
+                    /// Key: `settings.models.insights.sends.sessionStatus`
+                    /// en: "May send the end of an agent's last message (at most 600 characters, secrets and emails masked) — Session excerpts."
+                    public static var sessionStatus: String { L10nSupport.string("settings.models.insights.sends.sessionStatus") }
+
+                    /// What a session intelligence feature may send; the closing phrase names its data class (settings.models.data.*).
+                    ///
+                    /// Key: `settings.models.insights.sends.skillOverlap`
+                    /// en: "May send skill names and descriptions — Metadata only."
+                    public static var skillOverlap: String { L10nSupport.string("settings.models.insights.sends.skillOverlap") }
+
+                    /// What a session intelligence feature may send; the closing phrase names its data class (settings.models.data.*).
+                    ///
+                    /// Key: `settings.models.insights.sends.workCategory`
+                    /// en: "May send titles, project folder names, branch names and action counts — Metadata only."
+                    public static var workCategory: String { L10nSupport.string("settings.models.insights.sends.workCategory") }
+                }
+            }
+
+            public enum Key {
+                /// API key field state when no key is saved.
+                ///
+                /// Key: `settings.models.key.missing`
+                /// en: "No key saved. A model server on this Mac can run without one."
+                public static var missing: String { L10nSupport.string("settings.models.key.missing") }
+
+                /// Button that deletes the endpoint's key.
+                ///
+                /// Key: `settings.models.key.remove`
+                /// en: "Remove key"
+                public static var remove: String { L10nSupport.string("settings.models.key.remove") }
+
+                /// API key field state.
+                ///
+                /// Key: `settings.models.key.saved`
+                /// en: "Key saved in the Keychain."
+                public static var saved: String { L10nSupport.string("settings.models.key.saved") }
+            }
+
+            public enum Protocols {
+                /// Protocol picker option; 'Messages' is the API's name.
+                ///
+                /// Key: `settings.models.protocols.anthropicMessages`
+                /// en: "Anthropic-compatible (Messages)"
+                public static var anthropicMessages: String { L10nSupport.string("settings.models.protocols.anthropicMessages") }
+
+                /// Protocol picker option; 'generateContent' is the API's method name.
+                ///
+                /// Key: `settings.models.protocols.geminiGenerateContent`
+                /// en: "Google Gemini (generateContent)"
+                public static var geminiGenerateContent: String { L10nSupport.string("settings.models.protocols.geminiGenerateContent") }
+
+                /// Protocol picker option; 'Chat Completions' is the API's name.
+                ///
+                /// Key: `settings.models.protocols.openAIChat`
+                /// en: "OpenAI-compatible (Chat Completions)"
+                public static var openAIChat: String { L10nSupport.string("settings.models.protocols.openAIChat") }
+            }
+
+            public enum Reason {
+                /// Why a model call cannot run, shown beside a routing row.
+                ///
+                /// Key: `settings.models.reason.budgetExhausted`
+                /// en: "Daily budget used up"
+                public static var budgetExhausted: String { L10nSupport.string("settings.models.reason.budgetExhausted") }
+
+                /// Why a model call cannot run, shown beside a routing row.
+                ///
+                /// Key: `settings.models.reason.credentialUnavailable`
+                /// en: "Keychain unavailable"
+                public static var credentialUnavailable: String { L10nSupport.string("settings.models.reason.credentialUnavailable") }
+
+                /// Why a model call cannot run, shown beside a routing row.
+                ///
+                /// Key: `settings.models.reason.demoMode`
+                /// en: "Demo mode"
+                public static var demoMode: String { L10nSupport.string("settings.models.reason.demoMode") }
+
+                /// Why a model call cannot run, shown beside a routing row.
+                ///
+                /// Key: `settings.models.reason.disabled`
+                /// en: "Models are off"
+                public static var disabled: String { L10nSupport.string("settings.models.reason.disabled") }
+
+                /// Why a model call cannot run, shown beside a routing row.
+                ///
+                /// Key: `settings.models.reason.invalidConfiguration`
+                /// en: "Check the base URL and model ID"
+                public static var invalidConfiguration: String { L10nSupport.string("settings.models.reason.invalidConfiguration") }
+
+                /// Why a model call cannot run, shown beside a routing row.
+                ///
+                /// Key: `settings.models.reason.missingAPIKey`
+                /// en: "No API key saved"
+                public static var missingAPIKey: String { L10nSupport.string("settings.models.reason.missingAPIKey") }
+
+                /// Why a model call cannot run, shown beside a routing row.
+                ///
+                /// Key: `settings.models.reason.notPermitted`
+                /// en: "This kind of data is not allowed"
+                public static var notPermitted: String { L10nSupport.string("settings.models.reason.notPermitted") }
+
+                /// Why a model call cannot run, shown beside a routing row.
+                ///
+                /// Key: `settings.models.reason.privacyMode`
+                /// en: "Privacy mode is on"
+                public static var privacyMode: String { L10nSupport.string("settings.models.reason.privacyMode") }
+
+                /// Why a model call cannot run, shown beside a routing row.
+                ///
+                /// Key: `settings.models.reason.usageStateUnreadable`
+                /// en: "Today's usage record is unreadable; calls resume tomorrow"
+                public static var usageStateUnreadable: String { L10nSupport.string("settings.models.reason.usageStateUnreadable") }
+            }
+
+            public enum Routing {
+                /// Routing row: uses that need a typed judgment.
+                ///
+                /// Key: `settings.models.routing.decision`
+                /// en: "Judgments"
+                public static var decision: String { L10nSupport.string("settings.models.routing.decision") }
+
+                /// Routing row: uses that need generated text.
+                ///
+                /// Key: `settings.models.routing.generation`
+                /// en: "Text generation"
+                public static var generation: String { L10nSupport.string("settings.models.routing.generation") }
+
+                /// Help under the routing rows.
+                ///
+                /// Key: `settings.models.routing.note`
+                /// en: "A use set to Off makes every feature that needs it skip that step."
+                public static var note: String { L10nSupport.string("settings.models.routing.note") }
+
+                /// Routing picker option: no provider serves this use. distinct-from: common.off — a picker option and a toggle's state read back in a summary row are different things.
+                ///
+                /// Key: `settings.models.routing.off`
+                /// en: "Off"
+                public static var off: String { L10nSupport.string("settings.models.routing.off") }
+
+                /// Heading of the routing rows: which provider serves each kind of use.
+                ///
+                /// Key: `settings.models.routing.title`
+                /// en: "Uses"
+                public static var title: String { L10nSupport.string("settings.models.routing.title") }
+            }
+
+            public enum Test {
+                /// Button that sends one test request.
+                ///
+                /// Key: `settings.models.test.button`
+                /// en: "Test Connection"
+                public static var button: String { L10nSupport.string("settings.models.test.button") }
+
+                /// Connection test failure; reason is one of the settings.models.error.* labels, milliseconds a formatted number.
+                ///
+                /// Key: `settings.models.test.failed`
+                /// en: "{reason} · {milliseconds} ms"
+                public static func failed(reason: String, milliseconds: String) -> String {
+                    L10nSupport.format("settings.models.test.failed", reason, milliseconds)
+                }
+
+                /// Help beside the Test Connection button.
+                ///
+                /// Key: `settings.models.test.note`
+                /// en: "A test sends one fixed sentence and no data of yours. It works while models are off, and counts as one request."
+                public static var note: String { L10nSupport.string("settings.models.test.note") }
+
+                /// Progress label while the connection test runs.
+                ///
+                /// Key: `settings.models.test.running`
+                /// en: "Testing…"
+                public static var running: String { L10nSupport.string("settings.models.test.running") }
+
+                /// Connection test result in demo mode.
+                ///
+                /// Key: `settings.models.test.simulated`
+                /// en: "Connected (simulated in demo mode)"
+                public static var simulated: String { L10nSupport.string("settings.models.test.simulated") }
+
+                /// Connection test result; milliseconds is a formatted number.
+                ///
+                /// Key: `settings.models.test.succeeded`
+                /// en: "Connected · {milliseconds} ms"
+                public static func succeeded(milliseconds: String) -> String {
+                    L10nSupport.format("settings.models.test.succeeded", milliseconds)
+                }
+            }
+        }
+
         public enum Muse {
             /// Button on the Meta AI settings page. Clicking it makes macOS ask whether Vibe Bar may read the Muse Code login.
             ///
@@ -8627,6 +9435,172 @@ public enum L10n {
             public static func ultrafastContextRates(threshold: String, input: String, output: String, cacheRead: String, cacheWrite: String) -> String {
                 L10nSupport.format("settings.pricing.ultrafastContextRates", threshold, input, output, cacheRead, cacheWrite)
             }
+        }
+
+        public enum QuotaAlerts {
+            /// Note in Quota Alerts settings while demo mode is on.
+            ///
+            /// Key: `settings.quotaAlerts.demoMode`
+            /// en: "Demo mode never sends notifications."
+            public static var demoMode: String { L10nSupport.string("settings.quotaAlerts.demoMode") }
+
+            /// Master toggle in Quota Alerts settings.
+            ///
+            /// Key: `settings.quotaAlerts.enable`
+            /// en: "Send quota alerts"
+            public static var enable: String { L10nSupport.string("settings.quotaAlerts.enable") }
+
+            /// Note under the master toggle.
+            ///
+            /// Key: `settings.quotaAlerts.firstLook`
+            /// en: "Turning alerts on records what is already past a threshold without notifying."
+            public static var firstLook: String { L10nSupport.string("settings.quotaAlerts.firstLook") }
+
+            /// Stepper label for the reset-credit expiry lead time.
+            ///
+            /// Key: `settings.quotaAlerts.hoursBeforeExpiry`
+            /// en: "Within {hours} h of expiry"
+            public static func hoursBeforeExpiry(hours: Int) -> String {
+                L10nSupport.format("settings.quotaAlerts.hoursBeforeExpiry", hours)
+            }
+
+            /// Stepper label for the unused-before-reset lead time.
+            ///
+            /// Key: `settings.quotaAlerts.hoursBeforeReset`
+            /// en: "Within {hours} h of the reset"
+            public static func hoursBeforeReset(hours: Int) -> String {
+                L10nSupport.format("settings.quotaAlerts.hoursBeforeReset", hours)
+            }
+
+            /// Intro paragraph of the Quota Alerts settings section.
+            ///
+            /// Key: `settings.quotaAlerts.intro`
+            /// en: "Optional macOS notifications when a quota needs attention. They are checked after each refresh, each is sent once per window cycle, and numbers kept from a failed refresh never send one."
+            public static var intro: String { L10nSupport.string("settings.quotaAlerts.intro") }
+
+            /// Toggle for low-balance alerts.
+            ///
+            /// Key: `settings.quotaAlerts.lowBalance`
+            /// en: "When a balance falls to an amount"
+            public static var lowBalance: String { L10nSupport.string("settings.quotaAlerts.lowBalance") }
+
+            /// Stepper label for the low-balance amount; amount is a currency amount the client formats.
+            ///
+            /// Key: `settings.quotaAlerts.lowBalanceAmount`
+            /// en: "At or below {amount}"
+            public static func lowBalanceAmount(amount: String) -> String {
+                L10nSupport.format("settings.quotaAlerts.lowBalanceAmount", amount)
+            }
+
+            /// Help under the low-balance toggle.
+            ///
+            /// Key: `settings.quotaAlerts.lowBalanceDetail`
+            /// en: "For providers that report a dollar balance: Codex credits, OpenRouter, Ollama."
+            public static var lowBalanceDetail: String { L10nSupport.string("settings.quotaAlerts.lowBalanceDetail") }
+
+            /// Stepper label for the unused-before-reset minimum.
+            ///
+            /// Key: `settings.quotaAlerts.minimumUnused`
+            /// en: "At least {percent}% unused"
+            public static func minimumUnused(percent: Int) -> String {
+                L10nSupport.format("settings.quotaAlerts.minimumUnused", percent)
+            }
+
+            /// Heading over the per-provider alert switches.
+            ///
+            /// Key: `settings.quotaAlerts.mute`
+            /// en: "Alerts by provider"
+            public static var mute: String { L10nSupport.string("settings.quotaAlerts.mute") }
+
+            /// Help under the per-provider alert switches.
+            ///
+            /// Key: `settings.quotaAlerts.muteDetail`
+            /// en: "A provider switched off here is still tracked, so switching it back on does not send a backlog."
+            public static var muteDetail: String { L10nSupport.string("settings.quotaAlerts.muteDetail") }
+
+            /// Heading over the list of alert kinds.
+            ///
+            /// Key: `settings.quotaAlerts.notify`
+            /// en: "Notify"
+            public static var notify: String { L10nSupport.string("settings.quotaAlerts.notify") }
+
+            /// Button that opens the macOS Notifications settings pane.
+            ///
+            /// Key: `settings.quotaAlerts.openNotificationSettings`
+            /// en: "Open Notification Settings…"
+            public static var openNotificationSettings: String { L10nSupport.string("settings.quotaAlerts.openNotificationSettings") }
+
+            /// Row label for the macOS notification permission state.
+            ///
+            /// Key: `settings.quotaAlerts.permission`
+            /// en: "Permission"
+            public static var permission: String { L10nSupport.string("settings.quotaAlerts.permission") }
+
+            /// Notification permission state: granted. distinct-from: workbench.sessions.verdict.allow — macOS notification permission and an Auto Review verdict are different things.
+            ///
+            /// Key: `settings.quotaAlerts.permissionAllowed`
+            /// en: "Allowed"
+            public static var permissionAllowed: String { L10nSupport.string("settings.quotaAlerts.permissionAllowed") }
+
+            /// Notification permission state: denied.
+            ///
+            /// Key: `settings.quotaAlerts.permissionDenied`
+            /// en: "Off for Vibe Bar in System Settings. No alerts can be shown."
+            public static var permissionDenied: String { L10nSupport.string("settings.quotaAlerts.permissionDenied") }
+
+            /// Notification permission state: not determined.
+            ///
+            /// Key: `settings.quotaAlerts.permissionNotAsked`
+            /// en: "Not asked yet. Turning alerts on asks macOS once."
+            public static var permissionNotAsked: String { L10nSupport.string("settings.quotaAlerts.permissionNotAsked") }
+
+            /// Notification permission state when the authorization request failed.
+            ///
+            /// Key: `settings.quotaAlerts.permissionRequestFailed`
+            /// en: "macOS did not register Vibe Bar for notifications. Check System Settings › Notifications; no alerts can be shown until it is listed and allowed there."
+            public static var permissionRequestFailed: String { L10nSupport.string("settings.quotaAlerts.permissionRequestFailed") }
+
+            /// Notification permission state when the process has no app bundle.
+            ///
+            /// Key: `settings.quotaAlerts.permissionUnavailable`
+            /// en: "Notifications are unavailable here: Vibe Bar is not running from its app bundle."
+            public static var permissionUnavailable: String { L10nSupport.string("settings.quotaAlerts.permissionUnavailable") }
+
+            /// Note in Quota Alerts settings while privacy mode is on.
+            ///
+            /// Key: `settings.quotaAlerts.privacyMode`
+            /// en: "With privacy mode on, alerts leave out dollar amounts."
+            public static var privacyMode: String { L10nSupport.string("settings.quotaAlerts.privacyMode") }
+
+            /// Toggle for reset-credit expiry alerts.
+            ///
+            /// Key: `settings.quotaAlerts.resetCredits`
+            /// en: "Before reset credits expire"
+            public static var resetCredits: String { L10nSupport.string("settings.quotaAlerts.resetCredits") }
+
+            /// Field label for the threshold list.
+            ///
+            /// Key: `settings.quotaAlerts.thresholds`
+            /// en: "Thresholds (% used)"
+            public static var thresholds: String { L10nSupport.string("settings.quotaAlerts.thresholds") }
+
+            /// Help under the thresholds field.
+            ///
+            /// Key: `settings.quotaAlerts.thresholdsDetail`
+            /// en: "Up to four, separated by commas. A read past two at once sends only the higher."
+            public static var thresholdsDetail: String { L10nSupport.string("settings.quotaAlerts.thresholdsDetail") }
+
+            /// Toggle for unused-before-reset alerts.
+            ///
+            /// Key: `settings.quotaAlerts.unusedBeforeReset`
+            /// en: "Before a weekly or longer window renews with much unused"
+            public static var unusedBeforeReset: String { L10nSupport.string("settings.quotaAlerts.unusedBeforeReset") }
+
+            /// Toggle for usage-threshold alerts.
+            ///
+            /// Key: `settings.quotaAlerts.usageThreshold`
+            /// en: "When a window reaches a threshold"
+            public static var usageThreshold: String { L10nSupport.string("settings.quotaAlerts.usageThreshold") }
         }
 
         public enum Remote {
@@ -9142,11 +10116,23 @@ public enum L10n {
             /// en: "Mini Windows"
             public static var miniWindows: String { L10nSupport.string("settings.section.miniWindows") }
 
+            /// Settings sidebar entry and section title for model endpoints. distinct-from: usage.breakdown.models — a settings section and a breakdown tab are different things.
+            ///
+            /// Key: `settings.section.models`
+            /// en: "Models"
+            public static var models: String { L10nSupport.string("settings.section.models") }
+
             /// Settings section heading
             ///
             /// Key: `settings.section.privacy`
             /// en: "Privacy"
             public static var privacy: String { L10nSupport.string("settings.section.privacy") }
+
+            /// Settings sidebar entry and section title.
+            ///
+            /// Key: `settings.section.quotaAlerts`
+            /// en: "Quota Alerts"
+            public static var quotaAlerts: String { L10nSupport.string("settings.section.quotaAlerts") }
 
             /// Settings section heading for refresh intervals. Distinct from status.overview.refreshing, which says a fetch is in flight. distinct-from: popover.header.refreshing — a Settings section for refresh intervals, a button label while a fetch runs, and a provider's in-flight state are three things.
             ///
@@ -10871,6 +11857,18 @@ public enum L10n {
             /// en: "Add MCP server"
             public static var addMCP: String { L10nSupport.string("workbench.library.addMCP") }
 
+            /// Button that records a file an agent already has as a Library definition.
+            ///
+            /// Key: `workbench.library.adopt`
+            /// en: "Adopt"
+            public static var adopt: String { L10nSupport.string("workbench.library.adopt") }
+
+            /// Tooltip on the Adopt button.
+            ///
+            /// Key: `workbench.library.adoptHelp`
+            /// en: "Record this file as a Library definition so it can be shared with other agents. The file is not moved or rewritten."
+            public static var adoptHelp: String { L10nSupport.string("workbench.library.adoptHelp") }
+
             /// Button on a discovered row whose shared entry is a symlink to a folder outside Vibe Bar's management. Records the link as a managed skill; nothing on disk changes.
             ///
             /// Key: `workbench.library.adoptLink`
@@ -10915,6 +11913,12 @@ public enum L10n {
             /// en: "Command"
             public static var command: String { L10nSupport.string("workbench.library.command") }
 
+            /// Library section heading: slash command definitions.
+            ///
+            /// Key: `workbench.library.commands`
+            /// en: "Slash commands"
+            public static var commands: String { L10nSupport.string("workbench.library.commands") }
+
             /// Label or feedback in the shared agent resource Library.
             ///
             /// Key: `workbench.library.confirmDelete`
@@ -10923,11 +11927,25 @@ public enum L10n {
                 L10nSupport.format("workbench.library.confirmDelete", name)
             }
 
+            /// Confirmation before deleting a subagent or command definition.
+            ///
+            /// Key: `workbench.library.confirmDeleteResource`
+            /// en: "Delete {name}? Copies Vibe Bar manages are removed (backed up first); copies you changed stay."
+            public static func confirmDeleteResource(name: String) -> String {
+                L10nSupport.format("workbench.library.confirmDeleteResource", name)
+            }
+
             /// Label or feedback in the shared agent resource Library.
             ///
             /// Key: `workbench.library.cyclicLink`
             /// en: "Link cycle"
             public static var cyclicLink: String { L10nSupport.string("workbench.library.cyclicLink") }
+
+            /// Field label in the subagent and command editor.
+            ///
+            /// Key: `workbench.library.description`
+            /// en: "Description"
+            public static var description: String { L10nSupport.string("workbench.library.description") }
 
             /// Label or feedback in the shared agent resource Library.
             ///
@@ -10953,11 +11971,23 @@ public enum L10n {
             /// en: "Edit instructions"
             public static var editInstructions: String { L10nSupport.string("workbench.library.editInstructions") }
 
+            /// Empty state of the found-hooks list.
+            ///
+            /// Key: `workbench.library.emptyHooks`
+            /// en: "No hooks found"
+            public static var emptyHooks: String { L10nSupport.string("workbench.library.emptyHooks") }
+
             /// Label or feedback in the shared agent resource Library.
             ///
             /// Key: `workbench.library.emptyMCP`
             /// en: "No MCP servers found"
             public static var emptyMCP: String { L10nSupport.string("workbench.library.emptyMCP") }
+
+            /// Empty state of the Agents & commands page.
+            ///
+            /// Key: `workbench.library.emptyResources`
+            /// en: "Nothing in the Library yet. Create one, or adopt a file an agent already has."
+            public static var emptyResources: String { L10nSupport.string("workbench.library.emptyResources") }
 
             /// Field label in the single MCP server editor.
             ///
@@ -10973,17 +12003,43 @@ public enum L10n {
                 L10nSupport.format("workbench.library.failed", code)
             }
 
+            /// Heading over definitions discovered in agents' own folders.
+            ///
+            /// Key: `workbench.library.foundInAgents`
+            /// en: "Found in agents"
+            public static var foundInAgents: String { L10nSupport.string("workbench.library.foundInAgents") }
+
             /// Field label in the single MCP server editor.
             ///
             /// Key: `workbench.library.headers`
             /// en: "HTTP headers (JSON object)"
             public static var headers: String { L10nSupport.string("workbench.library.headers") }
 
+            /// Library section heading: hooks found in each agent's settings file.
+            ///
+            /// Key: `workbench.library.hooks`
+            /// en: "Hooks"
+            public static var hooks: String { L10nSupport.string("workbench.library.hooks") }
+
+            /// Intro under the read-only list of hooks found in agents' settings files.
+            ///
+            /// Key: `workbench.library.hooksFound`
+            /// en: "Hooks already in each agent's file. Nothing here is run; credential-like text is hidden."
+            public static var hooksFound: String { L10nSupport.string("workbench.library.hooksFound") }
+
             /// Label or feedback in the shared agent resource Library.
             ///
             /// Key: `workbench.library.instructions`
             /// en: "AGENTS.md"
             public static var instructions: String { L10nSupport.string("workbench.library.instructions") }
+
+            /// Note under a definition listing fields only one agent understands; fields is a list the client formats.
+            ///
+            /// Key: `workbench.library.keptFor`
+            /// en: "Kept only for {agent}: {fields}"
+            public static func keptFor(agent: String, fields: String) -> String {
+                L10nSupport.format("workbench.library.keptFor", agent, fields)
+            }
 
             /// Label or feedback in the shared agent resource Library.
             ///
@@ -11027,6 +12083,26 @@ public enum L10n {
             /// en: "SKILL.md missing"
             public static var missingSkillFile: String { L10nSupport.string("workbench.library.missingSkillFile") }
 
+            /// Library button that creates a slash command definition.
+            ///
+            /// Key: `workbench.library.newCommand`
+            /// en: "New command"
+            public static var newCommand: String { L10nSupport.string("workbench.library.newCommand") }
+
+            /// Library button that creates a subagent definition.
+            ///
+            /// Key: `workbench.library.newSubagent`
+            /// en: "New subagent"
+            public static var newSubagent: String { L10nSupport.string("workbench.library.newSubagent") }
+
+            /// Note on a definition; agents is a list of agent names the client formats.
+            ///
+            /// Key: `workbench.library.notAvailableFor`
+            /// en: "Not available for {agents}"
+            public static func notAvailableFor(agents: String) -> String {
+                L10nSupport.format("workbench.library.notAvailableFor", agents)
+            }
+
             /// Local Library configuration state; not server network health.
             ///
             /// Key: `workbench.library.notCreated`
@@ -11040,6 +12116,12 @@ public enum L10n {
             public static func overrideActive(file: String) -> String {
                 L10nSupport.format("workbench.library.overrideActive", file)
             }
+
+            /// Field label in the subagent and command editor: the instructions text. distinct-from: workbench.usage.tokens.prompt — a definition's prompt text and a measure of prompt tokens are different things.
+            ///
+            /// Key: `workbench.library.prompt`
+            /// en: "Prompt"
+            public static var prompt: String { L10nSupport.string("workbench.library.prompt") }
 
             /// Label or feedback in the shared agent resource Library.
             ///
@@ -11059,6 +12141,12 @@ public enum L10n {
             /// en: "Remove link"
             public static var removeProjection: String { L10nSupport.string("workbench.library.removeProjection") }
 
+            /// Library sidebar entry and section title for subagents, slash commands and hooks.
+            ///
+            /// Key: `workbench.library.resources`
+            /// en: "Agents & commands"
+            public static var resources: String { L10nSupport.string("workbench.library.resources") }
+
             /// Label or feedback in the shared agent resource Library.
             ///
             /// Key: `workbench.library.saveResult`
@@ -11076,6 +12164,12 @@ public enum L10n {
             /// Key: `workbench.library.sourceChangedDetail`
             /// en: "This link no longer points where Vibe Bar recorded it. Changes are paused until you re-confirm its source or unlink it."
             public static var sourceChangedDetail: String { L10nSupport.string("workbench.library.sourceChangedDetail") }
+
+            /// Library section heading: subagent definitions.
+            ///
+            /// Key: `workbench.library.subagents`
+            /// en: "Subagents"
+            public static var subagents: String { L10nSupport.string("workbench.library.subagents") }
 
             /// Label or feedback in the shared agent resource Library.
             ///
@@ -11119,11 +12213,117 @@ public enum L10n {
             /// en: "Cannot read resource"
             public static var unreadable: String { L10nSupport.string("workbench.library.unreadable") }
 
+            /// Warning on a definition in a folder its agent stopped reading.
+            ///
+            /// Key: `workbench.library.unsupportedFolder`
+            /// en: "{agent} no longer reads this folder"
+            public static func unsupportedFolder(agent: String) -> String {
+                L10nSupport.format("workbench.library.unsupportedFolder", agent)
+            }
+
             /// Field label in the single MCP server editor.
             ///
             /// Key: `workbench.library.url`
             /// en: "Server URL"
             public static var url: String { L10nSupport.string("workbench.library.url") }
+
+            /// Warning under a definition; agent is an agent name, fields a list of field names the client formats.
+            ///
+            /// Key: `workbench.library.willNotInclude`
+            /// en: "Sharing to {agent} will not include: {fields}"
+            public static func willNotInclude(agent: String, fields: String) -> String {
+                L10nSupport.format("workbench.library.willNotInclude", agent, fields)
+            }
+
+            public enum Block {
+                /// Line under a block target file; agents is a list the client formats.
+                ///
+                /// Key: `workbench.library.block.affects`
+                /// en: "Read by: {agents}"
+                public static func affects(agents: String) -> String {
+                    L10nSupport.format("workbench.library.block.affects", agents)
+                }
+
+                /// Field label in the managed block editor.
+                ///
+                /// Key: `workbench.library.block.content`
+                /// en: "Content"
+                public static var content: String { L10nSupport.string("workbench.library.block.content") }
+
+                /// Block state when a target file's markers are malformed.
+                ///
+                /// Key: `workbench.library.block.corrupt`
+                /// en: "Block markers in this file are broken, repeated or nested; nothing is written until they are fixed."
+                public static var corrupt: String { L10nSupport.string("workbench.library.block.corrupt") }
+
+                /// Empty state of the managed blocks section.
+                ///
+                /// Key: `workbench.library.block.empty`
+                /// en: "No managed blocks yet."
+                public static var empty: String { L10nSupport.string("workbench.library.block.empty") }
+
+                /// Block state for a marked block Vibe Bar has no record of.
+                ///
+                /// Key: `workbench.library.block.foreign`
+                /// en: "Not written by Vibe Bar"
+                public static var foreign: String { L10nSupport.string("workbench.library.block.foreign") }
+
+                /// Field label in the managed block editor.
+                ///
+                /// Key: `workbench.library.block.id`
+                /// en: "Block id"
+                public static var id: String { L10nSupport.string("workbench.library.block.id") }
+
+                /// Help under the Block id field.
+                ///
+                /// Key: `workbench.library.block.idHelp`
+                /// en: "Lowercase letters, digits and -, up to 64 characters."
+                public static var idHelp: String { L10nSupport.string("workbench.library.block.idHelp") }
+
+                /// Intro of the managed blocks section.
+                ///
+                /// Key: `workbench.library.block.intro`
+                /// en: "A managed block is a marked section Vibe Bar keeps inside an instruction file; the rest of the file stays yours."
+                public static var intro: String { L10nSupport.string("workbench.library.block.intro") }
+
+                /// Note on a block target that is a link to the shared instructions.
+                ///
+                /// Key: `workbench.library.block.linked`
+                /// en: "This file links to a shared file: the block goes into that file, for every agent reading it. The link stays a link."
+                public static var linked: String { L10nSupport.string("workbench.library.block.linked") }
+
+                /// Block state when its content was edited outside Vibe Bar.
+                ///
+                /// Key: `workbench.library.block.modified`
+                /// en: "Changed outside Vibe Bar; yours now"
+                public static var modified: String { L10nSupport.string("workbench.library.block.modified") }
+
+                /// Button that creates a managed block.
+                ///
+                /// Key: `workbench.library.block.new`
+                /// en: "New block"
+                public static var new: String { L10nSupport.string("workbench.library.block.new") }
+
+                /// Button that removes a block from one file; file is a file name.
+                ///
+                /// Key: `workbench.library.block.removeFrom`
+                /// en: "Remove from {file}"
+                public static func removeFrom(file: String) -> String {
+                    L10nSupport.format("workbench.library.block.removeFrom", file)
+                }
+
+                /// Section heading: managed blocks in instruction files.
+                ///
+                /// Key: `workbench.library.block.section`
+                /// en: "Managed blocks"
+                public static var section: String { L10nSupport.string("workbench.library.block.section") }
+
+                /// Field label in the managed block editor: the instruction files the block goes into.
+                ///
+                /// Key: `workbench.library.block.targets`
+                /// en: "Write into"
+                public static var targets: String { L10nSupport.string("workbench.library.block.targets") }
+            }
 
             public enum Error {
                 /// Actionable error for agent Library resource operations.
@@ -11137,6 +12337,18 @@ public enum L10n {
                 /// Key: `workbench.library.error.backupMissing`
                 /// en: "The backup is no longer available."
                 public static var backupMissing: String { L10nSupport.string("workbench.library.error.backupMissing") }
+
+                /// Library error when the plan changed between confirmation and write.
+                ///
+                /// Key: `workbench.library.error.confirmationMismatch`
+                /// en: "Something changed since you confirmed; nothing was written. Review it again."
+                public static var confirmationMismatch: String { L10nSupport.string("workbench.library.error.confirmationMismatch") }
+
+                /// Library error when a managed block's markers are malformed.
+                ///
+                /// Key: `workbench.library.error.corruptMarkers`
+                /// en: "Block markers are broken, repeated or nested; nothing was written."
+                public static var corruptMarkers: String { L10nSupport.string("workbench.library.error.corruptMarkers") }
 
                 /// Actionable error for agent Library resource operations.
                 ///
@@ -11204,6 +12416,12 @@ public enum L10n {
                 /// en: "The link was changed outside Vibe Bar. Refresh to inspect it."
                 public static var projectionModified: String { L10nSupport.string("workbench.library.error.projectionModified") }
 
+                /// Library error when a definition rendered for one agent exceeds the read-back limit.
+                ///
+                /// Key: `workbench.library.error.renderedTooLarge`
+                /// en: "Written out for this agent, the file would be larger than the Library can read back (512 KB), so nothing was written. Shorten the prompt."
+                public static var renderedTooLarge: String { L10nSupport.string("workbench.library.error.renderedTooLarge") }
+
                 /// Actionable error for agent Library resource operations.
                 ///
                 /// Key: `workbench.library.error.sameNameConflict`
@@ -11216,11 +12434,23 @@ public enum L10n {
                 /// en: "The source changed. Refresh before saving."
                 public static var staleRevision: String { L10nSupport.string("workbench.library.error.staleRevision") }
 
+                /// Library error when deleting a definition that is still shared.
+                ///
+                /// Key: `workbench.library.error.stillShared`
+                /// en: "Still written into an agent; remove it there first."
+                public static var stillShared: String { L10nSupport.string("workbench.library.error.stillShared") }
+
                 /// Actionable error for agent Library resource operations.
                 ///
                 /// Key: `workbench.library.error.symlinkLoop`
                 /// en: "This link forms a cycle. Open its location to repair it."
                 public static var symlinkLoop: String { L10nSupport.string("workbench.library.error.symlinkLoop") }
+
+                /// Library error when the target agent holds its config lock.
+                ///
+                /// Key: `workbench.library.error.targetBusy`
+                /// en: "The agent is saving this file right now; nothing was written. Try again."
+                public static var targetBusy: String { L10nSupport.string("workbench.library.error.targetBusy") }
 
                 /// Actionable error for agent Library resource operations.
                 ///
@@ -11251,6 +12481,552 @@ public enum L10n {
                 /// Key: `workbench.library.error.unsupportedTransport`
                 /// en: "This agent does not support the selected transport."
                 public static var unsupportedTransport: String { L10nSupport.string("workbench.library.error.unsupportedTransport") }
+            }
+
+            public enum Hook {
+                /// Value shown in place of a matcher when a hook runs for every tool; lower case because it sits inside a row.
+                ///
+                /// Key: `workbench.library.hook.allTools`
+                /// en: "every tool"
+                public static var allTools: String { L10nSupport.string("workbench.library.hook.allTools") }
+
+                /// Note on a hook target file that other agents also read; agents is a list the client formats.
+                ///
+                /// Key: `workbench.library.hook.alsoRunBy`
+                /// en: "{agents} also run hooks from this file (skipping a command it already has from its own file)"
+                public static func alsoRunBy(agents: String) -> String {
+                    L10nSupport.format("workbench.library.hook.alsoRunBy", agents)
+                }
+
+                /// Hook state for Codex after writing; 'Review hooks' is Codex's own menu item and stays in English.
+                ///
+                /// Key: `workbench.library.hook.codexAwaiting`
+                /// en: "Written — waiting for your approval in Codex (start Codex and choose Review hooks)"
+                public static var codexAwaiting: String { L10nSupport.string("workbench.library.hook.codexAwaiting") }
+
+                /// Hook state for Codex when its trust record for the hook exists.
+                ///
+                /// Key: `workbench.library.hook.codexRecorded`
+                /// en: "Codex has a review record here; it asks again if the command changed"
+                public static var codexRecorded: String { L10nSupport.string("workbench.library.hook.codexRecorded") }
+
+                /// Note in the hook confirmation when Codex is a target.
+                ///
+                /// Key: `workbench.library.hook.codexReview`
+                /// en: "Codex runs it only after you trust it: the next time Codex starts it asks you to review new or changed hooks. Vibe Bar never approves hooks for you."
+                public static var codexReview: String { L10nSupport.string("workbench.library.hook.codexReview") }
+
+                /// Body of the hook share confirmation.
+                ///
+                /// Key: `workbench.library.hook.confirmBody`
+                /// en: "The command below is written exactly as shown, and the agent will run it on its own from then on. Only this confirmation allows it."
+                public static var confirmBody: String { L10nSupport.string("workbench.library.hook.confirmBody") }
+
+                /// Confirmation before deleting a Library hook.
+                ///
+                /// Key: `workbench.library.hook.confirmDelete`
+                /// en: "Delete {name}? Remove it from every agent first."
+                public static func confirmDelete(name: String) -> String {
+                    L10nSupport.format("workbench.library.hook.confirmDelete", name)
+                }
+
+                /// Title of the confirmation before a hook is written into agents' files.
+                ///
+                /// Key: `workbench.library.hook.confirmShare`
+                /// en: "Write this hook into these agents?"
+                public static var confirmShare: String { L10nSupport.string("workbench.library.hook.confirmShare") }
+
+                /// Title of the confirmation before a hook is removed from an agent's file.
+                ///
+                /// Key: `workbench.library.hook.confirmWithdraw`
+                /// en: "Remove this hook from the agent?"
+                public static var confirmWithdraw: String { L10nSupport.string("workbench.library.hook.confirmWithdraw") }
+
+                /// Confirm button that writes the hook.
+                ///
+                /// Key: `workbench.library.hook.confirmWrite`
+                /// en: "Write"
+                public static var confirmWrite: String { L10nSupport.string("workbench.library.hook.confirmWrite") }
+
+                /// Empty state of the Library hooks section.
+                ///
+                /// Key: `workbench.library.hook.empty`
+                /// en: "No Library hooks yet."
+                public static var empty: String { L10nSupport.string("workbench.library.hook.empty") }
+
+                /// Field label in the hook editor: when the hook runs.
+                ///
+                /// Key: `workbench.library.hook.event`
+                /// en: "Event"
+                public static var event: String { L10nSupport.string("workbench.library.hook.event") }
+
+                /// Column label in the hook plan: the file that will be written.
+                ///
+                /// Key: `workbench.library.hook.file`
+                /// en: "File"
+                public static var file: String { L10nSupport.string("workbench.library.hook.file") }
+
+                /// Intro paragraph of the Library hooks section.
+                ///
+                /// Key: `workbench.library.hook.intro`
+                /// en: "A hook makes an agent run a shell command on its own. Each share and each removal shows exactly what will be written and needs your confirmation; nothing is ever shared ahead of time."
+                public static var intro: String { L10nSupport.string("workbench.library.hook.intro") }
+
+                /// Field label in the hook editor; 'Matcher' is the agents' own setting name.
+                ///
+                /// Key: `workbench.library.hook.matcher`
+                /// en: "Matcher (optional)"
+                public static var matcher: String { L10nSupport.string("workbench.library.hook.matcher") }
+
+                /// Help under the Matcher field.
+                ///
+                /// Key: `workbench.library.hook.matcherHelp`
+                /// en: "Only for an agent's own event, written as you type it. Portable events run for every tool."
+                public static var matcherHelp: String { L10nSupport.string("workbench.library.hook.matcherHelp") }
+
+                /// Hook state when the entry Vibe Bar wrote was edited or removed by the user.
+                ///
+                /// Key: `workbench.library.hook.modified`
+                /// en: "You changed or removed this entry, so it is yours; click its circle to stop managing it — the file is left as it is."
+                public static var modified: String { L10nSupport.string("workbench.library.hook.modified") }
+
+                /// Field label in the hook editor for an agent's own event name.
+                ///
+                /// Key: `workbench.library.hook.nativeName`
+                /// en: "Event name"
+                public static var nativeName: String { L10nSupport.string("workbench.library.hook.nativeName") }
+
+                /// Button that creates a Library hook.
+                ///
+                /// Key: `workbench.library.hook.new`
+                /// en: "New hook"
+                public static var new: String { L10nSupport.string("workbench.library.hook.new") }
+
+                /// Hook state when an agent's file holds an older version of the hook.
+                ///
+                /// Key: `workbench.library.hook.outdated`
+                /// en: "Written from an older version; share again to update."
+                public static var outdated: String { L10nSupport.string("workbench.library.hook.outdated") }
+
+                /// Event picker option for an event only one agent has.
+                ///
+                /// Key: `workbench.library.hook.ownEvent`
+                /// en: "{agent}'s own event"
+                public static func ownEvent(agent: String) -> String {
+                    L10nSupport.format("workbench.library.hook.ownEvent", agent)
+                }
+
+                /// Note in the confirmation for Stop managing it.
+                ///
+                /// Key: `workbench.library.hook.releaseNote`
+                /// en: "The entry Vibe Bar wrote is gone or you changed it. Vibe Bar only forgets it; the file stays exactly as it is."
+                public static var releaseNote: String { L10nSupport.string("workbench.library.hook.releaseNote") }
+
+                /// Toast after editing a hook that is already shared.
+                ///
+                /// Key: `workbench.library.hook.savedReshare`
+                /// en: "Saved. Agents keep the previous command until you share again."
+                public static var savedReshare: String { L10nSupport.string("workbench.library.hook.savedReshare") }
+
+                /// Section heading: hooks defined in the Library.
+                ///
+                /// Key: `workbench.library.hook.section`
+                /// en: "Library hooks"
+                public static var section: String { L10nSupport.string("workbench.library.hook.section") }
+
+                /// Button that opens the confirmation to write a hook into agents. distinct-from: workbench.usage.tools.share — sharing a hook and a share of tool calls are different things.
+                ///
+                /// Key: `workbench.library.hook.shareAll`
+                /// en: "Share…"
+                public static var shareAll: String { L10nSupport.string("workbench.library.hook.shareAll") }
+
+                /// Field label in the hook editor.
+                ///
+                /// Key: `workbench.library.hook.timeout`
+                /// en: "Timeout (seconds, optional)"
+                public static var timeout: String { L10nSupport.string("workbench.library.hook.timeout") }
+
+                public enum Action {
+                    /// Plan row: the entry will be added. distinct-from: common.add — a plan row's state and a button that appends to a list are different things.
+                    ///
+                    /// Key: `workbench.library.hook.action.add`
+                    /// en: "Add"
+                    public static var add: String { L10nSupport.string("workbench.library.hook.action.add") }
+
+                    /// Plan row: Vibe Bar forgets an entry it wrote; the file is left as it is.
+                    ///
+                    /// Key: `workbench.library.hook.action.release`
+                    /// en: "Stop managing it"
+                    public static var release: String { L10nSupport.string("workbench.library.hook.action.release") }
+
+                    /// Plan row: the user already has the same entry, so nothing is written.
+                    ///
+                    /// Key: `workbench.library.hook.action.reuse`
+                    /// en: "Already there (yours); nothing written"
+                    public static var reuse: String { L10nSupport.string("workbench.library.hook.action.reuse") }
+
+                    /// Plan row: the user's own entry matches, so Vibe Bar removes its duplicate.
+                    ///
+                    /// Key: `workbench.library.hook.action.reuseRemovingOwn`
+                    /// en: "Yours already matches; remove the entry Vibe Bar wrote"
+                    public static var reuseRemovingOwn: String { L10nSupport.string("workbench.library.hook.action.reuseRemovingOwn") }
+
+                    /// Plan row: the file already has this exact entry.
+                    ///
+                    /// Key: `workbench.library.hook.action.unchanged`
+                    /// en: "Already up to date"
+                    public static var unchanged: String { L10nSupport.string("workbench.library.hook.action.unchanged") }
+
+                    /// Plan row: the entry Vibe Bar wrote earlier will be updated.
+                    ///
+                    /// Key: `workbench.library.hook.action.update`
+                    /// en: "Update the entry Vibe Bar wrote"
+                    public static var update: String { L10nSupport.string("workbench.library.hook.action.update") }
+                }
+
+                public enum Event {
+                    /// Event picker option: a portable hook event every agent supports.
+                    ///
+                    /// Key: `workbench.library.hook.event.afterTool`
+                    /// en: "After a tool runs"
+                    public static var afterTool: String { L10nSupport.string("workbench.library.hook.event.afterTool") }
+
+                    /// Event picker option: a portable hook event every agent supports.
+                    ///
+                    /// Key: `workbench.library.hook.event.beforeTool`
+                    /// en: "Before a tool runs"
+                    public static var beforeTool: String { L10nSupport.string("workbench.library.hook.event.beforeTool") }
+
+                    /// Event picker option: a portable hook event every agent supports.
+                    ///
+                    /// Key: `workbench.library.hook.event.prompt`
+                    /// en: "When a prompt is sent"
+                    public static var prompt: String { L10nSupport.string("workbench.library.hook.event.prompt") }
+
+                    /// Event picker option: a portable hook event every agent supports.
+                    ///
+                    /// Key: `workbench.library.hook.event.sessionStart`
+                    /// en: "When a session starts"
+                    public static var sessionStart: String { L10nSupport.string("workbench.library.hook.event.sessionStart") }
+
+                    /// Event picker option: a portable hook event every agent supports.
+                    ///
+                    /// Key: `workbench.library.hook.event.turnEnd`
+                    /// en: "When a turn ends"
+                    public static var turnEnd: String { L10nSupport.string("workbench.library.hook.event.turnEnd") }
+                }
+            }
+
+            public enum Instructions {
+                /// Note on an instruction file another agent reads through a compatibility setting; agents is a list the client formats.
+                ///
+                /// Key: `workbench.library.instructions.compatReaders`
+                /// en: "{agents} also reads this file while its compatibility setting is on; if both files lead to the shared instructions, it reads them twice. Vibe Bar does not change that setting."
+                public static func compatReaders(agents: String) -> String {
+                    L10nSupport.format("workbench.library.instructions.compatReaders", agents)
+                }
+            }
+
+            public enum Provided {
+                /// Source label: shipped inside the agent.
+                ///
+                /// Key: `workbench.library.provided.builtIn`
+                /// en: "Built in"
+                public static var builtIn: String { L10nSupport.string("workbench.library.provided.builtIn") }
+
+                /// Empty state of the agent-provided section.
+                ///
+                /// Key: `workbench.library.provided.empty`
+                /// en: "Nothing found"
+                public static var empty: String { L10nSupport.string("workbench.library.provided.empty") }
+
+                /// Intro of the agent-provided section.
+                ///
+                /// Key: `workbench.library.provided.intro`
+                /// en: "Agents load these from their own built-in folders and plugins. Vibe Bar only lists them: they are not shared, edited or adopted."
+                public static var intro: String { L10nSupport.string("workbench.library.provided.intro") }
+
+                /// State label: the agent has this item switched off.
+                ///
+                /// Key: `workbench.library.provided.off`
+                /// en: "Off in the agent"
+                public static var off: String { L10nSupport.string("workbench.library.provided.off") }
+
+                /// Source label: loaded from an agent plugin; name is the plugin's name.
+                ///
+                /// Key: `workbench.library.provided.plugin`
+                /// en: "Plugin: {name}"
+                public static func plugin(name: String) -> String {
+                    L10nSupport.format("workbench.library.provided.plugin", name)
+                }
+
+                /// Section heading: content agents load from their own built-in folders and plugins.
+                ///
+                /// Key: `workbench.library.provided.section`
+                /// en: "Loaded by the agent"
+                public static var section: String { L10nSupport.string("workbench.library.provided.section") }
+            }
+        }
+
+        public enum Memory {
+            /// Empty state of a Memory list.
+            ///
+            /// Key: `workbench.memory.empty`
+            /// en: "Nothing here yet."
+            public static var empty: String { L10nSupport.string("workbench.memory.empty") }
+
+            /// Button that opens a note in Obsidian.
+            ///
+            /// Key: `workbench.memory.openInObsidian`
+            /// en: "Open in Obsidian"
+            public static var openInObsidian: String { L10nSupport.string("workbench.memory.openInObsidian") }
+
+            /// Memory list tab: pinned notes.
+            ///
+            /// Key: `workbench.memory.pinned`
+            /// en: "Pinned"
+            public static var pinned: String { L10nSupport.string("workbench.memory.pinned") }
+
+            /// Memory list tab: recently changed notes.
+            ///
+            /// Key: `workbench.memory.recent`
+            /// en: "Recent"
+            public static var recent: String { L10nSupport.string("workbench.memory.recent") }
+
+            /// Memory list heading over search results.
+            ///
+            /// Key: `workbench.memory.results`
+            /// en: "Results"
+            public static var results: String { L10nSupport.string("workbench.memory.results") }
+
+            /// Memory list tab: notes waiting for review.
+            ///
+            /// Key: `workbench.memory.review`
+            /// en: "Review queue"
+            public static var review: String { L10nSupport.string("workbench.memory.review") }
+
+            /// Empty state of the review queue.
+            ///
+            /// Key: `workbench.memory.reviewEmpty`
+            /// en: "The review queue is empty."
+            public static var reviewEmpty: String { L10nSupport.string("workbench.memory.reviewEmpty") }
+
+            /// Subtitle of the Memory page.
+            ///
+            /// Key: `workbench.memory.subtitle`
+            /// en: "One Obsidian vault as every agent's long-term memory"
+            public static var subtitle: String { L10nSupport.string("workbench.memory.subtitle") }
+
+            /// Workbench sidebar entry and page title for shared memory.
+            ///
+            /// Key: `workbench.memory.title`
+            /// en: "Memory"
+            public static var title: String { L10nSupport.string("workbench.memory.title") }
+
+            public enum Binding {
+                /// Button that binds the chosen vault.
+                ///
+                /// Key: `workbench.memory.binding.bind`
+                /// en: "Bind"
+                public static var bind: String { L10nSupport.string("workbench.memory.binding.bind") }
+
+                /// Picker placeholder for the vault list.
+                ///
+                /// Key: `workbench.memory.binding.choose`
+                /// en: "Choose a vault"
+                public static var choose: String { L10nSupport.string("workbench.memory.binding.choose") }
+
+                /// Progress label while the memory index builds.
+                ///
+                /// Key: `workbench.memory.binding.indexing`
+                /// en: "Indexing…"
+                public static var indexing: String { L10nSupport.string("workbench.memory.binding.indexing") }
+
+                /// Button that writes the memory scaffold into an empty vault.
+                ///
+                /// Key: `workbench.memory.binding.initialise`
+                /// en: "Initialise vault"
+                public static var initialise: String { L10nSupport.string("workbench.memory.binding.initialise") }
+
+                /// Help beside the Initialise vault button; 'Bases' is Obsidian's feature name.
+                ///
+                /// Key: `workbench.memory.binding.initialiseDetail`
+                /// en: "This vault is empty. Initialise writes _system/memory.json, the folders and three Bases views. Nothing else is touched."
+                public static var initialiseDetail: String { L10nSupport.string("workbench.memory.binding.initialiseDetail") }
+
+                /// Intro of the vault binding card.
+                ///
+                /// Key: `workbench.memory.binding.intro`
+                /// en: "Pick a vault Obsidian already knows. Vibe Bar indexes it, answers agents' memory tools from it, and writes only through those tools."
+                public static var intro: String { L10nSupport.string("workbench.memory.binding.intro") }
+
+                /// Binding state when the vault uses an older memory format; reason is a short description from the format check.
+                ///
+                /// Key: `workbench.memory.binding.migration`
+                /// en: "This vault needs migrating to format 2 ({reason}). Use the separate migration tool; Vibe Bar does not migrate notes."
+                public static func migration(reason: String) -> String {
+                    L10nSupport.format("workbench.memory.binding.migration", reason)
+                }
+
+                /// Shown when Obsidian's vault registry is empty.
+                ///
+                /// Key: `workbench.memory.binding.none`
+                /// en: "Obsidian has no registered vaults on this Mac."
+                public static var `none`: String { L10nSupport.string("workbench.memory.binding.none") }
+
+                /// Button that rebuilds the memory index from the vault. distinct-from: workbench.sessions.options.rebuildIndex — the memory index and the session index are different indexes, and only the session one opens a confirmation.
+                ///
+                /// Key: `workbench.memory.binding.rebuild`
+                /// en: "Rebuild index"
+                public static var rebuild: String { L10nSupport.string("workbench.memory.binding.rebuild") }
+
+                /// Heading of the vault binding card; 'Vault' is Obsidian's term.
+                ///
+                /// Key: `workbench.memory.binding.title`
+                /// en: "Vault"
+                public static var title: String { L10nSupport.string("workbench.memory.binding.title") }
+
+                /// Button that unbinds the vault.
+                ///
+                /// Key: `workbench.memory.binding.unbind`
+                /// en: "Unbind"
+                public static var unbind: String { L10nSupport.string("workbench.memory.binding.unbind") }
+
+                public enum Generator {
+                    /// Confirmation before taking over brief generation.
+                    ///
+                    /// Key: `workbench.memory.binding.generator.confirm`
+                    /// en: "Only one Mac should write BRIEF.md and hub blocks. Take over from the other Mac?"
+                    public static var confirm: String { L10nSupport.string("workbench.memory.binding.generator.confirm") }
+
+                    /// Binding card line: another Mac is the brief generator.
+                    ///
+                    /// Key: `workbench.memory.binding.generator.other`
+                    /// en: "Another Mac writes the daily brief and hub blocks."
+                    public static var other: String { L10nSupport.string("workbench.memory.binding.generator.other") }
+
+                    /// Button that makes this Mac the brief generator.
+                    ///
+                    /// Key: `workbench.memory.binding.generator.takeOver`
+                    /// en: "Make this Mac the generator"
+                    public static var takeOver: String { L10nSupport.string("workbench.memory.binding.generator.takeOver") }
+
+                    /// Binding card line: this Mac is the brief generator.
+                    ///
+                    /// Key: `workbench.memory.binding.generator.this`
+                    /// en: "This Mac writes the daily brief and hub blocks."
+                    public static var this: String { L10nSupport.string("workbench.memory.binding.generator.this") }
+                }
+
+                public enum Missing {
+                    /// Binding state in demo mode for a vault outside the demo home.
+                    ///
+                    /// Key: `workbench.memory.binding.missing.demo`
+                    /// en: "Demo mode only binds vaults inside the demo home."
+                    public static var demo: String { L10nSupport.string("workbench.memory.binding.missing.demo") }
+
+                    /// Binding state: the vault moved.
+                    ///
+                    /// Key: `workbench.memory.binding.missing.moved`
+                    /// en: "The vault moved since it was bound. Bind it again to continue."
+                    public static var moved: String { L10nSupport.string("workbench.memory.binding.missing.moved") }
+
+                    /// Binding state: the vault folder is gone.
+                    ///
+                    /// Key: `workbench.memory.binding.missing.path`
+                    /// en: "The bound vault's folder is missing. Memory is paused."
+                    public static var path: String { L10nSupport.string("workbench.memory.binding.missing.path") }
+
+                    /// Binding state: the vault left Obsidian's registry.
+                    ///
+                    /// Key: `workbench.memory.binding.missing.registry`
+                    /// en: "The bound vault is no longer in Obsidian's list. Memory is paused."
+                    public static var registry: String { L10nSupport.string("workbench.memory.binding.missing.registry") }
+                }
+            }
+
+            public enum Preview {
+                /// Note preview when the note left the index.
+                ///
+                /// Key: `workbench.memory.preview.missing`
+                /// en: "This note is no longer in the index."
+                public static var missing: String { L10nSupport.string("workbench.memory.preview.missing") }
+            }
+
+            public enum Review {
+                public enum Category {
+                    /// Review queue category label.
+                    ///
+                    /// Key: `workbench.memory.review.category.candidate`
+                    /// en: "Candidate"
+                    public static var candidate: String { L10nSupport.string("workbench.memory.review.category.candidate") }
+
+                    /// Review queue category label.
+                    ///
+                    /// Key: `workbench.memory.review.category.conflict`
+                    /// en: "Conflict"
+                    public static var conflict: String { L10nSupport.string("workbench.memory.review.category.conflict") }
+
+                    /// Review queue category label.
+                    ///
+                    /// Key: `workbench.memory.review.category.duplicate`
+                    /// en: "Duplicate name"
+                    public static var duplicate: String { L10nSupport.string("workbench.memory.review.category.duplicate") }
+
+                    /// Review queue category label.
+                    ///
+                    /// Key: `workbench.memory.review.category.nonconforming`
+                    /// en: "Non-conforming"
+                    public static var nonconforming: String { L10nSupport.string("workbench.memory.review.category.nonconforming") }
+
+                    /// Review queue category label.
+                    ///
+                    /// Key: `workbench.memory.review.category.oversized`
+                    /// en: "Oversized"
+                    public static var oversized: String { L10nSupport.string("workbench.memory.review.category.oversized") }
+
+                    /// Review queue category label.
+                    ///
+                    /// Key: `workbench.memory.review.category.pending`
+                    /// en: "Interrupted write"
+                    public static var pending: String { L10nSupport.string("workbench.memory.review.category.pending") }
+
+                    /// Review queue category label.
+                    ///
+                    /// Key: `workbench.memory.review.category.proposal`
+                    /// en: "Proposal"
+                    public static var proposal: String { L10nSupport.string("workbench.memory.review.category.proposal") }
+
+                    /// Review queue category label. distinct-from: popover.machines.freshness.stale — a memory note due for re-verification and a machine's stale data are different things.
+                    ///
+                    /// Key: `workbench.memory.review.category.stale`
+                    /// en: "Stale"
+                    public static var stale: String { L10nSupport.string("workbench.memory.review.category.stale") }
+                }
+            }
+
+            public enum Search {
+                /// Search field placeholder on the Memory page.
+                ///
+                /// Key: `workbench.memory.search.placeholder`
+                /// en: "Search memory"
+                public static var placeholder: String { L10nSupport.string("workbench.memory.search.placeholder") }
+            }
+
+            public enum Status {
+                /// Memory page status: how many notes the index holds.
+                ///
+                /// Key: `workbench.memory.status.notes`
+                /// en: "{count, plural, one {# note} other {# notes}}"
+                public static func notes(count: Int) -> String {
+                    L10nSupport.localizedFormat("workbench.memory.status.notes", count)
+                }
+
+                /// Memory page status when no vault is bound.
+                ///
+                /// Key: `workbench.memory.status.off`
+                /// en: "Not bound"
+                public static var off: String { L10nSupport.string("workbench.memory.status.off") }
             }
         }
 
@@ -11717,6 +13493,140 @@ public enum L10n {
                 public static var windowed: String { L10nSupport.string("workbench.sessions.conversation.windowed") }
             }
 
+            public enum Convert {
+                /// Confirm button in the convert dialog.
+                ///
+                /// Key: `workbench.sessions.convert.button`
+                /// en: "Convert"
+                public static var button: String { L10nSupport.string("workbench.sessions.convert.button") }
+
+                /// Title of the convert confirmation.
+                ///
+                /// Key: `workbench.sessions.convert.confirm`
+                /// en: "Convert to a {harness} session?"
+                public static func confirm(harness: String) -> String {
+                    L10nSupport.format("workbench.sessions.convert.confirm", harness)
+                }
+
+                /// Result summary after converting.
+                ///
+                /// Key: `workbench.sessions.convert.doneMessage`
+                /// en: "Kept {messages, plural, one {# message} other {# messages}} and {kept, plural, one {# tool call} other {# tool calls}} with their output. Summarized {summarized, plural, one {# tool call} other {# tool calls}} as text. Left out {omitted, plural, one {# item} other {# items}} (thinking, encrypted content, harness context). The original session is unchanged."
+                public static func doneMessage(messages: Int, kept: Int, summarized: Int, omitted: Int) -> String {
+                    L10nSupport.localizedFormat("workbench.sessions.convert.doneMessage", messages, kept, summarized, omitted)
+                }
+
+                /// Title of the result after converting.
+                ///
+                /// Key: `workbench.sessions.convert.doneTitle`
+                /// en: "Converted to a {harness} session"
+                public static func doneTitle(harness: String) -> String {
+                    L10nSupport.format("workbench.sessions.convert.doneTitle", harness)
+                }
+
+                /// Error when conversion failed; reason is one of the workbench.sessions.convert.error.* strings.
+                ///
+                /// Key: `workbench.sessions.convert.failed`
+                /// en: "The session could not be converted: {reason}"
+                public static func failed(reason: String) -> String {
+                    L10nSupport.format("workbench.sessions.convert.failed", reason)
+                }
+
+                /// Session context-menu item; harness is Codex or Claude Code.
+                ///
+                /// Key: `workbench.sessions.convert.menu`
+                /// en: "Convert to {harness} Session…"
+                public static func menu(harness: String) -> String {
+                    L10nSupport.format("workbench.sessions.convert.menu", harness)
+                }
+
+                /// Body of the convert confirmation; harness is Codex or Claude Code.
+                ///
+                /// Key: `workbench.sessions.convert.message`
+                /// en: "Vibe Bar writes a new {harness} session into that harness's own session folder, with this conversation's messages, working directory and times, so it can be resumed there. The original session is left as it is. Tool calls the target harness has no tool for are carried as text; thinking and encrypted content are not carried."
+                public static func message(harness: String) -> String {
+                    L10nSupport.format("workbench.sessions.convert.message", harness)
+                }
+
+                /// Progress label while converting.
+                ///
+                /// Key: `workbench.sessions.convert.progress`
+                /// en: "Converting…"
+                public static var progress: String { L10nSupport.string("workbench.sessions.convert.progress") }
+
+                public enum Error {
+                    /// Session converter refusal shown in the convert error.
+                    ///
+                    /// Key: `workbench.sessions.convert.error.noWorkingDirectory`
+                    /// en: "The session recorded no working directory to resume it in."
+                    public static var noWorkingDirectory: String { L10nSupport.string("workbench.sessions.convert.error.noWorkingDirectory") }
+
+                    /// Session converter refusal shown in the convert error.
+                    ///
+                    /// Key: `workbench.sessions.convert.error.nothingToConvert`
+                    /// en: "The session has no user message to carry over."
+                    public static var nothingToConvert: String { L10nSupport.string("workbench.sessions.convert.error.nothingToConvert") }
+
+                    /// Session converter refusal shown in the convert error.
+                    ///
+                    /// Key: `workbench.sessions.convert.error.sourceNotVerified`
+                    /// en: "The session's log could not be verified; refresh the list and try again."
+                    public static var sourceNotVerified: String { L10nSupport.string("workbench.sessions.convert.error.sourceNotVerified") }
+
+                    /// Session converter refusal shown in the convert error.
+                    ///
+                    /// Key: `workbench.sessions.convert.error.sourceUnreadable`
+                    /// en: "The session's log could not be read."
+                    public static var sourceUnreadable: String { L10nSupport.string("workbench.sessions.convert.error.sourceUnreadable") }
+
+                    /// Session converter refusal shown in the convert error. folder is a folder name such as ~/.codex/sessions.
+                    ///
+                    /// Key: `workbench.sessions.convert.error.targetDirectoryMissing`
+                    /// en: "The target harness's {folder} folder does not exist yet; run it once first."
+                    public static func targetDirectoryMissing(folder: String) -> String {
+                        L10nSupport.format("workbench.sessions.convert.error.targetDirectoryMissing", folder)
+                    }
+
+                    /// Session converter refusal shown in the convert error.
+                    ///
+                    /// Key: `workbench.sessions.convert.error.targetExists`
+                    /// en: "A session file with the new name already exists; nothing was written."
+                    public static var targetExists: String { L10nSupport.string("workbench.sessions.convert.error.targetExists") }
+
+                    /// Session converter refusal shown in the convert error.
+                    ///
+                    /// Key: `workbench.sessions.convert.error.targetPathRejected`
+                    /// en: "The target session folder is not a plain folder inside the harness's own directory."
+                    public static var targetPathRejected: String { L10nSupport.string("workbench.sessions.convert.error.targetPathRejected") }
+
+                    /// Session converter refusal shown in the convert error.
+                    ///
+                    /// Key: `workbench.sessions.convert.error.unsupportedSource`
+                    /// en: "Only Claude Code and Codex sessions can be converted."
+                    public static var unsupportedSource: String { L10nSupport.string("workbench.sessions.convert.error.unsupportedSource") }
+
+                    /// Session converter refusal shown in the convert error.
+                    ///
+                    /// Key: `workbench.sessions.convert.error.verificationFailed`
+                    /// en: "The new session did not read back correctly and was removed."
+                    public static var verificationFailed: String { L10nSupport.string("workbench.sessions.convert.error.verificationFailed") }
+
+                    /// Session converter refusal shown in the convert error.
+                    ///
+                    /// Key: `workbench.sessions.convert.error.workingDirectoryUnsupported`
+                    /// en: "Claude Code cannot resume sessions for a folder path this long."
+                    public static var workingDirectoryUnsupported: String { L10nSupport.string("workbench.sessions.convert.error.workingDirectoryUnsupported") }
+
+                    /// Session converter refusal shown in the convert error. reason is a system error description.
+                    ///
+                    /// Key: `workbench.sessions.convert.error.writeFailed`
+                    /// en: "The new session could not be written: {reason}"
+                    public static func writeFailed(reason: String) -> String {
+                        L10nSupport.format("workbench.sessions.convert.error.writeFailed", reason)
+                    }
+                }
+            }
+
             public enum Count {
                 /// Sessions filter bar counter when the whole filtered list is on screen
                 ///
@@ -11790,6 +13700,12 @@ public enum L10n {
             }
 
             public enum Empty {
+                /// Empty-state detail when the Sessions filters exclude everything.
+                ///
+                /// Key: `workbench.sessions.empty.filtersNoMatchDetail`
+                /// en: "No indexed session matches the current harness, date and folder filters. Widen them to see more."
+                public static var filtersNoMatchDetail: String { L10nSupport.string("workbench.sessions.empty.filtersNoMatchDetail") }
+
                 /// Sessions list empty state when the SQLite index would not open
                 ///
                 /// Key: `workbench.sessions.empty.indexUnavailableDetail`
@@ -11827,6 +13743,106 @@ public enum L10n {
                 /// Key: `workbench.sessions.empty.searchNoMatchDetail`
                 /// en: "Nothing in the indexed sessions matches that search."
                 public static var searchNoMatchDetail: String { L10nSupport.string("workbench.sessions.empty.searchNoMatchDetail") }
+            }
+
+            public enum Export {
+                /// Toast after copying a session as Markdown.
+                ///
+                /// Key: `workbench.sessions.export.copied`
+                /// en: "Markdown copied to the clipboard."
+                public static var copied: String { L10nSupport.string("workbench.sessions.export.copied") }
+
+                /// Session context-menu item that copies Markdown.
+                ///
+                /// Key: `workbench.sessions.export.copy`
+                /// en: "Copy as Markdown"
+                public static var copy: String { L10nSupport.string("workbench.sessions.export.copy") }
+
+                /// Toast when saving the export failed; reason is a system error description.
+                ///
+                /// Key: `workbench.sessions.export.failed`
+                /// en: "The Markdown could not be saved: {reason}"
+                public static func failed(reason: String) -> String {
+                    L10nSupport.format("workbench.sessions.export.failed", reason)
+                }
+
+                /// Checkbox in the Markdown export panel.
+                ///
+                /// Key: `workbench.sessions.export.includeThinking`
+                /// en: "Include thinking summaries"
+                public static var includeThinking: String { L10nSupport.string("workbench.sessions.export.includeThinking") }
+
+                /// Session context-menu item that saves a Markdown file.
+                ///
+                /// Key: `workbench.sessions.export.menu`
+                /// en: "Export Markdown…"
+                public static var menu: String { L10nSupport.string("workbench.sessions.export.menu") }
+
+                /// Note when the export covers only the loaded part of a large log; count is a formatted number.
+                ///
+                /// Key: `workbench.sessions.export.partial`
+                /// en: "Only the first {count} messages of a larger log are included; load the entire transcript to export all of it."
+                public static func partial(count: String) -> String {
+                    L10nSupport.format("workbench.sessions.export.partial", count)
+                }
+
+                /// Progress label while exporting.
+                ///
+                /// Key: `workbench.sessions.export.progress`
+                /// en: "Exporting Markdown…"
+                public static var progress: String { L10nSupport.string("workbench.sessions.export.progress") }
+
+                /// Toast after saving a Markdown export; file is the file name.
+                ///
+                /// Key: `workbench.sessions.export.saved`
+                /// en: "Saved {file}."
+                public static func saved(file: String) -> String {
+                    L10nSupport.format("workbench.sessions.export.saved", file)
+                }
+
+                /// Export scope option.
+                ///
+                /// Key: `workbench.sessions.export.scopeConversation`
+                /// en: "Whole conversation, with tool calls"
+                public static var scopeConversation: String { L10nSupport.string("workbench.sessions.export.scopeConversation") }
+
+                /// Picker label in the Markdown export panel.
+                ///
+                /// Key: `workbench.sessions.export.scopeLabel`
+                /// en: "Include"
+                public static var scopeLabel: String { L10nSupport.string("workbench.sessions.export.scopeLabel") }
+
+                /// Export scope option.
+                ///
+                /// Key: `workbench.sessions.export.scopeMessages`
+                /// en: "Messages only"
+                public static var scopeMessages: String { L10nSupport.string("workbench.sessions.export.scopeMessages") }
+
+                /// Toast when the session log could not be read for export.
+                ///
+                /// Key: `workbench.sessions.export.unreadable`
+                /// en: "This session's log could not be read for export."
+                public static var unreadable: String { L10nSupport.string("workbench.sessions.export.unreadable") }
+
+                public enum Field {
+                    /// Field label in the exported Markdown's header: the models the session used. distinct-from: settings.section.models — a session's model list and a settings section are different things.
+                    ///
+                    /// Key: `workbench.sessions.export.field.models`
+                    /// en: "Models"
+                    public static var models: String { L10nSupport.string("workbench.sessions.export.field.models") }
+
+                    /// Field label in the exported Markdown's header.
+                    ///
+                    /// Key: `workbench.sessions.export.field.project`
+                    /// en: "Project folder"
+                    public static var project: String { L10nSupport.string("workbench.sessions.export.field.project") }
+
+                    /// Field label in the exported Markdown's header.
+                    ///
+                    /// Key: `workbench.sessions.export.field.sessionID`
+                    /// en: "Session ID"
+                    public static var sessionID: String { L10nSupport.string("workbench.sessions.export.field.sessionID") }
+                }
             }
 
             public enum Fact {
@@ -12017,6 +14033,248 @@ public enum L10n {
                 public static var unavailable: String { L10nSupport.string("workbench.sessions.index.unavailable") }
             }
 
+            public enum Insights {
+                public enum Category {
+                    /// Work category of a session.
+                    ///
+                    /// Key: `workbench.sessions.insights.category.bugFix`
+                    /// en: "Bug fix"
+                    public static var bugFix: String { L10nSupport.string("workbench.sessions.insights.category.bugFix") }
+
+                    /// Toolbar button that opens the work-mix panel.
+                    ///
+                    /// Key: `workbench.sessions.insights.category.button`
+                    /// en: "Work mix"
+                    public static var button: String { L10nSupport.string("workbench.sessions.insights.category.button") }
+
+                    /// Caption in the work-mix panel.
+                    ///
+                    /// Key: `workbench.sessions.insights.category.coverage`
+                    /// en: "Covers {judged} of the {total} sessions in the list (sessions whose stats are not read yet are left out)."
+                    public static func coverage(judged: Int, total: Int) -> String {
+                        L10nSupport.format("workbench.sessions.insights.category.coverage", judged, total)
+                    }
+
+                    /// Empty state of the work-mix panel.
+                    ///
+                    /// Key: `workbench.sessions.insights.category.empty`
+                    /// en: "No session stats to group yet."
+                    public static var empty: String { L10nSupport.string("workbench.sessions.insights.category.empty") }
+
+                    /// Footnote in the work-mix panel.
+                    ///
+                    /// Key: `workbench.sessions.insights.category.estimateNote`
+                    /// en: "Estimated categories come from title keywords and tool counts; the decision model, when allowed, judges from metadata only."
+                    public static var estimateNote: String { L10nSupport.string("workbench.sessions.insights.category.estimateNote") }
+
+                    /// Work-mix row caption: how many of its sessions were categorised by estimate.
+                    ///
+                    /// Key: `workbench.sessions.insights.category.estimated`
+                    /// en: "{count} estimated"
+                    public static func estimated(count: Int) -> String {
+                        L10nSupport.format("workbench.sessions.insights.category.estimated", count)
+                    }
+
+                    /// Work category of a session.
+                    ///
+                    /// Key: `workbench.sessions.insights.category.feature`
+                    /// en: "New feature"
+                    public static var feature: String { L10nSupport.string("workbench.sessions.insights.category.feature") }
+
+                    /// Footnote in the work-mix panel when some usage is unpriced.
+                    ///
+                    /// Key: `workbench.sessions.insights.category.lowerBound`
+                    /// en: "Some usage could not be priced; costs are a lower bound."
+                    public static var lowerBound: String { L10nSupport.string("workbench.sessions.insights.category.lowerBound") }
+
+                    /// Work category of a session.
+                    ///
+                    /// Key: `workbench.sessions.insights.category.ops`
+                    /// en: "Ops & release"
+                    public static var ops: String { L10nSupport.string("workbench.sessions.insights.category.ops") }
+
+                    /// Work category of a session that fits none of the named kinds. distinct-from: quota.group.other — a work category and a quota bucket without a group are different remainders.
+                    ///
+                    /// Key: `workbench.sessions.insights.category.other`
+                    /// en: "Other"
+                    public static var other: String { L10nSupport.string("workbench.sessions.insights.category.other") }
+
+                    /// Work category of a session.
+                    ///
+                    /// Key: `workbench.sessions.insights.category.refactor`
+                    /// en: "Refactor"
+                    public static var refactor: String { L10nSupport.string("workbench.sessions.insights.category.refactor") }
+
+                    /// Work category of a session.
+                    ///
+                    /// Key: `workbench.sessions.insights.category.research`
+                    /// en: "Research & reading"
+                    public static var research: String { L10nSupport.string("workbench.sessions.insights.category.research") }
+
+                    /// Title of the work-mix panel.
+                    ///
+                    /// Key: `workbench.sessions.insights.category.title`
+                    /// en: "Spend by kind of work"
+                    public static var title: String { L10nSupport.string("workbench.sessions.insights.category.title") }
+
+                    /// Work category of a session.
+                    ///
+                    /// Key: `workbench.sessions.insights.category.writing`
+                    /// en: "Writing & docs"
+                    public static var writing: String { L10nSupport.string("workbench.sessions.insights.category.writing") }
+                }
+
+                public enum Project {
+                    /// Button that accepts a project suggestion.
+                    ///
+                    /// Key: `workbench.sessions.insights.project.accept`
+                    /// en: "Accept"
+                    public static var accept: String { L10nSupport.string("workbench.sessions.insights.project.accept") }
+
+                    /// Toolbar button that opens project suggestions; count is how many suggestions there are.
+                    ///
+                    /// Key: `workbench.sessions.insights.project.button`
+                    /// en: "Projects ({count})"
+                    public static func button(count: Int) -> String {
+                        L10nSupport.format("workbench.sessions.insights.project.button", count)
+                    }
+
+                    /// Button that dismisses a project suggestion.
+                    ///
+                    /// Key: `workbench.sessions.insights.project.ignore`
+                    /// en: "Ignore"
+                    public static var ignore: String { L10nSupport.string("workbench.sessions.insights.project.ignore") }
+
+                    /// Intro of the project suggestions panel.
+                    ///
+                    /// Key: `workbench.sessions.insights.project.intro`
+                    /// en: "Accepting files the session under that project in Vibe Bar only. The session's own files are not changed."
+                    public static var intro: String { L10nSupport.string("workbench.sessions.insights.project.intro") }
+
+                    /// Empty state of the project suggestions panel.
+                    ///
+                    /// Key: `workbench.sessions.insights.project.none`
+                    /// en: "No suggestions for the sessions in the list."
+                    public static var `none`: String { L10nSupport.string("workbench.sessions.insights.project.none") }
+
+                    /// Suggestion row; project is a project folder name.
+                    ///
+                    /// Key: `workbench.sessions.insights.project.suggestion`
+                    /// en: "Probably {project}"
+                    public static func suggestion(project: String) -> String {
+                        L10nSupport.format("workbench.sessions.insights.project.suggestion", project)
+                    }
+
+                    /// Title of the project suggestions panel.
+                    ///
+                    /// Key: `workbench.sessions.insights.project.title`
+                    /// en: "Sessions outside projects"
+                    public static var title: String { L10nSupport.string("workbench.sessions.insights.project.title") }
+
+                    public enum Reason {
+                        /// Why a project was suggested for a session.
+                        ///
+                        /// Key: `workbench.sessions.insights.project.reason.model`
+                        /// en: "Picked by the decision model from its title and paths."
+                        public static var model: String { L10nSupport.string("workbench.sessions.insights.project.reason.model") }
+
+                        /// Why a project was suggested for a session.
+                        ///
+                        /// Key: `workbench.sessions.insights.project.reason.nameMentioned`
+                        /// en: "Its title or first prompt names this project."
+                        public static var nameMentioned: String { L10nSupport.string("workbench.sessions.insights.project.reason.nameMentioned") }
+
+                        /// Why a project was suggested for a session.
+                        ///
+                        /// Key: `workbench.sessions.insights.project.reason.pathInside`
+                        /// en: "It used files inside this project."
+                        public static var pathInside: String { L10nSupport.string("workbench.sessions.insights.project.reason.pathInside") }
+                    }
+                }
+
+                public enum Status {
+                    /// Attention filter option.
+                    ///
+                    /// Key: `workbench.sessions.insights.status.all`
+                    /// en: "All sessions"
+                    public static var all: String { L10nSupport.string("workbench.sessions.insights.status.all") }
+
+                    /// Tooltip naming who judged a state.
+                    ///
+                    /// Key: `workbench.sessions.insights.status.byModel`
+                    /// en: "Judged by the decision model"
+                    public static var byModel: String { L10nSupport.string("workbench.sessions.insights.status.byModel") }
+
+                    /// Tooltip naming who judged a state.
+                    ///
+                    /// Key: `workbench.sessions.insights.status.byRules`
+                    /// en: "Judged from the session's structure"
+                    public static var byRules: String { L10nSupport.string("workbench.sessions.insights.status.byRules") }
+
+                    /// Session attention state label in the Sessions list.
+                    ///
+                    /// Key: `workbench.sessions.insights.status.ended`
+                    /// en: "Ended"
+                    public static var ended: String { L10nSupport.string("workbench.sessions.insights.status.ended") }
+
+                    /// Session attention state label: the session stopped on an error. distinct-from: error.unknown — a session's state and an unclassified quota failure are different things.
+                    ///
+                    /// Key: `workbench.sessions.insights.status.error`
+                    /// en: "Error"
+                    public static var error: String { L10nSupport.string("workbench.sessions.insights.status.error") }
+
+                    /// Picker label over the Sessions attention filter. distinct-from: settings.mcp.status — a session filter and the MCP socket's listening state are different things.
+                    ///
+                    /// Key: `workbench.sessions.insights.status.filter`
+                    /// en: "Status"
+                    public static var filter: String { L10nSupport.string("workbench.sessions.insights.status.filter") }
+
+                    /// Group heading over sessions waiting for the user.
+                    ///
+                    /// Key: `workbench.sessions.insights.status.groupTitle`
+                    /// en: "Waiting for me ({count})"
+                    public static func groupTitle(count: Int) -> String {
+                        L10nSupport.format("workbench.sessions.insights.status.groupTitle", count)
+                    }
+
+                    /// Attention filter option.
+                    ///
+                    /// Key: `workbench.sessions.insights.status.needsMe`
+                    /// en: "Waiting for me"
+                    public static var needsMe: String { L10nSupport.string("workbench.sessions.insights.status.needsMe") }
+
+                    /// Empty state of the Waiting for me filter.
+                    ///
+                    /// Key: `workbench.sessions.insights.status.noneWaiting`
+                    /// en: "Nothing is waiting for you."
+                    public static var noneWaiting: String { L10nSupport.string("workbench.sessions.insights.status.noneWaiting") }
+
+                    /// Session attention state label in the Sessions list.
+                    ///
+                    /// Key: `workbench.sessions.insights.status.running`
+                    /// en: "Running"
+                    public static var running: String { L10nSupport.string("workbench.sessions.insights.status.running") }
+
+                    /// Label when neither rules nor the decision model could judge a session's state or work category.
+                    ///
+                    /// Key: `workbench.sessions.insights.status.uncertain`
+                    /// en: "Uncertain"
+                    public static var uncertain: String { L10nSupport.string("workbench.sessions.insights.status.uncertain") }
+
+                    /// Session attention state label in the Sessions list.
+                    ///
+                    /// Key: `workbench.sessions.insights.status.waitingApproval`
+                    /// en: "Waiting for approval"
+                    public static var waitingApproval: String { L10nSupport.string("workbench.sessions.insights.status.waitingApproval") }
+
+                    /// Session attention state label in the Sessions list.
+                    ///
+                    /// Key: `workbench.sessions.insights.status.waitingReply`
+                    /// en: "Waiting for your reply"
+                    public static var waitingReply: String { L10nSupport.string("workbench.sessions.insights.status.waitingReply") }
+                }
+            }
+
             public enum Kind {
                 /// Chip on a session row or header: another agent created this thread as a peer.
                 ///
@@ -12091,6 +14349,14 @@ public enum L10n {
                 /// Key: `workbench.sessions.list.loadingThreads`
                 /// en: "Reading threads…"
                 public static var loadingThreads: String { L10nSupport.string("workbench.sessions.list.loadingThreads") }
+
+                /// Notice under a capped search result list; count is a formatted number.
+                ///
+                /// Key: `workbench.sessions.list.searchCapNotice`
+                /// en: "Showing the first {count} matches. Add words to the search to narrow them."
+                public static func searchCapNotice(count: String) -> String {
+                    L10nSupport.format("workbench.sessions.list.searchCapNotice", count)
+                }
 
                 /// Capsule on a session row: how many subagent or fork threads are folded under it.
                 ///
@@ -12356,11 +14622,23 @@ public enum L10n {
             }
 
             public enum Project {
+                /// Sessions project bucket for sessions that recorded no working directory; replaces workbench.sessions.project.none.
+                ///
+                /// Key: `workbench.sessions.project.noFolder`
+                /// en: "No folder recorded"
+                public static var noFolder: String { L10nSupport.string("workbench.sessions.project.noFolder") }
+
                 /// Sessions group heading and footer label for a session with no working directory
                 ///
                 /// Key: `workbench.sessions.project.none`
                 /// en: "No project"
                 public static var `none`: String { L10nSupport.string("workbench.sessions.project.none") }
+
+                /// Sessions project bucket for sessions their harness started outside any project; replaces workbench.sessions.project.projectless.
+                ///
+                /// Key: `workbench.sessions.project.outside`
+                /// en: "Outside projects"
+                public static var outside: String { L10nSupport.string("workbench.sessions.project.outside") }
 
                 /// Sessions group heading, footer label and Details value for a Codex task started without a project
                 ///
@@ -12831,6 +15109,22 @@ public enum L10n {
                 /// Key: `workbench.sessions.toast.sourcePathCopied`
                 /// en: "Source path copied."
                 public static var sourcePathCopied: String { L10nSupport.string("workbench.sessions.toast.sourcePathCopied") }
+
+                /// Toast after moving sessions to the Trash.
+                ///
+                /// Key: `workbench.sessions.toast.trashed`
+                /// en: "{count, plural, one {Moved # session to the Trash. Put it back from the Trash if you need it.} other {Moved # sessions to the Trash. Put them back from the Trash if you need them.}}"
+                public static func trashed(count: Int) -> String {
+                    L10nSupport.localizedFormat("workbench.sessions.toast.trashed", count)
+                }
+
+                /// Toast when some sessions could not be moved; reason is the first failure's description.
+                ///
+                /// Key: `workbench.sessions.toast.trashedPartial`
+                /// en: "Moved {trashed} to the Trash, kept {kept}: {reason}"
+                public static func trashedPartial(trashed: Int, kept: Int, reason: String) -> String {
+                    L10nSupport.format("workbench.sessions.toast.trashedPartial", trashed, kept, reason)
+                }
             }
 
             public enum Toc {
@@ -12932,6 +15226,68 @@ public enum L10n {
                 /// en: "Showing the first {count, plural, one {# message} other {# messages}} of a very large log"
                 public static func truncatedTitle(count: Int) -> String {
                     L10nSupport.localizedFormat("workbench.sessions.transcript.truncatedTitle", count)
+                }
+            }
+
+            public enum Trash {
+                /// Confirm button that moves sessions to the Trash.
+                ///
+                /// Key: `workbench.sessions.trash.button`
+                /// en: "Move to Trash"
+                public static var button: String { L10nSupport.string("workbench.sessions.trash.button") }
+
+                /// Title of the move-to-Trash confirmation.
+                ///
+                /// Key: `workbench.sessions.trash.confirm`
+                /// en: "{count, plural, one {Move # session to the Trash?} other {Move # sessions to the Trash?}}"
+                public static func confirm(count: Int) -> String {
+                    L10nSupport.localizedFormat("workbench.sessions.trash.confirm", count)
+                }
+
+                /// Toolbar button for a multi-selection.
+                ///
+                /// Key: `workbench.sessions.trash.countButton`
+                /// en: "Move {count} to Trash"
+                public static func countButton(count: Int) -> String {
+                    L10nSupport.format("workbench.sessions.trash.countButton", count)
+                }
+
+                /// Destructive button in the no-Trash alert.
+                ///
+                /// Key: `workbench.sessions.trash.deletePermanently`
+                /// en: "Delete Permanently"
+                public static var deletePermanently: String { L10nSupport.string("workbench.sessions.trash.deletePermanently") }
+
+                /// Cancel button in the no-Trash alert.
+                ///
+                /// Key: `workbench.sessions.trash.keep`
+                /// en: "Keep Them"
+                public static var keep: String { L10nSupport.string("workbench.sessions.trash.keep") }
+
+                /// Session context-menu item; replaces the old delete item. distinct-from: workbench.sessions.trash.button — the menu item opens a confirmation and keeps its ellipsis; the button in that confirmation acts.
+                ///
+                /// Key: `workbench.sessions.trash.menu`
+                /// en: "Move to Trash…"
+                public static var menu: String { L10nSupport.string("workbench.sessions.trash.menu") }
+
+                /// Body of the move-to-Trash confirmation.
+                ///
+                /// Key: `workbench.sessions.trash.message`
+                /// en: "The session logs and their companion files go to the Trash. Until the Trash is emptied you can put them back from there."
+                public static var message: String { L10nSupport.string("workbench.sessions.trash.message") }
+
+                /// Alert body when a volume has no Trash.
+                ///
+                /// Key: `workbench.sessions.trash.unavailableMessage`
+                /// en: "Their disk has no Trash, so nothing was deleted. Delete them permanently instead? This cannot be undone."
+                public static var unavailableMessage: String { L10nSupport.string("workbench.sessions.trash.unavailableMessage") }
+
+                /// Alert title when a volume has no Trash.
+                ///
+                /// Key: `workbench.sessions.trash.unavailableTitle`
+                /// en: "{count, plural, one {# session could not go to the Trash} other {# sessions could not go to the Trash}}"
+                public static func unavailableTitle(count: Int) -> String {
+                    L10nSupport.localizedFormat("workbench.sessions.trash.unavailableTitle", count)
                 }
             }
 
@@ -13596,6 +15952,12 @@ public enum L10n {
             }
 
             public enum Badge {
+                /// Skills list badge: the update check could not run for this skill.
+                ///
+                /// Key: `workbench.skills.badge.checkFailed`
+                /// en: "CAN'T CHECK"
+                public static var checkFailed: String { L10nSupport.string("workbench.skills.badge.checkFailed") }
+
                 /// Capsule on a row: the same skill name exists in other places on this Mac.
                 ///
                 /// Key: `workbench.skills.badge.copies`
@@ -13610,11 +15972,29 @@ public enum L10n {
                 /// en: "The same skill name exists elsewhere on this Mac. Click to compare."
                 public static var copiesHelp: String { L10nSupport.string("workbench.skills.badge.copiesHelp") }
 
+                /// Skills list badge: the copy differs from its repository and no install baseline was recorded.
+                ///
+                /// Key: `workbench.skills.badge.differsFromUpstream`
+                /// en: "DIFFERS FROM UPSTREAM"
+                public static var differsFromUpstream: String { L10nSupport.string("workbench.skills.badge.differsFromUpstream") }
+
+                /// Tooltip on the DIFFERS FROM UPSTREAM skill badge.
+                ///
+                /// Key: `workbench.skills.badge.differsFromUpstreamHelp`
+                /// en: "This copy differs from the repository, and it was installed before Vibe Bar recorded what it installed, so it cannot tell whether the repository changed or the copy was edited. Updating asks first and backs the copy up."
+                public static var differsFromUpstreamHelp: String { L10nSupport.string("workbench.skills.badge.differsFromUpstreamHelp") }
+
                 /// Badge on a discover-sheet row for a skill already installed on this Mac.
                 ///
                 /// Key: `workbench.skills.badge.installed`
                 /// en: "INSTALLED"
                 public static var installed: String { L10nSupport.string("workbench.skills.badge.installed") }
+
+                /// Tooltip on the MODIFIED skill badge when the update check found no upstream change.
+                ///
+                /// Key: `workbench.skills.badge.locallyModifiedUpstreamHelp`
+                /// en: "Edited here since it was installed; the repository has not changed."
+                public static var locallyModifiedUpstreamHelp: String { L10nSupport.string("workbench.skills.badge.locallyModifiedUpstreamHelp") }
 
                 /// Capsule on a Skills row: the shared copy's files changed since Vibe Bar recorded them.
                 ///
@@ -13654,17 +16034,99 @@ public enum L10n {
                 /// en: "The harness configuration could not be parsed safely"
                 public static var nativeUnknownHelp: String { L10nSupport.string("workbench.skills.badge.nativeUnknownHelp") }
 
+                /// Skills list badge: the update check hit GitHub's rate limit.
+                ///
+                /// Key: `workbench.skills.badge.tryLater`
+                /// en: "TRY LATER"
+                public static var tryLater: String { L10nSupport.string("workbench.skills.badge.tryLater") }
+
+                /// Skills list badge: the copy matched its repository at the last update check.
+                ///
+                /// Key: `workbench.skills.badge.upToDate`
+                /// en: "UP TO DATE"
+                public static var upToDate: String { L10nSupport.string("workbench.skills.badge.upToDate") }
+
+                /// Tooltip on the UP TO DATE skill badge.
+                ///
+                /// Key: `workbench.skills.badge.upToDateHelp`
+                /// en: "Matches the repository as of the last check."
+                public static var upToDateHelp: String { L10nSupport.string("workbench.skills.badge.upToDateHelp") }
+
                 /// Row badge: the repository this skill came from has a newer version.
                 ///
                 /// Key: `workbench.skills.badge.update`
                 /// en: "UPDATE"
                 public static var update: String { L10nSupport.string("workbench.skills.badge.update") }
 
+                /// Tooltip on the UPDATE skill badge when the local copy is unedited.
+                ///
+                /// Key: `workbench.skills.badge.updateAvailableHelp`
+                /// en: "The repository has newer content and this copy has no local edits. Updating backs it up first."
+                public static var updateAvailableHelp: String { L10nSupport.string("workbench.skills.badge.updateAvailableHelp") }
+
                 /// Tooltip for the UPDATE capsule when the row is also modified locally.
                 ///
                 /// Key: `workbench.skills.badge.updateHelpModified`
                 /// en: "The repository has newer content. Updating backs up and then replaces your local edits."
                 public static var updateHelpModified: String { L10nSupport.string("workbench.skills.badge.updateHelpModified") }
+
+                /// Tooltip on the UPDATE skill badge when the local copy was edited. 'Update Anyway' names the confirmation button workbench.skills.update.updateAnyway.
+                ///
+                /// Key: `workbench.skills.badge.updateWithLocalChangesHelp`
+                /// en: "The repository has newer content, and this copy was edited here. Vibe Bar will not replace the edits unless you choose Update Anyway."
+                public static var updateWithLocalChangesHelp: String { L10nSupport.string("workbench.skills.badge.updateWithLocalChangesHelp") }
+
+                /// Skills list badge: the source repository no longer has this skill.
+                ///
+                /// Key: `workbench.skills.badge.upstreamRemoved`
+                /// en: "REMOVED UPSTREAM"
+                public static var upstreamRemoved: String { L10nSupport.string("workbench.skills.badge.upstreamRemoved") }
+
+                /// Tooltip on the REMOVED UPSTREAM skill badge.
+                ///
+                /// Key: `workbench.skills.badge.upstreamRemovedHelp`
+                /// en: "The repository no longer has this skill. Your copy stays as it is."
+                public static var upstreamRemovedHelp: String { L10nSupport.string("workbench.skills.badge.upstreamRemovedHelp") }
+
+                public enum UnavailableHelp {
+                    /// Tooltip on the CAN'T CHECK skill badge: the shared copy was unreadable.
+                    ///
+                    /// Key: `workbench.skills.badge.unavailableHelp.localCopyUnreadable`
+                    /// en: "The shared copy could not be read, so it was not compared."
+                    public static var localCopyUnreadable: String { L10nSupport.string("workbench.skills.badge.unavailableHelp.localCopyUnreadable") }
+
+                    /// Tooltip on the CAN'T CHECK skill badge: GitHub could not be reached.
+                    ///
+                    /// Key: `workbench.skills.badge.unavailableHelp.network`
+                    /// en: "The check did not reach GitHub. Nothing is known about updates until it does."
+                    public static var network: String { L10nSupport.string("workbench.skills.badge.unavailableHelp.network") }
+
+                    /// Tooltip on the TRY LATER skill badge when GitHub gave no retry time.
+                    ///
+                    /// Key: `workbench.skills.badge.unavailableHelp.rateLimited`
+                    /// en: "GitHub's limit for unauthenticated requests is used up. Try again later."
+                    public static var rateLimited: String { L10nSupport.string("workbench.skills.badge.unavailableHelp.rateLimited") }
+
+                    /// Tooltip on the TRY LATER skill badge; time is a short clock time the client formats.
+                    ///
+                    /// Key: `workbench.skills.badge.unavailableHelp.rateLimitedUntil`
+                    /// en: "GitHub's limit for unauthenticated requests is used up. Try again after {time}."
+                    public static func rateLimitedUntil(time: String) -> String {
+                        L10nSupport.format("workbench.skills.badge.unavailableHelp.rateLimitedUntil", time)
+                    }
+
+                    /// Tooltip on the CAN'T CHECK skill badge: the repository or branch did not answer.
+                    ///
+                    /// Key: `workbench.skills.badge.unavailableHelp.repositoryUnreachable`
+                    /// en: "The repository or branch could not be reached — it may be deleted, renamed, or private."
+                    public static var repositoryUnreachable: String { L10nSupport.string("workbench.skills.badge.unavailableHelp.repositoryUnreachable") }
+
+                    /// Tooltip on the CAN'T CHECK skill badge: no source repository is recorded.
+                    ///
+                    /// Key: `workbench.skills.badge.unavailableHelp.sourceUnknown`
+                    /// en: "Its source repository is unknown, so it cannot be checked."
+                    public static var sourceUnknown: String { L10nSupport.string("workbench.skills.badge.unavailableHelp.sourceUnknown") }
+                }
             }
 
             public enum Bulk {
@@ -14187,6 +16649,92 @@ public enum L10n {
                 }
             }
 
+            public enum Diagnostics {
+                /// Intro of the skill diagnostics section.
+                ///
+                /// Key: `workbench.skills.diagnostics.intro`
+                /// en: "Read-only findings from usage counts and descriptions. Nothing here changes a skill."
+                public static var intro: String { L10nSupport.string("workbench.skills.diagnostics.intro") }
+
+                /// Caption when too few sessions were scanned.
+                ///
+                /// Key: `workbench.skills.diagnostics.noUsage`
+                /// en: "Too few scanned sessions to judge usage; open Usage Stats once to fill the activity cache."
+                public static var noUsage: String { L10nSupport.string("workbench.skills.diagnostics.noUsage") }
+
+                /// Result when diagnostics found nothing.
+                ///
+                /// Key: `workbench.skills.diagnostics.none`
+                /// en: "No findings."
+                public static var `none`: String { L10nSupport.string("workbench.skills.diagnostics.none") }
+
+                /// Button that runs skill diagnostics.
+                ///
+                /// Key: `workbench.skills.diagnostics.run`
+                /// en: "Diagnose"
+                public static var run: String { L10nSupport.string("workbench.skills.diagnostics.run") }
+
+                /// Progress label while diagnostics run.
+                ///
+                /// Key: `workbench.skills.diagnostics.running`
+                /// en: "Reading usage…"
+                public static var running: String { L10nSupport.string("workbench.skills.diagnostics.running") }
+
+                /// Caption over diagnostics findings.
+                ///
+                /// Key: `workbench.skills.diagnostics.scanned`
+                /// en: "Usage from {count, plural, one {# session} other {# sessions}} in the last {days, plural, one {# day} other {# days}}."
+                public static func scanned(count: Int, days: Int) -> String {
+                    L10nSupport.localizedFormat("workbench.skills.diagnostics.scanned", count, days)
+                }
+
+                /// Title of the skill diagnostics section, also the settings label for that feature.
+                ///
+                /// Key: `workbench.skills.diagnostics.title`
+                /// en: "Skill diagnostics"
+                public static var title: String { L10nSupport.string("workbench.skills.diagnostics.title") }
+
+                public enum Finding {
+                    /// Skill diagnostics finding; characters is always above 1,024.
+                    ///
+                    /// Key: `workbench.skills.diagnostics.finding.descriptionTooLong`
+                    /// en: "Description is {characters} characters; agents may cut it at 1,024."
+                    public static func descriptionTooLong(characters: Int) -> String {
+                        L10nSupport.format("workbench.skills.diagnostics.finding.descriptionTooLong", characters)
+                    }
+
+                    /// Skill diagnostics finding.
+                    ///
+                    /// Key: `workbench.skills.diagnostics.finding.missingTrigger`
+                    /// en: "Description does not say when to use it."
+                    public static var missingTrigger: String { L10nSupport.string("workbench.skills.diagnostics.finding.missingTrigger") }
+
+                    /// Skill diagnostics finding.
+                    ///
+                    /// Key: `workbench.skills.diagnostics.finding.neverTriggered`
+                    /// en: "Never triggered in the last {days, plural, one {# day} other {# days}}."
+                    public static func neverTriggered(days: Int) -> String {
+                        L10nSupport.localizedFormat("workbench.skills.diagnostics.finding.neverTriggered", days)
+                    }
+
+                    /// Skill diagnostics finding.
+                    ///
+                    /// Key: `workbench.skills.diagnostics.finding.oftenAbandoned`
+                    /// en: "Triggered in {triggered, plural, one {# session} other {# sessions}}; {abandoned} ended right after it."
+                    public static func oftenAbandoned(triggered: Int, abandoned: Int) -> String {
+                        L10nSupport.localizedFormat("workbench.skills.diagnostics.finding.oftenAbandoned", triggered, abandoned)
+                    }
+
+                    /// Skill diagnostics finding; skill is the other skill's name.
+                    ///
+                    /// Key: `workbench.skills.diagnostics.finding.overlaps`
+                    /// en: "Its description overlaps {skill}; the agent may pick the wrong one."
+                    public static func overlaps(skill: String) -> String {
+                        L10nSupport.format("workbench.skills.diagnostics.finding.overlaps", skill)
+                    }
+                }
+            }
+
             public enum Discover {
                 /// Empty state of the discover sheet's available-skills section.
                 ///
@@ -14676,6 +17224,62 @@ public enum L10n {
                     L10nSupport.format("workbench.skills.toast.bulkPartial", app, succeeded, failed)
                 }
 
+                /// Toast after Update All when nothing was skipped or failed; updated is a count. distinct-from: workbench.skills.toast.updated — a count of skills and a skill's name are different sentences in Chinese. distinct-from: workbench.status.updated — a count of skills and a refresh time are different sentences.
+                ///
+                /// Key: `workbench.skills.toast.bulkUpdated`
+                /// en: "Updated {updated}"
+                public static func bulkUpdated(updated: Int) -> String {
+                    L10nSupport.format("workbench.skills.toast.bulkUpdated", updated)
+                }
+
+                /// Toast after Update All when some updates failed.
+                ///
+                /// Key: `workbench.skills.toast.bulkUpdatedFailed`
+                /// en: "Updated {updated} · {failed} failed"
+                public static func bulkUpdatedFailed(updated: Int, failed: Int) -> String {
+                    L10nSupport.format("workbench.skills.toast.bulkUpdatedFailed", updated, failed)
+                }
+
+                /// Toast after Update All when some skills were left because they had local edits.
+                ///
+                /// Key: `workbench.skills.toast.bulkUpdatedSkipped`
+                /// en: "Updated {updated} · {skipped} left alone for local changes"
+                public static func bulkUpdatedSkipped(updated: Int, skipped: Int) -> String {
+                    L10nSupport.format("workbench.skills.toast.bulkUpdatedSkipped", updated, skipped)
+                }
+
+                /// Toast after Update All when some skills were left for local edits and some failed.
+                ///
+                /// Key: `workbench.skills.toast.bulkUpdatedSkippedFailed`
+                /// en: "Updated {updated} · {skipped} left alone for local changes · {failed} failed"
+                public static func bulkUpdatedSkippedFailed(updated: Int, skipped: Int, failed: Int) -> String {
+                    L10nSupport.format("workbench.skills.toast.bulkUpdatedSkippedFailed", updated, skipped, failed)
+                }
+
+                /// Toast after an update check in which some skills could not be checked.
+                ///
+                /// Key: `workbench.skills.toast.checkIncomplete`
+                /// en: "{count, plural, one {# skill could not be checked} other {# skills could not be checked}} — that is unknown, not up to date."
+                public static func checkIncomplete(count: Int) -> String {
+                    L10nSupport.localizedFormat("workbench.skills.toast.checkIncomplete", count)
+                }
+
+                /// Toast after an update check where some skills could not be checked and others lack an install baseline.
+                ///
+                /// Key: `workbench.skills.toast.checkInconclusive`
+                /// en: "{unavailable, plural, one {# skill could not be checked} other {# skills could not be checked}} and {baselineUnknown, plural, one {# differs from its source} other {# differ from their source}} with no known baseline — that is unknown, not up to date."
+                public static func checkInconclusive(unavailable: Int, baselineUnknown: Int) -> String {
+                    L10nSupport.localizedFormat("workbench.skills.toast.checkInconclusive", unavailable, baselineUnknown)
+                }
+
+                /// Toast after an update check where every inconclusive skill lacks an install baseline.
+                ///
+                /// Key: `workbench.skills.toast.checkInconclusiveBaseline`
+                /// en: "{count, plural, one {# skill differs from its source} other {# skills differ from their source}} and Vibe Bar cannot tell which side changed — that is unknown, not up to date."
+                public static func checkInconclusiveBaseline(count: Int) -> String {
+                    L10nSupport.localizedFormat("workbench.skills.toast.checkInconclusiveBaseline", count)
+                }
+
                 /// Toast after a linked skill was converted to a copy.
                 ///
                 /// Key: `workbench.skills.toast.convertedToCopy`
@@ -14792,6 +17396,12 @@ public enum L10n {
                     L10nSupport.format("workbench.skills.toast.projectionClearedFolderKept", skill, app)
                 }
 
+                /// Toast when the update check stops at GitHub's rate limit.
+                ///
+                /// Key: `workbench.skills.toast.rateLimited`
+                /// en: "GitHub's rate limit was reached. Try again later."
+                public static var rateLimited: String { L10nSupport.string("workbench.skills.toast.rateLimited") }
+
                 /// Toast after the user re-confirmed where a linked skill's link points.
                 ///
                 /// Key: `workbench.skills.toast.reconfirmedSource`
@@ -14882,6 +17492,14 @@ public enum L10n {
                 /// en: "Unlinked {skill}. Left in place for {apps}."
                 public static func unlinkedLeftInPlace(skill: String, apps: String) -> String {
                     L10nSupport.format("workbench.skills.toast.unlinkedLeftInPlace", skill, apps)
+                }
+
+                /// Toast when an update was refused because the skill has local edits that need confirmation.
+                ///
+                /// Key: `workbench.skills.toast.updateNeedsConfirmation`
+                /// en: "{skill} has local changes, so it was not updated."
+                public static func updateNeedsConfirmation(skill: String) -> String {
+                    L10nSupport.format("workbench.skills.toast.updateNeedsConfirmation", skill)
                 }
 
                 /// Toast after re-fetching one skill from its repository.
@@ -14991,6 +17609,94 @@ public enum L10n {
                 public static func unknown(app: String) -> String {
                     L10nSupport.format("workbench.skills.toggleState.unknown", app)
                 }
+            }
+
+            public enum Update {
+                /// Skills toolbar button; count is how many skills can update, formatted by the client.
+                ///
+                /// Key: `workbench.skills.update.all`
+                /// en: "Update All · {count}"
+                public static func all(count: String) -> String {
+                    L10nSupport.format("workbench.skills.update.all", count)
+                }
+
+                /// Tooltip on the Update All button in the Skills toolbar.
+                ///
+                /// Key: `workbench.skills.update.allHelp`
+                /// en: "Updates every skill with newer upstream content and no local edits. Each one is backed up first; edited skills are left for you to review."
+                public static var allHelp: String { L10nSupport.string("workbench.skills.update.allHelp") }
+
+                /// Tooltip on the Check for Updates button in the Skills toolbar.
+                ///
+                /// Key: `workbench.skills.update.checkHelp`
+                /// en: "Asks GitHub whether the repositories your skills came from have changed. Nothing is updated without your confirmation."
+                public static var checkHelp: String { L10nSupport.string("workbench.skills.update.checkHelp") }
+
+                /// Body of the confirmation before updating an edited or unknown-baseline skill.
+                ///
+                /// Key: `workbench.skills.update.confirmMessage`
+                /// en: "Updating replaces this copy with the repository's version. Your current copy is backed up first and can be restored from Backups."
+                public static var confirmMessage: String { L10nSupport.string("workbench.skills.update.confirmMessage") }
+
+                /// Title of the confirmation before updating a skill that was edited locally.
+                ///
+                /// Key: `workbench.skills.update.confirmTitle`
+                /// en: "{skill} has local changes"
+                public static func confirmTitle(skill: String) -> String {
+                    L10nSupport.format("workbench.skills.update.confirmTitle", skill)
+                }
+
+                /// Title of the confirmation before updating a skill whose install baseline is unknown.
+                ///
+                /// Key: `workbench.skills.update.confirmTitleUnknown`
+                /// en: "{skill} differs from its repository"
+                public static func confirmTitleUnknown(skill: String) -> String {
+                    L10nSupport.format("workbench.skills.update.confirmTitleUnknown", skill)
+                }
+
+                /// Skills toolbar caption; when is a relative time such as '5 minutes ago' the client formats.
+                ///
+                /// Key: `workbench.skills.update.lastChecked`
+                /// en: "Checked {when}"
+                public static func lastChecked(when: String) -> String {
+                    L10nSupport.format("workbench.skills.update.lastChecked", when)
+                }
+
+                /// Skills toolbar caption when no update check has run yet.
+                ///
+                /// Key: `workbench.skills.update.neverChecked`
+                /// en: "Never checked"
+                public static var neverChecked: String { L10nSupport.string("workbench.skills.update.neverChecked") }
+
+                /// Tooltip where an update check does not apply because the skill is a link.
+                ///
+                /// Key: `workbench.skills.update.notApplicableLinked`
+                /// en: "Linked skills are not updated from a repository: their files belong to the folder they link to."
+                public static var notApplicableLinked: String { L10nSupport.string("workbench.skills.update.notApplicableLinked") }
+
+                /// Tooltip where an update check does not apply because the skill has no repository source.
+                ///
+                /// Key: `workbench.skills.update.notApplicableLocal`
+                /// en: "Installed without a repository source, so there is nothing to check for updates."
+                public static var notApplicableLocal: String { L10nSupport.string("workbench.skills.update.notApplicableLocal") }
+
+                /// Skills toolbar toggle that turns on the daily upstream update check.
+                ///
+                /// Key: `workbench.skills.update.periodic`
+                /// en: "Check Daily"
+                public static var periodic: String { L10nSupport.string("workbench.skills.update.periodic") }
+
+                /// Tooltip on the Check Daily toggle.
+                ///
+                /// Key: `workbench.skills.update.periodicHelp`
+                /// en: "Off by default. When on, Vibe Bar asks GitHub about the repositories your skills came from at most once a day, while the app is idle. It only checks — updating always waits for your click."
+                public static var periodicHelp: String { L10nSupport.string("workbench.skills.update.periodicHelp") }
+
+                /// Destructive button in the update confirmation.
+                ///
+                /// Key: `workbench.skills.update.updateAnyway`
+                /// en: "Update Anyway (Back Up Local Copy)"
+                public static var updateAnyway: String { L10nSupport.string("workbench.skills.update.updateAnyway") }
             }
 
             public enum Wiring {
@@ -15215,6 +17921,62 @@ public enum L10n {
                 }
             }
 
+            public enum Export {
+                /// Usage page button that saves the request log as CSV.
+                ///
+                /// Key: `workbench.usage.export.button`
+                /// en: "Export CSV…"
+                public static var button: String { L10nSupport.string("workbench.usage.export.button") }
+
+                /// Button that stops a running CSV export.
+                ///
+                /// Key: `workbench.usage.export.cancel`
+                /// en: "Cancel export"
+                public static var cancel: String { L10nSupport.string("workbench.usage.export.cancel") }
+
+                /// Toast after the CSV export was cancelled.
+                ///
+                /// Key: `workbench.usage.export.cancelled`
+                /// en: "Export cancelled; no file was written."
+                public static var cancelled: String { L10nSupport.string("workbench.usage.export.cancelled") }
+
+                /// Toast when the CSV export failed; reason is a system error description.
+                ///
+                /// Key: `workbench.usage.export.failed`
+                /// en: "The CSV could not be saved: {reason}"
+                public static func failed(reason: String) -> String {
+                    L10nSupport.format("workbench.usage.export.failed", reason)
+                }
+
+                /// Tooltip on the Export CSV button.
+                ///
+                /// Key: `workbench.usage.export.help`
+                /// en: "Save every request the current filters and search select as a CSV file"
+                public static var help: String { L10nSupport.string("workbench.usage.export.help") }
+
+                /// Progress label while the CSV export runs.
+                ///
+                /// Key: `workbench.usage.export.running`
+                /// en: "Exporting…"
+                public static var running: String { L10nSupport.string("workbench.usage.export.running") }
+
+                /// Toast after the CSV export; count is a formatted number, file the file name.
+                ///
+                /// Key: `workbench.usage.export.saved`
+                /// en: "Saved {count} requests to {file}."
+                public static func saved(count: String, file: String) -> String {
+                    L10nSupport.format("workbench.usage.export.saved", count, file)
+                }
+
+                /// Toast when the CSV export hit its row cap.
+                ///
+                /// Key: `workbench.usage.export.truncated`
+                /// en: "Saved the first {count} requests to {file}."
+                public static func truncated(count: String, file: String) -> String {
+                    L10nSupport.format("workbench.usage.export.truncated", count, file)
+                }
+            }
+
             public enum Filter {
                 /// Usage page project picker: the entry that removes the project filter.
                 ///
@@ -15412,6 +18174,24 @@ public enum L10n {
                 /// en: "No request-level history in this range"
                 public static var empty: String { L10nSupport.string("workbench.usage.heatmap.empty") }
 
+                /// Accessibility label of the heatmap view picker.
+                ///
+                /// Key: `workbench.usage.heatmap.modeLabel`
+                /// en: "Heatmap view"
+                public static var modeLabel: String { L10nSupport.string("workbench.usage.heatmap.modeLabel") }
+
+                /// Heatmap view option: weekday by hour.
+                ///
+                /// Key: `workbench.usage.heatmap.modeWeek`
+                /// en: "Week × hour"
+                public static var modeWeek: String { L10nSupport.string("workbench.usage.heatmap.modeWeek") }
+
+                /// Heatmap view option: one cell per day.
+                ///
+                /// Key: `workbench.usage.heatmap.modeYear`
+                /// en: "Past year"
+                public static var modeYear: String { L10nSupport.string("workbench.usage.heatmap.modeYear") }
+
                 /// Subtitle of the Usage page by-hour card.
                 ///
                 /// Key: `workbench.usage.heatmap.subtitle`
@@ -15423,6 +18203,40 @@ public enum L10n {
                 /// Key: `workbench.usage.heatmap.title`
                 /// en: "By hour"
                 public static var title: String { L10nSupport.string("workbench.usage.heatmap.title") }
+
+                /// Caption under the year heatmap; date is a formatted date.
+                ///
+                /// Key: `workbench.usage.heatmap.yearCoverage`
+                /// en: "Recorded from {date}"
+                public static func yearCoverage(date: String) -> String {
+                    L10nSupport.format("workbench.usage.heatmap.yearCoverage", date)
+                }
+
+                /// Empty state of the year heatmap.
+                ///
+                /// Key: `workbench.usage.heatmap.yearEmpty`
+                /// en: "No usage recorded in the past year"
+                public static var yearEmpty: String { L10nSupport.string("workbench.usage.heatmap.yearEmpty") }
+
+                /// Progress label while the year heatmap loads.
+                ///
+                /// Key: `workbench.usage.heatmap.yearLoading`
+                /// en: "Reading the year…"
+                public static var yearLoading: String { L10nSupport.string("workbench.usage.heatmap.yearLoading") }
+
+                /// Tooltip on an empty year-heatmap cell; date is a formatted date.
+                ///
+                /// Key: `workbench.usage.heatmap.yearNoRecord`
+                /// en: "{date} · no record"
+                public static func yearNoRecord(date: String) -> String {
+                    L10nSupport.format("workbench.usage.heatmap.yearNoRecord", date)
+                }
+
+                /// Subtitle of the year heatmap.
+                ///
+                /// Key: `workbench.usage.heatmap.yearSubtitle`
+                /// en: "One cell per local day; blank cells have no record on this Mac"
+                public static var yearSubtitle: String { L10nSupport.string("workbench.usage.heatmap.yearSubtitle") }
             }
 
             public enum Hero {
@@ -15497,7 +18311,97 @@ public enum L10n {
                 public static var tokensHelp: String { L10nSupport.string("workbench.usage.hero.tokensHelp") }
             }
 
+            public enum Quota {
+                /// Quota layout option.
+                ///
+                /// Key: `workbench.usage.quota.cards`
+                /// en: "Cards"
+                public static var cards: String { L10nSupport.string("workbench.usage.quota.cards") }
+
+                /// Tooltip on a count-only quota value.
+                ///
+                /// Key: `workbench.usage.quota.countHelp`
+                /// en: "This allowance reports a count, not a percent: its limit is not known, or its history was not fully read."
+                public static var countHelp: String { L10nSupport.string("workbench.usage.quota.countHelp") }
+
+                /// Suffix beside a count whose history was not fully read; lower case because it follows the number.
+                ///
+                /// Key: `workbench.usage.quota.countPartial`
+                /// en: "partial"
+                public static var countPartial: String { L10nSupport.string("workbench.usage.quota.countPartial") }
+
+                /// Empty state of the quota section.
+                ///
+                /// Key: `workbench.usage.quota.empty`
+                /// en: "No quota has been read on this Mac yet"
+                public static var empty: String { L10nSupport.string("workbench.usage.quota.empty") }
+
+                /// Accessibility label of the quota layout picker.
+                ///
+                /// Key: `workbench.usage.quota.layoutLabel`
+                /// en: "Quota layout"
+                public static var layoutLabel: String { L10nSupport.string("workbench.usage.quota.layoutLabel") }
+
+                /// Toggle that masks account names on the page.
+                ///
+                /// Key: `workbench.usage.quota.mask`
+                /// en: "Mask accounts"
+                public static var mask: String { L10nSupport.string("workbench.usage.quota.mask") }
+
+                /// Tooltip on the Mask accounts toggle.
+                ///
+                /// Key: `workbench.usage.quota.maskHelp`
+                /// en: "Draw account e-mails and names masked on this page, e.g. for a screenshot"
+                public static var maskHelp: String { L10nSupport.string("workbench.usage.quota.maskHelp") }
+
+                /// Accessibility label of the used/remaining picker.
+                ///
+                /// Key: `workbench.usage.quota.modeLabel`
+                /// en: "Show used or remaining"
+                public static var modeLabel: String { L10nSupport.string("workbench.usage.quota.modeLabel") }
+
+                /// Usage page section title for quota cards.
+                ///
+                /// Key: `workbench.usage.quota.title`
+                /// en: "Quotas"
+                public static var title: String { L10nSupport.string("workbench.usage.quota.title") }
+
+                /// Quota table value when nothing is known.
+                ///
+                /// Key: `workbench.usage.quota.unknown`
+                /// en: "Unknown"
+                public static var unknown: String { L10nSupport.string("workbench.usage.quota.unknown") }
+
+                public enum Column {
+                    /// Quota table column header.
+                    ///
+                    /// Key: `workbench.usage.quota.column.account`
+                    /// en: "Account"
+                    public static var account: String { L10nSupport.string("workbench.usage.quota.column.account") }
+
+                    /// Quota table column header: when the window resets. distinct-from: workbench.page.resets.title — a column of reset times and the Resets page are different things.
+                    ///
+                    /// Key: `workbench.usage.quota.column.resets`
+                    /// en: "Resets"
+                    public static var resets: String { L10nSupport.string("workbench.usage.quota.column.resets") }
+
+                    /// Quota table column header: the quota window's name. distinct-from: settings.eink.studio.period — a quota window's name and an e-ink chart's time span are different things.
+                    ///
+                    /// Key: `workbench.usage.quota.column.window`
+                    /// en: "Window"
+                    public static var window: String { L10nSupport.string("workbench.usage.quota.column.window") }
+                }
+            }
+
             public enum Range {
+                /// Caption under the custom date range.
+                ///
+                /// Key: `workbench.usage.range.customHelp`
+                /// en: "{count, plural, one {# day, local calendar} other {# days, local calendar}}"
+                public static func customHelp(count: Int) -> String {
+                    L10nSupport.localizedFormat("workbench.usage.range.customHelp", count)
+                }
+
                 /// Usage page range control: the last 90 local calendar days, today included.
                 ///
                 /// Key: `workbench.usage.range.quarter`
@@ -15517,6 +18421,12 @@ public enum L10n {
                 /// Key: `workbench.usage.ranking.emptyProjects`
                 /// en: "No project recorded in this range"
                 public static var emptyProjects: String { L10nSupport.string("workbench.usage.ranking.emptyProjects") }
+
+                /// Picker label over the rankings.
+                ///
+                /// Key: `workbench.usage.ranking.metricLabel`
+                /// en: "Rank by"
+                public static var metricLabel: String { L10nSupport.string("workbench.usage.ranking.metricLabel") }
 
                 /// Footer of the Usage page project or model ranking: entries past the top six and their tokens.
                 ///
@@ -15556,6 +18466,96 @@ public enum L10n {
                 /// en: "In {input} · Out {output} · Cache {cache}"
                 public static func tokens(input: String, output: String, cache: String) -> String {
                     L10nSupport.format("workbench.usage.recent.tokens", input, output, cache)
+                }
+            }
+
+            public enum Requests {
+                /// Request log caption during a search; count is a formatted number.
+                ///
+                /// Key: `workbench.usage.requests.matches`
+                /// en: "{count} matches loaded"
+                public static func matches(count: String) -> String {
+                    L10nSupport.format("workbench.usage.requests.matches", count)
+                }
+
+                /// Request log empty state during a search.
+                ///
+                /// Key: `workbench.usage.requests.noMatches`
+                /// en: "No request in this range matches the search"
+                public static var noMatches: String { L10nSupport.string("workbench.usage.requests.noMatches") }
+
+                /// Button that searches older requests.
+                ///
+                /// Key: `workbench.usage.requests.searchFurther`
+                /// en: "Search further"
+                public static var searchFurther: String { L10nSupport.string("workbench.usage.requests.searchFurther") }
+
+                /// Tooltip on the request search field.
+                ///
+                /// Key: `workbench.usage.requests.searchHelp`
+                /// en: "Matches the model, the harness, the project and the session's title. Codex and ChatGPT Work requests carry no session id, so their session titles cannot be matched."
+                public static var searchHelp: String { L10nSupport.string("workbench.usage.requests.searchHelp") }
+
+                /// Search field placeholder over the request log.
+                ///
+                /// Key: `workbench.usage.requests.searchPlaceholder`
+                /// en: "Search model, project or session"
+                public static var searchPlaceholder: String { L10nSupport.string("workbench.usage.requests.searchPlaceholder") }
+
+                /// Request log status during a paged search; date is a formatted date.
+                ///
+                /// Key: `workbench.usage.requests.searchedBackTo`
+                /// en: "No match yet — searched back to {date}. Older requests are not searched yet."
+                public static func searchedBackTo(date: String) -> String {
+                    L10nSupport.format("workbench.usage.requests.searchedBackTo", date)
+                }
+
+                /// Request log status during a paged search; count is a formatted number.
+                ///
+                /// Key: `workbench.usage.requests.searchedRows`
+                /// en: "No match yet in the {count} requests searched. More remain to search."
+                public static func searchedRows(count: String) -> String {
+                    L10nSupport.format("workbench.usage.requests.searchedRows", count)
+                }
+
+                /// Progress label while the request log is searched.
+                ///
+                /// Key: `workbench.usage.requests.searching`
+                /// en: "Searching…"
+                public static var searching: String { L10nSupport.string("workbench.usage.requests.searching") }
+
+                /// Tooltip on a request row naming its session.
+                ///
+                /// Key: `workbench.usage.requests.sessionHelp`
+                /// en: "Session: {title}"
+                public static func sessionHelp(title: String) -> String {
+                    L10nSupport.format("workbench.usage.requests.sessionHelp", title)
+                }
+
+                public enum Speed {
+                    /// Tooltip on an estimated (≈) speed value.
+                    ///
+                    /// Key: `workbench.usage.requests.speed.estimated`
+                    /// en: "Estimated: no separate first block in the log, so waiting time is included"
+                    public static var estimated: String { L10nSupport.string("workbench.usage.requests.speed.estimated") }
+
+                    /// Second paragraph of the speed column's tooltip, explaining the ≈ and ≥ marks.
+                    ///
+                    /// Key: `workbench.usage.requests.speed.kindsHelp`
+                    /// en: "A plain figure is measured: the reply was written over time. ≈ is estimated: the log has no separate first block, so the whole span is used. ≥ is a lower bound: the reply was written in one go, so the real speed is at least this."
+                    public static var kindsHelp: String { L10nSupport.string("workbench.usage.requests.speed.kindsHelp") }
+
+                    /// Tooltip on a lower-bound (≥) speed value.
+                    ///
+                    /// Key: `workbench.usage.requests.speed.lowerBound`
+                    /// en: "Lower bound: the reply was written in one go, so the real speed is at least this"
+                    public static var lowerBound: String { L10nSupport.string("workbench.usage.requests.speed.lowerBound") }
+
+                    /// Tooltip on a measured speed value.
+                    ///
+                    /// Key: `workbench.usage.requests.speed.measured`
+                    /// en: "Measured from the session log's timestamps"
+                    public static var measured: String { L10nSupport.string("workbench.usage.requests.speed.measured") }
                 }
             }
 
@@ -15900,11 +18900,35 @@ public enum L10n {
                 /// en: "No usage in this range"
                 public static var empty: String { L10nSupport.string("workbench.usage.trend.empty") }
 
+                /// Remainder segment in the trend's project split.
+                ///
+                /// Key: `workbench.usage.trend.otherProjects`
+                /// en: "Other or no project"
+                public static var otherProjects: String { L10nSupport.string("workbench.usage.trend.otherProjects") }
+
                 /// Usage page trend control: stack each bar as prompt under output (the other choice splits it by harness).
                 ///
                 /// Key: `workbench.usage.trend.splitFlow`
                 /// en: "Prompt · Out"
                 public static var splitFlow: String { L10nSupport.string("workbench.usage.trend.splitFlow") }
+
+                /// Picker label over the trend chart.
+                ///
+                /// Key: `workbench.usage.trend.splitLabel`
+                /// en: "Split bars by"
+                public static var splitLabel: String { L10nSupport.string("workbench.usage.trend.splitLabel") }
+
+                /// Progress label while the split loads.
+                ///
+                /// Key: `workbench.usage.trend.splitLoading`
+                /// en: "Reading the split…"
+                public static var splitLoading: String { L10nSupport.string("workbench.usage.trend.splitLoading") }
+
+                /// Trend split option that draws one undivided bar. distinct-from: cost.history.metricTotal — a chart option and a summary figure are different things.
+                ///
+                /// Key: `workbench.usage.trend.splitNone`
+                /// en: "Total"
+                public static var splitNone: String { L10nSupport.string("workbench.usage.trend.splitNone") }
 
                 /// Usage page trend card title with one bar per day.
                 ///
@@ -16380,6 +19404,15 @@ enum L10nCatalogFacts {
         "popover.tab.misc",
         "popover.tab.miscShort",
         "popover.tab.overview",
+        "quota.alert.lowBalance.body",
+        "quota.alert.lowBalance.bodyPrivate",
+        "quota.alert.lowBalance.title",
+        "quota.alert.resetCredits.body",
+        "quota.alert.resetCredits.title",
+        "quota.alert.unusedBeforeReset.body",
+        "quota.alert.unusedBeforeReset.title",
+        "quota.alert.usageThreshold.body",
+        "quota.alert.usageThreshold.title",
         "quota.awaitingFirstObservation",
         "quota.bridge.empty",
         "quota.bridge.refresh",
@@ -16387,6 +19420,9 @@ enum L10nCatalogFacts {
         "quota.bridge.subtitleVersion",
         "quota.bridge.title",
         "quota.bucket.noResetInfo",
+        "quota.capacity.estimate",
+        "quota.capacity.estimateTokensOnly",
+        "quota.capacity.help",
         "quota.chat.allowanceLearningHelp",
         "quota.chat.astraLimit",
         "quota.chat.astraReset",
@@ -16603,6 +19639,9 @@ enum L10nCatalogFacts {
         "quota.usedPercent",
         "quota.window.dayOfDays",
         "quota.window.elapsedOfWindow",
+        "quota.window.notStarted",
+        "quota.window.notStartedHelp",
+        "quota.window.notStartedShort",
         "quota.window.resetsSoon",
         "resetHistory.a11y.empty",
         "resetHistory.a11y.more",
@@ -16683,6 +19722,8 @@ enum L10nCatalogFacts {
         "resetJournal.sourceUnknown",
         "resetJournal.title",
         "resetJournal.unknown",
+        "session.notification.waitingApproval",
+        "session.notification.waitingReply",
         "settings.antigravityCookieEnabled",
         "settings.antigravityLocalOnly",
         "settings.antigravitySource",
@@ -17048,6 +20089,12 @@ enum L10nCatalogFacts {
         "settings.mcp.status",
         "settings.mcp.title",
         "settings.mcp.whatAgentsMayDo",
+        "settings.memory.allowWrite",
+        "settings.memory.allowWriteDetail",
+        "settings.memory.dailyBrief",
+        "settings.memory.dailyBriefDetail",
+        "settings.memory.openPage",
+        "settings.memory.title",
         "settings.menuBarHealthUnavailable",
         "settings.metaAI.intro",
         "settings.metaAI.networkNote",
@@ -17177,6 +20224,103 @@ enum L10nCatalogFacts {
         "settings.misc.waiting",
         "settings.misc.workspaceNote",
         "settings.mistralAIIntro",
+        "settings.models.budget.concurrency",
+        "settings.models.budget.exhausted",
+        "settings.models.budget.lastError",
+        "settings.models.budget.requests",
+        "settings.models.budget.timeout",
+        "settings.models.budget.title",
+        "settings.models.budget.today",
+        "settings.models.budget.tokens",
+        "settings.models.data.intro",
+        "settings.models.data.memoryNote",
+        "settings.models.data.memoryNoteDetail",
+        "settings.models.data.metadataOnly",
+        "settings.models.data.metadataOnlyDetail",
+        "settings.models.data.sessionExcerpt",
+        "settings.models.data.sessionExcerptDetail",
+        "settings.models.data.title",
+        "settings.models.decision.add",
+        "settings.models.decision.calibrated",
+        "settings.models.decision.empty",
+        "settings.models.decision.fallbackEndpoint",
+        "settings.models.decision.intro",
+        "settings.models.decision.kind.fallback",
+        "settings.models.decision.kind.gemini",
+        "settings.models.decision.kind.openAI",
+        "settings.models.decision.kind.typeSafe",
+        "settings.models.decision.notCalibrated",
+        "settings.models.decision.title",
+        "settings.models.demoModeNote",
+        "settings.models.disclosure",
+        "settings.models.enable",
+        "settings.models.error.authentication",
+        "settings.models.error.cancelled",
+        "settings.models.error.contextLengthExceeded",
+        "settings.models.error.http",
+        "settings.models.error.invalidRequest",
+        "settings.models.error.invalidResponse",
+        "settings.models.error.modelNotFound",
+        "settings.models.error.redirectRefused",
+        "settings.models.error.refused",
+        "settings.models.error.responseTooLarge",
+        "settings.models.error.server",
+        "settings.models.error.timeout",
+        "settings.models.field.apiKey",
+        "settings.models.field.baseURL",
+        "settings.models.field.modelID",
+        "settings.models.field.protocol",
+        "settings.models.field.urlRejected",
+        "settings.models.generative.add",
+        "settings.models.generative.defaultName",
+        "settings.models.generative.empty",
+        "settings.models.generative.intro",
+        "settings.models.generative.title",
+        "settings.models.insights.dailyCap",
+        "settings.models.insights.intro",
+        "settings.models.insights.memory",
+        "settings.models.insights.modelReady",
+        "settings.models.insights.notifications",
+        "settings.models.insights.notificationsNote",
+        "settings.models.insights.projectAttribution",
+        "settings.models.insights.rulesOnly",
+        "settings.models.insights.sends.memory",
+        "settings.models.insights.sends.projectAttribution",
+        "settings.models.insights.sends.sessionStatus",
+        "settings.models.insights.sends.skillOverlap",
+        "settings.models.insights.sends.workCategory",
+        "settings.models.insights.sessionStatus",
+        "settings.models.insights.title",
+        "settings.models.insights.today",
+        "settings.models.insights.workCategory",
+        "settings.models.intro",
+        "settings.models.key.missing",
+        "settings.models.key.remove",
+        "settings.models.key.saved",
+        "settings.models.privacyModeBlocks",
+        "settings.models.protocols.anthropicMessages",
+        "settings.models.protocols.geminiGenerateContent",
+        "settings.models.protocols.openAIChat",
+        "settings.models.reason.budgetExhausted",
+        "settings.models.reason.credentialUnavailable",
+        "settings.models.reason.demoMode",
+        "settings.models.reason.disabled",
+        "settings.models.reason.invalidConfiguration",
+        "settings.models.reason.missingAPIKey",
+        "settings.models.reason.notPermitted",
+        "settings.models.reason.privacyMode",
+        "settings.models.reason.usageStateUnreadable",
+        "settings.models.routing.decision",
+        "settings.models.routing.generation",
+        "settings.models.routing.note",
+        "settings.models.routing.off",
+        "settings.models.routing.title",
+        "settings.models.test.button",
+        "settings.models.test.failed",
+        "settings.models.test.note",
+        "settings.models.test.running",
+        "settings.models.test.simulated",
+        "settings.models.test.succeeded",
         "settings.muse.allowKeychainAccess",
         "settings.muse.allowKeychainAccessHelp",
         "settings.muse.keychainAccessAllowed",
@@ -17237,6 +20381,32 @@ enum L10nCatalogFacts {
         "settings.privacyMode",
         "settings.privacyModeDetail",
         "settings.providerSource",
+        "settings.quotaAlerts.demoMode",
+        "settings.quotaAlerts.enable",
+        "settings.quotaAlerts.firstLook",
+        "settings.quotaAlerts.hoursBeforeExpiry",
+        "settings.quotaAlerts.hoursBeforeReset",
+        "settings.quotaAlerts.intro",
+        "settings.quotaAlerts.lowBalance",
+        "settings.quotaAlerts.lowBalanceAmount",
+        "settings.quotaAlerts.lowBalanceDetail",
+        "settings.quotaAlerts.minimumUnused",
+        "settings.quotaAlerts.mute",
+        "settings.quotaAlerts.muteDetail",
+        "settings.quotaAlerts.notify",
+        "settings.quotaAlerts.openNotificationSettings",
+        "settings.quotaAlerts.permission",
+        "settings.quotaAlerts.permissionAllowed",
+        "settings.quotaAlerts.permissionDenied",
+        "settings.quotaAlerts.permissionNotAsked",
+        "settings.quotaAlerts.permissionRequestFailed",
+        "settings.quotaAlerts.permissionUnavailable",
+        "settings.quotaAlerts.privacyMode",
+        "settings.quotaAlerts.resetCredits",
+        "settings.quotaAlerts.thresholds",
+        "settings.quotaAlerts.thresholdsDetail",
+        "settings.quotaAlerts.unusedBeforeReset",
+        "settings.quotaAlerts.usageThreshold",
         "settings.ready",
         "settings.refreshEvery",
         "settings.refreshOnPopoverOpen",
@@ -17327,7 +20497,9 @@ enum L10nCatalogFacts {
         "settings.section.menuBar",
         "settings.section.menuBarHealth",
         "settings.section.miniWindows",
+        "settings.section.models",
         "settings.section.privacy",
+        "settings.section.quotaAlerts",
         "settings.section.refreshing",
         "settings.section.remoteProbes",
         "settings.section.system",
@@ -17594,23 +20766,46 @@ enum L10nCatalogFacts {
         "workbench.filter.soloHint",
         "workbench.header.refreshPage",
         "workbench.library.addMCP",
+        "workbench.library.adopt",
+        "workbench.library.adoptHelp",
         "workbench.library.adoptLink",
         "workbench.library.adoptLinkHelp",
         "workbench.library.arguments",
         "workbench.library.availableTo",
+        "workbench.library.block.affects",
+        "workbench.library.block.content",
+        "workbench.library.block.corrupt",
+        "workbench.library.block.empty",
+        "workbench.library.block.foreign",
+        "workbench.library.block.id",
+        "workbench.library.block.idHelp",
+        "workbench.library.block.intro",
+        "workbench.library.block.linked",
+        "workbench.library.block.modified",
+        "workbench.library.block.new",
+        "workbench.library.block.removeFrom",
+        "workbench.library.block.section",
+        "workbench.library.block.targets",
         "workbench.library.brokenLink",
         "workbench.library.canonical",
         "workbench.library.command",
+        "workbench.library.commands",
         "workbench.library.confirmDelete",
+        "workbench.library.confirmDeleteResource",
         "workbench.library.cyclicLink",
+        "workbench.library.description",
         "workbench.library.discovered",
         "workbench.library.discoveredDetail",
         "workbench.library.edit",
         "workbench.library.editInstructions",
+        "workbench.library.emptyHooks",
         "workbench.library.emptyMCP",
+        "workbench.library.emptyResources",
         "workbench.library.environment",
         "workbench.library.error.ambiguousDefinition",
         "workbench.library.error.backupMissing",
+        "workbench.library.error.confirmationMismatch",
+        "workbench.library.error.corruptMarkers",
         "workbench.library.error.invalidBackup",
         "workbench.library.error.invalidDefinition",
         "workbench.library.error.invalidDocument",
@@ -17622,17 +20817,62 @@ enum L10nCatalogFacts {
         "workbench.library.error.notOwnedProjection",
         "workbench.library.error.oversizedFile",
         "workbench.library.error.projectionModified",
+        "workbench.library.error.renderedTooLarge",
         "workbench.library.error.sameNameConflict",
         "workbench.library.error.staleRevision",
+        "workbench.library.error.stillShared",
         "workbench.library.error.symlinkLoop",
+        "workbench.library.error.targetBusy",
         "workbench.library.error.unsafePath",
         "workbench.library.error.unsupportedConversion",
         "workbench.library.error.unsupportedTOML",
         "workbench.library.error.unsupportedTarget",
         "workbench.library.error.unsupportedTransport",
         "workbench.library.failed",
+        "workbench.library.foundInAgents",
         "workbench.library.headers",
+        "workbench.library.hook.action.add",
+        "workbench.library.hook.action.release",
+        "workbench.library.hook.action.reuse",
+        "workbench.library.hook.action.reuseRemovingOwn",
+        "workbench.library.hook.action.unchanged",
+        "workbench.library.hook.action.update",
+        "workbench.library.hook.allTools",
+        "workbench.library.hook.alsoRunBy",
+        "workbench.library.hook.codexAwaiting",
+        "workbench.library.hook.codexRecorded",
+        "workbench.library.hook.codexReview",
+        "workbench.library.hook.confirmBody",
+        "workbench.library.hook.confirmDelete",
+        "workbench.library.hook.confirmShare",
+        "workbench.library.hook.confirmWithdraw",
+        "workbench.library.hook.confirmWrite",
+        "workbench.library.hook.empty",
+        "workbench.library.hook.event",
+        "workbench.library.hook.event.afterTool",
+        "workbench.library.hook.event.beforeTool",
+        "workbench.library.hook.event.prompt",
+        "workbench.library.hook.event.sessionStart",
+        "workbench.library.hook.event.turnEnd",
+        "workbench.library.hook.file",
+        "workbench.library.hook.intro",
+        "workbench.library.hook.matcher",
+        "workbench.library.hook.matcherHelp",
+        "workbench.library.hook.modified",
+        "workbench.library.hook.nativeName",
+        "workbench.library.hook.new",
+        "workbench.library.hook.outdated",
+        "workbench.library.hook.ownEvent",
+        "workbench.library.hook.releaseNote",
+        "workbench.library.hook.savedReshare",
+        "workbench.library.hook.section",
+        "workbench.library.hook.shareAll",
+        "workbench.library.hook.timeout",
+        "workbench.library.hooks",
+        "workbench.library.hooksFound",
         "workbench.library.instructions",
+        "workbench.library.instructions.compatReaders",
+        "workbench.library.keptFor",
         "workbench.library.linkInstructions",
         "workbench.library.linkMissing",
         "workbench.library.linkReplacedDetail",
@@ -17640,14 +20880,26 @@ enum L10nCatalogFacts {
         "workbench.library.managed",
         "workbench.library.mcp",
         "workbench.library.missingSkillFile",
+        "workbench.library.newCommand",
+        "workbench.library.newSubagent",
+        "workbench.library.notAvailableFor",
         "workbench.library.notCreated",
         "workbench.library.overrideActive",
+        "workbench.library.prompt",
+        "workbench.library.provided.builtIn",
+        "workbench.library.provided.empty",
+        "workbench.library.provided.intro",
+        "workbench.library.provided.off",
+        "workbench.library.provided.plugin",
+        "workbench.library.provided.section",
         "workbench.library.readOnlySource",
         "workbench.library.readable",
         "workbench.library.removeProjection",
+        "workbench.library.resources",
         "workbench.library.saveResult",
         "workbench.library.sourceChanged",
         "workbench.library.sourceChangedDetail",
+        "workbench.library.subagents",
         "workbench.library.subtitle",
         "workbench.library.target",
         "workbench.library.targets",
@@ -17655,7 +20907,49 @@ enum L10nCatalogFacts {
         "workbench.library.tooLarge",
         "workbench.library.transport",
         "workbench.library.unreadable",
+        "workbench.library.unsupportedFolder",
         "workbench.library.url",
+        "workbench.library.willNotInclude",
+        "workbench.memory.binding.bind",
+        "workbench.memory.binding.choose",
+        "workbench.memory.binding.generator.confirm",
+        "workbench.memory.binding.generator.other",
+        "workbench.memory.binding.generator.takeOver",
+        "workbench.memory.binding.generator.this",
+        "workbench.memory.binding.indexing",
+        "workbench.memory.binding.initialise",
+        "workbench.memory.binding.initialiseDetail",
+        "workbench.memory.binding.intro",
+        "workbench.memory.binding.migration",
+        "workbench.memory.binding.missing.demo",
+        "workbench.memory.binding.missing.moved",
+        "workbench.memory.binding.missing.path",
+        "workbench.memory.binding.missing.registry",
+        "workbench.memory.binding.none",
+        "workbench.memory.binding.rebuild",
+        "workbench.memory.binding.title",
+        "workbench.memory.binding.unbind",
+        "workbench.memory.empty",
+        "workbench.memory.openInObsidian",
+        "workbench.memory.pinned",
+        "workbench.memory.preview.missing",
+        "workbench.memory.recent",
+        "workbench.memory.results",
+        "workbench.memory.review",
+        "workbench.memory.review.category.candidate",
+        "workbench.memory.review.category.conflict",
+        "workbench.memory.review.category.duplicate",
+        "workbench.memory.review.category.nonconforming",
+        "workbench.memory.review.category.oversized",
+        "workbench.memory.review.category.pending",
+        "workbench.memory.review.category.proposal",
+        "workbench.memory.review.category.stale",
+        "workbench.memory.reviewEmpty",
+        "workbench.memory.search.placeholder",
+        "workbench.memory.status.notes",
+        "workbench.memory.status.off",
+        "workbench.memory.subtitle",
+        "workbench.memory.title",
         "workbench.page.resets.subtitle",
         "workbench.page.resets.title",
         "workbench.page.sessions.subtitle",
@@ -17709,6 +21003,25 @@ enum L10nCatalogFacts {
         "workbench.sessions.conversation.unreadable",
         "workbench.sessions.conversation.viewRaw",
         "workbench.sessions.conversation.windowed",
+        "workbench.sessions.convert.button",
+        "workbench.sessions.convert.confirm",
+        "workbench.sessions.convert.doneMessage",
+        "workbench.sessions.convert.doneTitle",
+        "workbench.sessions.convert.error.noWorkingDirectory",
+        "workbench.sessions.convert.error.nothingToConvert",
+        "workbench.sessions.convert.error.sourceNotVerified",
+        "workbench.sessions.convert.error.sourceUnreadable",
+        "workbench.sessions.convert.error.targetDirectoryMissing",
+        "workbench.sessions.convert.error.targetExists",
+        "workbench.sessions.convert.error.targetPathRejected",
+        "workbench.sessions.convert.error.unsupportedSource",
+        "workbench.sessions.convert.error.verificationFailed",
+        "workbench.sessions.convert.error.workingDirectoryUnsupported",
+        "workbench.sessions.convert.error.writeFailed",
+        "workbench.sessions.convert.failed",
+        "workbench.sessions.convert.menu",
+        "workbench.sessions.convert.message",
+        "workbench.sessions.convert.progress",
         "workbench.sessions.copyResumeCommand",
         "workbench.sessions.copySessionID",
         "workbench.sessions.copySessionIDLabel",
@@ -17725,12 +21038,28 @@ enum L10nCatalogFacts {
         "workbench.sessions.details.expanded",
         "workbench.sessions.duration.lessThanSecond",
         "workbench.sessions.duration.seconds",
+        "workbench.sessions.empty.filtersNoMatchDetail",
         "workbench.sessions.empty.indexUnavailableDetail",
         "workbench.sessions.empty.indexUnavailableTitle",
         "workbench.sessions.empty.noLogsDetail",
         "workbench.sessions.empty.noMatchTitle",
         "workbench.sessions.empty.scanningDetail",
         "workbench.sessions.empty.searchNoMatchDetail",
+        "workbench.sessions.export.copied",
+        "workbench.sessions.export.copy",
+        "workbench.sessions.export.failed",
+        "workbench.sessions.export.field.models",
+        "workbench.sessions.export.field.project",
+        "workbench.sessions.export.field.sessionID",
+        "workbench.sessions.export.includeThinking",
+        "workbench.sessions.export.menu",
+        "workbench.sessions.export.partial",
+        "workbench.sessions.export.progress",
+        "workbench.sessions.export.saved",
+        "workbench.sessions.export.scopeConversation",
+        "workbench.sessions.export.scopeLabel",
+        "workbench.sessions.export.scopeMessages",
+        "workbench.sessions.export.unreadable",
         "workbench.sessions.fact.created",
         "workbench.sessions.fact.cwd",
         "workbench.sessions.fact.id",
@@ -17762,6 +21091,43 @@ enum L10nCatalogFacts {
         "workbench.sessions.groupByProject",
         "workbench.sessions.index.scanning",
         "workbench.sessions.index.unavailable",
+        "workbench.sessions.insights.category.bugFix",
+        "workbench.sessions.insights.category.button",
+        "workbench.sessions.insights.category.coverage",
+        "workbench.sessions.insights.category.empty",
+        "workbench.sessions.insights.category.estimateNote",
+        "workbench.sessions.insights.category.estimated",
+        "workbench.sessions.insights.category.feature",
+        "workbench.sessions.insights.category.lowerBound",
+        "workbench.sessions.insights.category.ops",
+        "workbench.sessions.insights.category.other",
+        "workbench.sessions.insights.category.refactor",
+        "workbench.sessions.insights.category.research",
+        "workbench.sessions.insights.category.title",
+        "workbench.sessions.insights.category.writing",
+        "workbench.sessions.insights.project.accept",
+        "workbench.sessions.insights.project.button",
+        "workbench.sessions.insights.project.ignore",
+        "workbench.sessions.insights.project.intro",
+        "workbench.sessions.insights.project.none",
+        "workbench.sessions.insights.project.reason.model",
+        "workbench.sessions.insights.project.reason.nameMentioned",
+        "workbench.sessions.insights.project.reason.pathInside",
+        "workbench.sessions.insights.project.suggestion",
+        "workbench.sessions.insights.project.title",
+        "workbench.sessions.insights.status.all",
+        "workbench.sessions.insights.status.byModel",
+        "workbench.sessions.insights.status.byRules",
+        "workbench.sessions.insights.status.ended",
+        "workbench.sessions.insights.status.error",
+        "workbench.sessions.insights.status.filter",
+        "workbench.sessions.insights.status.groupTitle",
+        "workbench.sessions.insights.status.needsMe",
+        "workbench.sessions.insights.status.noneWaiting",
+        "workbench.sessions.insights.status.running",
+        "workbench.sessions.insights.status.uncertain",
+        "workbench.sessions.insights.status.waitingApproval",
+        "workbench.sessions.insights.status.waitingReply",
         "workbench.sessions.kind.agentCreated",
         "workbench.sessions.kind.automation",
         "workbench.sessions.kind.exec",
@@ -17773,6 +21139,7 @@ enum L10nCatalogFacts {
         "workbench.sessions.list.costHelp",
         "workbench.sessions.list.expandThreads",
         "workbench.sessions.list.loadingThreads",
+        "workbench.sessions.list.searchCapNotice",
         "workbench.sessions.list.threadCount",
         "workbench.sessions.list.tokensHelp",
         "workbench.sessions.list.untitled",
@@ -17811,7 +21178,9 @@ enum L10nCatalogFacts {
         "workbench.sessions.outline.label",
         "workbench.sessions.page.next",
         "workbench.sessions.page.previous",
+        "workbench.sessions.project.noFolder",
         "workbench.sessions.project.none",
+        "workbench.sessions.project.outside",
         "workbench.sessions.project.projectless",
         "workbench.sessions.rail.allHelp",
         "workbench.sessions.rail.collapse",
@@ -17886,6 +21255,8 @@ enum L10nCatalogFacts {
         "workbench.sessions.toast.openedIn",
         "workbench.sessions.toast.sessionIDCopied",
         "workbench.sessions.toast.sourcePathCopied",
+        "workbench.sessions.toast.trashed",
+        "workbench.sessions.toast.trashedPartial",
         "workbench.sessions.toc.heading",
         "workbench.sessions.toc.hide",
         "workbench.sessions.toc.unsupported",
@@ -17901,6 +21272,15 @@ enum L10nCatalogFacts {
         "workbench.sessions.transcript.readFailed",
         "workbench.sessions.transcript.truncatedDetail",
         "workbench.sessions.transcript.truncatedTitle",
+        "workbench.sessions.trash.button",
+        "workbench.sessions.trash.confirm",
+        "workbench.sessions.trash.countButton",
+        "workbench.sessions.trash.deletePermanently",
+        "workbench.sessions.trash.keep",
+        "workbench.sessions.trash.menu",
+        "workbench.sessions.trash.message",
+        "workbench.sessions.trash.unavailableMessage",
+        "workbench.sessions.trash.unavailableTitle",
         "workbench.sessions.turn.answerCopied",
         "workbench.sessions.turn.commands",
         "workbench.sessions.turn.continueLoading",
@@ -17953,17 +21333,34 @@ enum L10nCatalogFacts {
         "workbench.skills.backups.restoreHelp",
         "workbench.skills.backups.subtitle",
         "workbench.skills.backups.title",
+        "workbench.skills.badge.checkFailed",
         "workbench.skills.badge.copies",
         "workbench.skills.badge.copiesHelp",
+        "workbench.skills.badge.differsFromUpstream",
+        "workbench.skills.badge.differsFromUpstreamHelp",
         "workbench.skills.badge.installed",
+        "workbench.skills.badge.locallyModifiedUpstreamHelp",
         "workbench.skills.badge.modified",
         "workbench.skills.badge.modifiedHelp",
         "workbench.skills.badge.nativeOff",
         "workbench.skills.badge.nativeOffHelp",
         "workbench.skills.badge.nativeUnknown",
         "workbench.skills.badge.nativeUnknownHelp",
+        "workbench.skills.badge.tryLater",
+        "workbench.skills.badge.unavailableHelp.localCopyUnreadable",
+        "workbench.skills.badge.unavailableHelp.network",
+        "workbench.skills.badge.unavailableHelp.rateLimited",
+        "workbench.skills.badge.unavailableHelp.rateLimitedUntil",
+        "workbench.skills.badge.unavailableHelp.repositoryUnreachable",
+        "workbench.skills.badge.unavailableHelp.sourceUnknown",
+        "workbench.skills.badge.upToDate",
+        "workbench.skills.badge.upToDateHelp",
         "workbench.skills.badge.update",
+        "workbench.skills.badge.updateAvailableHelp",
         "workbench.skills.badge.updateHelpModified",
+        "workbench.skills.badge.updateWithLocalChangesHelp",
+        "workbench.skills.badge.upstreamRemoved",
+        "workbench.skills.badge.upstreamRemovedHelp",
         "workbench.skills.builtInCount",
         "workbench.skills.bulk.apply",
         "workbench.skills.bulk.confirmDisableTitle",
@@ -18053,6 +21450,18 @@ enum L10nCatalogFacts {
         "workbench.skills.copies.useCompared",
         "workbench.skills.countFiltered",
         "workbench.skills.countTotal",
+        "workbench.skills.diagnostics.finding.descriptionTooLong",
+        "workbench.skills.diagnostics.finding.missingTrigger",
+        "workbench.skills.diagnostics.finding.neverTriggered",
+        "workbench.skills.diagnostics.finding.oftenAbandoned",
+        "workbench.skills.diagnostics.finding.overlaps",
+        "workbench.skills.diagnostics.intro",
+        "workbench.skills.diagnostics.noUsage",
+        "workbench.skills.diagnostics.none",
+        "workbench.skills.diagnostics.run",
+        "workbench.skills.diagnostics.running",
+        "workbench.skills.diagnostics.scanned",
+        "workbench.skills.diagnostics.title",
         "workbench.skills.discover",
         "workbench.skills.discover.availableEmpty",
         "workbench.skills.discover.availableTitle",
@@ -18154,6 +21563,13 @@ enum L10nCatalogFacts {
         "workbench.skills.toast.archiveEmpty",
         "workbench.skills.toast.bulkDone",
         "workbench.skills.toast.bulkPartial",
+        "workbench.skills.toast.bulkUpdated",
+        "workbench.skills.toast.bulkUpdatedFailed",
+        "workbench.skills.toast.bulkUpdatedSkipped",
+        "workbench.skills.toast.bulkUpdatedSkippedFailed",
+        "workbench.skills.toast.checkIncomplete",
+        "workbench.skills.toast.checkInconclusive",
+        "workbench.skills.toast.checkInconclusiveBaseline",
         "workbench.skills.toast.convertedToCopy",
         "workbench.skills.toast.copiedToShared",
         "workbench.skills.toast.disabledKeptProjection",
@@ -18169,6 +21585,7 @@ enum L10nCatalogFacts {
         "workbench.skills.toast.noSkillsFound",
         "workbench.skills.toast.notFoundInRepo",
         "workbench.skills.toast.projectionClearedFolderKept",
+        "workbench.skills.toast.rateLimited",
         "workbench.skills.toast.reconfirmedSource",
         "workbench.skills.toast.recorded",
         "workbench.skills.toast.replacedShared",
@@ -18181,6 +21598,7 @@ enum L10nCatalogFacts {
         "workbench.skills.toast.uninstalledLeftInPlace",
         "workbench.skills.toast.unlinked",
         "workbench.skills.toast.unlinkedLeftInPlace",
+        "workbench.skills.toast.updateNeedsConfirmation",
         "workbench.skills.toast.updated",
         "workbench.skills.toast.updatesAvailable",
         "workbench.skills.toggleHelp.installInto",
@@ -18200,6 +21618,19 @@ enum L10nCatalogFacts {
         "workbench.skills.unlink",
         "workbench.skills.unlinkConfirmMessage",
         "workbench.skills.unlinkConfirmTitle",
+        "workbench.skills.update.all",
+        "workbench.skills.update.allHelp",
+        "workbench.skills.update.checkHelp",
+        "workbench.skills.update.confirmMessage",
+        "workbench.skills.update.confirmTitle",
+        "workbench.skills.update.confirmTitleUnknown",
+        "workbench.skills.update.lastChecked",
+        "workbench.skills.update.neverChecked",
+        "workbench.skills.update.notApplicableLinked",
+        "workbench.skills.update.notApplicableLocal",
+        "workbench.skills.update.periodic",
+        "workbench.skills.update.periodicHelp",
+        "workbench.skills.update.updateAnyway",
         "workbench.skills.wiring.footer",
         "workbench.skills.wiring.mechanismGeminiCompat",
         "workbench.skills.wiring.mechanismSharedRoot",
@@ -18231,6 +21662,14 @@ enum L10nCatalogFacts {
         "workbench.usage.count.calls",
         "workbench.usage.count.sessions",
         "workbench.usage.count.uses",
+        "workbench.usage.export.button",
+        "workbench.usage.export.cancel",
+        "workbench.usage.export.cancelled",
+        "workbench.usage.export.failed",
+        "workbench.usage.export.help",
+        "workbench.usage.export.running",
+        "workbench.usage.export.saved",
+        "workbench.usage.export.truncated",
         "workbench.usage.filter.allProjects",
         "workbench.usage.filter.clearHelp",
         "workbench.usage.filter.project",
@@ -18261,8 +21700,16 @@ enum L10nCatalogFacts {
         "workbench.usage.heatmap.busiest",
         "workbench.usage.heatmap.cell",
         "workbench.usage.heatmap.empty",
+        "workbench.usage.heatmap.modeLabel",
+        "workbench.usage.heatmap.modeWeek",
+        "workbench.usage.heatmap.modeYear",
         "workbench.usage.heatmap.subtitle",
         "workbench.usage.heatmap.title",
+        "workbench.usage.heatmap.yearCoverage",
+        "workbench.usage.heatmap.yearEmpty",
+        "workbench.usage.heatmap.yearLoading",
+        "workbench.usage.heatmap.yearNoRecord",
+        "workbench.usage.heatmap.yearSubtitle",
         "workbench.usage.hero.activeDetail",
         "workbench.usage.hero.activeTime",
         "workbench.usage.hero.cacheDetail",
@@ -18273,14 +21720,42 @@ enum L10nCatalogFacts {
         "workbench.usage.hero.sessionsDetail",
         "workbench.usage.hero.tokensDetail",
         "workbench.usage.hero.tokensHelp",
+        "workbench.usage.quota.cards",
+        "workbench.usage.quota.column.account",
+        "workbench.usage.quota.column.resets",
+        "workbench.usage.quota.column.window",
+        "workbench.usage.quota.countHelp",
+        "workbench.usage.quota.countPartial",
+        "workbench.usage.quota.empty",
+        "workbench.usage.quota.layoutLabel",
+        "workbench.usage.quota.mask",
+        "workbench.usage.quota.maskHelp",
+        "workbench.usage.quota.modeLabel",
+        "workbench.usage.quota.title",
+        "workbench.usage.quota.unknown",
+        "workbench.usage.range.customHelp",
         "workbench.usage.range.quarter",
         "workbench.usage.ranking.emptyModels",
         "workbench.usage.ranking.emptyProjects",
+        "workbench.usage.ranking.metricLabel",
         "workbench.usage.ranking.more",
         "workbench.usage.recent.noMatch",
         "workbench.usage.recent.showing",
         "workbench.usage.recent.title",
         "workbench.usage.recent.tokens",
+        "workbench.usage.requests.matches",
+        "workbench.usage.requests.noMatches",
+        "workbench.usage.requests.searchFurther",
+        "workbench.usage.requests.searchHelp",
+        "workbench.usage.requests.searchPlaceholder",
+        "workbench.usage.requests.searchedBackTo",
+        "workbench.usage.requests.searchedRows",
+        "workbench.usage.requests.searching",
+        "workbench.usage.requests.sessionHelp",
+        "workbench.usage.requests.speed.estimated",
+        "workbench.usage.requests.speed.kindsHelp",
+        "workbench.usage.requests.speed.lowerBound",
+        "workbench.usage.requests.speed.measured",
         "workbench.usage.session.empty",
         "workbench.usage.session.noTokens",
         "workbench.usage.session.openHelp",
@@ -18332,7 +21807,11 @@ enum L10nCatalogFacts {
         "workbench.usage.trend.metric.active",
         "workbench.usage.trend.metric.messages",
         "workbench.usage.trend.metric.output",
+        "workbench.usage.trend.otherProjects",
         "workbench.usage.trend.splitFlow",
+        "workbench.usage.trend.splitLabel",
+        "workbench.usage.trend.splitLoading",
+        "workbench.usage.trend.splitNone",
         "workbench.usage.trend.titleDaily",
         "workbench.usage.trend.titleWeekly",
     ]
@@ -18378,6 +21857,8 @@ enum L10nCatalogFacts {
         "usage.table.statRow",
         "usage.trend.accessibilitySummary",
         "usage.yearHeatmap.a11y",
+        "workbench.memory.status.notes",
+        "workbench.sessions.convert.doneMessage",
         "workbench.sessions.count.sessions",
         "workbench.sessions.delete.confirm",
         "workbench.sessions.list.threadCount",
@@ -18389,7 +21870,10 @@ enum L10nCatalogFacts {
         "workbench.sessions.row.autoReviewsMerged",
         "workbench.sessions.row.messageCount",
         "workbench.sessions.toast.deleted",
+        "workbench.sessions.toast.trashed",
         "workbench.sessions.transcript.truncatedTitle",
+        "workbench.sessions.trash.confirm",
+        "workbench.sessions.trash.unavailableTitle",
         "workbench.sessions.turn.commands",
         "workbench.sessions.turn.failures",
         "workbench.sessions.turn.followUps",
@@ -18403,10 +21887,16 @@ enum L10nCatalogFacts {
         "workbench.skills.copies.differCount",
         "workbench.skills.copies.unresolved",
         "workbench.skills.countTotal",
+        "workbench.skills.diagnostics.finding.neverTriggered",
+        "workbench.skills.diagnostics.finding.oftenAbandoned",
+        "workbench.skills.diagnostics.scanned",
         "workbench.skills.discover.installs",
         "workbench.skills.import.apply",
         "workbench.skills.modifiedCount",
         "workbench.skills.toast.bulkDone",
+        "workbench.skills.toast.checkIncomplete",
+        "workbench.skills.toast.checkInconclusive",
+        "workbench.skills.toast.checkInconclusiveBaseline",
         "workbench.skills.toast.importConflicts",
         "workbench.skills.toast.importRecognized",
         "workbench.skills.toast.installedArchive",
@@ -18419,6 +21909,7 @@ enum L10nCatalogFacts {
         "workbench.usage.count.uses",
         "workbench.usage.heatmap.cell",
         "workbench.usage.hero.activeDetail",
+        "workbench.usage.range.customHelp",
         "workbench.usage.shape.bin",
         "workbench.usage.shape.samples",
         "workbench.usage.skills.harnessUses",
@@ -18856,6 +22347,15 @@ enum L10nCatalogFacts {
         "popover.tab.misc": 0,
         "popover.tab.miscShort": 0,
         "popover.tab.overview": 0,
+        "quota.alert.lowBalance.body": 2,
+        "quota.alert.lowBalance.bodyPrivate": 0,
+        "quota.alert.lowBalance.title": 1,
+        "quota.alert.resetCredits.body": 2,
+        "quota.alert.resetCredits.title": 1,
+        "quota.alert.unusedBeforeReset.body": 1,
+        "quota.alert.unusedBeforeReset.title": 2,
+        "quota.alert.usageThreshold.body": 1,
+        "quota.alert.usageThreshold.title": 3,
         "quota.awaitingFirstObservation": 0,
         "quota.bridge.empty": 0,
         "quota.bridge.refresh": 0,
@@ -18863,6 +22363,9 @@ enum L10nCatalogFacts {
         "quota.bridge.subtitleVersion": 1,
         "quota.bridge.title": 0,
         "quota.bucket.noResetInfo": 0,
+        "quota.capacity.estimate": 2,
+        "quota.capacity.estimateTokensOnly": 1,
+        "quota.capacity.help": 0,
         "quota.chat.allowanceLearningHelp": 0,
         "quota.chat.astraLimit": 0,
         "quota.chat.astraReset": 0,
@@ -19079,6 +22582,9 @@ enum L10nCatalogFacts {
         "quota.usedPercent": 1,
         "quota.window.dayOfDays": 3,
         "quota.window.elapsedOfWindow": 3,
+        "quota.window.notStarted": 0,
+        "quota.window.notStartedHelp": 0,
+        "quota.window.notStartedShort": 0,
         "quota.window.resetsSoon": 1,
         "resetHistory.a11y.empty": 1,
         "resetHistory.a11y.more": 1,
@@ -19159,6 +22665,8 @@ enum L10nCatalogFacts {
         "resetJournal.sourceUnknown": 0,
         "resetJournal.title": 0,
         "resetJournal.unknown": 0,
+        "session.notification.waitingApproval": 1,
+        "session.notification.waitingReply": 1,
         "settings.antigravityCookieEnabled": 0,
         "settings.antigravityLocalOnly": 0,
         "settings.antigravitySource": 0,
@@ -19524,6 +23032,12 @@ enum L10nCatalogFacts {
         "settings.mcp.status": 0,
         "settings.mcp.title": 0,
         "settings.mcp.whatAgentsMayDo": 0,
+        "settings.memory.allowWrite": 0,
+        "settings.memory.allowWriteDetail": 0,
+        "settings.memory.dailyBrief": 0,
+        "settings.memory.dailyBriefDetail": 0,
+        "settings.memory.openPage": 0,
+        "settings.memory.title": 0,
         "settings.menuBarHealthUnavailable": 0,
         "settings.metaAI.intro": 0,
         "settings.metaAI.networkNote": 0,
@@ -19653,6 +23167,103 @@ enum L10nCatalogFacts {
         "settings.misc.waiting": 0,
         "settings.misc.workspaceNote": 0,
         "settings.mistralAIIntro": 0,
+        "settings.models.budget.concurrency": 0,
+        "settings.models.budget.exhausted": 0,
+        "settings.models.budget.lastError": 2,
+        "settings.models.budget.requests": 0,
+        "settings.models.budget.timeout": 0,
+        "settings.models.budget.title": 0,
+        "settings.models.budget.today": 2,
+        "settings.models.budget.tokens": 0,
+        "settings.models.data.intro": 0,
+        "settings.models.data.memoryNote": 0,
+        "settings.models.data.memoryNoteDetail": 0,
+        "settings.models.data.metadataOnly": 0,
+        "settings.models.data.metadataOnlyDetail": 0,
+        "settings.models.data.sessionExcerpt": 0,
+        "settings.models.data.sessionExcerptDetail": 0,
+        "settings.models.data.title": 0,
+        "settings.models.decision.add": 0,
+        "settings.models.decision.calibrated": 0,
+        "settings.models.decision.empty": 0,
+        "settings.models.decision.fallbackEndpoint": 0,
+        "settings.models.decision.intro": 0,
+        "settings.models.decision.kind.fallback": 0,
+        "settings.models.decision.kind.gemini": 0,
+        "settings.models.decision.kind.openAI": 0,
+        "settings.models.decision.kind.typeSafe": 0,
+        "settings.models.decision.notCalibrated": 0,
+        "settings.models.decision.title": 0,
+        "settings.models.demoModeNote": 0,
+        "settings.models.disclosure": 0,
+        "settings.models.enable": 0,
+        "settings.models.error.authentication": 0,
+        "settings.models.error.cancelled": 0,
+        "settings.models.error.contextLengthExceeded": 0,
+        "settings.models.error.http": 1,
+        "settings.models.error.invalidRequest": 0,
+        "settings.models.error.invalidResponse": 0,
+        "settings.models.error.modelNotFound": 0,
+        "settings.models.error.redirectRefused": 0,
+        "settings.models.error.refused": 0,
+        "settings.models.error.responseTooLarge": 0,
+        "settings.models.error.server": 1,
+        "settings.models.error.timeout": 0,
+        "settings.models.field.apiKey": 0,
+        "settings.models.field.baseURL": 0,
+        "settings.models.field.modelID": 0,
+        "settings.models.field.protocol": 0,
+        "settings.models.field.urlRejected": 0,
+        "settings.models.generative.add": 0,
+        "settings.models.generative.defaultName": 1,
+        "settings.models.generative.empty": 0,
+        "settings.models.generative.intro": 0,
+        "settings.models.generative.title": 0,
+        "settings.models.insights.dailyCap": 0,
+        "settings.models.insights.intro": 0,
+        "settings.models.insights.memory": 0,
+        "settings.models.insights.modelReady": 0,
+        "settings.models.insights.notifications": 0,
+        "settings.models.insights.notificationsNote": 0,
+        "settings.models.insights.projectAttribution": 0,
+        "settings.models.insights.rulesOnly": 0,
+        "settings.models.insights.sends.memory": 0,
+        "settings.models.insights.sends.projectAttribution": 0,
+        "settings.models.insights.sends.sessionStatus": 0,
+        "settings.models.insights.sends.skillOverlap": 0,
+        "settings.models.insights.sends.workCategory": 0,
+        "settings.models.insights.sessionStatus": 0,
+        "settings.models.insights.title": 0,
+        "settings.models.insights.today": 1,
+        "settings.models.insights.workCategory": 0,
+        "settings.models.intro": 0,
+        "settings.models.key.missing": 0,
+        "settings.models.key.remove": 0,
+        "settings.models.key.saved": 0,
+        "settings.models.privacyModeBlocks": 0,
+        "settings.models.protocols.anthropicMessages": 0,
+        "settings.models.protocols.geminiGenerateContent": 0,
+        "settings.models.protocols.openAIChat": 0,
+        "settings.models.reason.budgetExhausted": 0,
+        "settings.models.reason.credentialUnavailable": 0,
+        "settings.models.reason.demoMode": 0,
+        "settings.models.reason.disabled": 0,
+        "settings.models.reason.invalidConfiguration": 0,
+        "settings.models.reason.missingAPIKey": 0,
+        "settings.models.reason.notPermitted": 0,
+        "settings.models.reason.privacyMode": 0,
+        "settings.models.reason.usageStateUnreadable": 0,
+        "settings.models.routing.decision": 0,
+        "settings.models.routing.generation": 0,
+        "settings.models.routing.note": 0,
+        "settings.models.routing.off": 0,
+        "settings.models.routing.title": 0,
+        "settings.models.test.button": 0,
+        "settings.models.test.failed": 2,
+        "settings.models.test.note": 0,
+        "settings.models.test.running": 0,
+        "settings.models.test.simulated": 0,
+        "settings.models.test.succeeded": 1,
         "settings.muse.allowKeychainAccess": 0,
         "settings.muse.allowKeychainAccessHelp": 0,
         "settings.muse.keychainAccessAllowed": 0,
@@ -19713,6 +23324,32 @@ enum L10nCatalogFacts {
         "settings.privacyMode": 0,
         "settings.privacyModeDetail": 0,
         "settings.providerSource": 1,
+        "settings.quotaAlerts.demoMode": 0,
+        "settings.quotaAlerts.enable": 0,
+        "settings.quotaAlerts.firstLook": 0,
+        "settings.quotaAlerts.hoursBeforeExpiry": 1,
+        "settings.quotaAlerts.hoursBeforeReset": 1,
+        "settings.quotaAlerts.intro": 0,
+        "settings.quotaAlerts.lowBalance": 0,
+        "settings.quotaAlerts.lowBalanceAmount": 1,
+        "settings.quotaAlerts.lowBalanceDetail": 0,
+        "settings.quotaAlerts.minimumUnused": 1,
+        "settings.quotaAlerts.mute": 0,
+        "settings.quotaAlerts.muteDetail": 0,
+        "settings.quotaAlerts.notify": 0,
+        "settings.quotaAlerts.openNotificationSettings": 0,
+        "settings.quotaAlerts.permission": 0,
+        "settings.quotaAlerts.permissionAllowed": 0,
+        "settings.quotaAlerts.permissionDenied": 0,
+        "settings.quotaAlerts.permissionNotAsked": 0,
+        "settings.quotaAlerts.permissionRequestFailed": 0,
+        "settings.quotaAlerts.permissionUnavailable": 0,
+        "settings.quotaAlerts.privacyMode": 0,
+        "settings.quotaAlerts.resetCredits": 0,
+        "settings.quotaAlerts.thresholds": 0,
+        "settings.quotaAlerts.thresholdsDetail": 0,
+        "settings.quotaAlerts.unusedBeforeReset": 0,
+        "settings.quotaAlerts.usageThreshold": 0,
         "settings.ready": 0,
         "settings.refreshEvery": 0,
         "settings.refreshOnPopoverOpen": 0,
@@ -19803,7 +23440,9 @@ enum L10nCatalogFacts {
         "settings.section.menuBar": 0,
         "settings.section.menuBarHealth": 0,
         "settings.section.miniWindows": 0,
+        "settings.section.models": 0,
         "settings.section.privacy": 0,
+        "settings.section.quotaAlerts": 0,
         "settings.section.refreshing": 0,
         "settings.section.remoteProbes": 0,
         "settings.section.system": 0,
@@ -20070,23 +23709,46 @@ enum L10nCatalogFacts {
         "workbench.filter.soloHint": 0,
         "workbench.header.refreshPage": 1,
         "workbench.library.addMCP": 0,
+        "workbench.library.adopt": 0,
+        "workbench.library.adoptHelp": 0,
         "workbench.library.adoptLink": 0,
         "workbench.library.adoptLinkHelp": 0,
         "workbench.library.arguments": 0,
         "workbench.library.availableTo": 1,
+        "workbench.library.block.affects": 1,
+        "workbench.library.block.content": 0,
+        "workbench.library.block.corrupt": 0,
+        "workbench.library.block.empty": 0,
+        "workbench.library.block.foreign": 0,
+        "workbench.library.block.id": 0,
+        "workbench.library.block.idHelp": 0,
+        "workbench.library.block.intro": 0,
+        "workbench.library.block.linked": 0,
+        "workbench.library.block.modified": 0,
+        "workbench.library.block.new": 0,
+        "workbench.library.block.removeFrom": 1,
+        "workbench.library.block.section": 0,
+        "workbench.library.block.targets": 0,
         "workbench.library.brokenLink": 0,
         "workbench.library.canonical": 0,
         "workbench.library.command": 0,
+        "workbench.library.commands": 0,
         "workbench.library.confirmDelete": 1,
+        "workbench.library.confirmDeleteResource": 1,
         "workbench.library.cyclicLink": 0,
+        "workbench.library.description": 0,
         "workbench.library.discovered": 0,
         "workbench.library.discoveredDetail": 0,
         "workbench.library.edit": 0,
         "workbench.library.editInstructions": 0,
+        "workbench.library.emptyHooks": 0,
         "workbench.library.emptyMCP": 0,
+        "workbench.library.emptyResources": 0,
         "workbench.library.environment": 0,
         "workbench.library.error.ambiguousDefinition": 0,
         "workbench.library.error.backupMissing": 0,
+        "workbench.library.error.confirmationMismatch": 0,
+        "workbench.library.error.corruptMarkers": 0,
         "workbench.library.error.invalidBackup": 0,
         "workbench.library.error.invalidDefinition": 0,
         "workbench.library.error.invalidDocument": 0,
@@ -20098,17 +23760,62 @@ enum L10nCatalogFacts {
         "workbench.library.error.notOwnedProjection": 0,
         "workbench.library.error.oversizedFile": 0,
         "workbench.library.error.projectionModified": 0,
+        "workbench.library.error.renderedTooLarge": 0,
         "workbench.library.error.sameNameConflict": 0,
         "workbench.library.error.staleRevision": 0,
+        "workbench.library.error.stillShared": 0,
         "workbench.library.error.symlinkLoop": 0,
+        "workbench.library.error.targetBusy": 0,
         "workbench.library.error.unsafePath": 0,
         "workbench.library.error.unsupportedConversion": 0,
         "workbench.library.error.unsupportedTOML": 0,
         "workbench.library.error.unsupportedTarget": 0,
         "workbench.library.error.unsupportedTransport": 0,
         "workbench.library.failed": 1,
+        "workbench.library.foundInAgents": 0,
         "workbench.library.headers": 0,
+        "workbench.library.hook.action.add": 0,
+        "workbench.library.hook.action.release": 0,
+        "workbench.library.hook.action.reuse": 0,
+        "workbench.library.hook.action.reuseRemovingOwn": 0,
+        "workbench.library.hook.action.unchanged": 0,
+        "workbench.library.hook.action.update": 0,
+        "workbench.library.hook.allTools": 0,
+        "workbench.library.hook.alsoRunBy": 1,
+        "workbench.library.hook.codexAwaiting": 0,
+        "workbench.library.hook.codexRecorded": 0,
+        "workbench.library.hook.codexReview": 0,
+        "workbench.library.hook.confirmBody": 0,
+        "workbench.library.hook.confirmDelete": 1,
+        "workbench.library.hook.confirmShare": 0,
+        "workbench.library.hook.confirmWithdraw": 0,
+        "workbench.library.hook.confirmWrite": 0,
+        "workbench.library.hook.empty": 0,
+        "workbench.library.hook.event": 0,
+        "workbench.library.hook.event.afterTool": 0,
+        "workbench.library.hook.event.beforeTool": 0,
+        "workbench.library.hook.event.prompt": 0,
+        "workbench.library.hook.event.sessionStart": 0,
+        "workbench.library.hook.event.turnEnd": 0,
+        "workbench.library.hook.file": 0,
+        "workbench.library.hook.intro": 0,
+        "workbench.library.hook.matcher": 0,
+        "workbench.library.hook.matcherHelp": 0,
+        "workbench.library.hook.modified": 0,
+        "workbench.library.hook.nativeName": 0,
+        "workbench.library.hook.new": 0,
+        "workbench.library.hook.outdated": 0,
+        "workbench.library.hook.ownEvent": 1,
+        "workbench.library.hook.releaseNote": 0,
+        "workbench.library.hook.savedReshare": 0,
+        "workbench.library.hook.section": 0,
+        "workbench.library.hook.shareAll": 0,
+        "workbench.library.hook.timeout": 0,
+        "workbench.library.hooks": 0,
+        "workbench.library.hooksFound": 0,
         "workbench.library.instructions": 0,
+        "workbench.library.instructions.compatReaders": 1,
+        "workbench.library.keptFor": 2,
         "workbench.library.linkInstructions": 0,
         "workbench.library.linkMissing": 0,
         "workbench.library.linkReplacedDetail": 0,
@@ -20116,14 +23823,26 @@ enum L10nCatalogFacts {
         "workbench.library.managed": 0,
         "workbench.library.mcp": 0,
         "workbench.library.missingSkillFile": 0,
+        "workbench.library.newCommand": 0,
+        "workbench.library.newSubagent": 0,
+        "workbench.library.notAvailableFor": 1,
         "workbench.library.notCreated": 0,
         "workbench.library.overrideActive": 1,
+        "workbench.library.prompt": 0,
+        "workbench.library.provided.builtIn": 0,
+        "workbench.library.provided.empty": 0,
+        "workbench.library.provided.intro": 0,
+        "workbench.library.provided.off": 0,
+        "workbench.library.provided.plugin": 1,
+        "workbench.library.provided.section": 0,
         "workbench.library.readOnlySource": 0,
         "workbench.library.readable": 0,
         "workbench.library.removeProjection": 0,
+        "workbench.library.resources": 0,
         "workbench.library.saveResult": 0,
         "workbench.library.sourceChanged": 0,
         "workbench.library.sourceChangedDetail": 0,
+        "workbench.library.subagents": 0,
         "workbench.library.subtitle": 0,
         "workbench.library.target": 0,
         "workbench.library.targets": 0,
@@ -20131,7 +23850,49 @@ enum L10nCatalogFacts {
         "workbench.library.tooLarge": 0,
         "workbench.library.transport": 0,
         "workbench.library.unreadable": 0,
+        "workbench.library.unsupportedFolder": 1,
         "workbench.library.url": 0,
+        "workbench.library.willNotInclude": 2,
+        "workbench.memory.binding.bind": 0,
+        "workbench.memory.binding.choose": 0,
+        "workbench.memory.binding.generator.confirm": 0,
+        "workbench.memory.binding.generator.other": 0,
+        "workbench.memory.binding.generator.takeOver": 0,
+        "workbench.memory.binding.generator.this": 0,
+        "workbench.memory.binding.indexing": 0,
+        "workbench.memory.binding.initialise": 0,
+        "workbench.memory.binding.initialiseDetail": 0,
+        "workbench.memory.binding.intro": 0,
+        "workbench.memory.binding.migration": 1,
+        "workbench.memory.binding.missing.demo": 0,
+        "workbench.memory.binding.missing.moved": 0,
+        "workbench.memory.binding.missing.path": 0,
+        "workbench.memory.binding.missing.registry": 0,
+        "workbench.memory.binding.none": 0,
+        "workbench.memory.binding.rebuild": 0,
+        "workbench.memory.binding.title": 0,
+        "workbench.memory.binding.unbind": 0,
+        "workbench.memory.empty": 0,
+        "workbench.memory.openInObsidian": 0,
+        "workbench.memory.pinned": 0,
+        "workbench.memory.preview.missing": 0,
+        "workbench.memory.recent": 0,
+        "workbench.memory.results": 0,
+        "workbench.memory.review": 0,
+        "workbench.memory.review.category.candidate": 0,
+        "workbench.memory.review.category.conflict": 0,
+        "workbench.memory.review.category.duplicate": 0,
+        "workbench.memory.review.category.nonconforming": 0,
+        "workbench.memory.review.category.oversized": 0,
+        "workbench.memory.review.category.pending": 0,
+        "workbench.memory.review.category.proposal": 0,
+        "workbench.memory.review.category.stale": 0,
+        "workbench.memory.reviewEmpty": 0,
+        "workbench.memory.search.placeholder": 0,
+        "workbench.memory.status.notes": 1,
+        "workbench.memory.status.off": 0,
+        "workbench.memory.subtitle": 0,
+        "workbench.memory.title": 0,
         "workbench.page.resets.subtitle": 0,
         "workbench.page.resets.title": 0,
         "workbench.page.sessions.subtitle": 0,
@@ -20185,6 +23946,25 @@ enum L10nCatalogFacts {
         "workbench.sessions.conversation.unreadable": 0,
         "workbench.sessions.conversation.viewRaw": 0,
         "workbench.sessions.conversation.windowed": 0,
+        "workbench.sessions.convert.button": 0,
+        "workbench.sessions.convert.confirm": 1,
+        "workbench.sessions.convert.doneMessage": 4,
+        "workbench.sessions.convert.doneTitle": 1,
+        "workbench.sessions.convert.error.noWorkingDirectory": 0,
+        "workbench.sessions.convert.error.nothingToConvert": 0,
+        "workbench.sessions.convert.error.sourceNotVerified": 0,
+        "workbench.sessions.convert.error.sourceUnreadable": 0,
+        "workbench.sessions.convert.error.targetDirectoryMissing": 1,
+        "workbench.sessions.convert.error.targetExists": 0,
+        "workbench.sessions.convert.error.targetPathRejected": 0,
+        "workbench.sessions.convert.error.unsupportedSource": 0,
+        "workbench.sessions.convert.error.verificationFailed": 0,
+        "workbench.sessions.convert.error.workingDirectoryUnsupported": 0,
+        "workbench.sessions.convert.error.writeFailed": 1,
+        "workbench.sessions.convert.failed": 1,
+        "workbench.sessions.convert.menu": 1,
+        "workbench.sessions.convert.message": 1,
+        "workbench.sessions.convert.progress": 0,
         "workbench.sessions.copyResumeCommand": 0,
         "workbench.sessions.copySessionID": 0,
         "workbench.sessions.copySessionIDLabel": 1,
@@ -20201,12 +23981,28 @@ enum L10nCatalogFacts {
         "workbench.sessions.details.expanded": 0,
         "workbench.sessions.duration.lessThanSecond": 0,
         "workbench.sessions.duration.seconds": 1,
+        "workbench.sessions.empty.filtersNoMatchDetail": 0,
         "workbench.sessions.empty.indexUnavailableDetail": 0,
         "workbench.sessions.empty.indexUnavailableTitle": 0,
         "workbench.sessions.empty.noLogsDetail": 1,
         "workbench.sessions.empty.noMatchTitle": 0,
         "workbench.sessions.empty.scanningDetail": 0,
         "workbench.sessions.empty.searchNoMatchDetail": 0,
+        "workbench.sessions.export.copied": 0,
+        "workbench.sessions.export.copy": 0,
+        "workbench.sessions.export.failed": 1,
+        "workbench.sessions.export.field.models": 0,
+        "workbench.sessions.export.field.project": 0,
+        "workbench.sessions.export.field.sessionID": 0,
+        "workbench.sessions.export.includeThinking": 0,
+        "workbench.sessions.export.menu": 0,
+        "workbench.sessions.export.partial": 1,
+        "workbench.sessions.export.progress": 0,
+        "workbench.sessions.export.saved": 1,
+        "workbench.sessions.export.scopeConversation": 0,
+        "workbench.sessions.export.scopeLabel": 0,
+        "workbench.sessions.export.scopeMessages": 0,
+        "workbench.sessions.export.unreadable": 0,
         "workbench.sessions.fact.created": 0,
         "workbench.sessions.fact.cwd": 0,
         "workbench.sessions.fact.id": 0,
@@ -20238,6 +24034,43 @@ enum L10nCatalogFacts {
         "workbench.sessions.groupByProject": 0,
         "workbench.sessions.index.scanning": 0,
         "workbench.sessions.index.unavailable": 0,
+        "workbench.sessions.insights.category.bugFix": 0,
+        "workbench.sessions.insights.category.button": 0,
+        "workbench.sessions.insights.category.coverage": 2,
+        "workbench.sessions.insights.category.empty": 0,
+        "workbench.sessions.insights.category.estimateNote": 0,
+        "workbench.sessions.insights.category.estimated": 1,
+        "workbench.sessions.insights.category.feature": 0,
+        "workbench.sessions.insights.category.lowerBound": 0,
+        "workbench.sessions.insights.category.ops": 0,
+        "workbench.sessions.insights.category.other": 0,
+        "workbench.sessions.insights.category.refactor": 0,
+        "workbench.sessions.insights.category.research": 0,
+        "workbench.sessions.insights.category.title": 0,
+        "workbench.sessions.insights.category.writing": 0,
+        "workbench.sessions.insights.project.accept": 0,
+        "workbench.sessions.insights.project.button": 1,
+        "workbench.sessions.insights.project.ignore": 0,
+        "workbench.sessions.insights.project.intro": 0,
+        "workbench.sessions.insights.project.none": 0,
+        "workbench.sessions.insights.project.reason.model": 0,
+        "workbench.sessions.insights.project.reason.nameMentioned": 0,
+        "workbench.sessions.insights.project.reason.pathInside": 0,
+        "workbench.sessions.insights.project.suggestion": 1,
+        "workbench.sessions.insights.project.title": 0,
+        "workbench.sessions.insights.status.all": 0,
+        "workbench.sessions.insights.status.byModel": 0,
+        "workbench.sessions.insights.status.byRules": 0,
+        "workbench.sessions.insights.status.ended": 0,
+        "workbench.sessions.insights.status.error": 0,
+        "workbench.sessions.insights.status.filter": 0,
+        "workbench.sessions.insights.status.groupTitle": 1,
+        "workbench.sessions.insights.status.needsMe": 0,
+        "workbench.sessions.insights.status.noneWaiting": 0,
+        "workbench.sessions.insights.status.running": 0,
+        "workbench.sessions.insights.status.uncertain": 0,
+        "workbench.sessions.insights.status.waitingApproval": 0,
+        "workbench.sessions.insights.status.waitingReply": 0,
         "workbench.sessions.kind.agentCreated": 0,
         "workbench.sessions.kind.automation": 0,
         "workbench.sessions.kind.exec": 0,
@@ -20249,6 +24082,7 @@ enum L10nCatalogFacts {
         "workbench.sessions.list.costHelp": 1,
         "workbench.sessions.list.expandThreads": 0,
         "workbench.sessions.list.loadingThreads": 0,
+        "workbench.sessions.list.searchCapNotice": 1,
         "workbench.sessions.list.threadCount": 1,
         "workbench.sessions.list.tokensHelp": 1,
         "workbench.sessions.list.untitled": 0,
@@ -20287,7 +24121,9 @@ enum L10nCatalogFacts {
         "workbench.sessions.outline.label": 0,
         "workbench.sessions.page.next": 0,
         "workbench.sessions.page.previous": 0,
+        "workbench.sessions.project.noFolder": 0,
         "workbench.sessions.project.none": 0,
+        "workbench.sessions.project.outside": 0,
         "workbench.sessions.project.projectless": 0,
         "workbench.sessions.rail.allHelp": 0,
         "workbench.sessions.rail.collapse": 0,
@@ -20362,6 +24198,8 @@ enum L10nCatalogFacts {
         "workbench.sessions.toast.openedIn": 1,
         "workbench.sessions.toast.sessionIDCopied": 0,
         "workbench.sessions.toast.sourcePathCopied": 0,
+        "workbench.sessions.toast.trashed": 1,
+        "workbench.sessions.toast.trashedPartial": 3,
         "workbench.sessions.toc.heading": 0,
         "workbench.sessions.toc.hide": 0,
         "workbench.sessions.toc.unsupported": 0,
@@ -20377,6 +24215,15 @@ enum L10nCatalogFacts {
         "workbench.sessions.transcript.readFailed": 0,
         "workbench.sessions.transcript.truncatedDetail": 2,
         "workbench.sessions.transcript.truncatedTitle": 1,
+        "workbench.sessions.trash.button": 0,
+        "workbench.sessions.trash.confirm": 1,
+        "workbench.sessions.trash.countButton": 1,
+        "workbench.sessions.trash.deletePermanently": 0,
+        "workbench.sessions.trash.keep": 0,
+        "workbench.sessions.trash.menu": 0,
+        "workbench.sessions.trash.message": 0,
+        "workbench.sessions.trash.unavailableMessage": 0,
+        "workbench.sessions.trash.unavailableTitle": 1,
         "workbench.sessions.turn.answerCopied": 0,
         "workbench.sessions.turn.commands": 1,
         "workbench.sessions.turn.continueLoading": 0,
@@ -20429,17 +24276,34 @@ enum L10nCatalogFacts {
         "workbench.skills.backups.restoreHelp": 0,
         "workbench.skills.backups.subtitle": 0,
         "workbench.skills.backups.title": 0,
+        "workbench.skills.badge.checkFailed": 0,
         "workbench.skills.badge.copies": 1,
         "workbench.skills.badge.copiesHelp": 0,
+        "workbench.skills.badge.differsFromUpstream": 0,
+        "workbench.skills.badge.differsFromUpstreamHelp": 0,
         "workbench.skills.badge.installed": 0,
+        "workbench.skills.badge.locallyModifiedUpstreamHelp": 0,
         "workbench.skills.badge.modified": 0,
         "workbench.skills.badge.modifiedHelp": 0,
         "workbench.skills.badge.nativeOff": 1,
         "workbench.skills.badge.nativeOffHelp": 0,
         "workbench.skills.badge.nativeUnknown": 0,
         "workbench.skills.badge.nativeUnknownHelp": 0,
+        "workbench.skills.badge.tryLater": 0,
+        "workbench.skills.badge.unavailableHelp.localCopyUnreadable": 0,
+        "workbench.skills.badge.unavailableHelp.network": 0,
+        "workbench.skills.badge.unavailableHelp.rateLimited": 0,
+        "workbench.skills.badge.unavailableHelp.rateLimitedUntil": 1,
+        "workbench.skills.badge.unavailableHelp.repositoryUnreachable": 0,
+        "workbench.skills.badge.unavailableHelp.sourceUnknown": 0,
+        "workbench.skills.badge.upToDate": 0,
+        "workbench.skills.badge.upToDateHelp": 0,
         "workbench.skills.badge.update": 0,
+        "workbench.skills.badge.updateAvailableHelp": 0,
         "workbench.skills.badge.updateHelpModified": 0,
+        "workbench.skills.badge.updateWithLocalChangesHelp": 0,
+        "workbench.skills.badge.upstreamRemoved": 0,
+        "workbench.skills.badge.upstreamRemovedHelp": 0,
         "workbench.skills.builtInCount": 1,
         "workbench.skills.bulk.apply": 0,
         "workbench.skills.bulk.confirmDisableTitle": 2,
@@ -20529,6 +24393,18 @@ enum L10nCatalogFacts {
         "workbench.skills.copies.useCompared": 0,
         "workbench.skills.countFiltered": 2,
         "workbench.skills.countTotal": 1,
+        "workbench.skills.diagnostics.finding.descriptionTooLong": 1,
+        "workbench.skills.diagnostics.finding.missingTrigger": 0,
+        "workbench.skills.diagnostics.finding.neverTriggered": 1,
+        "workbench.skills.diagnostics.finding.oftenAbandoned": 2,
+        "workbench.skills.diagnostics.finding.overlaps": 1,
+        "workbench.skills.diagnostics.intro": 0,
+        "workbench.skills.diagnostics.noUsage": 0,
+        "workbench.skills.diagnostics.none": 0,
+        "workbench.skills.diagnostics.run": 0,
+        "workbench.skills.diagnostics.running": 0,
+        "workbench.skills.diagnostics.scanned": 2,
+        "workbench.skills.diagnostics.title": 0,
         "workbench.skills.discover": 0,
         "workbench.skills.discover.availableEmpty": 0,
         "workbench.skills.discover.availableTitle": 0,
@@ -20630,6 +24506,13 @@ enum L10nCatalogFacts {
         "workbench.skills.toast.archiveEmpty": 0,
         "workbench.skills.toast.bulkDone": 2,
         "workbench.skills.toast.bulkPartial": 3,
+        "workbench.skills.toast.bulkUpdated": 1,
+        "workbench.skills.toast.bulkUpdatedFailed": 2,
+        "workbench.skills.toast.bulkUpdatedSkipped": 2,
+        "workbench.skills.toast.bulkUpdatedSkippedFailed": 3,
+        "workbench.skills.toast.checkIncomplete": 1,
+        "workbench.skills.toast.checkInconclusive": 2,
+        "workbench.skills.toast.checkInconclusiveBaseline": 1,
         "workbench.skills.toast.convertedToCopy": 1,
         "workbench.skills.toast.copiedToShared": 1,
         "workbench.skills.toast.disabledKeptProjection": 2,
@@ -20645,6 +24528,7 @@ enum L10nCatalogFacts {
         "workbench.skills.toast.noSkillsFound": 0,
         "workbench.skills.toast.notFoundInRepo": 2,
         "workbench.skills.toast.projectionClearedFolderKept": 2,
+        "workbench.skills.toast.rateLimited": 0,
         "workbench.skills.toast.reconfirmedSource": 1,
         "workbench.skills.toast.recorded": 1,
         "workbench.skills.toast.replacedShared": 1,
@@ -20657,6 +24541,7 @@ enum L10nCatalogFacts {
         "workbench.skills.toast.uninstalledLeftInPlace": 2,
         "workbench.skills.toast.unlinked": 1,
         "workbench.skills.toast.unlinkedLeftInPlace": 2,
+        "workbench.skills.toast.updateNeedsConfirmation": 1,
         "workbench.skills.toast.updated": 1,
         "workbench.skills.toast.updatesAvailable": 1,
         "workbench.skills.toggleHelp.installInto": 1,
@@ -20676,6 +24561,19 @@ enum L10nCatalogFacts {
         "workbench.skills.unlink": 0,
         "workbench.skills.unlinkConfirmMessage": 0,
         "workbench.skills.unlinkConfirmTitle": 1,
+        "workbench.skills.update.all": 1,
+        "workbench.skills.update.allHelp": 0,
+        "workbench.skills.update.checkHelp": 0,
+        "workbench.skills.update.confirmMessage": 0,
+        "workbench.skills.update.confirmTitle": 1,
+        "workbench.skills.update.confirmTitleUnknown": 1,
+        "workbench.skills.update.lastChecked": 1,
+        "workbench.skills.update.neverChecked": 0,
+        "workbench.skills.update.notApplicableLinked": 0,
+        "workbench.skills.update.notApplicableLocal": 0,
+        "workbench.skills.update.periodic": 0,
+        "workbench.skills.update.periodicHelp": 0,
+        "workbench.skills.update.updateAnyway": 0,
         "workbench.skills.wiring.footer": 0,
         "workbench.skills.wiring.mechanismGeminiCompat": 0,
         "workbench.skills.wiring.mechanismSharedRoot": 0,
@@ -20707,6 +24605,14 @@ enum L10nCatalogFacts {
         "workbench.usage.count.calls": 1,
         "workbench.usage.count.sessions": 1,
         "workbench.usage.count.uses": 1,
+        "workbench.usage.export.button": 0,
+        "workbench.usage.export.cancel": 0,
+        "workbench.usage.export.cancelled": 0,
+        "workbench.usage.export.failed": 1,
+        "workbench.usage.export.help": 0,
+        "workbench.usage.export.running": 0,
+        "workbench.usage.export.saved": 2,
+        "workbench.usage.export.truncated": 2,
         "workbench.usage.filter.allProjects": 0,
         "workbench.usage.filter.clearHelp": 0,
         "workbench.usage.filter.project": 0,
@@ -20737,8 +24643,16 @@ enum L10nCatalogFacts {
         "workbench.usage.heatmap.busiest": 1,
         "workbench.usage.heatmap.cell": 2,
         "workbench.usage.heatmap.empty": 0,
+        "workbench.usage.heatmap.modeLabel": 0,
+        "workbench.usage.heatmap.modeWeek": 0,
+        "workbench.usage.heatmap.modeYear": 0,
         "workbench.usage.heatmap.subtitle": 0,
         "workbench.usage.heatmap.title": 0,
+        "workbench.usage.heatmap.yearCoverage": 1,
+        "workbench.usage.heatmap.yearEmpty": 0,
+        "workbench.usage.heatmap.yearLoading": 0,
+        "workbench.usage.heatmap.yearNoRecord": 1,
+        "workbench.usage.heatmap.yearSubtitle": 0,
         "workbench.usage.hero.activeDetail": 1,
         "workbench.usage.hero.activeTime": 0,
         "workbench.usage.hero.cacheDetail": 1,
@@ -20749,14 +24663,42 @@ enum L10nCatalogFacts {
         "workbench.usage.hero.sessionsDetail": 2,
         "workbench.usage.hero.tokensDetail": 2,
         "workbench.usage.hero.tokensHelp": 0,
+        "workbench.usage.quota.cards": 0,
+        "workbench.usage.quota.column.account": 0,
+        "workbench.usage.quota.column.resets": 0,
+        "workbench.usage.quota.column.window": 0,
+        "workbench.usage.quota.countHelp": 0,
+        "workbench.usage.quota.countPartial": 0,
+        "workbench.usage.quota.empty": 0,
+        "workbench.usage.quota.layoutLabel": 0,
+        "workbench.usage.quota.mask": 0,
+        "workbench.usage.quota.maskHelp": 0,
+        "workbench.usage.quota.modeLabel": 0,
+        "workbench.usage.quota.title": 0,
+        "workbench.usage.quota.unknown": 0,
+        "workbench.usage.range.customHelp": 1,
         "workbench.usage.range.quarter": 0,
         "workbench.usage.ranking.emptyModels": 0,
         "workbench.usage.ranking.emptyProjects": 0,
+        "workbench.usage.ranking.metricLabel": 0,
         "workbench.usage.ranking.more": 2,
         "workbench.usage.recent.noMatch": 1,
         "workbench.usage.recent.showing": 2,
         "workbench.usage.recent.title": 0,
         "workbench.usage.recent.tokens": 3,
+        "workbench.usage.requests.matches": 1,
+        "workbench.usage.requests.noMatches": 0,
+        "workbench.usage.requests.searchFurther": 0,
+        "workbench.usage.requests.searchHelp": 0,
+        "workbench.usage.requests.searchPlaceholder": 0,
+        "workbench.usage.requests.searchedBackTo": 1,
+        "workbench.usage.requests.searchedRows": 1,
+        "workbench.usage.requests.searching": 0,
+        "workbench.usage.requests.sessionHelp": 1,
+        "workbench.usage.requests.speed.estimated": 0,
+        "workbench.usage.requests.speed.kindsHelp": 0,
+        "workbench.usage.requests.speed.lowerBound": 0,
+        "workbench.usage.requests.speed.measured": 0,
         "workbench.usage.session.empty": 0,
         "workbench.usage.session.noTokens": 0,
         "workbench.usage.session.openHelp": 0,
@@ -20808,7 +24750,11 @@ enum L10nCatalogFacts {
         "workbench.usage.trend.metric.active": 0,
         "workbench.usage.trend.metric.messages": 0,
         "workbench.usage.trend.metric.output": 0,
+        "workbench.usage.trend.otherProjects": 0,
         "workbench.usage.trend.splitFlow": 0,
+        "workbench.usage.trend.splitLabel": 0,
+        "workbench.usage.trend.splitLoading": 0,
+        "workbench.usage.trend.splitNone": 0,
         "workbench.usage.trend.titleDaily": 0,
         "workbench.usage.trend.titleWeekly": 0,
     ]

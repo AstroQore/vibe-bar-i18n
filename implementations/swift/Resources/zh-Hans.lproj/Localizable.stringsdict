@@ -573,6 +573,61 @@
 			<string>%2$lld 周</string>
 		</dict>
 	</dict>
+	<key>workbench.memory.status.notes</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld 条笔记</string>
+		</dict>
+	</dict>
+	<key>workbench.sessions.convert.doneMessage</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>保留 %1$#@messages@和 %2$#@kept@（含输出）；%3$#@summarized@降级为文本摘要；未迁移 %4$#@omitted@（思考过程、加密内容、harness 上下文）。原会话未改动。</string>
+		<key>messages</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%1$lld 条消息</string>
+		</dict>
+		<key>kept</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%2$lld 个工具调用</string>
+		</dict>
+		<key>summarized</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%3$lld 个工具调用</string>
+		</dict>
+		<key>omitted</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%4$lld 项</string>
+		</dict>
+	</dict>
 	<key>workbench.sessions.count.sessions</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -727,6 +782,20 @@
 			<string>已删除 %lld 个会话。</string>
 		</dict>
 	</dict>
+	<key>workbench.sessions.toast.trashed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>已将 %lld 个会话移到废纸篓，需要时可从废纸篓放回。</string>
+		</dict>
+	</dict>
 	<key>workbench.sessions.transcript.truncatedTitle</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -739,6 +808,34 @@
 			<string>lld</string>
 			<key>other</key>
 			<string>%lld 条消息</string>
+		</dict>
+	</dict>
+	<key>workbench.sessions.trash.confirm</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>将 %lld 个会话移到废纸篓？</string>
+		</dict>
+	</dict>
+	<key>workbench.sessions.trash.unavailableTitle</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld 个会话无法移到废纸篓</string>
 		</dict>
 	</dict>
 	<key>workbench.sessions.turn.commands</key>
@@ -923,6 +1020,57 @@
 			<string>%lld 个技能</string>
 		</dict>
 	</dict>
+	<key>workbench.skills.diagnostics.finding.neverTriggered</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>最近 %#@days@从未被触发。</string>
+		<key>days</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld 天</string>
+		</dict>
+	</dict>
+	<key>workbench.skills.diagnostics.finding.oftenAbandoned</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>在 %1$#@triggered@中被触发，其中 %2$lld 个随后立即结束。</string>
+		<key>triggered</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%1$lld 个会话</string>
+		</dict>
+	</dict>
+	<key>workbench.skills.diagnostics.scanned</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>使用记录来自最近 %2$#@days@的 %1$#@count@。</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%1$lld 个会话</string>
+		</dict>
+		<key>days</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%2$lld 天</string>
+		</dict>
+	</dict>
 	<key>workbench.skills.discover.installs</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -977,6 +1125,57 @@
 			<string>lld</string>
 			<key>other</key>
 			<string>%2$lld 个 skill</string>
+		</dict>
+	</dict>
+	<key>workbench.skills.toast.checkIncomplete</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@——这表示未知，而非已是最新。</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld 个技能无法检查</string>
+		</dict>
+	</dict>
+	<key>workbench.skills.toast.checkInconclusive</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@unavailable@，另有 %2$#@baselineUnknown@且基线未知——这表示未知，而非已是最新。</string>
+		<key>unavailable</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%1$lld 个技能无法检查</string>
+		</dict>
+		<key>baselineUnknown</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%2$lld 个与来源不一致</string>
+		</dict>
+	</dict>
+	<key>workbench.skills.toast.checkInconclusiveBaseline</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@，且 Vibe Bar 无法判断是哪一方改动——这表示未知，而非已是最新。</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld 个技能与来源不一致</string>
 		</dict>
 	</dict>
 	<key>workbench.skills.toast.importConflicts</key>
@@ -1145,6 +1344,20 @@
 			<string>lld</string>
 			<key>other</key>
 			<string>%lld 天</string>
+		</dict>
+	</dict>
+	<key>workbench.usage.range.customHelp</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld 天，按本地日历</string>
 		</dict>
 	</dict>
 	<key>workbench.usage.shape.bin</key>

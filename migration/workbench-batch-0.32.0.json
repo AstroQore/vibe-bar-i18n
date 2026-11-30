@@ -1,0 +1,3814 @@
+{
+  "$comment": "Hand-off table for AstroQore/vibe-bar: every member of the stop-gap bilingual copy files, the catalogue key that replaces it from 0.32.0, and the typed call to write instead. `case` names the switch branch or condition when one member maps to several keys; the client keeps that switch and calls one key per branch. `arguments` lists the parameters in declaration order (the order the typed APIs use) with their catalogue type; int means pass the raw number, string means pass the value the client already formats. `status: reused` points at a key that existed before 0.32.0; `sharedInBatch` at a key another member of this batch added. Nothing generated reads this file; delete it once the copy files are gone.",
+  "catalogVersion": "0.32.0",
+  "files": {
+    "Sources/VibeBarApp/Views/Workbench/SkillUpdateStrings.swift": {
+      "type": "SkillUpdateStrings",
+      "readFrom": "origin/main",
+      "entries": [
+        {
+          "member": "badgeUpToDate",
+          "key": "workbench.skills.badge.upToDate",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Badge.upToDate",
+          "typescript": "t(\"workbench.skills.badge.upToDate\")"
+        },
+        {
+          "member": "badgeUpstreamRemoved",
+          "key": "workbench.skills.badge.upstreamRemoved",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Badge.upstreamRemoved",
+          "typescript": "t(\"workbench.skills.badge.upstreamRemoved\")"
+        },
+        {
+          "member": "badgeDiffersFromUpstream",
+          "key": "workbench.skills.badge.differsFromUpstream",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Badge.differsFromUpstream",
+          "typescript": "t(\"workbench.skills.badge.differsFromUpstream\")"
+        },
+        {
+          "member": "badgeCheckFailed",
+          "key": "workbench.skills.badge.checkFailed",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Badge.checkFailed",
+          "typescript": "t(\"workbench.skills.badge.checkFailed\")"
+        },
+        {
+          "member": "badgeTryLater",
+          "key": "workbench.skills.badge.tryLater",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Badge.tryLater",
+          "typescript": "t(\"workbench.skills.badge.tryLater\")"
+        },
+        {
+          "member": "upToDateHelp",
+          "key": "workbench.skills.badge.upToDateHelp",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Badge.upToDateHelp",
+          "typescript": "t(\"workbench.skills.badge.upToDateHelp\")"
+        },
+        {
+          "member": "updateAvailableHelp",
+          "key": "workbench.skills.badge.updateAvailableHelp",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Badge.updateAvailableHelp",
+          "typescript": "t(\"workbench.skills.badge.updateAvailableHelp\")"
+        },
+        {
+          "member": "updateWithLocalChangesHelp",
+          "key": "workbench.skills.badge.updateWithLocalChangesHelp",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Badge.updateWithLocalChangesHelp",
+          "typescript": "t(\"workbench.skills.badge.updateWithLocalChangesHelp\")"
+        },
+        {
+          "member": "locallyModifiedHelp",
+          "key": "workbench.skills.badge.locallyModifiedUpstreamHelp",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Badge.locallyModifiedUpstreamHelp",
+          "typescript": "t(\"workbench.skills.badge.locallyModifiedUpstreamHelp\")"
+        },
+        {
+          "member": "upstreamRemovedHelp",
+          "key": "workbench.skills.badge.upstreamRemovedHelp",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Badge.upstreamRemovedHelp",
+          "typescript": "t(\"workbench.skills.badge.upstreamRemovedHelp\")"
+        },
+        {
+          "member": "differsFromUpstreamHelp",
+          "key": "workbench.skills.badge.differsFromUpstreamHelp",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Badge.differsFromUpstreamHelp",
+          "typescript": "t(\"workbench.skills.badge.differsFromUpstreamHelp\")"
+        },
+        {
+          "member": "unavailableHelp(_:)",
+          "case": ".sourceUnknown",
+          "key": "workbench.skills.badge.unavailableHelp.sourceUnknown",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Badge.UnavailableHelp.sourceUnknown",
+          "typescript": "t(\"workbench.skills.badge.unavailableHelp.sourceUnknown\")"
+        },
+        {
+          "member": "unavailableHelp(_:)",
+          "case": ".localCopyUnreadable",
+          "key": "workbench.skills.badge.unavailableHelp.localCopyUnreadable",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Badge.UnavailableHelp.localCopyUnreadable",
+          "typescript": "t(\"workbench.skills.badge.unavailableHelp.localCopyUnreadable\")"
+        },
+        {
+          "member": "unavailableHelp(_:)",
+          "case": ".network",
+          "key": "workbench.skills.badge.unavailableHelp.network",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Badge.UnavailableHelp.network",
+          "typescript": "t(\"workbench.skills.badge.unavailableHelp.network\")"
+        },
+        {
+          "member": "unavailableHelp(_:)",
+          "case": ".repositoryUnreachable",
+          "key": "workbench.skills.badge.unavailableHelp.repositoryUnreachable",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Badge.UnavailableHelp.repositoryUnreachable",
+          "typescript": "t(\"workbench.skills.badge.unavailableHelp.repositoryUnreachable\")"
+        },
+        {
+          "member": "unavailableHelp(_:)",
+          "case": ".rateLimited(nil)",
+          "key": "workbench.skills.badge.unavailableHelp.rateLimited",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Badge.UnavailableHelp.rateLimited",
+          "typescript": "t(\"workbench.skills.badge.unavailableHelp.rateLimited\")"
+        },
+        {
+          "member": "unavailableHelp(_:)",
+          "case": ".rateLimited(retryAfter)",
+          "key": "workbench.skills.badge.unavailableHelp.rateLimitedUntil",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Badge.UnavailableHelp.rateLimitedUntil(time: …)",
+          "typescript": "t(\"workbench.skills.badge.unavailableHelp.rateLimitedUntil\", { time })",
+          "arguments": {
+            "time": "string"
+          },
+          "note": "time = AppLocale.string(retryAfter, dateStyle: .none, timeStyle: .short)"
+        },
+        {
+          "member": "notApplicableHelp(_:)",
+          "case": ".linked",
+          "key": "workbench.skills.update.notApplicableLinked",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Update.notApplicableLinked",
+          "typescript": "t(\"workbench.skills.update.notApplicableLinked\")"
+        },
+        {
+          "member": "notApplicableHelp(_:)",
+          "case": ".noSource, .tracked",
+          "key": "workbench.skills.update.notApplicableLocal",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Update.notApplicableLocal",
+          "typescript": "t(\"workbench.skills.update.notApplicableLocal\")"
+        },
+        {
+          "member": "updateAll(count:)",
+          "key": "workbench.skills.update.all",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Update.all(count: …)",
+          "typescript": "t(\"workbench.skills.update.all\", { count })",
+          "arguments": {
+            "count": "string"
+          },
+          "note": "count = AppLocale.number(count)"
+        },
+        {
+          "member": "updateAllHelp",
+          "key": "workbench.skills.update.allHelp",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Update.allHelp",
+          "typescript": "t(\"workbench.skills.update.allHelp\")"
+        },
+        {
+          "member": "periodicToggle",
+          "key": "workbench.skills.update.periodic",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Update.periodic",
+          "typescript": "t(\"workbench.skills.update.periodic\")"
+        },
+        {
+          "member": "periodicHelp",
+          "key": "workbench.skills.update.periodicHelp",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Update.periodicHelp",
+          "typescript": "t(\"workbench.skills.update.periodicHelp\")"
+        },
+        {
+          "member": "lastChecked(_:)",
+          "case": "date == nil",
+          "key": "workbench.skills.update.neverChecked",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Update.neverChecked",
+          "typescript": "t(\"workbench.skills.update.neverChecked\")"
+        },
+        {
+          "member": "lastChecked(_:)",
+          "case": "date != nil",
+          "key": "workbench.skills.update.lastChecked",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Update.lastChecked(when: …)",
+          "typescript": "t(\"workbench.skills.update.lastChecked\", { when })",
+          "arguments": {
+            "when": "string"
+          },
+          "note": "when = AppLocale.relativeDateTimeFormatter().localizedString(for: date, relativeTo: Date())"
+        },
+        {
+          "member": "checkHelp",
+          "key": "workbench.skills.update.checkHelp",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Update.checkHelp",
+          "typescript": "t(\"workbench.skills.update.checkHelp\")"
+        },
+        {
+          "member": "confirmTitle(skill:)",
+          "key": "workbench.skills.update.confirmTitle",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Update.confirmTitle(skill: …)",
+          "typescript": "t(\"workbench.skills.update.confirmTitle\", { skill })",
+          "arguments": {
+            "skill": "string"
+          }
+        },
+        {
+          "member": "confirmTitleUnknown(skill:)",
+          "key": "workbench.skills.update.confirmTitleUnknown",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Update.confirmTitleUnknown(skill: …)",
+          "typescript": "t(\"workbench.skills.update.confirmTitleUnknown\", { skill })",
+          "arguments": {
+            "skill": "string"
+          }
+        },
+        {
+          "member": "confirmMessage",
+          "key": "workbench.skills.update.confirmMessage",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Update.confirmMessage",
+          "typescript": "t(\"workbench.skills.update.confirmMessage\")"
+        },
+        {
+          "member": "updateAnyway",
+          "key": "workbench.skills.update.updateAnyway",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Update.updateAnyway",
+          "typescript": "t(\"workbench.skills.update.updateAnyway\")"
+        },
+        {
+          "member": "checkIncomplete(count:)",
+          "key": "workbench.skills.toast.checkIncomplete",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Toast.checkIncomplete(count: …)",
+          "typescript": "t(\"workbench.skills.toast.checkIncomplete\", { count })",
+          "arguments": {
+            "count": "int"
+          }
+        },
+        {
+          "member": "checkInconclusive(unavailable:baselineUnknown:)",
+          "case": "unavailable == 0",
+          "key": "workbench.skills.toast.checkInconclusiveBaseline",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Toast.checkInconclusiveBaseline(count: …)",
+          "typescript": "t(\"workbench.skills.toast.checkInconclusiveBaseline\", { count })",
+          "arguments": {
+            "count": "int"
+          },
+          "note": "count = baselineUnknown"
+        },
+        {
+          "member": "checkInconclusive(unavailable:baselineUnknown:)",
+          "case": "unavailable > 0",
+          "key": "workbench.skills.toast.checkInconclusive",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Toast.checkInconclusive(unavailable: …, baselineUnknown: …)",
+          "typescript": "t(\"workbench.skills.toast.checkInconclusive\", { unavailable, baselineUnknown })",
+          "arguments": {
+            "unavailable": "int",
+            "baselineUnknown": "int"
+          }
+        },
+        {
+          "member": "rateLimited",
+          "key": "workbench.skills.toast.rateLimited",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Toast.rateLimited",
+          "typescript": "t(\"workbench.skills.toast.rateLimited\")"
+        },
+        {
+          "member": "bulkUpdated(updated:skipped:failed:)",
+          "case": "skipped == 0 && failed == 0",
+          "key": "workbench.skills.toast.bulkUpdated",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Toast.bulkUpdated(updated: …)",
+          "typescript": "t(\"workbench.skills.toast.bulkUpdated\", { updated })",
+          "arguments": {
+            "updated": "int"
+          }
+        },
+        {
+          "member": "bulkUpdated(updated:skipped:failed:)",
+          "case": "skipped > 0 && failed == 0",
+          "key": "workbench.skills.toast.bulkUpdatedSkipped",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Toast.bulkUpdatedSkipped(updated: …, skipped: …)",
+          "typescript": "t(\"workbench.skills.toast.bulkUpdatedSkipped\", { updated, skipped })",
+          "arguments": {
+            "updated": "int",
+            "skipped": "int"
+          }
+        },
+        {
+          "member": "bulkUpdated(updated:skipped:failed:)",
+          "case": "skipped == 0 && failed > 0",
+          "key": "workbench.skills.toast.bulkUpdatedFailed",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Toast.bulkUpdatedFailed(updated: …, failed: …)",
+          "typescript": "t(\"workbench.skills.toast.bulkUpdatedFailed\", { updated, failed })",
+          "arguments": {
+            "updated": "int",
+            "failed": "int"
+          }
+        },
+        {
+          "member": "bulkUpdated(updated:skipped:failed:)",
+          "case": "skipped > 0 && failed > 0",
+          "key": "workbench.skills.toast.bulkUpdatedSkippedFailed",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Toast.bulkUpdatedSkippedFailed(updated: …, skipped: …, failed: …)",
+          "typescript": "t(\"workbench.skills.toast.bulkUpdatedSkippedFailed\", { updated, skipped, failed })",
+          "arguments": {
+            "updated": "int",
+            "skipped": "int",
+            "failed": "int"
+          }
+        },
+        {
+          "member": "updateNeedsConfirmation(skill:)",
+          "key": "workbench.skills.toast.updateNeedsConfirmation",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Toast.updateNeedsConfirmation(skill: …)",
+          "typescript": "t(\"workbench.skills.toast.updateNeedsConfirmation\", { skill })",
+          "arguments": {
+            "skill": "string"
+          }
+        }
+      ]
+    },
+    "Sources/VibeBarApp/Views/Workbench/LibraryResourceCopy.swift": {
+      "type": "LibraryResourceCopy",
+      "readFrom": "origin/main",
+      "entries": [
+        {
+          "member": "page",
+          "key": "workbench.library.resources",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.resources",
+          "typescript": "t(\"workbench.library.resources\")"
+        },
+        {
+          "member": "subagents",
+          "key": "workbench.library.subagents",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.subagents",
+          "typescript": "t(\"workbench.library.subagents\")"
+        },
+        {
+          "member": "commands",
+          "key": "workbench.library.commands",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.commands",
+          "typescript": "t(\"workbench.library.commands\")"
+        },
+        {
+          "member": "hooks",
+          "key": "workbench.library.hooks",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.hooks",
+          "typescript": "t(\"workbench.library.hooks\")"
+        },
+        {
+          "member": "newSubagent",
+          "key": "workbench.library.newSubagent",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.newSubagent",
+          "typescript": "t(\"workbench.library.newSubagent\")"
+        },
+        {
+          "member": "newCommand",
+          "key": "workbench.library.newCommand",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.newCommand",
+          "typescript": "t(\"workbench.library.newCommand\")"
+        },
+        {
+          "member": "description",
+          "key": "workbench.library.description",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.description",
+          "typescript": "t(\"workbench.library.description\")"
+        },
+        {
+          "member": "prompt",
+          "key": "workbench.library.prompt",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.prompt",
+          "typescript": "t(\"workbench.library.prompt\")"
+        },
+        {
+          "member": "adopt",
+          "key": "workbench.library.adopt",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.adopt",
+          "typescript": "t(\"workbench.library.adopt\")"
+        },
+        {
+          "member": "adoptHelp",
+          "key": "workbench.library.adoptHelp",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.adoptHelp",
+          "typescript": "t(\"workbench.library.adoptHelp\")"
+        },
+        {
+          "member": "empty",
+          "key": "workbench.library.emptyResources",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.emptyResources",
+          "typescript": "t(\"workbench.library.emptyResources\")"
+        },
+        {
+          "member": "foundInAgents",
+          "key": "workbench.library.foundInAgents",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.foundInAgents",
+          "typescript": "t(\"workbench.library.foundInAgents\")"
+        },
+        {
+          "member": "willNotInclude(agent:fields:)",
+          "key": "workbench.library.willNotInclude",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.willNotInclude(agent: …, fields: …)",
+          "typescript": "t(\"workbench.library.willNotInclude\", { agent, fields })",
+          "arguments": {
+            "agent": "string",
+            "fields": "string"
+          }
+        },
+        {
+          "member": "keptFor(agent:fields:)",
+          "key": "workbench.library.keptFor",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.keptFor(agent: …, fields: …)",
+          "typescript": "t(\"workbench.library.keptFor\", { agent, fields })",
+          "arguments": {
+            "agent": "string",
+            "fields": "string"
+          }
+        },
+        {
+          "member": "confirmDelete(name:)",
+          "key": "workbench.library.confirmDeleteResource",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.confirmDeleteResource(name: …)",
+          "typescript": "t(\"workbench.library.confirmDeleteResource\", { name })",
+          "arguments": {
+            "name": "string"
+          }
+        },
+        {
+          "member": "hooksReadOnly",
+          "key": "workbench.library.hooksFound",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.hooksFound",
+          "typescript": "t(\"workbench.library.hooksFound\")"
+        },
+        {
+          "member": "emptyHooks",
+          "key": "workbench.library.emptyHooks",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.emptyHooks",
+          "typescript": "t(\"workbench.library.emptyHooks\")"
+        },
+        {
+          "member": "unsupportedFolder(agent:)",
+          "key": "workbench.library.unsupportedFolder",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.unsupportedFolder(agent: …)",
+          "typescript": "t(\"workbench.library.unsupportedFolder\", { agent })",
+          "arguments": {
+            "agent": "string"
+          }
+        },
+        {
+          "member": "notAvailableFor(agents:)",
+          "key": "workbench.library.notAvailableFor",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.notAvailableFor(agents: …)",
+          "typescript": "t(\"workbench.library.notAvailableFor\", { agents })",
+          "arguments": {
+            "agents": "string"
+          }
+        },
+        {
+          "member": "libraryHooks",
+          "key": "workbench.library.hook.section",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Hook.section",
+          "typescript": "t(\"workbench.library.hook.section\")"
+        },
+        {
+          "member": "hooksIntro",
+          "key": "workbench.library.hook.intro",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Hook.intro",
+          "typescript": "t(\"workbench.library.hook.intro\")"
+        },
+        {
+          "member": "newHook",
+          "key": "workbench.library.hook.new",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Hook.new",
+          "typescript": "t(\"workbench.library.hook.new\")"
+        },
+        {
+          "member": "hookEvent",
+          "key": "workbench.library.hook.event",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Hook.event",
+          "typescript": "t(\"workbench.library.hook.event\")"
+        },
+        {
+          "member": "ownEvent(agent:)",
+          "key": "workbench.library.hook.ownEvent",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Hook.ownEvent(agent: …)",
+          "typescript": "t(\"workbench.library.hook.ownEvent\", { agent })",
+          "arguments": {
+            "agent": "string"
+          }
+        },
+        {
+          "member": "nativeEventName",
+          "key": "workbench.library.hook.nativeName",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Hook.nativeName",
+          "typescript": "t(\"workbench.library.hook.nativeName\")"
+        },
+        {
+          "member": "hookMatcher",
+          "key": "workbench.library.hook.matcher",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Hook.matcher",
+          "typescript": "t(\"workbench.library.hook.matcher\")"
+        },
+        {
+          "member": "hookMatcherHelp",
+          "key": "workbench.library.hook.matcherHelp",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Hook.matcherHelp",
+          "typescript": "t(\"workbench.library.hook.matcherHelp\")"
+        },
+        {
+          "member": "hookCommand",
+          "key": "workbench.library.command",
+          "status": "reused",
+          "swift": "L10n.Workbench.Library.command",
+          "typescript": "t(\"workbench.library.command\")",
+          "note": "Same field label in the Library editors; zh 命令."
+        },
+        {
+          "member": "hookTimeout",
+          "key": "workbench.library.hook.timeout",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Hook.timeout",
+          "typescript": "t(\"workbench.library.hook.timeout\")"
+        },
+        {
+          "member": "portableEvent(_:)",
+          "case": ".turnEnd",
+          "key": "workbench.library.hook.event.turnEnd",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Hook.Event.turnEnd",
+          "typescript": "t(\"workbench.library.hook.event.turnEnd\")"
+        },
+        {
+          "member": "portableEvent(_:)",
+          "case": ".beforeTool",
+          "key": "workbench.library.hook.event.beforeTool",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Hook.Event.beforeTool",
+          "typescript": "t(\"workbench.library.hook.event.beforeTool\")"
+        },
+        {
+          "member": "portableEvent(_:)",
+          "case": ".afterTool",
+          "key": "workbench.library.hook.event.afterTool",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Hook.Event.afterTool",
+          "typescript": "t(\"workbench.library.hook.event.afterTool\")"
+        },
+        {
+          "member": "portableEvent(_:)",
+          "case": ".prompt",
+          "key": "workbench.library.hook.event.prompt",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Hook.Event.prompt",
+          "typescript": "t(\"workbench.library.hook.event.prompt\")"
+        },
+        {
+          "member": "portableEvent(_:)",
+          "case": ".sessionStart",
+          "key": "workbench.library.hook.event.sessionStart",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Hook.Event.sessionStart",
+          "typescript": "t(\"workbench.library.hook.event.sessionStart\")"
+        },
+        {
+          "member": "shareAll",
+          "key": "workbench.library.hook.shareAll",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Hook.shareAll",
+          "typescript": "t(\"workbench.library.hook.shareAll\")"
+        },
+        {
+          "member": "confirmShareTitle",
+          "key": "workbench.library.hook.confirmShare",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Hook.confirmShare",
+          "typescript": "t(\"workbench.library.hook.confirmShare\")"
+        },
+        {
+          "member": "confirmWithdrawTitle",
+          "key": "workbench.library.hook.confirmWithdraw",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Hook.confirmWithdraw",
+          "typescript": "t(\"workbench.library.hook.confirmWithdraw\")"
+        },
+        {
+          "member": "confirmBody",
+          "key": "workbench.library.hook.confirmBody",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Hook.confirmBody",
+          "typescript": "t(\"workbench.library.hook.confirmBody\")"
+        },
+        {
+          "member": "confirmWrite",
+          "key": "workbench.library.hook.confirmWrite",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Hook.confirmWrite",
+          "typescript": "t(\"workbench.library.hook.confirmWrite\")"
+        },
+        {
+          "member": "confirmRemove",
+          "key": "common.remove",
+          "status": "reused",
+          "swift": "L10n.Common.remove",
+          "typescript": "t(\"common.remove\")",
+          "note": "Confirm button that removes the hook; zh 移除."
+        },
+        {
+          "member": "planAction(_:)",
+          "case": ".add",
+          "key": "workbench.library.hook.action.add",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Hook.Action.add",
+          "typescript": "t(\"workbench.library.hook.action.add\")"
+        },
+        {
+          "member": "planAction(_:)",
+          "case": ".update",
+          "key": "workbench.library.hook.action.update",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Hook.Action.update",
+          "typescript": "t(\"workbench.library.hook.action.update\")"
+        },
+        {
+          "member": "planAction(_:)",
+          "case": ".unchanged",
+          "key": "workbench.library.hook.action.unchanged",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Hook.Action.unchanged",
+          "typescript": "t(\"workbench.library.hook.action.unchanged\")"
+        },
+        {
+          "member": "planAction(_:)",
+          "case": ".reuse",
+          "key": "workbench.library.hook.action.reuse",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Hook.Action.reuse",
+          "typescript": "t(\"workbench.library.hook.action.reuse\")"
+        },
+        {
+          "member": "planAction(_:)",
+          "case": ".release",
+          "key": "workbench.library.hook.action.release",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Hook.Action.release",
+          "typescript": "t(\"workbench.library.hook.action.release\")"
+        },
+        {
+          "member": "planAction(_:)",
+          "case": ".reuseRemovingOwn",
+          "key": "workbench.library.hook.action.reuseRemovingOwn",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Hook.Action.reuseRemovingOwn",
+          "typescript": "t(\"workbench.library.hook.action.reuseRemovingOwn\")"
+        },
+        {
+          "member": "planAction(_:)",
+          "case": ".remove",
+          "key": "common.remove",
+          "status": "reused",
+          "swift": "L10n.Common.remove",
+          "typescript": "t(\"common.remove\")",
+          "note": "Plan row: the entry will be removed."
+        },
+        {
+          "member": "planFile",
+          "key": "workbench.library.hook.file",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Hook.file",
+          "typescript": "t(\"workbench.library.hook.file\")"
+        },
+        {
+          "member": "allTools",
+          "key": "workbench.library.hook.allTools",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Hook.allTools",
+          "typescript": "t(\"workbench.library.hook.allTools\")"
+        },
+        {
+          "member": "codexReviewNote",
+          "key": "workbench.library.hook.codexReview",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Hook.codexReview",
+          "typescript": "t(\"workbench.library.hook.codexReview\")"
+        },
+        {
+          "member": "codexAwaiting",
+          "key": "workbench.library.hook.codexAwaiting",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Hook.codexAwaiting",
+          "typescript": "t(\"workbench.library.hook.codexAwaiting\")"
+        },
+        {
+          "member": "codexRecorded",
+          "key": "workbench.library.hook.codexRecorded",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Hook.codexRecorded",
+          "typescript": "t(\"workbench.library.hook.codexRecorded\")"
+        },
+        {
+          "member": "alsoRunBy(agents:)",
+          "key": "workbench.library.hook.alsoRunBy",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Hook.alsoRunBy(agents: …)",
+          "typescript": "t(\"workbench.library.hook.alsoRunBy\", { agents })",
+          "arguments": {
+            "agents": "string"
+          }
+        },
+        {
+          "member": "hookModified",
+          "key": "workbench.library.hook.modified",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Hook.modified",
+          "typescript": "t(\"workbench.library.hook.modified\")"
+        },
+        {
+          "member": "releaseNote",
+          "key": "workbench.library.hook.releaseNote",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Hook.releaseNote",
+          "typescript": "t(\"workbench.library.hook.releaseNote\")"
+        },
+        {
+          "member": "hookOutdated",
+          "key": "workbench.library.hook.outdated",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Hook.outdated",
+          "typescript": "t(\"workbench.library.hook.outdated\")"
+        },
+        {
+          "member": "hookSavedReshare",
+          "key": "workbench.library.hook.savedReshare",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Hook.savedReshare",
+          "typescript": "t(\"workbench.library.hook.savedReshare\")"
+        },
+        {
+          "member": "confirmDeleteHook(name:)",
+          "key": "workbench.library.hook.confirmDelete",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Hook.confirmDelete(name: …)",
+          "typescript": "t(\"workbench.library.hook.confirmDelete\", { name })",
+          "arguments": {
+            "name": "string"
+          }
+        },
+        {
+          "member": "emptyLibraryHooks",
+          "key": "workbench.library.hook.empty",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Hook.empty",
+          "typescript": "t(\"workbench.library.hook.empty\")"
+        },
+        {
+          "member": "blocks",
+          "key": "workbench.library.block.section",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Block.section",
+          "typescript": "t(\"workbench.library.block.section\")"
+        },
+        {
+          "member": "blocksIntro",
+          "key": "workbench.library.block.intro",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Block.intro",
+          "typescript": "t(\"workbench.library.block.intro\")"
+        },
+        {
+          "member": "newBlock",
+          "key": "workbench.library.block.new",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Block.new",
+          "typescript": "t(\"workbench.library.block.new\")"
+        },
+        {
+          "member": "blockID",
+          "key": "workbench.library.block.id",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Block.id",
+          "typescript": "t(\"workbench.library.block.id\")"
+        },
+        {
+          "member": "blockIDHelp",
+          "key": "workbench.library.block.idHelp",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Block.idHelp",
+          "typescript": "t(\"workbench.library.block.idHelp\")"
+        },
+        {
+          "member": "blockContent",
+          "key": "workbench.library.block.content",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Block.content",
+          "typescript": "t(\"workbench.library.block.content\")"
+        },
+        {
+          "member": "blockTargets",
+          "key": "workbench.library.block.targets",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Block.targets",
+          "typescript": "t(\"workbench.library.block.targets\")"
+        },
+        {
+          "member": "blockAffects(agents:)",
+          "key": "workbench.library.block.affects",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Block.affects(agents: …)",
+          "typescript": "t(\"workbench.library.block.affects\", { agents })",
+          "arguments": {
+            "agents": "string"
+          }
+        },
+        {
+          "member": "blockLinked",
+          "key": "workbench.library.block.linked",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Block.linked",
+          "typescript": "t(\"workbench.library.block.linked\")"
+        },
+        {
+          "member": "blockModified",
+          "key": "workbench.library.block.modified",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Block.modified",
+          "typescript": "t(\"workbench.library.block.modified\")"
+        },
+        {
+          "member": "blockForeign",
+          "key": "workbench.library.block.foreign",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Block.foreign",
+          "typescript": "t(\"workbench.library.block.foreign\")"
+        },
+        {
+          "member": "blockCorrupt",
+          "key": "workbench.library.block.corrupt",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Block.corrupt",
+          "typescript": "t(\"workbench.library.block.corrupt\")"
+        },
+        {
+          "member": "removeBlock(from:)",
+          "key": "workbench.library.block.removeFrom",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Block.removeFrom(file: …)",
+          "typescript": "t(\"workbench.library.block.removeFrom\", { file })",
+          "arguments": {
+            "file": "string"
+          }
+        },
+        {
+          "member": "emptyBlocks",
+          "key": "workbench.library.block.empty",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Block.empty",
+          "typescript": "t(\"workbench.library.block.empty\")"
+        },
+        {
+          "member": "compatReaders(agents:)",
+          "key": "workbench.library.instructions.compatReaders",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Instructions.compatReaders(agents: …)",
+          "typescript": "t(\"workbench.library.instructions.compatReaders\", { agents })",
+          "arguments": {
+            "agents": "string"
+          }
+        },
+        {
+          "member": "provided",
+          "key": "workbench.library.provided.section",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Provided.section",
+          "typescript": "t(\"workbench.library.provided.section\")"
+        },
+        {
+          "member": "providedIntro",
+          "key": "workbench.library.provided.intro",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Provided.intro",
+          "typescript": "t(\"workbench.library.provided.intro\")"
+        },
+        {
+          "member": "providedBuiltIn",
+          "key": "workbench.library.provided.builtIn",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Provided.builtIn",
+          "typescript": "t(\"workbench.library.provided.builtIn\")"
+        },
+        {
+          "member": "providedPlugin(_:)",
+          "key": "workbench.library.provided.plugin",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Provided.plugin(name: …)",
+          "typescript": "t(\"workbench.library.provided.plugin\", { name })",
+          "arguments": {
+            "name": "string"
+          }
+        },
+        {
+          "member": "providedOff",
+          "key": "workbench.library.provided.off",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Provided.off",
+          "typescript": "t(\"workbench.library.provided.off\")"
+        },
+        {
+          "member": "providedEmpty",
+          "key": "workbench.library.provided.empty",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Provided.empty",
+          "typescript": "t(\"workbench.library.provided.empty\")"
+        },
+        {
+          "member": "errorTargetBusy",
+          "key": "workbench.library.error.targetBusy",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Error.targetBusy",
+          "typescript": "t(\"workbench.library.error.targetBusy\")"
+        },
+        {
+          "member": "errorStillShared",
+          "key": "workbench.library.error.stillShared",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Error.stillShared",
+          "typescript": "t(\"workbench.library.error.stillShared\")"
+        },
+        {
+          "member": "errorConfirmationMismatch",
+          "key": "workbench.library.error.confirmationMismatch",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Error.confirmationMismatch",
+          "typescript": "t(\"workbench.library.error.confirmationMismatch\")"
+        },
+        {
+          "member": "errorCorruptMarkers",
+          "key": "workbench.library.error.corruptMarkers",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Error.corruptMarkers",
+          "typescript": "t(\"workbench.library.error.corruptMarkers\")"
+        },
+        {
+          "member": "errorRenderedTooLarge",
+          "key": "workbench.library.error.renderedTooLarge",
+          "status": "added",
+          "swift": "L10n.Workbench.Library.Error.renderedTooLarge",
+          "typescript": "t(\"workbench.library.error.renderedTooLarge\")"
+        }
+      ]
+    },
+    "Sources/VibeBarApp/Views/QuotaAlertStrings.swift": {
+      "type": "QuotaAlertStrings",
+      "readFrom": "origin/main",
+      "entries": [
+        {
+          "member": "notStarted",
+          "key": "quota.window.notStarted",
+          "status": "added",
+          "swift": "L10n.Quota.Window.notStarted",
+          "typescript": "t(\"quota.window.notStarted\")"
+        },
+        {
+          "member": "notStartedShort",
+          "key": "quota.window.notStartedShort",
+          "status": "added",
+          "swift": "L10n.Quota.Window.notStartedShort",
+          "typescript": "t(\"quota.window.notStartedShort\")"
+        },
+        {
+          "member": "notStartedHelp",
+          "key": "quota.window.notStartedHelp",
+          "status": "added",
+          "swift": "L10n.Quota.Window.notStartedHelp",
+          "typescript": "t(\"quota.window.notStartedHelp\")"
+        },
+        {
+          "member": "capacityEstimate(tokens:cost:)",
+          "key": "quota.capacity.estimate",
+          "status": "added",
+          "swift": "L10n.Quota.Capacity.estimate(tokens: …, cost: …)",
+          "typescript": "t(\"quota.capacity.estimate\", { tokens, cost })",
+          "arguments": {
+            "tokens": "string",
+            "cost": "string"
+          }
+        },
+        {
+          "member": "capacityEstimateTokensOnly(tokens:)",
+          "key": "quota.capacity.estimateTokensOnly",
+          "status": "added",
+          "swift": "L10n.Quota.Capacity.estimateTokensOnly(tokens: …)",
+          "typescript": "t(\"quota.capacity.estimateTokensOnly\", { tokens })",
+          "arguments": {
+            "tokens": "string"
+          }
+        },
+        {
+          "member": "capacityHelp",
+          "key": "quota.capacity.help",
+          "status": "added",
+          "swift": "L10n.Quota.Capacity.help",
+          "typescript": "t(\"quota.capacity.help\")"
+        },
+        {
+          "member": "usageThresholdTitle(provider:window:percent:)",
+          "key": "quota.alert.usageThreshold.title",
+          "status": "added",
+          "swift": "L10n.Quota.Alert.UsageThreshold.title(provider: …, window: …, percent: …)",
+          "typescript": "t(\"quota.alert.usageThreshold.title\", { provider, window, percent })",
+          "arguments": {
+            "provider": "string",
+            "window": "string",
+            "percent": "int"
+          }
+        },
+        {
+          "member": "usageThresholdBody(threshold:)",
+          "key": "quota.alert.usageThreshold.body",
+          "status": "added",
+          "swift": "L10n.Quota.Alert.UsageThreshold.body(threshold: …)",
+          "typescript": "t(\"quota.alert.usageThreshold.body\", { threshold })",
+          "arguments": {
+            "threshold": "int"
+          }
+        },
+        {
+          "member": "unusedBeforeResetTitle(provider:window:)",
+          "key": "quota.alert.unusedBeforeReset.title",
+          "status": "added",
+          "swift": "L10n.Quota.Alert.UnusedBeforeReset.title(provider: …, window: …)",
+          "typescript": "t(\"quota.alert.unusedBeforeReset.title\", { provider, window })",
+          "arguments": {
+            "provider": "string",
+            "window": "string"
+          }
+        },
+        {
+          "member": "unusedBeforeResetBody(percent:)",
+          "key": "quota.alert.unusedBeforeReset.body",
+          "status": "added",
+          "swift": "L10n.Quota.Alert.UnusedBeforeReset.body(percent: …)",
+          "typescript": "t(\"quota.alert.unusedBeforeReset.body\", { percent })",
+          "arguments": {
+            "percent": "int"
+          }
+        },
+        {
+          "member": "resetCreditsTitle(provider:)",
+          "key": "quota.alert.resetCredits.title",
+          "status": "added",
+          "swift": "L10n.Quota.Alert.ResetCredits.title(provider: …)",
+          "typescript": "t(\"quota.alert.resetCredits.title\", { provider })",
+          "arguments": {
+            "provider": "string"
+          }
+        },
+        {
+          "member": "resetCreditsBody(count:when:)",
+          "key": "quota.alert.resetCredits.body",
+          "status": "added",
+          "swift": "L10n.Quota.Alert.ResetCredits.body(count: …, when: …)",
+          "typescript": "t(\"quota.alert.resetCredits.body\", { count, when })",
+          "arguments": {
+            "count": "int",
+            "when": "string"
+          }
+        },
+        {
+          "member": "lowBalanceTitle(provider:)",
+          "key": "quota.alert.lowBalance.title",
+          "status": "added",
+          "swift": "L10n.Quota.Alert.LowBalance.title(provider: …)",
+          "typescript": "t(\"quota.alert.lowBalance.title\", { provider })",
+          "arguments": {
+            "provider": "string"
+          }
+        },
+        {
+          "member": "lowBalanceBody(amount:threshold:)",
+          "key": "quota.alert.lowBalance.body",
+          "status": "added",
+          "swift": "L10n.Quota.Alert.LowBalance.body(amount: …, threshold: …)",
+          "typescript": "t(\"quota.alert.lowBalance.body\", { amount, threshold })",
+          "arguments": {
+            "amount": "string",
+            "threshold": "string"
+          }
+        },
+        {
+          "member": "lowBalanceBodyPrivate",
+          "key": "quota.alert.lowBalance.bodyPrivate",
+          "status": "added",
+          "swift": "L10n.Quota.Alert.LowBalance.bodyPrivate",
+          "typescript": "t(\"quota.alert.lowBalance.bodyPrivate\")"
+        },
+        {
+          "member": "sectionTitle",
+          "key": "settings.section.quotaAlerts",
+          "status": "added",
+          "swift": "L10n.Settings.Section.quotaAlerts",
+          "typescript": "t(\"settings.section.quotaAlerts\")"
+        },
+        {
+          "member": "intro",
+          "key": "settings.quotaAlerts.intro",
+          "status": "added",
+          "swift": "L10n.Settings.QuotaAlerts.intro",
+          "typescript": "t(\"settings.quotaAlerts.intro\")"
+        },
+        {
+          "member": "enable",
+          "key": "settings.quotaAlerts.enable",
+          "status": "added",
+          "swift": "L10n.Settings.QuotaAlerts.enable",
+          "typescript": "t(\"settings.quotaAlerts.enable\")"
+        },
+        {
+          "member": "firstLook",
+          "key": "settings.quotaAlerts.firstLook",
+          "status": "added",
+          "swift": "L10n.Settings.QuotaAlerts.firstLook",
+          "typescript": "t(\"settings.quotaAlerts.firstLook\")"
+        },
+        {
+          "member": "permission",
+          "key": "settings.quotaAlerts.permission",
+          "status": "added",
+          "swift": "L10n.Settings.QuotaAlerts.permission",
+          "typescript": "t(\"settings.quotaAlerts.permission\")"
+        },
+        {
+          "member": "permissionAllowed",
+          "key": "settings.quotaAlerts.permissionAllowed",
+          "status": "added",
+          "swift": "L10n.Settings.QuotaAlerts.permissionAllowed",
+          "typescript": "t(\"settings.quotaAlerts.permissionAllowed\")"
+        },
+        {
+          "member": "permissionDenied",
+          "key": "settings.quotaAlerts.permissionDenied",
+          "status": "added",
+          "swift": "L10n.Settings.QuotaAlerts.permissionDenied",
+          "typescript": "t(\"settings.quotaAlerts.permissionDenied\")"
+        },
+        {
+          "member": "permissionNotAsked",
+          "key": "settings.quotaAlerts.permissionNotAsked",
+          "status": "added",
+          "swift": "L10n.Settings.QuotaAlerts.permissionNotAsked",
+          "typescript": "t(\"settings.quotaAlerts.permissionNotAsked\")"
+        },
+        {
+          "member": "permissionUnavailable",
+          "key": "settings.quotaAlerts.permissionUnavailable",
+          "status": "added",
+          "swift": "L10n.Settings.QuotaAlerts.permissionUnavailable",
+          "typescript": "t(\"settings.quotaAlerts.permissionUnavailable\")"
+        },
+        {
+          "member": "permissionRequestFailed",
+          "key": "settings.quotaAlerts.permissionRequestFailed",
+          "status": "added",
+          "swift": "L10n.Settings.QuotaAlerts.permissionRequestFailed",
+          "typescript": "t(\"settings.quotaAlerts.permissionRequestFailed\")"
+        },
+        {
+          "member": "permissionChecking",
+          "key": "status.overview.checking",
+          "status": "reused",
+          "swift": "L10n.Status.Overview.checking",
+          "typescript": "t(\"status.overview.checking\")",
+          "note": "Same transient 'Checking' state; en loses the ellipsis, zh becomes 检查中."
+        },
+        {
+          "member": "openNotificationSettings",
+          "key": "settings.quotaAlerts.openNotificationSettings",
+          "status": "added",
+          "swift": "L10n.Settings.QuotaAlerts.openNotificationSettings",
+          "typescript": "t(\"settings.quotaAlerts.openNotificationSettings\")"
+        },
+        {
+          "member": "demoMode",
+          "key": "settings.quotaAlerts.demoMode",
+          "status": "added",
+          "swift": "L10n.Settings.QuotaAlerts.demoMode",
+          "typescript": "t(\"settings.quotaAlerts.demoMode\")"
+        },
+        {
+          "member": "privacyMode",
+          "key": "settings.quotaAlerts.privacyMode",
+          "status": "added",
+          "swift": "L10n.Settings.QuotaAlerts.privacyMode",
+          "typescript": "t(\"settings.quotaAlerts.privacyMode\")"
+        },
+        {
+          "member": "notify",
+          "key": "settings.quotaAlerts.notify",
+          "status": "added",
+          "swift": "L10n.Settings.QuotaAlerts.notify",
+          "typescript": "t(\"settings.quotaAlerts.notify\")"
+        },
+        {
+          "member": "usageThreshold",
+          "key": "settings.quotaAlerts.usageThreshold",
+          "status": "added",
+          "swift": "L10n.Settings.QuotaAlerts.usageThreshold",
+          "typescript": "t(\"settings.quotaAlerts.usageThreshold\")"
+        },
+        {
+          "member": "thresholds",
+          "key": "settings.quotaAlerts.thresholds",
+          "status": "added",
+          "swift": "L10n.Settings.QuotaAlerts.thresholds",
+          "typescript": "t(\"settings.quotaAlerts.thresholds\")"
+        },
+        {
+          "member": "thresholdsDetail",
+          "key": "settings.quotaAlerts.thresholdsDetail",
+          "status": "added",
+          "swift": "L10n.Settings.QuotaAlerts.thresholdsDetail",
+          "typescript": "t(\"settings.quotaAlerts.thresholdsDetail\")"
+        },
+        {
+          "member": "unusedBeforeReset",
+          "key": "settings.quotaAlerts.unusedBeforeReset",
+          "status": "added",
+          "swift": "L10n.Settings.QuotaAlerts.unusedBeforeReset",
+          "typescript": "t(\"settings.quotaAlerts.unusedBeforeReset\")"
+        },
+        {
+          "member": "hoursBeforeReset(_:)",
+          "key": "settings.quotaAlerts.hoursBeforeReset",
+          "status": "added",
+          "swift": "L10n.Settings.QuotaAlerts.hoursBeforeReset(hours: …)",
+          "typescript": "t(\"settings.quotaAlerts.hoursBeforeReset\", { hours })",
+          "arguments": {
+            "hours": "int"
+          }
+        },
+        {
+          "member": "minimumUnused(_:)",
+          "key": "settings.quotaAlerts.minimumUnused",
+          "status": "added",
+          "swift": "L10n.Settings.QuotaAlerts.minimumUnused(percent: …)",
+          "typescript": "t(\"settings.quotaAlerts.minimumUnused\", { percent })",
+          "arguments": {
+            "percent": "int"
+          }
+        },
+        {
+          "member": "resetCredits",
+          "key": "settings.quotaAlerts.resetCredits",
+          "status": "added",
+          "swift": "L10n.Settings.QuotaAlerts.resetCredits",
+          "typescript": "t(\"settings.quotaAlerts.resetCredits\")"
+        },
+        {
+          "member": "hoursBeforeExpiry(_:)",
+          "key": "settings.quotaAlerts.hoursBeforeExpiry",
+          "status": "added",
+          "swift": "L10n.Settings.QuotaAlerts.hoursBeforeExpiry(hours: …)",
+          "typescript": "t(\"settings.quotaAlerts.hoursBeforeExpiry\", { hours })",
+          "arguments": {
+            "hours": "int"
+          }
+        },
+        {
+          "member": "lowBalance",
+          "key": "settings.quotaAlerts.lowBalance",
+          "status": "added",
+          "swift": "L10n.Settings.QuotaAlerts.lowBalance",
+          "typescript": "t(\"settings.quotaAlerts.lowBalance\")"
+        },
+        {
+          "member": "lowBalanceAmount(_:)",
+          "key": "settings.quotaAlerts.lowBalanceAmount",
+          "status": "added",
+          "swift": "L10n.Settings.QuotaAlerts.lowBalanceAmount(amount: …)",
+          "typescript": "t(\"settings.quotaAlerts.lowBalanceAmount\", { amount })",
+          "arguments": {
+            "amount": "string"
+          }
+        },
+        {
+          "member": "lowBalanceDetail",
+          "key": "settings.quotaAlerts.lowBalanceDetail",
+          "status": "added",
+          "swift": "L10n.Settings.QuotaAlerts.lowBalanceDetail",
+          "typescript": "t(\"settings.quotaAlerts.lowBalanceDetail\")"
+        },
+        {
+          "member": "mute",
+          "key": "settings.quotaAlerts.mute",
+          "status": "added",
+          "swift": "L10n.Settings.QuotaAlerts.mute",
+          "typescript": "t(\"settings.quotaAlerts.mute\")"
+        },
+        {
+          "member": "muteDetail",
+          "key": "settings.quotaAlerts.muteDetail",
+          "status": "added",
+          "swift": "L10n.Settings.QuotaAlerts.muteDetail",
+          "typescript": "t(\"settings.quotaAlerts.muteDetail\")"
+        }
+      ]
+    },
+    "Sources/VibeBarApp/Views/Workbench/SessionPageStrings.swift": {
+      "type": "SessionPageStrings",
+      "readFrom": "origin/main",
+      "entries": [
+        {
+          "member": "projectOutside",
+          "key": "workbench.sessions.project.outside",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Project.outside",
+          "typescript": "t(\"workbench.sessions.project.outside\")"
+        },
+        {
+          "member": "projectNone",
+          "key": "workbench.sessions.project.noFolder",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Project.noFolder",
+          "typescript": "t(\"workbench.sessions.project.noFolder\")"
+        },
+        {
+          "member": "exportMenu",
+          "key": "workbench.sessions.export.menu",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Export.menu",
+          "typescript": "t(\"workbench.sessions.export.menu\")"
+        },
+        {
+          "member": "exportCopy",
+          "key": "workbench.sessions.export.copy",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Export.copy",
+          "typescript": "t(\"workbench.sessions.export.copy\")"
+        },
+        {
+          "member": "exportScopeLabel",
+          "key": "workbench.sessions.export.scopeLabel",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Export.scopeLabel",
+          "typescript": "t(\"workbench.sessions.export.scopeLabel\")"
+        },
+        {
+          "member": "exportScopeConversation",
+          "key": "workbench.sessions.export.scopeConversation",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Export.scopeConversation",
+          "typescript": "t(\"workbench.sessions.export.scopeConversation\")"
+        },
+        {
+          "member": "exportScopeMessages",
+          "key": "workbench.sessions.export.scopeMessages",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Export.scopeMessages",
+          "typescript": "t(\"workbench.sessions.export.scopeMessages\")"
+        },
+        {
+          "member": "exportIncludeThinking",
+          "key": "workbench.sessions.export.includeThinking",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Export.includeThinking",
+          "typescript": "t(\"workbench.sessions.export.includeThinking\")"
+        },
+        {
+          "member": "exportProgress",
+          "key": "workbench.sessions.export.progress",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Export.progress",
+          "typescript": "t(\"workbench.sessions.export.progress\")"
+        },
+        {
+          "member": "exportSaved(file:)",
+          "key": "workbench.sessions.export.saved",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Export.saved(file: …)",
+          "typescript": "t(\"workbench.sessions.export.saved\", { file })",
+          "arguments": {
+            "file": "string"
+          }
+        },
+        {
+          "member": "exportCopied",
+          "key": "workbench.sessions.export.copied",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Export.copied",
+          "typescript": "t(\"workbench.sessions.export.copied\")"
+        },
+        {
+          "member": "exportFailed(reason:)",
+          "key": "workbench.sessions.export.failed",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Export.failed(reason: …)",
+          "typescript": "t(\"workbench.sessions.export.failed\", { reason })",
+          "arguments": {
+            "reason": "string"
+          }
+        },
+        {
+          "member": "exportUnreadable",
+          "key": "workbench.sessions.export.unreadable",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Export.unreadable",
+          "typescript": "t(\"workbench.sessions.export.unreadable\")"
+        },
+        {
+          "member": "exportPartial(count:)",
+          "key": "workbench.sessions.export.partial",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Export.partial(count: …)",
+          "typescript": "t(\"workbench.sessions.export.partial\", { count })",
+          "arguments": {
+            "count": "string"
+          }
+        },
+        {
+          "member": "exportFieldHarness",
+          "key": "usage.table.column.harness",
+          "status": "reused",
+          "swift": "L10n.Usage.Table.Column.harness",
+          "typescript": "t(\"usage.table.column.harness\")",
+          "note": "'Harness' label, stays as spelled."
+        },
+        {
+          "member": "exportFieldProject",
+          "key": "workbench.sessions.export.field.project",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Export.Field.project",
+          "typescript": "t(\"workbench.sessions.export.field.project\")"
+        },
+        {
+          "member": "exportFieldTime",
+          "key": "usage.table.column.time",
+          "status": "reused",
+          "swift": "L10n.Usage.Table.Column.time",
+          "typescript": "t(\"usage.table.column.time\")",
+          "note": "Timestamp label; zh 时间. The Requests table uppercases it at its own call site."
+        },
+        {
+          "member": "exportFieldModels",
+          "key": "workbench.sessions.export.field.models",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Export.Field.models",
+          "typescript": "t(\"workbench.sessions.export.field.models\")"
+        },
+        {
+          "member": "exportFieldSessionID",
+          "key": "workbench.sessions.export.field.sessionID",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Export.Field.sessionID",
+          "typescript": "t(\"workbench.sessions.export.field.sessionID\")"
+        },
+        {
+          "member": "filtersNoMatchDetail",
+          "key": "workbench.sessions.empty.filtersNoMatchDetail",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Empty.filtersNoMatchDetail",
+          "typescript": "t(\"workbench.sessions.empty.filtersNoMatchDetail\")"
+        },
+        {
+          "member": "searchCapNotice(count:)",
+          "key": "workbench.sessions.list.searchCapNotice",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.List.searchCapNotice(count: …)",
+          "typescript": "t(\"workbench.sessions.list.searchCapNotice\", { count })",
+          "arguments": {
+            "count": "string"
+          }
+        },
+        {
+          "member": "trashMenu",
+          "key": "workbench.sessions.trash.menu",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Trash.menu",
+          "typescript": "t(\"workbench.sessions.trash.menu\")"
+        },
+        {
+          "member": "trashButton",
+          "key": "workbench.sessions.trash.button",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Trash.button",
+          "typescript": "t(\"workbench.sessions.trash.button\")"
+        },
+        {
+          "member": "trashCountButton(count:)",
+          "key": "workbench.sessions.trash.countButton",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Trash.countButton(count: …)",
+          "typescript": "t(\"workbench.sessions.trash.countButton\", { count })",
+          "arguments": {
+            "count": "int"
+          }
+        },
+        {
+          "member": "trashConfirm(count:)",
+          "key": "workbench.sessions.trash.confirm",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Trash.confirm(count: …)",
+          "typescript": "t(\"workbench.sessions.trash.confirm\", { count })",
+          "arguments": {
+            "count": "int"
+          }
+        },
+        {
+          "member": "trashMessage",
+          "key": "workbench.sessions.trash.message",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Trash.message",
+          "typescript": "t(\"workbench.sessions.trash.message\")"
+        },
+        {
+          "member": "trashedToast(count:)",
+          "key": "workbench.sessions.toast.trashed",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Toast.trashed(count: …)",
+          "typescript": "t(\"workbench.sessions.toast.trashed\", { count })",
+          "arguments": {
+            "count": "int"
+          }
+        },
+        {
+          "member": "trashedPartialToast(trashed:kept:reason:)",
+          "key": "workbench.sessions.toast.trashedPartial",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Toast.trashedPartial(trashed: …, kept: …, reason: …)",
+          "typescript": "t(\"workbench.sessions.toast.trashedPartial\", { trashed, kept, reason })",
+          "arguments": {
+            "trashed": "int",
+            "kept": "int",
+            "reason": "string"
+          }
+        },
+        {
+          "member": "trashUnavailableTitle(count:)",
+          "key": "workbench.sessions.trash.unavailableTitle",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Trash.unavailableTitle(count: …)",
+          "typescript": "t(\"workbench.sessions.trash.unavailableTitle\", { count })",
+          "arguments": {
+            "count": "int"
+          }
+        },
+        {
+          "member": "trashUnavailableMessage",
+          "key": "workbench.sessions.trash.unavailableMessage",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Trash.unavailableMessage",
+          "typescript": "t(\"workbench.sessions.trash.unavailableMessage\")"
+        },
+        {
+          "member": "deletePermanently",
+          "key": "workbench.sessions.trash.deletePermanently",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Trash.deletePermanently",
+          "typescript": "t(\"workbench.sessions.trash.deletePermanently\")"
+        },
+        {
+          "member": "keepSessions",
+          "key": "workbench.sessions.trash.keep",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Trash.keep",
+          "typescript": "t(\"workbench.sessions.trash.keep\")"
+        },
+        {
+          "member": "convertMenu(_:)",
+          "key": "workbench.sessions.convert.menu",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Convert.menu(harness: …)",
+          "typescript": "t(\"workbench.sessions.convert.menu\", { harness })",
+          "arguments": {
+            "harness": "string"
+          },
+          "note": "harness = \"Codex\" / \"Claude Code\" from SessionConversionTarget (keep the private name(_:) switch)"
+        },
+        {
+          "member": "convertConfirm(_:)",
+          "key": "workbench.sessions.convert.confirm",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Convert.confirm(harness: …)",
+          "typescript": "t(\"workbench.sessions.convert.confirm\", { harness })",
+          "arguments": {
+            "harness": "string"
+          },
+          "note": "harness from name(target)"
+        },
+        {
+          "member": "convertMessage(_:)",
+          "key": "workbench.sessions.convert.message",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Convert.message(harness: …)",
+          "typescript": "t(\"workbench.sessions.convert.message\", { harness })",
+          "arguments": {
+            "harness": "string"
+          },
+          "note": "Reworded so {harness} appears once: a single-placeholder key renders a plain %@, so repeating it would read past the one argument."
+        },
+        {
+          "member": "convertButton",
+          "key": "workbench.sessions.convert.button",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Convert.button",
+          "typescript": "t(\"workbench.sessions.convert.button\")"
+        },
+        {
+          "member": "convertProgress",
+          "key": "workbench.sessions.convert.progress",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Convert.progress",
+          "typescript": "t(\"workbench.sessions.convert.progress\")"
+        },
+        {
+          "member": "convertDoneTitle(_:)",
+          "key": "workbench.sessions.convert.doneTitle",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Convert.doneTitle(harness: …)",
+          "typescript": "t(\"workbench.sessions.convert.doneTitle\", { harness })",
+          "arguments": {
+            "harness": "string"
+          },
+          "note": "harness from name(target)"
+        },
+        {
+          "member": "convertDoneMessage(_:)",
+          "key": "workbench.sessions.convert.doneMessage",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Convert.doneMessage(messages: …, kept: …, summarized: …, omitted: …)",
+          "typescript": "t(\"workbench.sessions.convert.doneMessage\", { messages, kept, summarized, omitted })",
+          "arguments": {
+            "messages": "int",
+            "kept": "int",
+            "summarized": "int",
+            "omitted": "int"
+          },
+          "note": "messages = stats.messages, kept = stats.toolCallsKept, summarized = stats.toolCallsSummarized, omitted = stats.omitted"
+        },
+        {
+          "member": "convertFailed(reason:)",
+          "key": "workbench.sessions.convert.failed",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Convert.failed(reason: …)",
+          "typescript": "t(\"workbench.sessions.convert.failed\", { reason })",
+          "arguments": {
+            "reason": "string"
+          }
+        },
+        {
+          "member": "convertError(_:)",
+          "case": ".unsupportedSource",
+          "key": "workbench.sessions.convert.error.unsupportedSource",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Convert.Error.unsupportedSource",
+          "typescript": "t(\"workbench.sessions.convert.error.unsupportedSource\")"
+        },
+        {
+          "member": "convertError(_:)",
+          "case": ".sourceNotVerified",
+          "key": "workbench.sessions.convert.error.sourceNotVerified",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Convert.Error.sourceNotVerified",
+          "typescript": "t(\"workbench.sessions.convert.error.sourceNotVerified\")"
+        },
+        {
+          "member": "convertError(_:)",
+          "case": ".sourceUnreadable",
+          "key": "workbench.sessions.convert.error.sourceUnreadable",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Convert.Error.sourceUnreadable",
+          "typescript": "t(\"workbench.sessions.convert.error.sourceUnreadable\")"
+        },
+        {
+          "member": "convertError(_:)",
+          "case": ".noWorkingDirectory",
+          "key": "workbench.sessions.convert.error.noWorkingDirectory",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Convert.Error.noWorkingDirectory",
+          "typescript": "t(\"workbench.sessions.convert.error.noWorkingDirectory\")"
+        },
+        {
+          "member": "convertError(_:)",
+          "case": ".workingDirectoryUnsupported",
+          "key": "workbench.sessions.convert.error.workingDirectoryUnsupported",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Convert.Error.workingDirectoryUnsupported",
+          "typescript": "t(\"workbench.sessions.convert.error.workingDirectoryUnsupported\")"
+        },
+        {
+          "member": "convertError(_:)",
+          "case": ".nothingToConvert",
+          "key": "workbench.sessions.convert.error.nothingToConvert",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Convert.Error.nothingToConvert",
+          "typescript": "t(\"workbench.sessions.convert.error.nothingToConvert\")"
+        },
+        {
+          "member": "convertError(_:)",
+          "case": ".targetDirectoryMissing(folder)",
+          "key": "workbench.sessions.convert.error.targetDirectoryMissing",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Convert.Error.targetDirectoryMissing(folder: …)",
+          "typescript": "t(\"workbench.sessions.convert.error.targetDirectoryMissing\", { folder })",
+          "arguments": {
+            "folder": "string"
+          }
+        },
+        {
+          "member": "convertError(_:)",
+          "case": ".targetPathRejected",
+          "key": "workbench.sessions.convert.error.targetPathRejected",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Convert.Error.targetPathRejected",
+          "typescript": "t(\"workbench.sessions.convert.error.targetPathRejected\")"
+        },
+        {
+          "member": "convertError(_:)",
+          "case": ".targetExists",
+          "key": "workbench.sessions.convert.error.targetExists",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Convert.Error.targetExists",
+          "typescript": "t(\"workbench.sessions.convert.error.targetExists\")"
+        },
+        {
+          "member": "convertError(_:)",
+          "case": ".writeFailed(reason)",
+          "key": "workbench.sessions.convert.error.writeFailed",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Convert.Error.writeFailed(reason: …)",
+          "typescript": "t(\"workbench.sessions.convert.error.writeFailed\", { reason })",
+          "arguments": {
+            "reason": "string"
+          }
+        },
+        {
+          "member": "convertError(_:)",
+          "case": ".verificationFailed",
+          "key": "workbench.sessions.convert.error.verificationFailed",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Convert.Error.verificationFailed",
+          "typescript": "t(\"workbench.sessions.convert.error.verificationFailed\")"
+        }
+      ]
+    },
+    "Sources/VibeBarApp/Views/Workbench/MemoryStrings.swift": {
+      "type": "MemoryStrings",
+      "readFrom": "origin/main",
+      "entries": [
+        {
+          "member": "title",
+          "key": "workbench.memory.title",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.title",
+          "typescript": "t(\"workbench.memory.title\")"
+        },
+        {
+          "member": "subtitle",
+          "key": "workbench.memory.subtitle",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.subtitle",
+          "typescript": "t(\"workbench.memory.subtitle\")"
+        },
+        {
+          "member": "noteCount(_:)",
+          "key": "workbench.memory.status.notes",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.Status.notes(count: …)",
+          "typescript": "t(\"workbench.memory.status.notes\", { count })",
+          "arguments": {
+            "count": "int"
+          }
+        },
+        {
+          "member": "statusOff",
+          "key": "workbench.memory.status.off",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.Status.off",
+          "typescript": "t(\"workbench.memory.status.off\")"
+        },
+        {
+          "member": "bindingTitle",
+          "key": "workbench.memory.binding.title",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.Binding.title",
+          "typescript": "t(\"workbench.memory.binding.title\")"
+        },
+        {
+          "member": "bindingIntro",
+          "key": "workbench.memory.binding.intro",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.Binding.intro",
+          "typescript": "t(\"workbench.memory.binding.intro\")"
+        },
+        {
+          "member": "choose",
+          "key": "workbench.memory.binding.choose",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.Binding.choose",
+          "typescript": "t(\"workbench.memory.binding.choose\")"
+        },
+        {
+          "member": "noVaults",
+          "key": "workbench.memory.binding.none",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.Binding.`none`",
+          "typescript": "t(\"workbench.memory.binding.none\")"
+        },
+        {
+          "member": "bind",
+          "key": "workbench.memory.binding.bind",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.Binding.bind",
+          "typescript": "t(\"workbench.memory.binding.bind\")"
+        },
+        {
+          "member": "unbind",
+          "key": "workbench.memory.binding.unbind",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.Binding.unbind",
+          "typescript": "t(\"workbench.memory.binding.unbind\")"
+        },
+        {
+          "member": "initialise",
+          "key": "workbench.memory.binding.initialise",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.Binding.initialise",
+          "typescript": "t(\"workbench.memory.binding.initialise\")"
+        },
+        {
+          "member": "initialiseDetail",
+          "key": "workbench.memory.binding.initialiseDetail",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.Binding.initialiseDetail",
+          "typescript": "t(\"workbench.memory.binding.initialiseDetail\")"
+        },
+        {
+          "member": "ready",
+          "key": "settings.ready",
+          "status": "reused",
+          "swift": "L10n.Settings.ready",
+          "typescript": "t(\"settings.ready\")",
+          "note": "Same 'Ready' state; zh becomes 就绪 (source had 可用)."
+        },
+        {
+          "member": "needsMigration(_:)",
+          "key": "workbench.memory.binding.migration",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.Binding.migration(reason: …)",
+          "typescript": "t(\"workbench.memory.binding.migration\", { reason })",
+          "arguments": {
+            "reason": "string"
+          }
+        },
+        {
+          "member": "missingRegistry",
+          "key": "workbench.memory.binding.missing.registry",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.Binding.Missing.registry",
+          "typescript": "t(\"workbench.memory.binding.missing.registry\")"
+        },
+        {
+          "member": "missingPath",
+          "key": "workbench.memory.binding.missing.path",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.Binding.Missing.path",
+          "typescript": "t(\"workbench.memory.binding.missing.path\")"
+        },
+        {
+          "member": "missingMoved",
+          "key": "workbench.memory.binding.missing.moved",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.Binding.Missing.moved",
+          "typescript": "t(\"workbench.memory.binding.missing.moved\")"
+        },
+        {
+          "member": "missingDemo",
+          "key": "workbench.memory.binding.missing.demo",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.Binding.Missing.demo",
+          "typescript": "t(\"workbench.memory.binding.missing.demo\")"
+        },
+        {
+          "member": "generatorThis",
+          "key": "workbench.memory.binding.generator.this",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.Binding.Generator.this",
+          "typescript": "t(\"workbench.memory.binding.generator.this\")"
+        },
+        {
+          "member": "generatorOther",
+          "key": "workbench.memory.binding.generator.other",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.Binding.Generator.other",
+          "typescript": "t(\"workbench.memory.binding.generator.other\")"
+        },
+        {
+          "member": "takeOver",
+          "key": "workbench.memory.binding.generator.takeOver",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.Binding.Generator.takeOver",
+          "typescript": "t(\"workbench.memory.binding.generator.takeOver\")"
+        },
+        {
+          "member": "takeOverConfirm",
+          "key": "workbench.memory.binding.generator.confirm",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.Binding.Generator.confirm",
+          "typescript": "t(\"workbench.memory.binding.generator.confirm\")"
+        },
+        {
+          "member": "rebuild",
+          "key": "workbench.memory.binding.rebuild",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.Binding.rebuild",
+          "typescript": "t(\"workbench.memory.binding.rebuild\")"
+        },
+        {
+          "member": "indexing",
+          "key": "workbench.memory.binding.indexing",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.Binding.indexing",
+          "typescript": "t(\"workbench.memory.binding.indexing\")"
+        },
+        {
+          "member": "searchPlaceholder",
+          "key": "workbench.memory.search.placeholder",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.Search.placeholder",
+          "typescript": "t(\"workbench.memory.search.placeholder\")"
+        },
+        {
+          "member": "recent",
+          "key": "workbench.memory.recent",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.recent",
+          "typescript": "t(\"workbench.memory.recent\")"
+        },
+        {
+          "member": "pinned",
+          "key": "workbench.memory.pinned",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.pinned",
+          "typescript": "t(\"workbench.memory.pinned\")"
+        },
+        {
+          "member": "review",
+          "key": "workbench.memory.review",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.review",
+          "typescript": "t(\"workbench.memory.review\")"
+        },
+        {
+          "member": "results",
+          "key": "workbench.memory.results",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.results",
+          "typescript": "t(\"workbench.memory.results\")"
+        },
+        {
+          "member": "empty",
+          "key": "workbench.memory.empty",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.empty",
+          "typescript": "t(\"workbench.memory.empty\")"
+        },
+        {
+          "member": "reviewEmpty",
+          "key": "workbench.memory.reviewEmpty",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.reviewEmpty",
+          "typescript": "t(\"workbench.memory.reviewEmpty\")"
+        },
+        {
+          "member": "openInObsidian",
+          "key": "workbench.memory.openInObsidian",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.openInObsidian",
+          "typescript": "t(\"workbench.memory.openInObsidian\")"
+        },
+        {
+          "member": "loading",
+          "key": "status.indicator.loading",
+          "status": "reused",
+          "swift": "L10n.Status.Indicator.loading",
+          "typescript": "t(\"status.indicator.loading\")",
+          "note": "Same transient 'Loading' state; en loses the ellipsis, zh becomes 加载中."
+        },
+        {
+          "member": "previewMissing",
+          "key": "workbench.memory.preview.missing",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.Preview.missing",
+          "typescript": "t(\"workbench.memory.preview.missing\")"
+        },
+        {
+          "member": "category(_:)",
+          "case": ".candidate",
+          "key": "workbench.memory.review.category.candidate",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.Review.Category.candidate",
+          "typescript": "t(\"workbench.memory.review.category.candidate\")"
+        },
+        {
+          "member": "category(_:)",
+          "case": ".conflict",
+          "key": "workbench.memory.review.category.conflict",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.Review.Category.conflict",
+          "typescript": "t(\"workbench.memory.review.category.conflict\")"
+        },
+        {
+          "member": "category(_:)",
+          "case": ".stale",
+          "key": "workbench.memory.review.category.stale",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.Review.Category.stale",
+          "typescript": "t(\"workbench.memory.review.category.stale\")"
+        },
+        {
+          "member": "category(_:)",
+          "case": ".oversized",
+          "key": "workbench.memory.review.category.oversized",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.Review.Category.oversized",
+          "typescript": "t(\"workbench.memory.review.category.oversized\")"
+        },
+        {
+          "member": "category(_:)",
+          "case": ".nonconforming",
+          "key": "workbench.memory.review.category.nonconforming",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.Review.Category.nonconforming",
+          "typescript": "t(\"workbench.memory.review.category.nonconforming\")"
+        },
+        {
+          "member": "category(_:)",
+          "case": ".duplicate",
+          "key": "workbench.memory.review.category.duplicate",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.Review.Category.duplicate",
+          "typescript": "t(\"workbench.memory.review.category.duplicate\")"
+        },
+        {
+          "member": "category(_:)",
+          "case": ".proposal",
+          "key": "workbench.memory.review.category.proposal",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.Review.Category.proposal",
+          "typescript": "t(\"workbench.memory.review.category.proposal\")"
+        },
+        {
+          "member": "category(_:)",
+          "case": ".pending",
+          "key": "workbench.memory.review.category.pending",
+          "status": "added",
+          "swift": "L10n.Workbench.Memory.Review.Category.pending",
+          "typescript": "t(\"workbench.memory.review.category.pending\")"
+        },
+        {
+          "member": "settingsTitle",
+          "key": "settings.memory.title",
+          "status": "added",
+          "swift": "L10n.Settings.Memory.title",
+          "typescript": "t(\"settings.memory.title\")"
+        },
+        {
+          "member": "allowWrite",
+          "key": "settings.memory.allowWrite",
+          "status": "added",
+          "swift": "L10n.Settings.Memory.allowWrite",
+          "typescript": "t(\"settings.memory.allowWrite\")"
+        },
+        {
+          "member": "allowWriteDetail",
+          "key": "settings.memory.allowWriteDetail",
+          "status": "added",
+          "swift": "L10n.Settings.Memory.allowWriteDetail",
+          "typescript": "t(\"settings.memory.allowWriteDetail\")"
+        },
+        {
+          "member": "dailyBrief",
+          "key": "settings.memory.dailyBrief",
+          "status": "added",
+          "swift": "L10n.Settings.Memory.dailyBrief",
+          "typescript": "t(\"settings.memory.dailyBrief\")"
+        },
+        {
+          "member": "dailyBriefDetail",
+          "key": "settings.memory.dailyBriefDetail",
+          "status": "added",
+          "swift": "L10n.Settings.Memory.dailyBriefDetail",
+          "typescript": "t(\"settings.memory.dailyBriefDetail\")"
+        },
+        {
+          "member": "openPage",
+          "key": "settings.memory.openPage",
+          "status": "added",
+          "swift": "L10n.Settings.Memory.openPage",
+          "typescript": "t(\"settings.memory.openPage\")"
+        }
+      ]
+    },
+    "Sources/VibeBarApp/Views/Workbench/UsagePageStrings.swift": {
+      "type": "UsagePageStrings",
+      "readFrom": "origin/main",
+      "entries": [
+        {
+          "member": "requestSearchPlaceholder",
+          "key": "workbench.usage.requests.searchPlaceholder",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Requests.searchPlaceholder",
+          "typescript": "t(\"workbench.usage.requests.searchPlaceholder\")"
+        },
+        {
+          "member": "requestSearchHelp",
+          "key": "workbench.usage.requests.searchHelp",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Requests.searchHelp",
+          "typescript": "t(\"workbench.usage.requests.searchHelp\")"
+        },
+        {
+          "member": "requestMatches(count:)",
+          "key": "workbench.usage.requests.matches",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Requests.matches(count: …)",
+          "typescript": "t(\"workbench.usage.requests.matches\", { count })",
+          "arguments": {
+            "count": "string"
+          }
+        },
+        {
+          "member": "requestNoMatches",
+          "key": "workbench.usage.requests.noMatches",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Requests.noMatches",
+          "typescript": "t(\"workbench.usage.requests.noMatches\")"
+        },
+        {
+          "member": "requestSearching",
+          "key": "workbench.usage.requests.searching",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Requests.searching",
+          "typescript": "t(\"workbench.usage.requests.searching\")"
+        },
+        {
+          "member": "requestSearchFurther",
+          "key": "workbench.usage.requests.searchFurther",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Requests.searchFurther",
+          "typescript": "t(\"workbench.usage.requests.searchFurther\")"
+        },
+        {
+          "member": "requestSearchedBackTo(date:)",
+          "key": "workbench.usage.requests.searchedBackTo",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Requests.searchedBackTo(date: …)",
+          "typescript": "t(\"workbench.usage.requests.searchedBackTo\", { date })",
+          "arguments": {
+            "date": "string"
+          }
+        },
+        {
+          "member": "requestSearchedRows(count:)",
+          "key": "workbench.usage.requests.searchedRows",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Requests.searchedRows(count: …)",
+          "typescript": "t(\"workbench.usage.requests.searchedRows\", { count })",
+          "arguments": {
+            "count": "string"
+          }
+        },
+        {
+          "member": "requestSession(title:)",
+          "key": "workbench.usage.requests.sessionHelp",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Requests.sessionHelp(title: …)",
+          "typescript": "t(\"workbench.usage.requests.sessionHelp\", { title })",
+          "arguments": {
+            "title": "string"
+          }
+        },
+        {
+          "member": "speedKindsHelp",
+          "key": "workbench.usage.requests.speed.kindsHelp",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Requests.Speed.kindsHelp",
+          "typescript": "t(\"workbench.usage.requests.speed.kindsHelp\")"
+        },
+        {
+          "member": "speedMeasured",
+          "key": "workbench.usage.requests.speed.measured",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Requests.Speed.measured",
+          "typescript": "t(\"workbench.usage.requests.speed.measured\")"
+        },
+        {
+          "member": "speedEstimated",
+          "key": "workbench.usage.requests.speed.estimated",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Requests.Speed.estimated",
+          "typescript": "t(\"workbench.usage.requests.speed.estimated\")"
+        },
+        {
+          "member": "speedLowerBound",
+          "key": "workbench.usage.requests.speed.lowerBound",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Requests.Speed.lowerBound",
+          "typescript": "t(\"workbench.usage.requests.speed.lowerBound\")"
+        },
+        {
+          "member": "exportButton",
+          "key": "workbench.usage.export.button",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Export.button",
+          "typescript": "t(\"workbench.usage.export.button\")"
+        },
+        {
+          "member": "exportHelp",
+          "key": "workbench.usage.export.help",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Export.help",
+          "typescript": "t(\"workbench.usage.export.help\")"
+        },
+        {
+          "member": "exportRunning",
+          "key": "workbench.usage.export.running",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Export.running",
+          "typescript": "t(\"workbench.usage.export.running\")"
+        },
+        {
+          "member": "exportSaved(count:file:)",
+          "key": "workbench.usage.export.saved",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Export.saved(count: …, file: …)",
+          "typescript": "t(\"workbench.usage.export.saved\", { count, file })",
+          "arguments": {
+            "count": "string",
+            "file": "string"
+          }
+        },
+        {
+          "member": "exportTruncated(count:file:)",
+          "key": "workbench.usage.export.truncated",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Export.truncated(count: …, file: …)",
+          "typescript": "t(\"workbench.usage.export.truncated\", { count, file })",
+          "arguments": {
+            "count": "string",
+            "file": "string"
+          }
+        },
+        {
+          "member": "exportCancel",
+          "key": "workbench.usage.export.cancel",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Export.cancel",
+          "typescript": "t(\"workbench.usage.export.cancel\")"
+        },
+        {
+          "member": "exportCancelled",
+          "key": "workbench.usage.export.cancelled",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Export.cancelled",
+          "typescript": "t(\"workbench.usage.export.cancelled\")"
+        },
+        {
+          "member": "exportFailed(reason:)",
+          "key": "workbench.usage.export.failed",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Export.failed(reason: …)",
+          "typescript": "t(\"workbench.usage.export.failed\", { reason })",
+          "arguments": {
+            "reason": "string"
+          }
+        },
+        {
+          "member": "trendSplitLabel",
+          "key": "workbench.usage.trend.splitLabel",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Trend.splitLabel",
+          "typescript": "t(\"workbench.usage.trend.splitLabel\")"
+        },
+        {
+          "member": "trendSplitNone",
+          "key": "workbench.usage.trend.splitNone",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Trend.splitNone",
+          "typescript": "t(\"workbench.usage.trend.splitNone\")"
+        },
+        {
+          "member": "trendSplitLoading",
+          "key": "workbench.usage.trend.splitLoading",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Trend.splitLoading",
+          "typescript": "t(\"workbench.usage.trend.splitLoading\")"
+        },
+        {
+          "member": "trendOtherProjects",
+          "key": "workbench.usage.trend.otherProjects",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Trend.otherProjects",
+          "typescript": "t(\"workbench.usage.trend.otherProjects\")"
+        },
+        {
+          "member": "rankingMetricLabel",
+          "key": "workbench.usage.ranking.metricLabel",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Ranking.metricLabel",
+          "typescript": "t(\"workbench.usage.ranking.metricLabel\")"
+        },
+        {
+          "member": "rangeApply",
+          "key": "workbench.skills.bulk.apply",
+          "status": "reused",
+          "swift": "L10n.Workbench.Skills.Bulk.apply",
+          "typescript": "t(\"workbench.skills.bulk.apply\")",
+          "note": "Same 'Apply' button; zh 应用."
+        },
+        {
+          "member": "rangeCustomDays(count:)",
+          "key": "workbench.usage.range.customHelp",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Range.customHelp(count: …)",
+          "typescript": "t(\"workbench.usage.range.customHelp\", { count })",
+          "arguments": {
+            "count": "int"
+          }
+        },
+        {
+          "member": "heatmapModeWeek",
+          "key": "workbench.usage.heatmap.modeWeek",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Heatmap.modeWeek",
+          "typescript": "t(\"workbench.usage.heatmap.modeWeek\")"
+        },
+        {
+          "member": "heatmapModeYear",
+          "key": "workbench.usage.heatmap.modeYear",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Heatmap.modeYear",
+          "typescript": "t(\"workbench.usage.heatmap.modeYear\")"
+        },
+        {
+          "member": "heatmapYearSubtitle",
+          "key": "workbench.usage.heatmap.yearSubtitle",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Heatmap.yearSubtitle",
+          "typescript": "t(\"workbench.usage.heatmap.yearSubtitle\")"
+        },
+        {
+          "member": "heatmapYearNoRecord(date:)",
+          "key": "workbench.usage.heatmap.yearNoRecord",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Heatmap.yearNoRecord(date: …)",
+          "typescript": "t(\"workbench.usage.heatmap.yearNoRecord\", { date })",
+          "arguments": {
+            "date": "string"
+          }
+        },
+        {
+          "member": "heatmapYearCoverage(date:)",
+          "key": "workbench.usage.heatmap.yearCoverage",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Heatmap.yearCoverage(date: …)",
+          "typescript": "t(\"workbench.usage.heatmap.yearCoverage\", { date })",
+          "arguments": {
+            "date": "string"
+          }
+        },
+        {
+          "member": "heatmapYearLoading",
+          "key": "workbench.usage.heatmap.yearLoading",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Heatmap.yearLoading",
+          "typescript": "t(\"workbench.usage.heatmap.yearLoading\")"
+        },
+        {
+          "member": "heatmapYearEmpty",
+          "key": "workbench.usage.heatmap.yearEmpty",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Heatmap.yearEmpty",
+          "typescript": "t(\"workbench.usage.heatmap.yearEmpty\")"
+        },
+        {
+          "member": "heatmapModeLabel",
+          "key": "workbench.usage.heatmap.modeLabel",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Heatmap.modeLabel",
+          "typescript": "t(\"workbench.usage.heatmap.modeLabel\")"
+        },
+        {
+          "member": "quotaTitle",
+          "key": "workbench.usage.quota.title",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Quota.title",
+          "typescript": "t(\"workbench.usage.quota.title\")"
+        },
+        {
+          "member": "quotaCards",
+          "key": "workbench.usage.quota.cards",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Quota.cards",
+          "typescript": "t(\"workbench.usage.quota.cards\")"
+        },
+        {
+          "member": "quotaTable",
+          "key": "settings.eink.preset.table",
+          "status": "reused",
+          "swift": "L10n.Settings.Eink.Preset.table",
+          "typescript": "t(\"settings.eink.preset.table\")",
+          "note": "Same 'Table' layout option; zh 表格."
+        },
+        {
+          "member": "quotaLayoutLabel",
+          "key": "workbench.usage.quota.layoutLabel",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Quota.layoutLabel",
+          "typescript": "t(\"workbench.usage.quota.layoutLabel\")"
+        },
+        {
+          "member": "quotaModeLabel",
+          "key": "workbench.usage.quota.modeLabel",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Quota.modeLabel",
+          "typescript": "t(\"workbench.usage.quota.modeLabel\")"
+        },
+        {
+          "member": "quotaMask",
+          "key": "workbench.usage.quota.mask",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Quota.mask",
+          "typescript": "t(\"workbench.usage.quota.mask\")"
+        },
+        {
+          "member": "quotaMaskHelp",
+          "key": "workbench.usage.quota.maskHelp",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Quota.maskHelp",
+          "typescript": "t(\"workbench.usage.quota.maskHelp\")"
+        },
+        {
+          "member": "quotaEmpty",
+          "key": "workbench.usage.quota.empty",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Quota.empty",
+          "typescript": "t(\"workbench.usage.quota.empty\")"
+        },
+        {
+          "member": "quotaColumnAccount",
+          "key": "workbench.usage.quota.column.account",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Quota.Column.account",
+          "typescript": "t(\"workbench.usage.quota.column.account\")"
+        },
+        {
+          "member": "quotaColumnWindow",
+          "key": "workbench.usage.quota.column.window",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Quota.Column.window",
+          "typescript": "t(\"workbench.usage.quota.column.window\")"
+        },
+        {
+          "member": "quotaColumnResets",
+          "key": "workbench.usage.quota.column.resets",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Quota.Column.resets",
+          "typescript": "t(\"workbench.usage.quota.column.resets\")"
+        },
+        {
+          "member": "quotaCountUsed(count:)",
+          "key": "quota.chat.used",
+          "status": "reused",
+          "swift": "L10n.Quota.Chat.used(count: …)",
+          "typescript": "t(\"quota.chat.used\", { count })",
+          "arguments": {
+            "count": "int"
+          },
+          "note": "Same count-only quantity; takes the raw Int (the source passed an AppLocale.number string)."
+        },
+        {
+          "member": "quotaCountLeft(count:)",
+          "key": "quota.chat.remaining",
+          "status": "reused",
+          "swift": "L10n.Quota.Chat.remaining(count: …)",
+          "typescript": "t(\"quota.chat.remaining\", { count })",
+          "arguments": {
+            "count": "int"
+          },
+          "note": "Same count-only quantity; takes the raw Int (the source passed an AppLocale.number string)."
+        },
+        {
+          "member": "quotaCountPartial",
+          "key": "workbench.usage.quota.countPartial",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Quota.countPartial",
+          "typescript": "t(\"workbench.usage.quota.countPartial\")"
+        },
+        {
+          "member": "quotaUnknown",
+          "key": "workbench.usage.quota.unknown",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Quota.unknown",
+          "typescript": "t(\"workbench.usage.quota.unknown\")"
+        },
+        {
+          "member": "quotaCountHelp",
+          "key": "workbench.usage.quota.countHelp",
+          "status": "added",
+          "swift": "L10n.Workbench.Usage.Quota.countHelp",
+          "typescript": "t(\"workbench.usage.quota.countHelp\")"
+        }
+      ]
+    },
+    "Sources/VibeBarApp/Views/ModelEndpointStrings.swift": {
+      "type": "ModelEndpointStrings",
+      "readFrom": "origin/main",
+      "entries": [
+        {
+          "member": "sectionTitle",
+          "key": "settings.section.models",
+          "status": "added",
+          "swift": "L10n.Settings.Section.models",
+          "typescript": "t(\"settings.section.models\")"
+        },
+        {
+          "member": "intro",
+          "key": "settings.models.intro",
+          "status": "added",
+          "swift": "L10n.Settings.Models.intro",
+          "typescript": "t(\"settings.models.intro\")"
+        },
+        {
+          "member": "enable",
+          "key": "settings.models.enable",
+          "status": "added",
+          "swift": "L10n.Settings.Models.enable",
+          "typescript": "t(\"settings.models.enable\")"
+        },
+        {
+          "member": "disclosure",
+          "key": "settings.models.disclosure",
+          "status": "added",
+          "swift": "L10n.Settings.Models.disclosure",
+          "typescript": "t(\"settings.models.disclosure\")"
+        },
+        {
+          "member": "privacyModeBlocks",
+          "key": "settings.models.privacyModeBlocks",
+          "status": "added",
+          "swift": "L10n.Settings.Models.privacyModeBlocks",
+          "typescript": "t(\"settings.models.privacyModeBlocks\")"
+        },
+        {
+          "member": "demoModeNote",
+          "key": "settings.models.demoModeNote",
+          "status": "added",
+          "swift": "L10n.Settings.Models.demoModeNote",
+          "typescript": "t(\"settings.models.demoModeNote\")"
+        },
+        {
+          "member": "generativeTitle",
+          "key": "settings.models.generative.title",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Generative.title",
+          "typescript": "t(\"settings.models.generative.title\")"
+        },
+        {
+          "member": "generativeIntro",
+          "key": "settings.models.generative.intro",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Generative.intro",
+          "typescript": "t(\"settings.models.generative.intro\")"
+        },
+        {
+          "member": "addEndpoint",
+          "key": "settings.models.generative.add",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Generative.add",
+          "typescript": "t(\"settings.models.generative.add\")"
+        },
+        {
+          "member": "noEndpoints",
+          "key": "settings.models.generative.empty",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Generative.empty",
+          "typescript": "t(\"settings.models.generative.empty\")"
+        },
+        {
+          "member": "defaultEndpointName(protocolName:)",
+          "key": "settings.models.generative.defaultName",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Generative.defaultName(protocolName: …)",
+          "typescript": "t(\"settings.models.generative.defaultName\", { protocolName })",
+          "arguments": {
+            "protocolName": "string"
+          }
+        },
+        {
+          "member": "protocolOpenAI",
+          "key": "settings.models.protocols.openAIChat",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Protocols.openAIChat",
+          "typescript": "t(\"settings.models.protocols.openAIChat\")"
+        },
+        {
+          "member": "protocolAnthropic",
+          "key": "settings.models.protocols.anthropicMessages",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Protocols.anthropicMessages",
+          "typescript": "t(\"settings.models.protocols.anthropicMessages\")"
+        },
+        {
+          "member": "protocolGemini",
+          "key": "settings.models.protocols.geminiGenerateContent",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Protocols.geminiGenerateContent",
+          "typescript": "t(\"settings.models.protocols.geminiGenerateContent\")"
+        },
+        {
+          "member": "fieldName",
+          "key": "common.name",
+          "status": "reused",
+          "swift": "L10n.Common.name",
+          "typescript": "t(\"common.name\")",
+          "note": "Endpoint name field; zh 名称."
+        },
+        {
+          "member": "fieldProtocol",
+          "key": "settings.models.field.protocol",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Field.`protocol`",
+          "typescript": "t(\"settings.models.field.protocol\")"
+        },
+        {
+          "member": "fieldBaseURL",
+          "key": "settings.models.field.baseURL",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Field.baseURL",
+          "typescript": "t(\"settings.models.field.baseURL\")"
+        },
+        {
+          "member": "fieldModelID",
+          "key": "settings.models.field.modelID",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Field.modelID",
+          "typescript": "t(\"settings.models.field.modelID\")"
+        },
+        {
+          "member": "fieldAPIKey",
+          "key": "settings.models.field.apiKey",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Field.apiKey",
+          "typescript": "t(\"settings.models.field.apiKey\")"
+        },
+        {
+          "member": "urlRejected",
+          "key": "settings.models.field.urlRejected",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Field.urlRejected",
+          "typescript": "t(\"settings.models.field.urlRejected\")"
+        },
+        {
+          "member": "keySaved",
+          "key": "settings.models.key.saved",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Key.saved",
+          "typescript": "t(\"settings.models.key.saved\")"
+        },
+        {
+          "member": "keyMissing",
+          "key": "settings.models.key.missing",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Key.missing",
+          "typescript": "t(\"settings.models.key.missing\")"
+        },
+        {
+          "member": "removeKey",
+          "key": "settings.models.key.remove",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Key.remove",
+          "typescript": "t(\"settings.models.key.remove\")"
+        },
+        {
+          "member": "remove",
+          "key": "common.remove",
+          "status": "reused",
+          "swift": "L10n.Common.remove",
+          "typescript": "t(\"common.remove\")",
+          "note": "Removes an endpoint or provider; zh 移除."
+        },
+        {
+          "member": "testConnection",
+          "key": "settings.models.test.button",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Test.button",
+          "typescript": "t(\"settings.models.test.button\")"
+        },
+        {
+          "member": "testing",
+          "key": "settings.models.test.running",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Test.running",
+          "typescript": "t(\"settings.models.test.running\")"
+        },
+        {
+          "member": "testSucceeded(milliseconds:)",
+          "key": "settings.models.test.succeeded",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Test.succeeded(milliseconds: …)",
+          "typescript": "t(\"settings.models.test.succeeded\", { milliseconds })",
+          "arguments": {
+            "milliseconds": "string"
+          }
+        },
+        {
+          "member": "testSimulated",
+          "key": "settings.models.test.simulated",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Test.simulated",
+          "typescript": "t(\"settings.models.test.simulated\")"
+        },
+        {
+          "member": "testFailed(reason:milliseconds:)",
+          "key": "settings.models.test.failed",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Test.failed(reason: …, milliseconds: …)",
+          "typescript": "t(\"settings.models.test.failed\", { reason, milliseconds })",
+          "arguments": {
+            "reason": "string",
+            "milliseconds": "string"
+          }
+        },
+        {
+          "member": "testNote",
+          "key": "settings.models.test.note",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Test.note",
+          "typescript": "t(\"settings.models.test.note\")"
+        },
+        {
+          "member": "decisionTitle",
+          "key": "settings.models.decision.title",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Decision.title",
+          "typescript": "t(\"settings.models.decision.title\")"
+        },
+        {
+          "member": "decisionIntro",
+          "key": "settings.models.decision.intro",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Decision.intro",
+          "typescript": "t(\"settings.models.decision.intro\")"
+        },
+        {
+          "member": "addProvider",
+          "key": "settings.models.decision.add",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Decision.add",
+          "typescript": "t(\"settings.models.decision.add\")"
+        },
+        {
+          "member": "noProviders",
+          "key": "settings.models.decision.empty",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Decision.empty",
+          "typescript": "t(\"settings.models.decision.empty\")"
+        },
+        {
+          "member": "kindTypeSafe",
+          "key": "settings.models.decision.kind.typeSafe",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Decision.Kind.typeSafe",
+          "typescript": "t(\"settings.models.decision.kind.typeSafe\")"
+        },
+        {
+          "member": "kindOpenAI",
+          "key": "settings.models.decision.kind.openAI",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Decision.Kind.openAI",
+          "typescript": "t(\"settings.models.decision.kind.openAI\")"
+        },
+        {
+          "member": "kindGemini",
+          "key": "settings.models.decision.kind.gemini",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Decision.Kind.gemini",
+          "typescript": "t(\"settings.models.decision.kind.gemini\")"
+        },
+        {
+          "member": "kindFallback",
+          "key": "settings.models.decision.kind.fallback",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Decision.Kind.fallback",
+          "typescript": "t(\"settings.models.decision.kind.fallback\")"
+        },
+        {
+          "member": "fallbackEndpoint",
+          "key": "settings.models.decision.fallbackEndpoint",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Decision.fallbackEndpoint",
+          "typescript": "t(\"settings.models.decision.fallbackEndpoint\")"
+        },
+        {
+          "member": "calibrated",
+          "key": "settings.models.decision.calibrated",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Decision.calibrated",
+          "typescript": "t(\"settings.models.decision.calibrated\")"
+        },
+        {
+          "member": "notCalibrated",
+          "key": "settings.models.decision.notCalibrated",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Decision.notCalibrated",
+          "typescript": "t(\"settings.models.decision.notCalibrated\")"
+        },
+        {
+          "member": "routingTitle",
+          "key": "settings.models.routing.title",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Routing.title",
+          "typescript": "t(\"settings.models.routing.title\")"
+        },
+        {
+          "member": "routeDecision",
+          "key": "settings.models.routing.decision",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Routing.decision",
+          "typescript": "t(\"settings.models.routing.decision\")"
+        },
+        {
+          "member": "routeGeneration",
+          "key": "settings.models.routing.generation",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Routing.generation",
+          "typescript": "t(\"settings.models.routing.generation\")"
+        },
+        {
+          "member": "routeOff",
+          "key": "settings.models.routing.off",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Routing.off",
+          "typescript": "t(\"settings.models.routing.off\")"
+        },
+        {
+          "member": "routingNote",
+          "key": "settings.models.routing.note",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Routing.note",
+          "typescript": "t(\"settings.models.routing.note\")"
+        },
+        {
+          "member": "dataTitle",
+          "key": "settings.models.data.title",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Data.title",
+          "typescript": "t(\"settings.models.data.title\")"
+        },
+        {
+          "member": "dataIntro",
+          "key": "settings.models.data.intro",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Data.intro",
+          "typescript": "t(\"settings.models.data.intro\")"
+        },
+        {
+          "member": "dataMetadataOnly",
+          "key": "settings.models.data.metadataOnly",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Data.metadataOnly",
+          "typescript": "t(\"settings.models.data.metadataOnly\")"
+        },
+        {
+          "member": "dataMetadataOnlyDetail",
+          "key": "settings.models.data.metadataOnlyDetail",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Data.metadataOnlyDetail",
+          "typescript": "t(\"settings.models.data.metadataOnlyDetail\")"
+        },
+        {
+          "member": "dataMemoryNote",
+          "key": "settings.models.data.memoryNote",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Data.memoryNote",
+          "typescript": "t(\"settings.models.data.memoryNote\")"
+        },
+        {
+          "member": "dataMemoryNoteDetail",
+          "key": "settings.models.data.memoryNoteDetail",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Data.memoryNoteDetail",
+          "typescript": "t(\"settings.models.data.memoryNoteDetail\")"
+        },
+        {
+          "member": "dataSessionExcerpt",
+          "key": "settings.models.data.sessionExcerpt",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Data.sessionExcerpt",
+          "typescript": "t(\"settings.models.data.sessionExcerpt\")"
+        },
+        {
+          "member": "dataSessionExcerptDetail",
+          "key": "settings.models.data.sessionExcerptDetail",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Data.sessionExcerptDetail",
+          "typescript": "t(\"settings.models.data.sessionExcerptDetail\")"
+        },
+        {
+          "member": "budgetTitle",
+          "key": "settings.models.budget.title",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Budget.title",
+          "typescript": "t(\"settings.models.budget.title\")"
+        },
+        {
+          "member": "budgetRequests",
+          "key": "settings.models.budget.requests",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Budget.requests",
+          "typescript": "t(\"settings.models.budget.requests\")"
+        },
+        {
+          "member": "budgetTokens",
+          "key": "settings.models.budget.tokens",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Budget.tokens",
+          "typescript": "t(\"settings.models.budget.tokens\")"
+        },
+        {
+          "member": "budgetConcurrency",
+          "key": "settings.models.budget.concurrency",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Budget.concurrency",
+          "typescript": "t(\"settings.models.budget.concurrency\")"
+        },
+        {
+          "member": "budgetTimeout",
+          "key": "settings.models.budget.timeout",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Budget.timeout",
+          "typescript": "t(\"settings.models.budget.timeout\")"
+        },
+        {
+          "member": "budgetToday(requests:tokens:)",
+          "key": "settings.models.budget.today",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Budget.today(requests: …, tokens: …)",
+          "typescript": "t(\"settings.models.budget.today\", { requests, tokens })",
+          "arguments": {
+            "requests": "string",
+            "tokens": "string"
+          }
+        },
+        {
+          "member": "budgetExhausted",
+          "key": "settings.models.budget.exhausted",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Budget.exhausted",
+          "typescript": "t(\"settings.models.budget.exhausted\")"
+        },
+        {
+          "member": "lastError(reason:time:)",
+          "key": "settings.models.budget.lastError",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Budget.lastError(reason: …, time: …)",
+          "typescript": "t(\"settings.models.budget.lastError\", { reason, time })",
+          "arguments": {
+            "reason": "string",
+            "time": "string"
+          }
+        },
+        {
+          "member": "reason(_:)",
+          "case": ".disabled",
+          "key": "settings.models.reason.disabled",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Reason.disabled",
+          "typescript": "t(\"settings.models.reason.disabled\")"
+        },
+        {
+          "member": "reason(_:)",
+          "case": ".notPermitted",
+          "key": "settings.models.reason.notPermitted",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Reason.notPermitted",
+          "typescript": "t(\"settings.models.reason.notPermitted\")"
+        },
+        {
+          "member": "reason(_:)",
+          "case": ".privacyMode",
+          "key": "settings.models.reason.privacyMode",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Reason.privacyMode",
+          "typescript": "t(\"settings.models.reason.privacyMode\")"
+        },
+        {
+          "member": "reason(_:)",
+          "case": ".demoMode",
+          "key": "settings.models.reason.demoMode",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Reason.demoMode",
+          "typescript": "t(\"settings.models.reason.demoMode\")"
+        },
+        {
+          "member": "reason(_:)",
+          "case": ".budgetExhausted",
+          "key": "settings.models.reason.budgetExhausted",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Reason.budgetExhausted",
+          "typescript": "t(\"settings.models.reason.budgetExhausted\")"
+        },
+        {
+          "member": "reason(_:)",
+          "case": ".missingAPIKey",
+          "key": "settings.models.reason.missingAPIKey",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Reason.missingAPIKey",
+          "typescript": "t(\"settings.models.reason.missingAPIKey\")"
+        },
+        {
+          "member": "reason(_:)",
+          "case": ".credentialUnavailable",
+          "key": "settings.models.reason.credentialUnavailable",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Reason.credentialUnavailable",
+          "typescript": "t(\"settings.models.reason.credentialUnavailable\")"
+        },
+        {
+          "member": "reason(_:)",
+          "case": ".usageStateUnreadable",
+          "key": "settings.models.reason.usageStateUnreadable",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Reason.usageStateUnreadable",
+          "typescript": "t(\"settings.models.reason.usageStateUnreadable\")"
+        },
+        {
+          "member": "reason(_:)",
+          "case": ".invalidConfiguration",
+          "key": "settings.models.reason.invalidConfiguration",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Reason.invalidConfiguration",
+          "typescript": "t(\"settings.models.reason.invalidConfiguration\")"
+        },
+        {
+          "member": "reason(_:)",
+          "case": ".notConfigured",
+          "key": "quota.misc.notConfigured",
+          "status": "reused",
+          "swift": "L10n.Quota.Misc.notConfigured",
+          "typescript": "t(\"quota.misc.notConfigured\")",
+          "note": "Same 'Not configured' state; en and zh gain a trailing full stop."
+        },
+        {
+          "member": "errorCategory(_:status:)",
+          "case": "\"authentication\"",
+          "key": "settings.models.error.authentication",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Error.authentication",
+          "typescript": "t(\"settings.models.error.authentication\")"
+        },
+        {
+          "member": "errorCategory(_:status:)",
+          "case": "\"modelNotFound\"",
+          "key": "settings.models.error.modelNotFound",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Error.modelNotFound",
+          "typescript": "t(\"settings.models.error.modelNotFound\")"
+        },
+        {
+          "member": "errorCategory(_:status:)",
+          "case": "\"contextLengthExceeded\"",
+          "key": "settings.models.error.contextLengthExceeded",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Error.contextLengthExceeded",
+          "typescript": "t(\"settings.models.error.contextLengthExceeded\")"
+        },
+        {
+          "member": "errorCategory(_:status:)",
+          "case": "\"refused\"",
+          "key": "settings.models.error.refused",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Error.refused",
+          "typescript": "t(\"settings.models.error.refused\")"
+        },
+        {
+          "member": "errorCategory(_:status:)",
+          "case": "\"timeout\"",
+          "key": "settings.models.error.timeout",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Error.timeout",
+          "typescript": "t(\"settings.models.error.timeout\")"
+        },
+        {
+          "member": "errorCategory(_:status:)",
+          "case": "\"cancelled\"",
+          "key": "settings.models.error.cancelled",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Error.cancelled",
+          "typescript": "t(\"settings.models.error.cancelled\")"
+        },
+        {
+          "member": "errorCategory(_:status:)",
+          "case": "\"responseTooLarge\"",
+          "key": "settings.models.error.responseTooLarge",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Error.responseTooLarge",
+          "typescript": "t(\"settings.models.error.responseTooLarge\")"
+        },
+        {
+          "member": "errorCategory(_:status:)",
+          "case": "\"redirectRefused\"",
+          "key": "settings.models.error.redirectRefused",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Error.redirectRefused",
+          "typescript": "t(\"settings.models.error.redirectRefused\")"
+        },
+        {
+          "member": "errorCategory(_:status:)",
+          "case": "\"invalidResponse\"",
+          "key": "settings.models.error.invalidResponse",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Error.invalidResponse",
+          "typescript": "t(\"settings.models.error.invalidResponse\")"
+        },
+        {
+          "member": "errorCategory(_:status:)",
+          "case": "\"invalidRequest\"",
+          "key": "settings.models.error.invalidRequest",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Error.invalidRequest",
+          "typescript": "t(\"settings.models.error.invalidRequest\")"
+        },
+        {
+          "member": "errorCategory(_:status:)",
+          "case": "\"rateLimited\"",
+          "key": "quota.empty.rateLimited.headline",
+          "status": "reused",
+          "swift": "L10n.Quota.Empty.RateLimited.headline",
+          "typescript": "t(\"quota.empty.rateLimited.headline\")",
+          "note": "Same rate-limit state; zh becomes 请求过于频繁 (source had 触发限流)."
+        },
+        {
+          "member": "errorCategory(_:status:)",
+          "case": "\"network\"",
+          "key": "error.network",
+          "status": "reused",
+          "swift": "L10n.Error.network",
+          "typescript": "t(\"error.network\")",
+          "note": "Same transport failure; zh 网络错误."
+        },
+        {
+          "member": "errorCategory(_:status:)",
+          "case": "\"server\"",
+          "key": "settings.models.error.server",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Error.server(status: …)",
+          "typescript": "t(\"settings.models.error.server\", { status })",
+          "arguments": {
+            "status": "int"
+          },
+          "note": "status = status ?? 500"
+        },
+        {
+          "member": "errorCategory(_:status:)",
+          "case": "\"http\"",
+          "key": "settings.models.error.http",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Error.http(status: …)",
+          "typescript": "t(\"settings.models.error.http\", { status })",
+          "arguments": {
+            "status": "int"
+          },
+          "note": "status = status ?? 0"
+        }
+      ]
+    },
+    "Sources/VibeBarApp/Views/Workbench/SessionInsightStrings.swift": {
+      "type": "SessionInsightStrings",
+      "readFrom": "feat/session-intelligence (unmerged)",
+      "entries": [
+        {
+          "member": "status(_:)",
+          "case": ".waitingReply",
+          "key": "workbench.sessions.insights.status.waitingReply",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Insights.Status.waitingReply",
+          "typescript": "t(\"workbench.sessions.insights.status.waitingReply\")"
+        },
+        {
+          "member": "status(_:)",
+          "case": ".waitingApproval",
+          "key": "workbench.sessions.insights.status.waitingApproval",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Insights.Status.waitingApproval",
+          "typescript": "t(\"workbench.sessions.insights.status.waitingApproval\")"
+        },
+        {
+          "member": "status(_:)",
+          "case": ".running",
+          "key": "workbench.sessions.insights.status.running",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Insights.Status.running",
+          "typescript": "t(\"workbench.sessions.insights.status.running\")"
+        },
+        {
+          "member": "status(_:)",
+          "case": ".ended",
+          "key": "workbench.sessions.insights.status.ended",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Insights.Status.ended",
+          "typescript": "t(\"workbench.sessions.insights.status.ended\")"
+        },
+        {
+          "member": "status(_:)",
+          "case": ".error",
+          "key": "workbench.sessions.insights.status.error",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Insights.Status.error",
+          "typescript": "t(\"workbench.sessions.insights.status.error\")"
+        },
+        {
+          "member": "uncertain",
+          "key": "workbench.sessions.insights.status.uncertain",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Insights.Status.uncertain",
+          "typescript": "t(\"workbench.sessions.insights.status.uncertain\")"
+        },
+        {
+          "member": "statusFilter",
+          "key": "workbench.sessions.insights.status.filter",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Insights.Status.filter",
+          "typescript": "t(\"workbench.sessions.insights.status.filter\")"
+        },
+        {
+          "member": "statusAll",
+          "key": "workbench.sessions.insights.status.all",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Insights.Status.all",
+          "typescript": "t(\"workbench.sessions.insights.status.all\")"
+        },
+        {
+          "member": "statusNeedsMe",
+          "key": "workbench.sessions.insights.status.needsMe",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Insights.Status.needsMe",
+          "typescript": "t(\"workbench.sessions.insights.status.needsMe\")"
+        },
+        {
+          "member": "waitingGroup(count:)",
+          "key": "workbench.sessions.insights.status.groupTitle",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Insights.Status.groupTitle(count: …)",
+          "typescript": "t(\"workbench.sessions.insights.status.groupTitle\", { count })",
+          "arguments": {
+            "count": "int"
+          }
+        },
+        {
+          "member": "noneWaiting",
+          "key": "workbench.sessions.insights.status.noneWaiting",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Insights.Status.noneWaiting",
+          "typescript": "t(\"workbench.sessions.insights.status.noneWaiting\")"
+        },
+        {
+          "member": "byModel",
+          "key": "workbench.sessions.insights.status.byModel",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Insights.Status.byModel",
+          "typescript": "t(\"workbench.sessions.insights.status.byModel\")"
+        },
+        {
+          "member": "byRules",
+          "key": "workbench.sessions.insights.status.byRules",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Insights.Status.byRules",
+          "typescript": "t(\"workbench.sessions.insights.status.byRules\")"
+        },
+        {
+          "member": "category(_:)",
+          "case": ".feature",
+          "key": "workbench.sessions.insights.category.feature",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Insights.Category.feature",
+          "typescript": "t(\"workbench.sessions.insights.category.feature\")"
+        },
+        {
+          "member": "category(_:)",
+          "case": ".bugFix",
+          "key": "workbench.sessions.insights.category.bugFix",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Insights.Category.bugFix",
+          "typescript": "t(\"workbench.sessions.insights.category.bugFix\")"
+        },
+        {
+          "member": "category(_:)",
+          "case": ".refactor",
+          "key": "workbench.sessions.insights.category.refactor",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Insights.Category.refactor",
+          "typescript": "t(\"workbench.sessions.insights.category.refactor\")"
+        },
+        {
+          "member": "category(_:)",
+          "case": ".research",
+          "key": "workbench.sessions.insights.category.research",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Insights.Category.research",
+          "typescript": "t(\"workbench.sessions.insights.category.research\")"
+        },
+        {
+          "member": "category(_:)",
+          "case": ".ops",
+          "key": "workbench.sessions.insights.category.ops",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Insights.Category.ops",
+          "typescript": "t(\"workbench.sessions.insights.category.ops\")"
+        },
+        {
+          "member": "category(_:)",
+          "case": ".writing",
+          "key": "workbench.sessions.insights.category.writing",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Insights.Category.writing",
+          "typescript": "t(\"workbench.sessions.insights.category.writing\")"
+        },
+        {
+          "member": "category(_:)",
+          "case": ".other",
+          "key": "workbench.sessions.insights.category.other",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Insights.Category.other",
+          "typescript": "t(\"workbench.sessions.insights.category.other\")"
+        },
+        {
+          "member": "category(_:)",
+          "case": "nil",
+          "key": "workbench.sessions.insights.status.uncertain",
+          "status": "sharedInBatch",
+          "swift": "L10n.Workbench.Sessions.Insights.Status.uncertain",
+          "typescript": "t(\"workbench.sessions.insights.status.uncertain\")",
+          "note": "Same 'Uncertain' label as the attention state."
+        },
+        {
+          "member": "categoryTitle",
+          "key": "workbench.sessions.insights.category.title",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Insights.Category.title",
+          "typescript": "t(\"workbench.sessions.insights.category.title\")"
+        },
+        {
+          "member": "categoryButton",
+          "key": "workbench.sessions.insights.category.button",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Insights.Category.button",
+          "typescript": "t(\"workbench.sessions.insights.category.button\")"
+        },
+        {
+          "member": "categoryCoverage(judged:total:)",
+          "key": "workbench.sessions.insights.category.coverage",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Insights.Category.coverage(judged: …, total: …)",
+          "typescript": "t(\"workbench.sessions.insights.category.coverage\", { judged, total })",
+          "arguments": {
+            "judged": "int",
+            "total": "int"
+          }
+        },
+        {
+          "member": "estimated(_:)",
+          "key": "workbench.sessions.insights.category.estimated",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Insights.Category.estimated(count: …)",
+          "typescript": "t(\"workbench.sessions.insights.category.estimated\", { count })",
+          "arguments": {
+            "count": "int"
+          }
+        },
+        {
+          "member": "estimateNote",
+          "key": "workbench.sessions.insights.category.estimateNote",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Insights.Category.estimateNote",
+          "typescript": "t(\"workbench.sessions.insights.category.estimateNote\")"
+        },
+        {
+          "member": "sessions(_:)",
+          "key": "workbench.usage.count.sessions",
+          "status": "reused",
+          "swift": "L10n.Workbench.Usage.Count.sessions(count: …)",
+          "typescript": "t(\"workbench.usage.count.sessions\", { count })",
+          "arguments": {
+            "count": "int"
+          },
+          "note": "Plural '{count} sessions'; fixes '1 sessions'. zh {count} 个会话."
+        },
+        {
+          "member": "lowerBound",
+          "key": "workbench.sessions.insights.category.lowerBound",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Insights.Category.lowerBound",
+          "typescript": "t(\"workbench.sessions.insights.category.lowerBound\")"
+        },
+        {
+          "member": "categoryEmpty",
+          "key": "workbench.sessions.insights.category.empty",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Insights.Category.empty",
+          "typescript": "t(\"workbench.sessions.insights.category.empty\")"
+        },
+        {
+          "member": "suggestionsButton(count:)",
+          "key": "workbench.sessions.insights.project.button",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Insights.Project.button(count: …)",
+          "typescript": "t(\"workbench.sessions.insights.project.button\", { count })",
+          "arguments": {
+            "count": "int"
+          }
+        },
+        {
+          "member": "suggestionsTitle",
+          "key": "workbench.sessions.insights.project.title",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Insights.Project.title",
+          "typescript": "t(\"workbench.sessions.insights.project.title\")"
+        },
+        {
+          "member": "suggestionsIntro",
+          "key": "workbench.sessions.insights.project.intro",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Insights.Project.intro",
+          "typescript": "t(\"workbench.sessions.insights.project.intro\")"
+        },
+        {
+          "member": "probably(_:)",
+          "key": "workbench.sessions.insights.project.suggestion",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Insights.Project.suggestion(project: …)",
+          "typescript": "t(\"workbench.sessions.insights.project.suggestion\", { project })",
+          "arguments": {
+            "project": "string"
+          }
+        },
+        {
+          "member": "reason(_:)",
+          "case": ".pathInside",
+          "key": "workbench.sessions.insights.project.reason.pathInside",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Insights.Project.Reason.pathInside",
+          "typescript": "t(\"workbench.sessions.insights.project.reason.pathInside\")"
+        },
+        {
+          "member": "reason(_:)",
+          "case": ".nameMentioned",
+          "key": "workbench.sessions.insights.project.reason.nameMentioned",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Insights.Project.Reason.nameMentioned",
+          "typescript": "t(\"workbench.sessions.insights.project.reason.nameMentioned\")"
+        },
+        {
+          "member": "reason(_:)",
+          "case": ".model",
+          "key": "workbench.sessions.insights.project.reason.model",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Insights.Project.Reason.model",
+          "typescript": "t(\"workbench.sessions.insights.project.reason.model\")"
+        },
+        {
+          "member": "accept",
+          "key": "workbench.sessions.insights.project.accept",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Insights.Project.accept",
+          "typescript": "t(\"workbench.sessions.insights.project.accept\")"
+        },
+        {
+          "member": "ignore",
+          "key": "workbench.sessions.insights.project.ignore",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Insights.Project.ignore",
+          "typescript": "t(\"workbench.sessions.insights.project.ignore\")"
+        },
+        {
+          "member": "noSuggestions",
+          "key": "workbench.sessions.insights.project.none",
+          "status": "added",
+          "swift": "L10n.Workbench.Sessions.Insights.Project.`none`",
+          "typescript": "t(\"workbench.sessions.insights.project.none\")"
+        },
+        {
+          "member": "skillsTitle",
+          "key": "workbench.skills.diagnostics.title",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Diagnostics.title",
+          "typescript": "t(\"workbench.skills.diagnostics.title\")"
+        },
+        {
+          "member": "skillsIntro",
+          "key": "workbench.skills.diagnostics.intro",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Diagnostics.intro",
+          "typescript": "t(\"workbench.skills.diagnostics.intro\")"
+        },
+        {
+          "member": "skillsRun",
+          "key": "workbench.skills.diagnostics.run",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Diagnostics.run",
+          "typescript": "t(\"workbench.skills.diagnostics.run\")"
+        },
+        {
+          "member": "skillsRunning",
+          "key": "workbench.skills.diagnostics.running",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Diagnostics.running",
+          "typescript": "t(\"workbench.skills.diagnostics.running\")"
+        },
+        {
+          "member": "skillsNone",
+          "key": "workbench.skills.diagnostics.none",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Diagnostics.`none`",
+          "typescript": "t(\"workbench.skills.diagnostics.none\")"
+        },
+        {
+          "member": "skillsScanned(count:days:)",
+          "key": "workbench.skills.diagnostics.scanned",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Diagnostics.scanned(count: …, days: …)",
+          "typescript": "t(\"workbench.skills.diagnostics.scanned\", { count, days })",
+          "arguments": {
+            "count": "int",
+            "days": "int"
+          }
+        },
+        {
+          "member": "skillsNoUsage",
+          "key": "workbench.skills.diagnostics.noUsage",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Diagnostics.noUsage",
+          "typescript": "t(\"workbench.skills.diagnostics.noUsage\")"
+        },
+        {
+          "member": "finding(_:)",
+          "case": ".neverTriggered(days)",
+          "key": "workbench.skills.diagnostics.finding.neverTriggered",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Diagnostics.Finding.neverTriggered(days: …)",
+          "typescript": "t(\"workbench.skills.diagnostics.finding.neverTriggered\", { days })",
+          "arguments": {
+            "days": "int"
+          }
+        },
+        {
+          "member": "finding(_:)",
+          "case": ".overlaps(other)",
+          "key": "workbench.skills.diagnostics.finding.overlaps",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Diagnostics.Finding.overlaps(skill: …)",
+          "typescript": "t(\"workbench.skills.diagnostics.finding.overlaps\", { skill })",
+          "arguments": {
+            "skill": "string"
+          },
+          "note": "skill = other"
+        },
+        {
+          "member": "finding(_:)",
+          "case": ".descriptionTooLong(characters)",
+          "key": "workbench.skills.diagnostics.finding.descriptionTooLong",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Diagnostics.Finding.descriptionTooLong(characters: …)",
+          "typescript": "t(\"workbench.skills.diagnostics.finding.descriptionTooLong\", { characters })",
+          "arguments": {
+            "characters": "int"
+          }
+        },
+        {
+          "member": "finding(_:)",
+          "case": ".missingTrigger",
+          "key": "workbench.skills.diagnostics.finding.missingTrigger",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Diagnostics.Finding.missingTrigger",
+          "typescript": "t(\"workbench.skills.diagnostics.finding.missingTrigger\")"
+        },
+        {
+          "member": "finding(_:)",
+          "case": ".oftenAbandoned(abandoned, triggered)",
+          "key": "workbench.skills.diagnostics.finding.oftenAbandoned",
+          "status": "added",
+          "swift": "L10n.Workbench.Skills.Diagnostics.Finding.oftenAbandoned(triggered: …, abandoned: …)",
+          "typescript": "t(\"workbench.skills.diagnostics.finding.oftenAbandoned\", { triggered, abandoned })",
+          "arguments": {
+            "triggered": "int",
+            "abandoned": "int"
+          }
+        },
+        {
+          "member": "settingsTitle",
+          "key": "settings.models.insights.title",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Insights.title",
+          "typescript": "t(\"settings.models.insights.title\")"
+        },
+        {
+          "member": "settingsIntro",
+          "key": "settings.models.insights.intro",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Insights.intro",
+          "typescript": "t(\"settings.models.insights.intro\")"
+        },
+        {
+          "member": "feature(_:)",
+          "case": ".sessionStatus",
+          "key": "settings.models.insights.sessionStatus",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Insights.sessionStatus",
+          "typescript": "t(\"settings.models.insights.sessionStatus\")"
+        },
+        {
+          "member": "feature(_:)",
+          "case": ".workCategory",
+          "key": "settings.models.insights.workCategory",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Insights.workCategory",
+          "typescript": "t(\"settings.models.insights.workCategory\")"
+        },
+        {
+          "member": "feature(_:)",
+          "case": ".skillOverlap",
+          "key": "workbench.skills.diagnostics.title",
+          "status": "sharedInBatch",
+          "swift": "L10n.Workbench.Skills.Diagnostics.title",
+          "typescript": "t(\"workbench.skills.diagnostics.title\")",
+          "note": "Same 'Skill diagnostics' name."
+        },
+        {
+          "member": "feature(_:)",
+          "case": ".projectAttribution",
+          "key": "settings.models.insights.projectAttribution",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Insights.projectAttribution",
+          "typescript": "t(\"settings.models.insights.projectAttribution\")"
+        },
+        {
+          "member": "feature(_:)",
+          "case": ".memoryJudge, .memoryEmbed",
+          "key": "settings.models.insights.memory",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Insights.memory",
+          "typescript": "t(\"settings.models.insights.memory\")"
+        },
+        {
+          "member": "sends(_:)",
+          "case": ".sessionStatus",
+          "key": "settings.models.insights.sends.sessionStatus",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Insights.Sends.sessionStatus",
+          "typescript": "t(\"settings.models.insights.sends.sessionStatus\")"
+        },
+        {
+          "member": "sends(_:)",
+          "case": ".workCategory",
+          "key": "settings.models.insights.sends.workCategory",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Insights.Sends.workCategory",
+          "typescript": "t(\"settings.models.insights.sends.workCategory\")"
+        },
+        {
+          "member": "sends(_:)",
+          "case": ".skillOverlap",
+          "key": "settings.models.insights.sends.skillOverlap",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Insights.Sends.skillOverlap",
+          "typescript": "t(\"settings.models.insights.sends.skillOverlap\")"
+        },
+        {
+          "member": "sends(_:)",
+          "case": ".projectAttribution",
+          "key": "settings.models.insights.sends.projectAttribution",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Insights.Sends.projectAttribution",
+          "typescript": "t(\"settings.models.insights.sends.projectAttribution\")"
+        },
+        {
+          "member": "sends(_:)",
+          "case": ".memoryJudge, .memoryEmbed",
+          "key": "settings.models.insights.sends.memory",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Insights.Sends.memory",
+          "typescript": "t(\"settings.models.insights.sends.memory\")"
+        },
+        {
+          "member": "notifications",
+          "key": "settings.models.insights.notifications",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Insights.notifications",
+          "typescript": "t(\"settings.models.insights.notifications\")"
+        },
+        {
+          "member": "notificationsNote",
+          "key": "settings.models.insights.notificationsNote",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Insights.notificationsNote",
+          "typescript": "t(\"settings.models.insights.notificationsNote\")"
+        },
+        {
+          "member": "dailyCap",
+          "key": "settings.models.insights.dailyCap",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Insights.dailyCap",
+          "typescript": "t(\"settings.models.insights.dailyCap\")"
+        },
+        {
+          "member": "today(_:)",
+          "key": "settings.models.insights.today",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Insights.today(count: …)",
+          "typescript": "t(\"settings.models.insights.today\", { count })",
+          "arguments": {
+            "count": "int"
+          }
+        },
+        {
+          "member": "modelReady",
+          "key": "settings.models.insights.modelReady",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Insights.modelReady",
+          "typescript": "t(\"settings.models.insights.modelReady\")"
+        },
+        {
+          "member": "rulesOnly",
+          "key": "settings.models.insights.rulesOnly",
+          "status": "added",
+          "swift": "L10n.Settings.Models.Insights.rulesOnly",
+          "typescript": "t(\"settings.models.insights.rulesOnly\")"
+        },
+        {
+          "member": "notificationTitle(harness:state:)",
+          "case": "state == .waitingApproval",
+          "key": "session.notification.waitingApproval",
+          "status": "added",
+          "swift": "L10n.Session.Notification.waitingApproval(harness: …)",
+          "typescript": "t(\"session.notification.waitingApproval\", { harness })",
+          "arguments": {
+            "harness": "string"
+          }
+        },
+        {
+          "member": "notificationTitle(harness:state:)",
+          "case": "state != .waitingApproval",
+          "key": "session.notification.waitingReply",
+          "status": "added",
+          "swift": "L10n.Session.Notification.waitingReply(harness: …)",
+          "typescript": "t(\"session.notification.waitingReply\", { harness })",
+          "arguments": {
+            "harness": "string"
+          }
+        }
+      ]
+    }
+  }
+}

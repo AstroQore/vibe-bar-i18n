@@ -1260,6 +1260,33 @@
 /* Popover tab. The other tabs are company names (OpenAI, Anthropic, Google AI, SpaceXAI) and are never translated. */
 "popover.tab.overview" = "总览";
 
+/* Notification body; both values are currency amounts the client formats. */
+"quota.alert.lowBalance.body" = "余额 %1$@，已不高于你设置的 %2$@。";
+
+/* Low-balance notification body in privacy mode, without amounts. */
+"quota.alert.lowBalance.bodyPrivate" = "余额已不高于你设置的金额。";
+
+/* Notification title when a provider wallet balance falls to the alert amount. */
+"quota.alert.lowBalance.title" = "%@：余额偏低";
+
+/* Notification body; when is a compact duration the client formats. */
+"quota.alert.resetCredits.body" = "即将过期的重置券：%1$lld 张，最早一张 %2$@ 后过期。";
+
+/* Notification title when manual reset credits are about to expire. */
+"quota.alert.resetCredits.title" = "%@：重置券即将过期";
+
+/* Notification body for the unused-before-reset alert. */
+"quota.alert.unusedBeforeReset.body" = "仍有 %lld%% 未使用。";
+
+/* Notification title when a long window is about to reset with much unused. */
+"quota.alert.unusedBeforeReset.title" = "%1$@：%2$@ 即将重置";
+
+/* Notification body for a usage-threshold alert. */
+"quota.alert.usageThreshold.body" = "已超过你设置的 %lld%% 提醒线。";
+
+/* Notification title when a quota window passes a usage threshold; window is the window's display name. */
+"quota.alert.usageThreshold.title" = "%1$@：%2$@ 已用 %3$lld%%";
+
 /* Placeholder inside an empty reset-history strip, before any quota reading has landed */
 "quota.awaitingFirstObservation" = "等待首次额度观测";
 
@@ -1280,6 +1307,15 @@
 
 /* Caption under a quota bar when the provider reported no reset time */
 "quota.bucket.noResetInfo" = "无重置信息";
+
+/* Window-size estimate under a quota bar; tokens is a compact number and cost a currency amount, both formatted by the client. */
+"quota.capacity.estimate" = "本窗口约 ≈ %1$@ tokens · ≈ %2$@（仅按本机用量估算）";
+
+/* Window-size estimate when no price is known; tokens is a compact number the client formats. */
+"quota.capacity.estimateTokensOnly" = "本窗口约 ≈ %@ tokens（仅按本机用量估算）";
+
+/* Tooltip on the window-size estimate. */
+"quota.capacity.help" = "按窗口开始以来本机记录的请求量除以已用比例估算，花费按 API 列表价折算。网页端、桌面应用、云端任务或其他电脑的用量也消耗同一额度但这里看不到，所以实际窗口至少有这么大。";
 
 /* ChatGPT Chat learned feature allowance display and settings. */
 "quota.chat.allowanceLearningHelp" = "额度会在重置后自动学习，套餐变更后重新学习。";
@@ -1908,6 +1944,15 @@
 /* Window progress line for a sub-day window; window is its length, elapsed how much of it is gone */
 "quota.window.elapsedOfWindow" = "%2$@ 已过 %1$@ · %3$@";
 
+/* Quota bar caption for a window that has not begun counting. */
+"quota.window.notStarted" = "未开始 · 首次使用后开始计时";
+
+/* Tooltip on a not-started quota window. */
+"quota.window.notStartedHelp" = "该窗口尚未开始，会在你下一次请求时开始计时，因此没有可倒数的重置时间。";
+
+/* Compact form of quota.window.notStarted for the mini window and other tight surfaces. */
+"quota.window.notStartedShort" = "未开始";
+
 /* Window progress line once the reset time has passed but no refresh has landed; value is the used/left figure */
 "quota.window.resetsSoon" = "即将重置 · %@";
 
@@ -2132,6 +2177,12 @@
 
 /* Quota reset journal shared by popover and Workbench; persisted reset evidence and confirmed redemption receipts. */
 "resetJournal.unknown" = "重置 · 类型待确认";
+
+/* Notification title when a session waits for a permission approval; harness is a harness name. */
+"session.notification.waitingApproval" = "%@ 等你批准";
+
+/* Notification title when a session waits for the user's reply; harness is a harness name. */
+"session.notification.waitingReply" = "%@ 等你回复";
 
 /* Hint under the Antigravity source picker */
 "settings.antigravityCookieEnabled" = "Antigravity 的 cookie 导入已启用 — 请先在 antigravity.google 登录。";
@@ -3210,6 +3261,24 @@
 /* Sub-heading over the permission toggles */
 "settings.mcp.whatAgentsMayDo" = "agent 的权限范围";
 
+/* Toggle in memory settings. */
+"settings.memory.allowWrite" = "允许 agent 写入记忆";
+
+/* Help under the write toggle; memory.save and the others are MCP tool names and stay as spelled. */
+"settings.memory.allowWriteDetail" = "memory.save、verify、supersede 与 forget。它们只写入已绑定的 Vault：notes/ 下的新笔记、被点名的 front matter 字段、hub 受管块和简报。";
+
+/* Toggle in memory settings. */
+"settings.memory.dailyBrief" = "生成每日简报";
+
+/* Help under the daily brief toggle. */
+"settings.memory.dailyBriefDetail" = "每天一次生成 _system/BRIEF.md 与 hub 受管块，仅在负责生成的 Mac 上执行。隔离域在自己的目录内单独生成简报。";
+
+/* Memory settings note while no vault is bound. */
+"settings.memory.openPage" = "请在 Workbench 的「记忆」页面绑定 Vault。";
+
+/* Settings section title for shared memory. */
+"settings.memory.title" = "共享记忆";
+
 /* Shown when the watchdog is not running */
 "settings.menuBarHealthUnavailable" = "本进程未接入菜单栏健康监控。";
 
@@ -3597,6 +3666,297 @@
 /* Intro paragraph at the top of the Mistral AI settings page. 'Monthly' is the quota window's name and stays as is. */
 "settings.mistralAIIntro" = "Mistral AI 页面追踪 Mistral Vibe。Monthly 额度来自 Mistral AI 控制台的登录会话，从已登录 console.mistral.ai 的浏览器导入；套餐名来自 Mistral Vibe CLI 自己的缓存。token 用量来自 Mistral Vibe 的本地会话日志，成本按 Mistral AI 的 API 单价折算。";
 
+/* Budget field label. */
+"settings.models.budget.concurrency" = "并发请求数";
+
+/* Budget state when the daily budget is spent. */
+"settings.models.budget.exhausted" = "今日预算已用完，明天之前的调用都会被拒绝。";
+
+/* Last model-call error; reason is a settings.models.error.* label, time a formatted time. */
+"settings.models.budget.lastError" = "最近错误：%1$@ · %2$@";
+
+/* Budget field label. */
+"settings.models.budget.requests" = "每日请求数";
+
+/* Budget field label. */
+"settings.models.budget.timeout" = "超时（秒）";
+
+/* Heading of the budget fields. */
+"settings.models.budget.title" = "每日预算";
+
+/* Today's usage under the budget; both values are formatted numbers. */
+"settings.models.budget.today" = "今日：%1$@ 次请求 · %2$@ tokens";
+
+/* Budget field label. */
+"settings.models.budget.tokens" = "每日 token 数";
+
+/* Intro of the data-class switches. */
+"settings.models.data.intro" = "每个请求都会声明所含数据的类别。未允许的类别永远不会发送。";
+
+/* Data class switch. */
+"settings.models.data.memoryNote" = "记忆笔记";
+
+/* Help under the Memory notes switch. */
+"settings.models.data.memoryNoteDetail" = "Vibe Bar 整理出、你可以在应用里查看的笔记。";
+
+/* Data class switch. */
+"settings.models.data.metadataOnly" = "仅元数据";
+
+/* Help under the Metadata only switch. */
+"settings.models.data.metadataOnlyDetail" = "计数、工具名、模型 ID 与时间，不含你或 agent 写下的文字。";
+
+/* Data class switch. */
+"settings.models.data.sessionExcerpt" = "会话摘录";
+
+/* Help under the Session excerpts switch. */
+"settings.models.data.sessionExcerptDetail" = "引用自 agent 会话日志的原文。";
+
+/* Heading of the data-class switches. */
+"settings.models.data.title" = "允许外发的数据";
+
+/* Button that adds a decision model provider. */
+"settings.models.decision.add" = "添加提供方";
+
+/* Decision provider note. */
+"settings.models.decision.calibrated" = "概率经过校准。";
+
+/* Empty state of the decision model list. */
+"settings.models.decision.empty" = "尚未添加决策模型。";
+
+/* Picker label: which generative endpoint the fallback uses. */
+"settings.models.decision.fallbackEndpoint" = "使用端点";
+
+/* Intro of the decision model list. */
+"settings.models.decision.intro" = "返回类型化判断（选项、是/否概率或评分）而非文本的模型。没有决策模型时，可用生成式兜底借助上方的端点近似。";
+
+/* Decision provider kind that approximates judgments with a generative endpoint. */
+"settings.models.decision.kind.fallback" = "生成式兜底";
+
+/* Decision provider kind; a product name. */
+"settings.models.decision.kind.gemini" = "Gemini Decisions";
+
+/* Decision provider kind; a product name. */
+"settings.models.decision.kind.openAI" = "OpenAI Decisions";
+
+/* Decision provider kind; product names stay as spelled. */
+"settings.models.decision.kind.typeSafe" = "TypeSafe（Jev）";
+
+/* Decision provider note. */
+"settings.models.decision.notCalibrated" = "概率为模型自行估计，未经校准。";
+
+/* Heading of the decision model list. */
+"settings.models.decision.title" = "决策模型";
+
+/* Note in Models settings while demo mode is on. */
+"settings.models.demoModeNote" = "演示模式：不会发送任何内容，测试连接为模拟结果。";
+
+/* Data disclosure under the master toggle. */
+"settings.models.disclosure" = "离开本机的内容：仅限功能放进请求里的文字，发送到你填写的 Base URL，并附带该端点的密钥。密钥只保存在 Keychain 中。请求与响应正文不会写入磁盘或日志。";
+
+/* Master toggle in Models settings. */
+"settings.models.enable" = "启用模型调用";
+
+/* Model-call error category label. */
+"settings.models.error.authentication" = "API 密钥被拒绝";
+
+/* Model-call error category label. */
+"settings.models.error.cancelled" = "已取消";
+
+/* Model-call error category label. */
+"settings.models.error.contextLengthExceeded" = "输入超出上下文";
+
+/* Model-call error category label; status is the HTTP status code. */
+"settings.models.error.http" = "请求失败（HTTP %lld）";
+
+/* Model-call error category label. */
+"settings.models.error.invalidRequest" = "请求无效";
+
+/* Model-call error category label. */
+"settings.models.error.invalidResponse" = "无法解析的响应";
+
+/* Model-call error category label. */
+"settings.models.error.modelNotFound" = "找不到模型";
+
+/* Model-call error category label. */
+"settings.models.error.redirectRefused" = "已拒绝重定向";
+
+/* Model-call error category label. */
+"settings.models.error.refused" = "模型拒绝作答";
+
+/* Model-call error category label. */
+"settings.models.error.responseTooLarge" = "响应过大";
+
+/* Model-call error category label; status is the HTTP status code. */
+"settings.models.error.server" = "服务器错误（HTTP %lld）";
+
+/* Model-call error category label. */
+"settings.models.error.timeout" = "请求超时";
+
+/* Endpoint field label. */
+"settings.models.field.apiKey" = "API 密钥";
+
+/* Endpoint field label; stays as spelled. */
+"settings.models.field.baseURL" = "Base URL";
+
+/* Endpoint field label. */
+"settings.models.field.modelID" = "模型 ID";
+
+/* Endpoint field label. */
+"settings.models.field.protocol" = "协议";
+
+/* Validation error under the base URL field. */
+"settings.models.field.urlRejected" = "请使用不带查询参数的 https:// 地址。http:// 仅允许 localhost、127.0.0.1 和 [::1]。";
+
+/* Button that adds a generative endpoint. */
+"settings.models.generative.add" = "添加端点";
+
+/* Default name of a new endpoint; protocolName is one of the settings.models.protocol.* labels. */
+"settings.models.generative.defaultName" = "%@ 端点";
+
+/* Empty state of the generative endpoint list. */
+"settings.models.generative.empty" = "尚未添加端点。";
+
+/* Intro of the generative endpoint list; the URL is a public endpoint and stays as written. */
+"settings.models.generative.intro" = "以文本作答的模型。Gemini 的 OpenAI 兼容入口可选 OpenAI 兼容协议，Base URL 填 https://generativelanguage.googleapis.com/v1beta/openai。";
+
+/* Heading of the generative endpoint list. */
+"settings.models.generative.title" = "生成式端点";
+
+/* Stepper label. */
+"settings.models.insights.dailyCap" = "每项功能每日请求上限";
+
+/* Intro of the session intelligence group. */
+"settings.models.insights.intro" = "每项功能都先在本机用规则判断。只有模型层已开启、已为决策路由并允许该功能的数据类别时，才会就规则无法判断的少数情况询问决策模型。";
+
+/* Session intelligence feature toggle for the memory engine. */
+"settings.models.insights.memory" = "记忆引擎使用决策模型";
+
+/* State of the session intelligence group. */
+"settings.models.insights.modelReady" = "决策模型可用";
+
+/* Toggle for session-waiting notifications. */
+"settings.models.insights.notifications" = "会话开始等我处理时发送通知";
+
+/* Help under the notifications toggle. */
+"settings.models.insights.notificationsNote" = "每一轮只通知一次；正在查看该会话时不通知。与额度提醒共用 macOS 通知权限。";
+
+/* Session intelligence feature toggle. */
+"settings.models.insights.projectAttribution" = "项目外会话的归属建议";
+
+/* State of the session intelligence group. */
+"settings.models.insights.rulesOnly" = "仅规则";
+
+/* What a session intelligence feature may send; the closing phrase names its data class (settings.models.data.*). */
+"settings.models.insights.sends.memory" = "可能发送记忆笔记文本——记忆笔记。向量检索保持关闭：当前协议均无向量接口。";
+
+/* What a session intelligence feature may send; the closing phrase names its data class (settings.models.data.*). */
+"settings.models.insights.sends.projectAttribution" = "可能发送会话标题、使用过的路径与项目文件夹路径（主目录显示为 ~）——仅元数据。";
+
+/* What a session intelligence feature may send; the closing phrase names its data class (settings.models.data.*). */
+"settings.models.insights.sends.sessionStatus" = "可能发送 agent 最后一条消息的结尾（最多 600 字符，密钥与邮箱已遮蔽）——会话摘录。";
+
+/* What a session intelligence feature may send; the closing phrase names its data class (settings.models.data.*). */
+"settings.models.insights.sends.skillOverlap" = "可能发送 skill 名称与描述——仅元数据。";
+
+/* What a session intelligence feature may send; the closing phrase names its data class (settings.models.data.*). */
+"settings.models.insights.sends.workCategory" = "可能发送标题、项目文件夹名、分支名与操作计数——仅元数据。";
+
+/* Session intelligence feature toggle. */
+"settings.models.insights.sessionStatus" = "会话状态（“等我处理”）";
+
+/* Heading of the session intelligence group in Models settings. */
+"settings.models.insights.title" = "会话智能";
+
+/* Today's request count for a feature. */
+"settings.models.insights.today" = "今日：%lld";
+
+/* Session intelligence feature toggle. */
+"settings.models.insights.workCategory" = "工作类别与按类别的花费";
+
+/* Intro paragraph of the Models settings section. */
+"settings.models.intro" = "可选功能。让 Vibe Bar 的功能调用你自己配置的模型。默认关闭：只有在你打开开关、添加端点、为用途选择端点并允许某类数据外发之后，才会发送内容。";
+
+/* API key field state when no key is saved. */
+"settings.models.key.missing" = "尚未保存密钥。本机上的模型服务可以不填。";
+
+/* Button that deletes the endpoint's key. */
+"settings.models.key.remove" = "移除密钥";
+
+/* API key field state. */
+"settings.models.key.saved" = "密钥已保存在 Keychain 中。";
+
+/* Note in Models settings while privacy mode is on. */
+"settings.models.privacyModeBlocks" = "隐私模式已开启，不会发送任何内容（包括测试连接）。";
+
+/* Protocol picker option; 'Messages' is the API's name. */
+"settings.models.protocols.anthropicMessages" = "Anthropic 兼容（Messages）";
+
+/* Protocol picker option; 'generateContent' is the API's method name. */
+"settings.models.protocols.geminiGenerateContent" = "Google Gemini（generateContent）";
+
+/* Protocol picker option; 'Chat Completions' is the API's name. */
+"settings.models.protocols.openAIChat" = "OpenAI 兼容（Chat Completions）";
+
+/* Why a model call cannot run, shown beside a routing row. */
+"settings.models.reason.budgetExhausted" = "今日预算已用完";
+
+/* Why a model call cannot run, shown beside a routing row. */
+"settings.models.reason.credentialUnavailable" = "Keychain 不可用";
+
+/* Why a model call cannot run, shown beside a routing row. */
+"settings.models.reason.demoMode" = "演示模式";
+
+/* Why a model call cannot run, shown beside a routing row. */
+"settings.models.reason.disabled" = "模型调用已关闭";
+
+/* Why a model call cannot run, shown beside a routing row. */
+"settings.models.reason.invalidConfiguration" = "请检查 Base URL 与模型 ID";
+
+/* Why a model call cannot run, shown beside a routing row. */
+"settings.models.reason.missingAPIKey" = "尚未保存 API 密钥";
+
+/* Why a model call cannot run, shown beside a routing row. */
+"settings.models.reason.notPermitted" = "该类数据未被允许";
+
+/* Why a model call cannot run, shown beside a routing row. */
+"settings.models.reason.privacyMode" = "隐私模式已开启";
+
+/* Why a model call cannot run, shown beside a routing row. */
+"settings.models.reason.usageStateUnreadable" = "今日用量记录无法读取，明天恢复调用";
+
+/* Routing row: uses that need a typed judgment. */
+"settings.models.routing.decision" = "判断类";
+
+/* Routing row: uses that need generated text. */
+"settings.models.routing.generation" = "生成类";
+
+/* Help under the routing rows. */
+"settings.models.routing.note" = "设为关闭的用途，依赖它的功能会跳过相应步骤。";
+
+/* Routing picker option: no provider serves this use. distinct-from: common.off — a picker option and a toggle's state read back in a summary row are different things. */
+"settings.models.routing.off" = "关闭";
+
+/* Heading of the routing rows: which provider serves each kind of use. */
+"settings.models.routing.title" = "用途路由";
+
+/* Button that sends one test request. */
+"settings.models.test.button" = "测试连接";
+
+/* Connection test failure; reason is one of the settings.models.error.* labels, milliseconds a formatted number. */
+"settings.models.test.failed" = "%1$@ · %2$@ 毫秒";
+
+/* Help beside the Test Connection button. */
+"settings.models.test.note" = "测试只发送一句固定文字，不含你的任何数据。模型调用关闭时也可测试，并计为一次请求。";
+
+/* Progress label while the connection test runs. */
+"settings.models.test.running" = "测试中…";
+
+/* Connection test result in demo mode. */
+"settings.models.test.simulated" = "连接成功（演示模式模拟）";
+
+/* Connection test result; milliseconds is a formatted number. */
+"settings.models.test.succeeded" = "连接成功 · %@ 毫秒";
+
 /* Button on the Meta AI settings page. Clicking it makes macOS ask whether Vibe Bar may read the Muse Code login. */
 "settings.muse.allowKeychainAccess" = "允许 Keychain 访问…";
 
@@ -3776,6 +4136,84 @@
 
 /* Row label naming where one SubProvider's quota is read from, on a settings page that holds more than one; {provider} is the SubProvider name, e.g. Muse. */
 "settings.providerSource" = "%@ 来源";
+
+/* Note in Quota Alerts settings while demo mode is on. */
+"settings.quotaAlerts.demoMode" = "演示模式下不会发送通知。";
+
+/* Master toggle in Quota Alerts settings. */
+"settings.quotaAlerts.enable" = "发送额度提醒";
+
+/* Note under the master toggle. */
+"settings.quotaAlerts.firstLook" = "打开提醒时，已越过阈值的窗口只静默记录，不补发通知。";
+
+/* Stepper label for the reset-credit expiry lead time. */
+"settings.quotaAlerts.hoursBeforeExpiry" = "过期前 %lld 小时内";
+
+/* Stepper label for the unused-before-reset lead time. */
+"settings.quotaAlerts.hoursBeforeReset" = "重置前 %lld 小时内";
+
+/* Intro paragraph of the Quota Alerts settings section. */
+"settings.quotaAlerts.intro" = "额度需要注意时，可选地通过 macOS 通知提醒你。每次刷新后检查，每个窗口周期只提醒一次；刷新失败时保留的旧数据不会触发提醒。";
+
+/* Toggle for low-balance alerts. */
+"settings.quotaAlerts.lowBalance" = "余额低于设定金额时";
+
+/* Stepper label for the low-balance amount; amount is a currency amount the client formats. */
+"settings.quotaAlerts.lowBalanceAmount" = "不高于 %@";
+
+/* Help under the low-balance toggle. */
+"settings.quotaAlerts.lowBalanceDetail" = "适用于报告美元余额的服务商：Codex 额度、OpenRouter、Ollama。";
+
+/* Stepper label for the unused-before-reset minimum. */
+"settings.quotaAlerts.minimumUnused" = "剩余至少 %lld%%";
+
+/* Heading over the per-provider alert switches. */
+"settings.quotaAlerts.mute" = "按服务商";
+
+/* Help under the per-provider alert switches. */
+"settings.quotaAlerts.muteDetail" = "这里关闭的服务商仍会静默记录，重新打开时不会补发积压的提醒。";
+
+/* Heading over the list of alert kinds. */
+"settings.quotaAlerts.notify" = "提醒";
+
+/* Button that opens the macOS Notifications settings pane. */
+"settings.quotaAlerts.openNotificationSettings" = "打开通知设置…";
+
+/* Row label for the macOS notification permission state. */
+"settings.quotaAlerts.permission" = "通知权限";
+
+/* Notification permission state: granted. distinct-from: workbench.sessions.verdict.allow — macOS notification permission and an Auto Review verdict are different things. */
+"settings.quotaAlerts.permissionAllowed" = "已允许";
+
+/* Notification permission state: denied. */
+"settings.quotaAlerts.permissionDenied" = "Vibe Bar 的通知已在系统设置中关闭，无法显示提醒。";
+
+/* Notification permission state: not determined. */
+"settings.quotaAlerts.permissionNotAsked" = "尚未请求。打开提醒时会向 macOS 请求一次。";
+
+/* Notification permission state when the authorization request failed. */
+"settings.quotaAlerts.permissionRequestFailed" = "macOS 没有为 Vibe Bar 注册通知。请检查「系统设置 › 通知」；在那里出现并被允许之前，无法显示提醒。";
+
+/* Notification permission state when the process has no app bundle. */
+"settings.quotaAlerts.permissionUnavailable" = "此处无法使用通知：Vibe Bar 不是以 .app 应用包运行的。";
+
+/* Note in Quota Alerts settings while privacy mode is on. */
+"settings.quotaAlerts.privacyMode" = "隐私模式开启时，提醒中不含金额。";
+
+/* Toggle for reset-credit expiry alerts. */
+"settings.quotaAlerts.resetCredits" = "重置券过期前";
+
+/* Field label for the threshold list. */
+"settings.quotaAlerts.thresholds" = "阈值（已用 %%）";
+
+/* Help under the thresholds field. */
+"settings.quotaAlerts.thresholdsDetail" = "最多四个，用逗号分隔。一次越过两个阈值时只提醒较高的那个。";
+
+/* Toggle for unused-before-reset alerts. */
+"settings.quotaAlerts.unusedBeforeReset" = "周及更长窗口重置前仍有大量剩余时";
+
+/* Toggle for usage-threshold alerts. */
+"settings.quotaAlerts.usageThreshold" = "窗口用量达到阈值时";
 
 /* Provider state: credentials are usable */
 "settings.ready" = "就绪";
@@ -4047,8 +4485,14 @@
 /* Settings section heading */
 "settings.section.miniWindows" = "迷你窗口";
 
+/* Settings sidebar entry and section title for model endpoints. distinct-from: usage.breakdown.models — a settings section and a breakdown tab are different things. */
+"settings.section.models" = "模型";
+
 /* Settings section heading */
 "settings.section.privacy" = "隐私";
+
+/* Settings sidebar entry and section title. */
+"settings.section.quotaAlerts" = "额度提醒";
 
 /* Settings section heading for refresh intervals. Distinct from status.overview.refreshing, which says a fetch is in flight. distinct-from: popover.header.refreshing — a Settings section for refresh intervals, a button label while a fetch runs, and a provider's in-flight state are three things. */
 "settings.section.refreshing" = "刷新";
@@ -4806,6 +5250,12 @@
 /* Label or feedback in the shared agent resource Library. */
 "workbench.library.addMCP" = "新增 MCP 服务器";
 
+/* Button that records a file an agent already has as a Library definition. */
+"workbench.library.adopt" = "采纳";
+
+/* Tooltip on the Adopt button. */
+"workbench.library.adoptHelp" = "把这个文件登记为资源库定义，以便共享给其他 agent。文件不会被移动或改写。";
+
 /* Button on a discovered row whose shared entry is a symlink to a folder outside Vibe Bar's management. Records the link as a managed skill; nothing on disk changes. */
 "workbench.library.adoptLink" = "接管链接";
 
@@ -4818,6 +5268,48 @@
 /* Label or feedback in the shared agent resource Library. */
 "workbench.library.availableTo" = "可供 %@ 读取";
 
+/* Line under a block target file; agents is a list the client formats. */
+"workbench.library.block.affects" = "读取者：%@";
+
+/* Field label in the managed block editor. */
+"workbench.library.block.content" = "内容";
+
+/* Block state when a target file's markers are malformed. */
+"workbench.library.block.corrupt" = "该文件中的块标记损坏、重复或嵌套；修复前不会写入。";
+
+/* Empty state of the managed blocks section. */
+"workbench.library.block.empty" = "还没有受管内容块。";
+
+/* Block state for a marked block Vibe Bar has no record of. */
+"workbench.library.block.foreign" = "非 Vibe Bar 写入";
+
+/* Field label in the managed block editor. */
+"workbench.library.block.id" = "块 id";
+
+/* Help under the Block id field. */
+"workbench.library.block.idHelp" = "小写字母、数字和 -，最多 64 个字符。";
+
+/* Intro of the managed blocks section. */
+"workbench.library.block.intro" = "受管内容块是 Vibe Bar 在指令文件中维护的一段带标记的内容；文件其余部分归你所有。";
+
+/* Note on a block target that is a link to the shared instructions. */
+"workbench.library.block.linked" = "该文件链接到共享文件：内容块会写入那个文件，影响所有读取它的 agent。链接保持不变。";
+
+/* Block state when its content was edited outside Vibe Bar. */
+"workbench.library.block.modified" = "已在 Vibe Bar 之外被改动，现归你所有";
+
+/* Button that creates a managed block. */
+"workbench.library.block.new" = "新建内容块";
+
+/* Button that removes a block from one file; file is a file name. */
+"workbench.library.block.removeFrom" = "从 %@ 移除";
+
+/* Section heading: managed blocks in instruction files. */
+"workbench.library.block.section" = "受管内容块";
+
+/* Field label in the managed block editor: the instruction files the block goes into. */
+"workbench.library.block.targets" = "写入";
+
 /* Label or feedback in the shared agent resource Library. */
 "workbench.library.brokenLink" = "链接已断开";
 
@@ -4827,11 +5319,20 @@
 /* Field label in the single MCP server editor. */
 "workbench.library.command" = "命令";
 
+/* Library section heading: slash command definitions. */
+"workbench.library.commands" = "斜杠命令";
+
 /* Label or feedback in the shared agent resource Library. */
 "workbench.library.confirmDelete" = "删除 %@？";
 
+/* Confirmation before deleting a subagent or command definition. */
+"workbench.library.confirmDeleteResource" = "删除 %@？Vibe Bar 管理的副本会被移除（先备份）；你改过的副本保留。";
+
 /* Label or feedback in the shared agent resource Library. */
 "workbench.library.cyclicLink" = "链接形成循环";
+
+/* Field label in the subagent and command editor. */
+"workbench.library.description" = "描述";
 
 /* Label or feedback in the shared agent resource Library. */
 "workbench.library.discovered" = "磁盘发现";
@@ -4845,8 +5346,14 @@
 /* Label or feedback in the shared agent resource Library. */
 "workbench.library.editInstructions" = "编辑指令";
 
+/* Empty state of the found-hooks list. */
+"workbench.library.emptyHooks" = "未发现 hooks";
+
 /* Label or feedback in the shared agent resource Library. */
 "workbench.library.emptyMCP" = "未发现 MCP 服务器";
+
+/* Empty state of the Agents & commands page. */
+"workbench.library.emptyResources" = "资源库里还没有内容。新建一个，或采纳某个 agent 已有的文件。";
 
 /* Field label in the single MCP server editor. */
 "workbench.library.environment" = "环境变量（JSON 对象）";
@@ -4856,6 +5363,12 @@
 
 /* Actionable error for agent Library resource operations. */
 "workbench.library.error.backupMissing" = "备份已不可用。";
+
+/* Library error when the plan changed between confirmation and write. */
+"workbench.library.error.confirmationMismatch" = "确认后内容有变化，未写入任何内容。请重新查看。";
+
+/* Library error when a managed block's markers are malformed. */
+"workbench.library.error.corruptMarkers" = "块标记损坏、重复或嵌套，未写入任何内容。";
 
 /* Actionable error for agent Library resource operations. */
 "workbench.library.error.invalidBackup" = "无法验证此备份。";
@@ -4890,14 +5403,23 @@
 /* Actionable error for agent Library resource operations. */
 "workbench.library.error.projectionModified" = "链接已在 Vibe Bar 外被修改，请刷新检查。";
 
+/* Library error when a definition rendered for one agent exceeds the read-back limit. */
+"workbench.library.error.renderedTooLarge" = "按该 agent 的格式写出后，文件会超过资源库能读回的上限（512 KB），因此未写入任何内容。请缩短提示词。";
+
 /* Actionable error for agent Library resource operations. */
 "workbench.library.error.sameNameConflict" = "目标中已有内容不同的同名资源。";
 
 /* Actionable error for agent Library resource operations. */
 "workbench.library.error.staleRevision" = "源文件已变化，请刷新后再保存。";
 
+/* Library error when deleting a definition that is still shared. */
+"workbench.library.error.stillShared" = "仍写在某个 agent 中；请先从那里撤回。";
+
 /* Actionable error for agent Library resource operations. */
 "workbench.library.error.symlinkLoop" = "该链接形成循环，请打开所在目录修复。";
+
+/* Library error when the target agent holds its config lock. */
+"workbench.library.error.targetBusy" = "该 agent 正在保存这个文件，未写入任何内容。请重试。";
 
 /* Actionable error for agent Library resource operations. */
 "workbench.library.error.unsafePath" = "该路径不在支持的资源位置内。";
@@ -4917,11 +5439,137 @@
 /* Label or feedback in the shared agent resource Library. */
 "workbench.library.failed" = "操作未完成（%@）。";
 
+/* Heading over definitions discovered in agents' own folders. */
+"workbench.library.foundInAgents" = "在 agent 中发现";
+
 /* Field label in the single MCP server editor. */
 "workbench.library.headers" = "HTTP 请求头（JSON 对象）";
 
+/* Plan row: the entry will be added. distinct-from: common.add — a plan row's state and a button that appends to a list are different things. */
+"workbench.library.hook.action.add" = "新增";
+
+/* Plan row: Vibe Bar forgets an entry it wrote; the file is left as it is. */
+"workbench.library.hook.action.release" = "不再管理";
+
+/* Plan row: the user already has the same entry, so nothing is written. */
+"workbench.library.hook.action.reuse" = "已存在（属于你），不写入";
+
+/* Plan row: the user's own entry matches, so Vibe Bar removes its duplicate. */
+"workbench.library.hook.action.reuseRemovingOwn" = "你已有相同条目；移除 Vibe Bar 写入的条目";
+
+/* Plan row: the file already has this exact entry. */
+"workbench.library.hook.action.unchanged" = "已是最新";
+
+/* Plan row: the entry Vibe Bar wrote earlier will be updated. */
+"workbench.library.hook.action.update" = "更新 Vibe Bar 写入的条目";
+
+/* Value shown in place of a matcher when a hook runs for every tool; lower case because it sits inside a row. */
+"workbench.library.hook.allTools" = "所有工具";
+
+/* Note on a hook target file that other agents also read; agents is a list the client formats. */
+"workbench.library.hook.alsoRunBy" = "%@ 也会运行此文件里的 hooks（自身文件已有同一命令时跳过）";
+
+/* Hook state for Codex after writing; 'Review hooks' is Codex's own menu item and stays in English. */
+"workbench.library.hook.codexAwaiting" = "已写入，等待你在 Codex 里批准（启动 Codex 并选择 Review hooks）";
+
+/* Hook state for Codex when its trust record for the hook exists. */
+"workbench.library.hook.codexRecorded" = "Codex 在此位置有审阅记录；命令变化时会再次询问";
+
+/* Note in the hook confirmation when Codex is a target. */
+"workbench.library.hook.codexReview" = "Codex 只会在你信任后运行它：Codex 下次启动时会请你审阅新增或改动的 hooks。Vibe Bar 不会替你批准。";
+
+/* Body of the hook share confirmation. */
+"workbench.library.hook.confirmBody" = "下面的命令会按原文写入，此后由该 agent 自行执行。仅本次确认有效。";
+
+/* Confirmation before deleting a Library hook. */
+"workbench.library.hook.confirmDelete" = "删除 %@？请先从所有 agent 撤回。";
+
+/* Title of the confirmation before a hook is written into agents' files. */
+"workbench.library.hook.confirmShare" = "将这个 hook 写入以下 agent？";
+
+/* Title of the confirmation before a hook is removed from an agent's file. */
+"workbench.library.hook.confirmWithdraw" = "从该 agent 移除这个 hook？";
+
+/* Confirm button that writes the hook. */
+"workbench.library.hook.confirmWrite" = "写入";
+
+/* Empty state of the Library hooks section. */
+"workbench.library.hook.empty" = "资源库还没有 hook。";
+
+/* Field label in the hook editor: when the hook runs. */
+"workbench.library.hook.event" = "事件";
+
+/* Event picker option: a portable hook event every agent supports. */
+"workbench.library.hook.event.afterTool" = "工具运行后";
+
+/* Event picker option: a portable hook event every agent supports. */
+"workbench.library.hook.event.beforeTool" = "工具运行前";
+
+/* Event picker option: a portable hook event every agent supports. */
+"workbench.library.hook.event.prompt" = "提交提示词时";
+
+/* Event picker option: a portable hook event every agent supports. */
+"workbench.library.hook.event.sessionStart" = "会话开始时";
+
+/* Event picker option: a portable hook event every agent supports. */
+"workbench.library.hook.event.turnEnd" = "回合结束时";
+
+/* Column label in the hook plan: the file that will be written. */
+"workbench.library.hook.file" = "文件";
+
+/* Intro paragraph of the Library hooks section. */
+"workbench.library.hook.intro" = "Hook 会让 agent 自行执行 shell 命令。每一次共享和撤回都会先展示将写入的全部内容，并需要你确认；不会有“以后都允许”。";
+
+/* Field label in the hook editor; 'Matcher' is the agents' own setting name. */
+"workbench.library.hook.matcher" = "Matcher（可选）";
+
+/* Help under the Matcher field. */
+"workbench.library.hook.matcherHelp" = "仅用于某个 agent 的原生事件，按原样写入。可移植事件对所有工具生效。";
+
+/* Hook state when the entry Vibe Bar wrote was edited or removed by the user. */
+"workbench.library.hook.modified" = "这个条目已被你改动或删除，归你所有；点它的圆圈即可放弃管理，文件内容保持原样。";
+
+/* Field label in the hook editor for an agent's own event name. */
+"workbench.library.hook.nativeName" = "事件名";
+
+/* Button that creates a Library hook. */
+"workbench.library.hook.new" = "新建 hook";
+
+/* Hook state when an agent's file holds an older version of the hook. */
+"workbench.library.hook.outdated" = "写入的是旧版本；再次共享以更新。";
+
+/* Event picker option for an event only one agent has. */
+"workbench.library.hook.ownEvent" = "%@ 的原生事件";
+
+/* Note in the confirmation for Stop managing it. */
+"workbench.library.hook.releaseNote" = "Vibe Bar 写入的条目已不存在或被你改过。Vibe Bar 只放弃对它的管理，文件内容保持原样。";
+
+/* Toast after editing a hook that is already shared. */
+"workbench.library.hook.savedReshare" = "已保存。在你再次共享前，各 agent 仍使用之前的命令。";
+
+/* Section heading: hooks defined in the Library. */
+"workbench.library.hook.section" = "资源库 hooks";
+
+/* Button that opens the confirmation to write a hook into agents. distinct-from: workbench.usage.tools.share — sharing a hook and a share of tool calls are different things. */
+"workbench.library.hook.shareAll" = "共享…";
+
+/* Field label in the hook editor. */
+"workbench.library.hook.timeout" = "超时（秒，可选）";
+
+/* Library section heading: hooks found in each agent's settings file. */
+"workbench.library.hooks" = "Hooks";
+
+/* Intro under the read-only list of hooks found in agents' settings files. */
+"workbench.library.hooksFound" = "各 agent 文件里已有的 hooks。这里不会运行任何命令；疑似凭据的文本已隐藏。";
+
 /* Label or feedback in the shared agent resource Library. */
 "workbench.library.instructions" = "AGENTS.md";
+
+/* Note on an instruction file another agent reads through a compatibility setting; agents is a list the client formats. */
+"workbench.library.instructions.compatReaders" = "%@ 在兼容开关开启时也会读取此文件；若两处都链到共享指令，内容会被读取两次。Vibe Bar 不会修改该开关。";
+
+/* Note under a definition listing fields only one agent understands; fields is a list the client formats. */
+"workbench.library.keptFor" = "仅为 %1$@ 保留：%2$@";
 
 /* Label or feedback in the shared agent resource Library. */
 "workbench.library.linkInstructions" = "链接共享指令";
@@ -4944,11 +5592,41 @@
 /* Label or feedback in the shared agent resource Library. */
 "workbench.library.missingSkillFile" = "缺少 SKILL.md";
 
+/* Library button that creates a slash command definition. */
+"workbench.library.newCommand" = "新建命令";
+
+/* Library button that creates a subagent definition. */
+"workbench.library.newSubagent" = "新建子代理";
+
+/* Note on a definition; agents is a list of agent names the client formats. */
+"workbench.library.notAvailableFor" = "不适用于 %@";
+
 /* Local Library configuration state; not server network health. */
 "workbench.library.notCreated" = "尚未创建";
 
 /* Local Library configuration state; not server network health. */
 "workbench.library.overrideActive" = "%@ 会优先于此指令生效。";
+
+/* Field label in the subagent and command editor: the instructions text. distinct-from: workbench.usage.tokens.prompt — a definition's prompt text and a measure of prompt tokens are different things. */
+"workbench.library.prompt" = "提示词";
+
+/* Source label: shipped inside the agent. */
+"workbench.library.provided.builtIn" = "内置";
+
+/* Empty state of the agent-provided section. */
+"workbench.library.provided.empty" = "未发现";
+
+/* Intro of the agent-provided section. */
+"workbench.library.provided.intro" = "这些内容由各 agent 通过自带目录和插件加载。Vibe Bar 只做展示：不共享、不编辑、不采纳。";
+
+/* State label: the agent has this item switched off. */
+"workbench.library.provided.off" = "在 agent 中已关闭";
+
+/* Source label: loaded from an agent plugin; name is the plugin's name. */
+"workbench.library.provided.plugin" = "插件：%@";
+
+/* Section heading: content agents load from their own built-in folders and plugins. */
+"workbench.library.provided.section" = "由 agent 自己加载";
 
 /* Label or feedback in the shared agent resource Library. */
 "workbench.library.readOnlySource" = "文件保留在其来源目录。";
@@ -4959,6 +5637,9 @@
 /* Label or feedback in the shared agent resource Library. */
 "workbench.library.removeProjection" = "移除链接";
 
+/* Library sidebar entry and section title for subagents, slash commands and hooks. */
+"workbench.library.resources" = "子代理与命令";
+
 /* Label or feedback in the shared agent resource Library. */
 "workbench.library.saveResult" = "已保存";
 
@@ -4967,6 +5648,9 @@
 
 /* Explanation under a discovered row whose adopted link was re-pointed, broken, or replaced. */
 "workbench.library.sourceChangedDetail" = "这个链接已不再指向 Vibe Bar 记录的位置。在你重新确认来源或解除链接之前，对它的修改都会暂停。";
+
+/* Library section heading: subagent definitions. */
+"workbench.library.subagents" = "子代理";
 
 /* Label or feedback in the shared agent resource Library. */
 "workbench.library.subtitle" = "技能、MCP 服务器与共享指令";
@@ -4989,8 +5673,131 @@
 /* Label or feedback in the shared agent resource Library. */
 "workbench.library.unreadable" = "无法读取资源";
 
+/* Warning on a definition in a folder its agent stopped reading. */
+"workbench.library.unsupportedFolder" = "%@ 已不再读取这个文件夹";
+
 /* Field label in the single MCP server editor. */
 "workbench.library.url" = "服务器 URL";
+
+/* Warning under a definition; agent is an agent name, fields a list of field names the client formats. */
+"workbench.library.willNotInclude" = "共享到 %1$@ 时不包含：%2$@";
+
+/* Button that binds the chosen vault. */
+"workbench.memory.binding.bind" = "绑定";
+
+/* Picker placeholder for the vault list. */
+"workbench.memory.binding.choose" = "选择 Vault";
+
+/* Confirmation before taking over brief generation. */
+"workbench.memory.binding.generator.confirm" = "同一时间只应有一台 Mac 写 BRIEF.md 和 hub 受管块。确定从另一台 Mac 接管吗？";
+
+/* Binding card line: another Mac is the brief generator. */
+"workbench.memory.binding.generator.other" = "另一台 Mac 负责生成每日简报和 hub 受管块。";
+
+/* Button that makes this Mac the brief generator. */
+"workbench.memory.binding.generator.takeOver" = "改由这台 Mac 生成";
+
+/* Binding card line: this Mac is the brief generator. */
+"workbench.memory.binding.generator.this" = "这台 Mac 负责生成每日简报和 hub 受管块。";
+
+/* Progress label while the memory index builds. */
+"workbench.memory.binding.indexing" = "正在索引…";
+
+/* Button that writes the memory scaffold into an empty vault. */
+"workbench.memory.binding.initialise" = "初始化 Vault";
+
+/* Help beside the Initialise vault button; 'Bases' is Obsidian's feature name. */
+"workbench.memory.binding.initialiseDetail" = "这个 Vault 是空的。初始化会写入 _system/memory.json、目录结构和三个 Bases 视图，不会改动其他内容。";
+
+/* Intro of the vault binding card. */
+"workbench.memory.binding.intro" = "从 Obsidian 已登记的 Vault 中选择一个。Vibe Bar 为它建立索引、用它回答 agent 的记忆工具，且只通过这些工具写入。";
+
+/* Binding state when the vault uses an older memory format; reason is a short description from the format check. */
+"workbench.memory.binding.migration" = "这个 Vault 需要迁移到格式 2（%@）。请使用独立的迁移工具；Vibe Bar 不会迁移笔记。";
+
+/* Binding state in demo mode for a vault outside the demo home. */
+"workbench.memory.binding.missing.demo" = "演示模式只能绑定演示目录内的 Vault。";
+
+/* Binding state: the vault moved. */
+"workbench.memory.binding.missing.moved" = "绑定后 Vault 位置已变化，请重新绑定。";
+
+/* Binding state: the vault folder is gone. */
+"workbench.memory.binding.missing.path" = "已绑定 Vault 的文件夹不存在，记忆已暂停。";
+
+/* Binding state: the vault left Obsidian's registry. */
+"workbench.memory.binding.missing.registry" = "已绑定的 Vault 不在 Obsidian 的列表中了，记忆已暂停。";
+
+/* Shown when Obsidian's vault registry is empty. */
+"workbench.memory.binding.none" = "这台 Mac 上的 Obsidian 没有已登记的 Vault。";
+
+/* Button that rebuilds the memory index from the vault. distinct-from: workbench.sessions.options.rebuildIndex — the memory index and the session index are different indexes, and only the session one opens a confirmation. */
+"workbench.memory.binding.rebuild" = "重建索引";
+
+/* Heading of the vault binding card; 'Vault' is Obsidian's term. */
+"workbench.memory.binding.title" = "Vault";
+
+/* Button that unbinds the vault. */
+"workbench.memory.binding.unbind" = "解除绑定";
+
+/* Empty state of a Memory list. */
+"workbench.memory.empty" = "暂无内容。";
+
+/* Button that opens a note in Obsidian. */
+"workbench.memory.openInObsidian" = "在 Obsidian 中打开";
+
+/* Memory list tab: pinned notes. */
+"workbench.memory.pinned" = "置顶";
+
+/* Note preview when the note left the index. */
+"workbench.memory.preview.missing" = "索引中已没有这条笔记。";
+
+/* Memory list tab: recently changed notes. */
+"workbench.memory.recent" = "最近";
+
+/* Memory list heading over search results. */
+"workbench.memory.results" = "搜索结果";
+
+/* Memory list tab: notes waiting for review. */
+"workbench.memory.review" = "待审队列";
+
+/* Review queue category label. */
+"workbench.memory.review.category.candidate" = "候选";
+
+/* Review queue category label. */
+"workbench.memory.review.category.conflict" = "冲突";
+
+/* Review queue category label. */
+"workbench.memory.review.category.duplicate" = "重名";
+
+/* Review queue category label. */
+"workbench.memory.review.category.nonconforming" = "不合规";
+
+/* Review queue category label. */
+"workbench.memory.review.category.oversized" = "过大";
+
+/* Review queue category label. */
+"workbench.memory.review.category.pending" = "写入中断";
+
+/* Review queue category label. */
+"workbench.memory.review.category.proposal" = "建议";
+
+/* Review queue category label. distinct-from: popover.machines.freshness.stale — a memory note due for re-verification and a machine's stale data are different things. */
+"workbench.memory.review.category.stale" = "过期";
+
+/* Empty state of the review queue. */
+"workbench.memory.reviewEmpty" = "待审队列为空。";
+
+/* Search field placeholder on the Memory page. */
+"workbench.memory.search.placeholder" = "搜索记忆";
+
+/* Memory page status when no vault is bound. */
+"workbench.memory.status.off" = "未绑定";
+
+/* Subtitle of the Memory page. */
+"workbench.memory.subtitle" = "用一个 Obsidian Vault 作为所有 agent 的长期记忆";
+
+/* Workbench sidebar entry and page title for shared memory. */
+"workbench.memory.title" = "记忆";
 
 /* Subtitle under the Resets page title */
 "workbench.page.resets.subtitle" = "周期、补额与耗尽预测";
@@ -5151,6 +5958,60 @@
 /* Note in the conversation header for a log above the full-parse limit. */
 "workbench.sessions.conversation.windowed" = "大型日志：按回合逐个读取。";
 
+/* Confirm button in the convert dialog. */
+"workbench.sessions.convert.button" = "转换";
+
+/* Title of the convert confirmation. */
+"workbench.sessions.convert.confirm" = "转为 %@ 会话？";
+
+/* Title of the result after converting. */
+"workbench.sessions.convert.doneTitle" = "已转为 %@ 会话";
+
+/* Session converter refusal shown in the convert error. */
+"workbench.sessions.convert.error.noWorkingDirectory" = "该会话没有记录可续接的工作目录。";
+
+/* Session converter refusal shown in the convert error. */
+"workbench.sessions.convert.error.nothingToConvert" = "该会话没有可迁移的用户消息。";
+
+/* Session converter refusal shown in the convert error. */
+"workbench.sessions.convert.error.sourceNotVerified" = "无法核验该会话日志，请刷新列表后重试。";
+
+/* Session converter refusal shown in the convert error. */
+"workbench.sessions.convert.error.sourceUnreadable" = "无法读取该会话日志。";
+
+/* Session converter refusal shown in the convert error. folder is a folder name such as ~/.codex/sessions. */
+"workbench.sessions.convert.error.targetDirectoryMissing" = "目标 harness 的 %@ 目录尚不存在，请先运行一次。";
+
+/* Session converter refusal shown in the convert error. */
+"workbench.sessions.convert.error.targetExists" = "同名会话文件已存在，未写入任何内容。";
+
+/* Session converter refusal shown in the convert error. */
+"workbench.sessions.convert.error.targetPathRejected" = "目标会话目录不是 harness 自身目录下的普通文件夹。";
+
+/* Session converter refusal shown in the convert error. */
+"workbench.sessions.convert.error.unsupportedSource" = "只有 Claude Code 与 Codex 会话可以转换。";
+
+/* Session converter refusal shown in the convert error. */
+"workbench.sessions.convert.error.verificationFailed" = "新会话回读校验失败，已移除。";
+
+/* Session converter refusal shown in the convert error. */
+"workbench.sessions.convert.error.workingDirectoryUnsupported" = "该目录路径过长，Claude Code 无法续接。";
+
+/* Session converter refusal shown in the convert error. reason is a system error description. */
+"workbench.sessions.convert.error.writeFailed" = "无法写入新会话：%@";
+
+/* Error when conversion failed; reason is one of the workbench.sessions.convert.error.* strings. */
+"workbench.sessions.convert.failed" = "无法转换该会话：%@";
+
+/* Session context-menu item; harness is Codex or Claude Code. */
+"workbench.sessions.convert.menu" = "转为 %@ 会话…";
+
+/* Body of the convert confirmation; harness is Codex or Claude Code. */
+"workbench.sessions.convert.message" = "Vibe Bar 会依据这段对话的消息、工作目录和时间，在 %@ 自己的会话目录中新建一个可续接的会话，原会话保持不变。目标 harness 没有对应工具的工具调用会以文本摘要保留；思考过程与加密内容不会迁移。";
+
+/* Progress label while converting. */
+"workbench.sessions.convert.progress" = "正在转换…";
+
 /* Sessions row context menu and transcript header: copy the shell line that reopens this session */
 "workbench.sessions.copyResumeCommand" = "复制恢复命令";
 
@@ -5193,6 +6054,9 @@
 /* How long a step took, under a minute. seconds is a formatted number that may have one decimal, which is why this is distinct-from: quota.freshness.age.seconds (an integer age). */
 "workbench.sessions.duration.seconds" = "%@ 秒";
 
+/* Empty-state detail when the Sessions filters exclude everything. */
+"workbench.sessions.empty.filtersNoMatchDetail" = "已索引的会话中没有符合当前 harness、时间与目录筛选的会话。放宽筛选即可看到更多。";
+
 /* Sessions list empty state when the SQLite index would not open */
 "workbench.sessions.empty.indexUnavailableDetail" = "无法打开 ~/.vibebar 下的会话索引，本次运行期间无法列出会话。";
 
@@ -5210,6 +6074,51 @@
 
 /* Sessions list empty state when the search matched nothing */
 "workbench.sessions.empty.searchNoMatchDetail" = "已索引的会话中没有匹配该搜索的内容。";
+
+/* Toast after copying a session as Markdown. */
+"workbench.sessions.export.copied" = "Markdown 已复制到剪贴板。";
+
+/* Session context-menu item that copies Markdown. */
+"workbench.sessions.export.copy" = "复制为 Markdown";
+
+/* Toast when saving the export failed; reason is a system error description. */
+"workbench.sessions.export.failed" = "无法保存 Markdown：%@";
+
+/* Field label in the exported Markdown's header: the models the session used. distinct-from: settings.section.models — a session's model list and a settings section are different things. */
+"workbench.sessions.export.field.models" = "模型";
+
+/* Field label in the exported Markdown's header. */
+"workbench.sessions.export.field.project" = "项目目录";
+
+/* Field label in the exported Markdown's header. */
+"workbench.sessions.export.field.sessionID" = "会话 ID";
+
+/* Checkbox in the Markdown export panel. */
+"workbench.sessions.export.includeThinking" = "包含思考摘要";
+
+/* Session context-menu item that saves a Markdown file. */
+"workbench.sessions.export.menu" = "导出 Markdown…";
+
+/* Note when the export covers only the loaded part of a large log; count is a formatted number. */
+"workbench.sessions.export.partial" = "仅包含这份大型日志的前 %@ 条消息；加载完整对话记录后可导出全部内容。";
+
+/* Progress label while exporting. */
+"workbench.sessions.export.progress" = "正在导出 Markdown…";
+
+/* Toast after saving a Markdown export; file is the file name. */
+"workbench.sessions.export.saved" = "已保存 %@。";
+
+/* Export scope option. */
+"workbench.sessions.export.scopeConversation" = "完整对话（含工具调用）";
+
+/* Picker label in the Markdown export panel. */
+"workbench.sessions.export.scopeLabel" = "导出内容";
+
+/* Export scope option. */
+"workbench.sessions.export.scopeMessages" = "仅消息";
+
+/* Toast when the session log could not be read for export. */
+"workbench.sessions.export.unreadable" = "无法读取该会话日志，导出失败。";
 
 /* Details row label: when the session was created */
 "workbench.sessions.fact.created" = "创建时间";
@@ -5304,6 +6213,117 @@
 /* Sessions filter bar status when the SQLite index would not open */
 "workbench.sessions.index.unavailable" = "索引不可用";
 
+/* Work category of a session. */
+"workbench.sessions.insights.category.bugFix" = "修 bug";
+
+/* Toolbar button that opens the work-mix panel. */
+"workbench.sessions.insights.category.button" = "工作类别";
+
+/* Caption in the work-mix panel. */
+"workbench.sessions.insights.category.coverage" = "覆盖列表中 %2$lld 个会话里的 %1$lld 个（尚未读取统计的会话不计入）。";
+
+/* Empty state of the work-mix panel. */
+"workbench.sessions.insights.category.empty" = "暂无可分组的会话统计。";
+
+/* Footnote in the work-mix panel. */
+"workbench.sessions.insights.category.estimateNote" = "“估计”的类别来自标题关键词与工具调用计数；若允许，决策模型只依据元数据判断。";
+
+/* Work-mix row caption: how many of its sessions were categorised by estimate. */
+"workbench.sessions.insights.category.estimated" = "%lld 个为估计";
+
+/* Work category of a session. */
+"workbench.sessions.insights.category.feature" = "新功能";
+
+/* Footnote in the work-mix panel when some usage is unpriced. */
+"workbench.sessions.insights.category.lowerBound" = "部分用量无法定价，费用为下限。";
+
+/* Work category of a session. */
+"workbench.sessions.insights.category.ops" = "运维/发布";
+
+/* Work category of a session that fits none of the named kinds. distinct-from: quota.group.other — a work category and a quota bucket without a group are different remainders. */
+"workbench.sessions.insights.category.other" = "其他";
+
+/* Work category of a session. */
+"workbench.sessions.insights.category.refactor" = "重构";
+
+/* Work category of a session. */
+"workbench.sessions.insights.category.research" = "调研/阅读";
+
+/* Title of the work-mix panel. */
+"workbench.sessions.insights.category.title" = "钱花在哪类工作上";
+
+/* Work category of a session. */
+"workbench.sessions.insights.category.writing" = "写作/文档";
+
+/* Button that accepts a project suggestion. */
+"workbench.sessions.insights.project.accept" = "接受";
+
+/* Toolbar button that opens project suggestions; count is how many suggestions there are. */
+"workbench.sessions.insights.project.button" = "项目归属（%lld）";
+
+/* Button that dismisses a project suggestion. */
+"workbench.sessions.insights.project.ignore" = "忽略";
+
+/* Intro of the project suggestions panel. */
+"workbench.sessions.insights.project.intro" = "接受后只在 Vibe Bar 内把会话归入该项目，不会改动会话文件本身。";
+
+/* Empty state of the project suggestions panel. */
+"workbench.sessions.insights.project.none" = "列表中的会话暂无建议。";
+
+/* Why a project was suggested for a session. */
+"workbench.sessions.insights.project.reason.model" = "由决策模型依据标题与路径选出。";
+
+/* Why a project was suggested for a session. */
+"workbench.sessions.insights.project.reason.nameMentioned" = "标题或首条提示提到了该项目。";
+
+/* Why a project was suggested for a session. */
+"workbench.sessions.insights.project.reason.pathInside" = "它使用了该项目内的文件。";
+
+/* Suggestion row; project is a project folder name. */
+"workbench.sessions.insights.project.suggestion" = "可能属于 %@";
+
+/* Title of the project suggestions panel. */
+"workbench.sessions.insights.project.title" = "项目外会话的归属建议";
+
+/* Attention filter option. */
+"workbench.sessions.insights.status.all" = "全部会话";
+
+/* Tooltip naming who judged a state. */
+"workbench.sessions.insights.status.byModel" = "由决策模型判断";
+
+/* Tooltip naming who judged a state. */
+"workbench.sessions.insights.status.byRules" = "根据会话结构判断";
+
+/* Session attention state label in the Sessions list. */
+"workbench.sessions.insights.status.ended" = "已结束";
+
+/* Session attention state label: the session stopped on an error. distinct-from: error.unknown — a session's state and an unclassified quota failure are different things. */
+"workbench.sessions.insights.status.error" = "出错";
+
+/* Picker label over the Sessions attention filter. distinct-from: settings.mcp.status — a session filter and the MCP socket's listening state are different things. */
+"workbench.sessions.insights.status.filter" = "状态";
+
+/* Group heading over sessions waiting for the user. */
+"workbench.sessions.insights.status.groupTitle" = "等我处理（%lld）";
+
+/* Attention filter option. */
+"workbench.sessions.insights.status.needsMe" = "等我处理";
+
+/* Empty state of the Waiting for me filter. */
+"workbench.sessions.insights.status.noneWaiting" = "没有会话在等你。";
+
+/* Session attention state label in the Sessions list. */
+"workbench.sessions.insights.status.running" = "进行中";
+
+/* Label when neither rules nor the decision model could judge a session's state or work category. */
+"workbench.sessions.insights.status.uncertain" = "不确定";
+
+/* Session attention state label in the Sessions list. */
+"workbench.sessions.insights.status.waitingApproval" = "等我批准";
+
+/* Session attention state label in the Sessions list. */
+"workbench.sessions.insights.status.waitingReply" = "等我回复";
+
 /* Chip on a session row or header: another agent created this thread as a peer. */
 "workbench.sessions.kind.agentCreated" = "代理线程";
 
@@ -5336,6 +6356,9 @@
 
 /* Shown under a Claude Code session row while its subagent transcripts are listed. */
 "workbench.sessions.list.loadingThreads" = "正在读取子线程…";
+
+/* Notice under a capped search result list; count is a formatted number. */
+"workbench.sessions.list.searchCapNotice" = "仅显示前 %@ 条匹配。补充搜索词可缩小范围。";
 
 /* Tooltip on a session row's token figure. The figure is already formatted. */
 "workbench.sessions.list.tokensHelp" = "本会话共 %@ tokens";
@@ -5436,8 +6459,14 @@
 /* Button that moves the transcript to the previous page of messages */
 "workbench.sessions.page.previous" = "上一页";
 
+/* Sessions project bucket for sessions that recorded no working directory; replaces workbench.sessions.project.none. */
+"workbench.sessions.project.noFolder" = "未记录工作目录";
+
 /* Sessions group heading and footer label for a session with no working directory */
 "workbench.sessions.project.none" = "无项目";
+
+/* Sessions project bucket for sessions their harness started outside any project; replaces workbench.sessions.project.projectless. */
+"workbench.sessions.project.outside" = "项目外";
 
 /* Sessions group heading, footer label and Details value for a Codex task started without a project */
 "workbench.sessions.project.projectless" = "未指定项目";
@@ -5649,6 +6678,9 @@
 /* Sessions toast after copying a session log's path */
 "workbench.sessions.toast.sourcePathCopied" = "源文件路径已复制。";
 
+/* Toast when some sessions could not be moved; reason is the first failure's description. */
+"workbench.sessions.toast.trashedPartial" = "已将 %1$lld 个移到废纸篓，保留 %2$lld 个：%3$@";
+
 /* Heading of the Sessions page's right column: one entry per turn. */
 "workbench.sessions.toc.heading" = "目录";
 
@@ -5690,6 +6722,27 @@
 
 /* Truncation banner detail. Both sizes arrive already formatted as byte counts. */
 "workbench.sessions.transcript.truncatedDetail" = "已读取 %2$@ 中的 %1$@。完整读取会把整份对话记录留在内存中。";
+
+/* Confirm button that moves sessions to the Trash. */
+"workbench.sessions.trash.button" = "移到废纸篓";
+
+/* Toolbar button for a multi-selection. */
+"workbench.sessions.trash.countButton" = "将 %lld 个移到废纸篓";
+
+/* Destructive button in the no-Trash alert. */
+"workbench.sessions.trash.deletePermanently" = "永久删除";
+
+/* Cancel button in the no-Trash alert. */
+"workbench.sessions.trash.keep" = "保留";
+
+/* Session context-menu item; replaces the old delete item. distinct-from: workbench.sessions.trash.button — the menu item opens a confirmation and keeps its ellipsis; the button in that confirmation acts. */
+"workbench.sessions.trash.menu" = "移到废纸篓…";
+
+/* Body of the move-to-Trash confirmation. */
+"workbench.sessions.trash.message" = "会话日志及其附属文件将移到废纸篓。清倒废纸篓之前，都可以从废纸篓中放回原处。";
+
+/* Alert body when a volume has no Trash. */
+"workbench.sessions.trash.unavailableMessage" = "它们所在的磁盘没有废纸篓，因此没有删除任何内容。要改为永久删除吗？此操作无法撤销。";
 
 /* Toast after copying an answer. */
 "workbench.sessions.turn.answerCopied" = "回答已复制。";
@@ -5829,11 +6882,23 @@
 /* Title of the backups sheet. */
 "workbench.skills.backups.title" = "技能备份";
 
+/* Skills list badge: the update check could not run for this skill. */
+"workbench.skills.badge.checkFailed" = "无法检查";
+
 /* Tooltip for the copies capsule. */
 "workbench.skills.badge.copiesHelp" = "这台 Mac 上还有同名 skill。点击查看对比。";
 
+/* Skills list badge: the copy differs from its repository and no install baseline was recorded. */
+"workbench.skills.badge.differsFromUpstream" = "与上游不同";
+
+/* Tooltip on the DIFFERS FROM UPSTREAM skill badge. */
+"workbench.skills.badge.differsFromUpstreamHelp" = "本地副本与仓库不同。它安装于 Vibe Bar 记录安装内容之前，因此无法判断是仓库更新了还是本地被改动了。更新前会先确认并备份。";
+
 /* Badge on a discover-sheet row for a skill already installed on this Mac. */
 "workbench.skills.badge.installed" = "已安装";
+
+/* Tooltip on the MODIFIED skill badge when the update check found no upstream change. */
+"workbench.skills.badge.locallyModifiedUpstreamHelp" = "安装后在本机被改动过；仓库没有变化。";
 
 /* Capsule on a Skills row: the shared copy's files changed since Vibe Bar recorded them. */
 "workbench.skills.badge.modified" = "已修改";
@@ -5853,11 +6918,50 @@
 /* Tooltip on the unknown-native-state row badge. */
 "workbench.skills.badge.nativeUnknownHelp" = "无法安全解析 harness 的配置";
 
+/* Skills list badge: the update check hit GitHub's rate limit. */
+"workbench.skills.badge.tryLater" = "稍后再试";
+
+/* Tooltip on the CAN'T CHECK skill badge: the shared copy was unreadable. */
+"workbench.skills.badge.unavailableHelp.localCopyUnreadable" = "无法读取共享副本，因此没有比较。";
+
+/* Tooltip on the CAN'T CHECK skill badge: GitHub could not be reached. */
+"workbench.skills.badge.unavailableHelp.network" = "检查没有连上 GitHub。在连上之前，无法得知是否有更新。";
+
+/* Tooltip on the TRY LATER skill badge when GitHub gave no retry time. */
+"workbench.skills.badge.unavailableHelp.rateLimited" = "GitHub 未认证请求的额度已用完，请稍后再试。";
+
+/* Tooltip on the TRY LATER skill badge; time is a short clock time the client formats. */
+"workbench.skills.badge.unavailableHelp.rateLimitedUntil" = "GitHub 未认证请求的额度已用完，请在 %@ 之后再试。";
+
+/* Tooltip on the CAN'T CHECK skill badge: the repository or branch did not answer. */
+"workbench.skills.badge.unavailableHelp.repositoryUnreachable" = "无法访问该仓库或分支——它可能已被删除、改名或设为私有。";
+
+/* Tooltip on the CAN'T CHECK skill badge: no source repository is recorded. */
+"workbench.skills.badge.unavailableHelp.sourceUnknown" = "来源仓库未知，无法检查。";
+
+/* Skills list badge: the copy matched its repository at the last update check. */
+"workbench.skills.badge.upToDate" = "最新";
+
+/* Tooltip on the UP TO DATE skill badge. */
+"workbench.skills.badge.upToDateHelp" = "上次检查时与仓库内容一致。";
+
 /* Row badge: the repository this skill came from has a newer version. */
 "workbench.skills.badge.update" = "可更新";
 
+/* Tooltip on the UPDATE skill badge when the local copy is unedited. */
+"workbench.skills.badge.updateAvailableHelp" = "仓库有更新的内容，本地副本没有改动。更新前会先备份。";
+
 /* Tooltip for the UPDATE capsule when the row is also modified locally. */
 "workbench.skills.badge.updateHelpModified" = "仓库有更新内容。更新会先备份，然后覆盖本地修改。";
+
+/* Tooltip on the UPDATE skill badge when the local copy was edited. 'Update Anyway' names the confirmation button workbench.skills.update.updateAnyway. */
+"workbench.skills.badge.updateWithLocalChangesHelp" = "仓库有更新的内容，而本地副本也被改动过。除非你选择「仍然更新」，Vibe Bar 不会覆盖这些改动。";
+
+/* Skills list badge: the source repository no longer has this skill. */
+"workbench.skills.badge.upstreamRemoved" = "上游已移除";
+
+/* Tooltip on the REMOVED UPSTREAM skill badge. */
+"workbench.skills.badge.upstreamRemovedHelp" = "仓库里已没有这个技能。本地副本保持不变。";
 
 /* Confirmation dialog button that runs the bulk change. */
 "workbench.skills.bulk.apply" = "应用";
@@ -6107,6 +7211,33 @@
 
 /* Skills page count caption while the search field filters the list. */
 "workbench.skills.countFiltered" = "%2$lld 个技能中的 %1$lld 个";
+
+/* Skill diagnostics finding; characters is always above 1,024. */
+"workbench.skills.diagnostics.finding.descriptionTooLong" = "描述长 %lld 字符，agent 可能在 1024 处截断。";
+
+/* Skill diagnostics finding. */
+"workbench.skills.diagnostics.finding.missingTrigger" = "描述没有写明何时使用。";
+
+/* Skill diagnostics finding; skill is the other skill's name. */
+"workbench.skills.diagnostics.finding.overlaps" = "描述与 %@ 重叠，agent 可能选错。";
+
+/* Intro of the skill diagnostics section. */
+"workbench.skills.diagnostics.intro" = "根据使用计数与描述给出的只读发现，不会改动任何 skill。";
+
+/* Caption when too few sessions were scanned. */
+"workbench.skills.diagnostics.noUsage" = "已扫描的会话太少，无法判断使用情况；可先打开一次用量统计页以填充活动缓存。";
+
+/* Result when diagnostics found nothing. */
+"workbench.skills.diagnostics.none" = "没有发现问题。";
+
+/* Button that runs skill diagnostics. */
+"workbench.skills.diagnostics.run" = "诊断";
+
+/* Progress label while diagnostics run. */
+"workbench.skills.diagnostics.running" = "正在读取使用记录…";
+
+/* Title of the skill diagnostics section, also the settings label for that feature. */
+"workbench.skills.diagnostics.title" = "Skill 诊断";
 
 /* Skills toolbar and empty-state button that opens the discover sheet. */
 "workbench.skills.discover" = "发现";
@@ -6399,6 +7530,18 @@
 /* Toast after a bulk change where some rows failed. Both values are whole numbers. */
 "workbench.skills.toast.bulkPartial" = "已为 %2$lld 个 skill 更改 %1$@，%3$lld 个失败。";
 
+/* Toast after Update All when nothing was skipped or failed; updated is a count. distinct-from: workbench.skills.toast.updated — a count of skills and a skill's name are different sentences in Chinese. distinct-from: workbench.status.updated — a count of skills and a refresh time are different sentences. */
+"workbench.skills.toast.bulkUpdated" = "已更新 %lld 个";
+
+/* Toast after Update All when some updates failed. */
+"workbench.skills.toast.bulkUpdatedFailed" = "已更新 %1$lld 个 · %2$lld 个失败";
+
+/* Toast after Update All when some skills were left because they had local edits. */
+"workbench.skills.toast.bulkUpdatedSkipped" = "已更新 %1$lld 个 · %2$lld 个因有本地改动而保留";
+
+/* Toast after Update All when some skills were left for local edits and some failed. */
+"workbench.skills.toast.bulkUpdatedSkippedFailed" = "已更新 %1$lld 个 · %2$lld 个因有本地改动而保留 · %3$lld 个失败";
+
 /* Toast after a linked skill was converted to a copy. */
 "workbench.skills.toast.convertedToCopy" = "%@ 现在是共享库中的一份副本。";
 
@@ -6435,6 +7578,9 @@
 /* Toast after removing a projection that turned out to be a real folder Vibe Bar did not create. */
 "workbench.skills.toast.projectionClearedFolderKept" = "已清除 %1$@ 在 %2$@ 的 Vibe Bar 投影记录，但原有文件夹保留在原处。";
 
+/* Toast when the update check stops at GitHub's rate limit. */
+"workbench.skills.toast.rateLimited" = "已达到 GitHub 的请求限额，请稍后再试。";
+
 /* Toast after the user re-confirmed where a linked skill's link points. */
 "workbench.skills.toast.reconfirmedSource" = "已记录 %@ 的当前来源。";
 
@@ -6464,6 +7610,9 @@
 
 /* Toast after unlinking when some harness entries or per-skill switches were left as they were. {apps} is a comma-separated list of harness names. */
 "workbench.skills.toast.unlinkedLeftInPlace" = "已解除 %1$@ 的链接。在 %2$@ 中保持原样。";
+
+/* Toast when an update was refused because the skill has local edits that need confirmation. */
+"workbench.skills.toast.updateNeedsConfirmation" = "%@ 有本地改动，因此没有更新。";
 
 /* Toast after re-fetching one skill from its repository. */
 "workbench.skills.toast.updated" = "已更新 %@。";
@@ -6518,6 +7667,45 @@
 
 /* Title of the confirmation before unlinking a linked skill. */
 "workbench.skills.unlinkConfirmTitle" = "解除 %@ 的链接？";
+
+/* Skills toolbar button; count is how many skills can update, formatted by the client. */
+"workbench.skills.update.all" = "全部更新 · %@";
+
+/* Tooltip on the Update All button in the Skills toolbar. */
+"workbench.skills.update.allHelp" = "更新所有上游有新内容且本地未改动的技能。每个都会先备份；有本地改动的技能留给你逐个确认。";
+
+/* Tooltip on the Check for Updates button in the Skills toolbar. */
+"workbench.skills.update.checkHelp" = "向 GitHub 查询技能来源仓库是否有变化。未经你确认，不会更新任何技能。";
+
+/* Body of the confirmation before updating an edited or unknown-baseline skill. */
+"workbench.skills.update.confirmMessage" = "更新会用仓库版本替换本地副本。当前副本会先备份，可在「备份」中恢复。";
+
+/* Title of the confirmation before updating a skill that was edited locally. */
+"workbench.skills.update.confirmTitle" = "%@ 有本地改动";
+
+/* Title of the confirmation before updating a skill whose install baseline is unknown. */
+"workbench.skills.update.confirmTitleUnknown" = "%@ 与其仓库不同";
+
+/* Skills toolbar caption; when is a relative time such as '5 minutes ago' the client formats. */
+"workbench.skills.update.lastChecked" = "检查于%@";
+
+/* Skills toolbar caption when no update check has run yet. */
+"workbench.skills.update.neverChecked" = "从未检查";
+
+/* Tooltip where an update check does not apply because the skill is a link. */
+"workbench.skills.update.notApplicableLinked" = "链接技能不从仓库更新：它的文件属于所链接的文件夹。";
+
+/* Tooltip where an update check does not apply because the skill has no repository source. */
+"workbench.skills.update.notApplicableLocal" = "安装时没有仓库来源，因此无可检查的更新。";
+
+/* Skills toolbar toggle that turns on the daily upstream update check. */
+"workbench.skills.update.periodic" = "每日检查";
+
+/* Tooltip on the Check Daily toggle. */
+"workbench.skills.update.periodicHelp" = "默认关闭。开启后，Vibe Bar 每天最多一次、在应用空闲时向 GitHub 查询你的技能来源仓库。它只检查，不会自动更新——更新总是等你点击。";
+
+/* Destructive button in the update confirmation. */
+"workbench.skills.update.updateAnyway" = "仍然更新（备份本地版本）";
 
 /* Footer of the per-skill wiring popover: the write scope, in one sentence. */
 "workbench.skills.wiring.footer" = "Vibe Bar 只写入上面的技能目录和列出的四个配置文件，并在卸载前先备份技能。";
@@ -6599,6 +7787,30 @@
 
 /* Workbench header status for the Usage Stats page; time is a clock time distinct-from: workbench.skills.toast.updated — a toast naming the skill it re-fetched and a header line naming the time it refreshed are different sentences. */
 "workbench.status.updated" = "更新于 %@";
+
+/* Usage page button that saves the request log as CSV. */
+"workbench.usage.export.button" = "导出 CSV…";
+
+/* Button that stops a running CSV export. */
+"workbench.usage.export.cancel" = "取消导出";
+
+/* Toast after the CSV export was cancelled. */
+"workbench.usage.export.cancelled" = "已取消导出，未写入文件。";
+
+/* Toast when the CSV export failed; reason is a system error description. */
+"workbench.usage.export.failed" = "无法保存 CSV：%@";
+
+/* Tooltip on the Export CSV button. */
+"workbench.usage.export.help" = "将当前筛选与搜索选中的全部请求保存为 CSV 文件";
+
+/* Progress label while the CSV export runs. */
+"workbench.usage.export.running" = "正在导出…";
+
+/* Toast after the CSV export; count is a formatted number, file the file name. */
+"workbench.usage.export.saved" = "已将 %1$@ 条请求保存到 %2$@。";
+
+/* Toast when the CSV export hit its row cap. */
+"workbench.usage.export.truncated" = "已将前 %1$@ 条请求保存到 %2$@。";
 
 /* Usage page project picker: the entry that removes the project filter. */
 "workbench.usage.filter.allProjects" = "全部项目";
@@ -6687,11 +7899,35 @@
 /* Usage page by-hour card with nothing to place on the clock. */
 "workbench.usage.heatmap.empty" = "此范围内没有逐请求记录";
 
+/* Accessibility label of the heatmap view picker. */
+"workbench.usage.heatmap.modeLabel" = "热力图视图";
+
+/* Heatmap view option: weekday by hour. */
+"workbench.usage.heatmap.modeWeek" = "星期 × 小时";
+
+/* Heatmap view option: one cell per day. */
+"workbench.usage.heatmap.modeYear" = "过去一年";
+
 /* Subtitle of the Usage page by-hour card. */
 "workbench.usage.heatmap.subtitle" = "按星期与小时统计的请求（本地时间）";
 
 /* Usage page card: requests by weekday and hour. */
 "workbench.usage.heatmap.title" = "按时段";
+
+/* Caption under the year heatmap; date is a formatted date. */
+"workbench.usage.heatmap.yearCoverage" = "记录始于 %@";
+
+/* Empty state of the year heatmap. */
+"workbench.usage.heatmap.yearEmpty" = "过去一年没有用量记录";
+
+/* Progress label while the year heatmap loads. */
+"workbench.usage.heatmap.yearLoading" = "正在读取全年数据…";
+
+/* Tooltip on an empty year-heatmap cell; date is a formatted date. */
+"workbench.usage.heatmap.yearNoRecord" = "%@ · 无记录";
+
+/* Subtitle of the year heatmap. */
+"workbench.usage.heatmap.yearSubtitle" = "每格为一个本地日；空白格表示本机没有记录";
 
 /* Usage page hero tile title: clock hours with at least one request. */
 "workbench.usage.hero.activeTime" = "活跃时长";
@@ -6720,6 +7956,45 @@
 /* Tooltip on the Usage page hero Tokens tile: how the total is defined. */
 "workbench.usage.hero.tokensHelp" = "范围内的全部 token：新输入 + 输出 + 缓存写入 + 缓存读取。菜单栏面板的 token 合计按相同的四部分计算。";
 
+/* Quota layout option. */
+"workbench.usage.quota.cards" = "卡片";
+
+/* Quota table column header. */
+"workbench.usage.quota.column.account" = "账户";
+
+/* Quota table column header: when the window resets. distinct-from: workbench.page.resets.title — a column of reset times and the Resets page are different things. */
+"workbench.usage.quota.column.resets" = "重置";
+
+/* Quota table column header: the quota window's name. distinct-from: settings.eink.studio.period — a quota window's name and an e-ink chart's time span are different things. */
+"workbench.usage.quota.column.window" = "窗口";
+
+/* Tooltip on a count-only quota value. */
+"workbench.usage.quota.countHelp" = "此额度只报告次数，没有百分比：上限未知，或历史没有读全。";
+
+/* Suffix beside a count whose history was not fully read; lower case because it follows the number. */
+"workbench.usage.quota.countPartial" = "不完整";
+
+/* Empty state of the quota section. */
+"workbench.usage.quota.empty" = "本机尚未读取到任何额度";
+
+/* Accessibility label of the quota layout picker. */
+"workbench.usage.quota.layoutLabel" = "额度布局";
+
+/* Toggle that masks account names on the page. */
+"workbench.usage.quota.mask" = "隐藏账户名";
+
+/* Tooltip on the Mask accounts toggle. */
+"workbench.usage.quota.maskHelp" = "在本页以遮蔽形式显示账户邮箱与名称，便于截图";
+
+/* Accessibility label of the used/remaining picker. */
+"workbench.usage.quota.modeLabel" = "显示已用或剩余";
+
+/* Usage page section title for quota cards. */
+"workbench.usage.quota.title" = "额度";
+
+/* Quota table value when nothing is known. */
+"workbench.usage.quota.unknown" = "未知";
+
 /* Usage page range control: the last 90 local calendar days, today included. */
 "workbench.usage.range.quarter" = "90 天";
 
@@ -6728,6 +8003,9 @@
 
 /* Usage page projects card with no project. */
 "workbench.usage.ranking.emptyProjects" = "此范围内没有项目记录";
+
+/* Picker label over the rankings. */
+"workbench.usage.ranking.metricLabel" = "排序依据";
 
 /* Footer of the Usage page project or model ranking: entries past the top six and their tokens. */
 "workbench.usage.ranking.more" = "另 %1$lld 项 · %2$@";
@@ -6743,6 +8021,45 @@
 
 /* Usage page recent-session row token breakdown. Values are compact token counts. */
 "workbench.usage.recent.tokens" = "输入 %1$@ · 输出 %2$@ · 缓存 %3$@";
+
+/* Request log caption during a search; count is a formatted number. */
+"workbench.usage.requests.matches" = "已加载 %@ 条匹配";
+
+/* Request log empty state during a search. */
+"workbench.usage.requests.noMatches" = "此范围内没有匹配搜索的请求";
+
+/* Button that searches older requests. */
+"workbench.usage.requests.searchFurther" = "继续搜索";
+
+/* Tooltip on the request search field. */
+"workbench.usage.requests.searchHelp" = "匹配模型、harness、项目与会话标题。Codex 与 ChatGPT Work 的请求不带会话 ID，无法按会话标题匹配。";
+
+/* Search field placeholder over the request log. */
+"workbench.usage.requests.searchPlaceholder" = "搜索模型、项目或会话";
+
+/* Request log status during a paged search; date is a formatted date. */
+"workbench.usage.requests.searchedBackTo" = "尚未找到匹配 — 已搜索到 %@，更早的请求还没有搜索。";
+
+/* Request log status during a paged search; count is a formatted number. */
+"workbench.usage.requests.searchedRows" = "已搜索的 %@ 条请求中尚未找到匹配，还有更多可继续搜索。";
+
+/* Progress label while the request log is searched. */
+"workbench.usage.requests.searching" = "正在搜索…";
+
+/* Tooltip on a request row naming its session. */
+"workbench.usage.requests.sessionHelp" = "会话：%@";
+
+/* Tooltip on an estimated (≈) speed value. */
+"workbench.usage.requests.speed.estimated" = "估算：日志中没有单独的首个内容块，包含了等待时间";
+
+/* Second paragraph of the speed column's tooltip, explaining the ≈ and ≥ marks. */
+"workbench.usage.requests.speed.kindsHelp" = "无标记为实测：回复是逐段写入的。≈ 为估算：日志里没有单独的首个内容块，只能用整段时长。≥ 为下限：回复一次性写入，真实速度不低于此值。";
+
+/* Tooltip on a lower-bound (≥) speed value. */
+"workbench.usage.requests.speed.lowerBound" = "下限：回复一次性写入，真实速度不低于此值";
+
+/* Tooltip on a measured speed value. */
+"workbench.usage.requests.speed.measured" = "根据会话日志时间戳实测";
 
 /* Usage page session card with no session. */
 "workbench.usage.session.empty" = "此范围内没有会话";
@@ -6876,8 +8193,20 @@
 /* Usage page trend metric: output tokens only. */
 "workbench.usage.trend.metric.output" = "输出 Token";
 
+/* Remainder segment in the trend's project split. */
+"workbench.usage.trend.otherProjects" = "其他或无项目";
+
 /* Usage page trend control: stack each bar as prompt under output (the other choice splits it by harness). */
 "workbench.usage.trend.splitFlow" = "提示词 · 输出";
+
+/* Picker label over the trend chart. */
+"workbench.usage.trend.splitLabel" = "柱形拆分方式";
+
+/* Progress label while the split loads. */
+"workbench.usage.trend.splitLoading" = "正在读取拆分数据…";
+
+/* Trend split option that draws one undivided bar. distinct-from: cost.history.metricTotal — a chart option and a summary figure are different things. */
+"workbench.usage.trend.splitNone" = "合计";
 
 /* Usage page trend card title with one bar per day. */
 "workbench.usage.trend.titleDaily" = "每日趋势";
