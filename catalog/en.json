@@ -11171,6 +11171,2108 @@
     "quota.misc.monthlyCreditsUsed": {
       "value": "Monthly credits used",
       "comment": "Label beside the monthly dollar-credit consumption reported by a provider wallet."
+    },
+    "workbench.skills.badge.upToDate": {
+      "value": "UP TO DATE",
+      "comment": "Skills list badge: the copy matched its repository at the last update check."
+    },
+    "workbench.skills.badge.upstreamRemoved": {
+      "value": "REMOVED UPSTREAM",
+      "comment": "Skills list badge: the source repository no longer has this skill."
+    },
+    "workbench.skills.badge.differsFromUpstream": {
+      "value": "DIFFERS FROM UPSTREAM",
+      "comment": "Skills list badge: the copy differs from its repository and no install baseline was recorded."
+    },
+    "workbench.skills.badge.checkFailed": {
+      "value": "CAN'T CHECK",
+      "comment": "Skills list badge: the update check could not run for this skill."
+    },
+    "workbench.skills.badge.tryLater": {
+      "value": "TRY LATER",
+      "comment": "Skills list badge: the update check hit GitHub's rate limit."
+    },
+    "workbench.skills.badge.upToDateHelp": {
+      "value": "Matches the repository as of the last check.",
+      "comment": "Tooltip on the UP TO DATE skill badge."
+    },
+    "workbench.skills.badge.updateAvailableHelp": {
+      "value": "The repository has newer content and this copy has no local edits. Updating backs it up first.",
+      "comment": "Tooltip on the UPDATE skill badge when the local copy is unedited."
+    },
+    "workbench.skills.badge.updateWithLocalChangesHelp": {
+      "value": "The repository has newer content, and this copy was edited here. Vibe Bar will not replace the edits unless you choose Update Anyway.",
+      "comment": "Tooltip on the UPDATE skill badge when the local copy was edited. 'Update Anyway' names the confirmation button workbench.skills.update.updateAnyway."
+    },
+    "workbench.skills.badge.locallyModifiedUpstreamHelp": {
+      "value": "Edited here since it was installed; the repository has not changed.",
+      "comment": "Tooltip on the MODIFIED skill badge when the update check found no upstream change."
+    },
+    "workbench.skills.badge.upstreamRemovedHelp": {
+      "value": "The repository no longer has this skill. Your copy stays as it is.",
+      "comment": "Tooltip on the REMOVED UPSTREAM skill badge."
+    },
+    "workbench.skills.badge.differsFromUpstreamHelp": {
+      "value": "This copy differs from the repository, and it was installed before Vibe Bar recorded what it installed, so it cannot tell whether the repository changed or the copy was edited. Updating asks first and backs the copy up.",
+      "comment": "Tooltip on the DIFFERS FROM UPSTREAM skill badge."
+    },
+    "workbench.skills.badge.unavailableHelp.sourceUnknown": {
+      "value": "Its source repository is unknown, so it cannot be checked.",
+      "comment": "Tooltip on the CAN'T CHECK skill badge: no source repository is recorded."
+    },
+    "workbench.skills.badge.unavailableHelp.localCopyUnreadable": {
+      "value": "The shared copy could not be read, so it was not compared.",
+      "comment": "Tooltip on the CAN'T CHECK skill badge: the shared copy was unreadable."
+    },
+    "workbench.skills.badge.unavailableHelp.network": {
+      "value": "The check did not reach GitHub. Nothing is known about updates until it does.",
+      "comment": "Tooltip on the CAN'T CHECK skill badge: GitHub could not be reached."
+    },
+    "workbench.skills.badge.unavailableHelp.repositoryUnreachable": {
+      "value": "The repository or branch could not be reached — it may be deleted, renamed, or private.",
+      "comment": "Tooltip on the CAN'T CHECK skill badge: the repository or branch did not answer."
+    },
+    "workbench.skills.badge.unavailableHelp.rateLimited": {
+      "value": "GitHub's limit for unauthenticated requests is used up. Try again later.",
+      "comment": "Tooltip on the TRY LATER skill badge when GitHub gave no retry time."
+    },
+    "workbench.skills.badge.unavailableHelp.rateLimitedUntil": {
+      "value": "GitHub's limit for unauthenticated requests is used up. Try again after {time}.",
+      "comment": "Tooltip on the TRY LATER skill badge; time is a short clock time the client formats.",
+      "placeholders": {
+        "time": "string"
+      }
+    },
+    "workbench.skills.update.notApplicableLinked": {
+      "value": "Linked skills are not updated from a repository: their files belong to the folder they link to.",
+      "comment": "Tooltip where an update check does not apply because the skill is a link."
+    },
+    "workbench.skills.update.notApplicableLocal": {
+      "value": "Installed without a repository source, so there is nothing to check for updates.",
+      "comment": "Tooltip where an update check does not apply because the skill has no repository source."
+    },
+    "workbench.skills.update.all": {
+      "value": "Update All · {count}",
+      "comment": "Skills toolbar button; count is how many skills can update, formatted by the client.",
+      "placeholders": {
+        "count": "string"
+      }
+    },
+    "workbench.skills.update.allHelp": {
+      "value": "Updates every skill with newer upstream content and no local edits. Each one is backed up first; edited skills are left for you to review.",
+      "comment": "Tooltip on the Update All button in the Skills toolbar."
+    },
+    "workbench.skills.update.periodic": {
+      "value": "Check Daily",
+      "comment": "Skills toolbar toggle that turns on the daily upstream update check."
+    },
+    "workbench.skills.update.periodicHelp": {
+      "value": "Off by default. When on, Vibe Bar asks GitHub about the repositories your skills came from at most once a day, while the app is idle. It only checks — updating always waits for your click.",
+      "comment": "Tooltip on the Check Daily toggle."
+    },
+    "workbench.skills.update.neverChecked": {
+      "value": "Never checked",
+      "comment": "Skills toolbar caption when no update check has run yet."
+    },
+    "workbench.skills.update.lastChecked": {
+      "value": "Checked {when}",
+      "comment": "Skills toolbar caption; when is a relative time such as '5 minutes ago' the client formats.",
+      "placeholders": {
+        "when": "string"
+      }
+    },
+    "workbench.skills.update.checkHelp": {
+      "value": "Asks GitHub whether the repositories your skills came from have changed. Nothing is updated without your confirmation.",
+      "comment": "Tooltip on the Check for Updates button in the Skills toolbar."
+    },
+    "workbench.skills.update.confirmTitle": {
+      "value": "{skill} has local changes",
+      "comment": "Title of the confirmation before updating a skill that was edited locally.",
+      "placeholders": {
+        "skill": "string"
+      }
+    },
+    "workbench.skills.update.confirmTitleUnknown": {
+      "value": "{skill} differs from its repository",
+      "comment": "Title of the confirmation before updating a skill whose install baseline is unknown.",
+      "placeholders": {
+        "skill": "string"
+      }
+    },
+    "workbench.skills.update.confirmMessage": {
+      "value": "Updating replaces this copy with the repository's version. Your current copy is backed up first and can be restored from Backups.",
+      "comment": "Body of the confirmation before updating an edited or unknown-baseline skill."
+    },
+    "workbench.skills.update.updateAnyway": {
+      "value": "Update Anyway (Back Up Local Copy)",
+      "comment": "Destructive button in the update confirmation."
+    },
+    "workbench.skills.toast.checkIncomplete": {
+      "value": "{count, plural, one {# skill could not be checked} other {# skills could not be checked}} — that is unknown, not up to date.",
+      "comment": "Toast after an update check in which some skills could not be checked.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "workbench.skills.toast.checkInconclusiveBaseline": {
+      "value": "{count, plural, one {# skill differs from its source} other {# skills differ from their source}} and Vibe Bar cannot tell which side changed — that is unknown, not up to date.",
+      "comment": "Toast after an update check where every inconclusive skill lacks an install baseline.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "workbench.skills.toast.checkInconclusive": {
+      "value": "{unavailable, plural, one {# skill could not be checked} other {# skills could not be checked}} and {baselineUnknown, plural, one {# differs from its source} other {# differ from their source}} with no known baseline — that is unknown, not up to date.",
+      "comment": "Toast after an update check where some skills could not be checked and others lack an install baseline.",
+      "placeholders": {
+        "unavailable": "int",
+        "baselineUnknown": "int"
+      }
+    },
+    "workbench.skills.toast.rateLimited": {
+      "value": "GitHub's rate limit was reached. Try again later.",
+      "comment": "Toast when the update check stops at GitHub's rate limit."
+    },
+    "workbench.skills.toast.bulkUpdated": {
+      "value": "Updated {updated}",
+      "comment": "Toast after Update All when nothing was skipped or failed; updated is a count. distinct-from: workbench.skills.toast.updated — a count of skills and a skill's name are different sentences in Chinese. distinct-from: workbench.status.updated — a count of skills and a refresh time are different sentences.",
+      "placeholders": {
+        "updated": "int"
+      }
+    },
+    "workbench.skills.toast.bulkUpdatedSkipped": {
+      "value": "Updated {updated} · {skipped} left alone for local changes",
+      "comment": "Toast after Update All when some skills were left because they had local edits.",
+      "placeholders": {
+        "updated": "int",
+        "skipped": "int"
+      }
+    },
+    "workbench.skills.toast.bulkUpdatedFailed": {
+      "value": "Updated {updated} · {failed} failed",
+      "comment": "Toast after Update All when some updates failed.",
+      "placeholders": {
+        "updated": "int",
+        "failed": "int"
+      }
+    },
+    "workbench.skills.toast.bulkUpdatedSkippedFailed": {
+      "value": "Updated {updated} · {skipped} left alone for local changes · {failed} failed",
+      "comment": "Toast after Update All when some skills were left for local edits and some failed.",
+      "placeholders": {
+        "updated": "int",
+        "skipped": "int",
+        "failed": "int"
+      }
+    },
+    "workbench.skills.toast.updateNeedsConfirmation": {
+      "value": "{skill} has local changes, so it was not updated.",
+      "comment": "Toast when an update was refused because the skill has local edits that need confirmation.",
+      "placeholders": {
+        "skill": "string"
+      }
+    },
+    "workbench.library.resources": {
+      "value": "Agents & commands",
+      "comment": "Library sidebar entry and section title for subagents, slash commands and hooks."
+    },
+    "workbench.library.subagents": {
+      "value": "Subagents",
+      "comment": "Library section heading: subagent definitions."
+    },
+    "workbench.library.commands": {
+      "value": "Slash commands",
+      "comment": "Library section heading: slash command definitions."
+    },
+    "workbench.library.hooks": {
+      "value": "Hooks",
+      "comment": "Library section heading: hooks found in each agent's settings file."
+    },
+    "workbench.library.newSubagent": {
+      "value": "New subagent",
+      "comment": "Library button that creates a subagent definition."
+    },
+    "workbench.library.newCommand": {
+      "value": "New command",
+      "comment": "Library button that creates a slash command definition."
+    },
+    "workbench.library.description": {
+      "value": "Description",
+      "comment": "Field label in the subagent and command editor."
+    },
+    "workbench.library.prompt": {
+      "value": "Prompt",
+      "comment": "Field label in the subagent and command editor: the instructions text. distinct-from: workbench.usage.tokens.prompt — a definition's prompt text and a measure of prompt tokens are different things."
+    },
+    "workbench.library.adopt": {
+      "value": "Adopt",
+      "comment": "Button that records a file an agent already has as a Library definition."
+    },
+    "workbench.library.adoptHelp": {
+      "value": "Record this file as a Library definition so it can be shared with other agents. The file is not moved or rewritten.",
+      "comment": "Tooltip on the Adopt button."
+    },
+    "workbench.library.emptyResources": {
+      "value": "Nothing in the Library yet. Create one, or adopt a file an agent already has.",
+      "comment": "Empty state of the Agents & commands page."
+    },
+    "workbench.library.foundInAgents": {
+      "value": "Found in agents",
+      "comment": "Heading over definitions discovered in agents' own folders."
+    },
+    "workbench.library.willNotInclude": {
+      "value": "Sharing to {agent} will not include: {fields}",
+      "comment": "Warning under a definition; agent is an agent name, fields a list of field names the client formats.",
+      "placeholders": {
+        "agent": "string",
+        "fields": "string"
+      }
+    },
+    "workbench.library.keptFor": {
+      "value": "Kept only for {agent}: {fields}",
+      "comment": "Note under a definition listing fields only one agent understands; fields is a list the client formats.",
+      "placeholders": {
+        "agent": "string",
+        "fields": "string"
+      }
+    },
+    "workbench.library.confirmDeleteResource": {
+      "value": "Delete {name}? Copies Vibe Bar manages are removed (backed up first); copies you changed stay.",
+      "comment": "Confirmation before deleting a subagent or command definition.",
+      "placeholders": {
+        "name": "string"
+      }
+    },
+    "workbench.library.hooksFound": {
+      "value": "Hooks already in each agent's file. Nothing here is run; credential-like text is hidden.",
+      "comment": "Intro under the read-only list of hooks found in agents' settings files."
+    },
+    "workbench.library.emptyHooks": {
+      "value": "No hooks found",
+      "comment": "Empty state of the found-hooks list."
+    },
+    "workbench.library.unsupportedFolder": {
+      "value": "{agent} no longer reads this folder",
+      "comment": "Warning on a definition in a folder its agent stopped reading.",
+      "placeholders": {
+        "agent": "string"
+      }
+    },
+    "workbench.library.notAvailableFor": {
+      "value": "Not available for {agents}",
+      "comment": "Note on a definition; agents is a list of agent names the client formats.",
+      "placeholders": {
+        "agents": "string"
+      }
+    },
+    "workbench.library.hook.section": {
+      "value": "Library hooks",
+      "comment": "Section heading: hooks defined in the Library."
+    },
+    "workbench.library.hook.intro": {
+      "value": "A hook makes an agent run a shell command on its own. Each share and each removal shows exactly what will be written and needs your confirmation; nothing is ever shared ahead of time.",
+      "comment": "Intro paragraph of the Library hooks section."
+    },
+    "workbench.library.hook.new": {
+      "value": "New hook",
+      "comment": "Button that creates a Library hook."
+    },
+    "workbench.library.hook.event": {
+      "value": "Event",
+      "comment": "Field label in the hook editor: when the hook runs."
+    },
+    "workbench.library.hook.ownEvent": {
+      "value": "{agent}'s own event",
+      "comment": "Event picker option for an event only one agent has.",
+      "placeholders": {
+        "agent": "string"
+      }
+    },
+    "workbench.library.hook.nativeName": {
+      "value": "Event name",
+      "comment": "Field label in the hook editor for an agent's own event name."
+    },
+    "workbench.library.hook.matcher": {
+      "value": "Matcher (optional)",
+      "comment": "Field label in the hook editor; 'Matcher' is the agents' own setting name."
+    },
+    "workbench.library.hook.matcherHelp": {
+      "value": "Only for an agent's own event, written as you type it. Portable events run for every tool.",
+      "comment": "Help under the Matcher field."
+    },
+    "workbench.library.hook.timeout": {
+      "value": "Timeout (seconds, optional)",
+      "comment": "Field label in the hook editor."
+    },
+    "workbench.library.hook.event.turnEnd": {
+      "value": "When a turn ends",
+      "comment": "Event picker option: a portable hook event every agent supports."
+    },
+    "workbench.library.hook.event.beforeTool": {
+      "value": "Before a tool runs",
+      "comment": "Event picker option: a portable hook event every agent supports."
+    },
+    "workbench.library.hook.event.afterTool": {
+      "value": "After a tool runs",
+      "comment": "Event picker option: a portable hook event every agent supports."
+    },
+    "workbench.library.hook.event.prompt": {
+      "value": "When a prompt is sent",
+      "comment": "Event picker option: a portable hook event every agent supports."
+    },
+    "workbench.library.hook.event.sessionStart": {
+      "value": "When a session starts",
+      "comment": "Event picker option: a portable hook event every agent supports."
+    },
+    "workbench.library.hook.shareAll": {
+      "value": "Share…",
+      "comment": "Button that opens the confirmation to write a hook into agents. distinct-from: workbench.usage.tools.share — sharing a hook and a share of tool calls are different things."
+    },
+    "workbench.library.hook.confirmShare": {
+      "value": "Write this hook into these agents?",
+      "comment": "Title of the confirmation before a hook is written into agents' files."
+    },
+    "workbench.library.hook.confirmWithdraw": {
+      "value": "Remove this hook from the agent?",
+      "comment": "Title of the confirmation before a hook is removed from an agent's file."
+    },
+    "workbench.library.hook.confirmBody": {
+      "value": "The command below is written exactly as shown, and the agent will run it on its own from then on. Only this confirmation allows it.",
+      "comment": "Body of the hook share confirmation."
+    },
+    "workbench.library.hook.confirmWrite": {
+      "value": "Write",
+      "comment": "Confirm button that writes the hook."
+    },
+    "workbench.library.hook.action.add": {
+      "value": "Add",
+      "comment": "Plan row: the entry will be added. distinct-from: common.add — a plan row's state and a button that appends to a list are different things."
+    },
+    "workbench.library.hook.action.update": {
+      "value": "Update the entry Vibe Bar wrote",
+      "comment": "Plan row: the entry Vibe Bar wrote earlier will be updated."
+    },
+    "workbench.library.hook.action.unchanged": {
+      "value": "Already up to date",
+      "comment": "Plan row: the file already has this exact entry."
+    },
+    "workbench.library.hook.action.reuse": {
+      "value": "Already there (yours); nothing written",
+      "comment": "Plan row: the user already has the same entry, so nothing is written."
+    },
+    "workbench.library.hook.action.release": {
+      "value": "Stop managing it",
+      "comment": "Plan row: Vibe Bar forgets an entry it wrote; the file is left as it is."
+    },
+    "workbench.library.hook.action.reuseRemovingOwn": {
+      "value": "Yours already matches; remove the entry Vibe Bar wrote",
+      "comment": "Plan row: the user's own entry matches, so Vibe Bar removes its duplicate."
+    },
+    "workbench.library.hook.file": {
+      "value": "File",
+      "comment": "Column label in the hook plan: the file that will be written."
+    },
+    "workbench.library.hook.allTools": {
+      "value": "every tool",
+      "comment": "Value shown in place of a matcher when a hook runs for every tool; lower case because it sits inside a row."
+    },
+    "workbench.library.hook.codexReview": {
+      "value": "Codex runs it only after you trust it: the next time Codex starts it asks you to review new or changed hooks. Vibe Bar never approves hooks for you.",
+      "comment": "Note in the hook confirmation when Codex is a target."
+    },
+    "workbench.library.hook.codexAwaiting": {
+      "value": "Written — waiting for your approval in Codex (start Codex and choose Review hooks)",
+      "comment": "Hook state for Codex after writing; 'Review hooks' is Codex's own menu item and stays in English."
+    },
+    "workbench.library.hook.codexRecorded": {
+      "value": "Codex has a review record here; it asks again if the command changed",
+      "comment": "Hook state for Codex when its trust record for the hook exists."
+    },
+    "workbench.library.hook.alsoRunBy": {
+      "value": "Also run hooks from this file: {agents}. A command an agent already has in its own file is skipped.",
+      "comment": "Note on a hook target file that other agents also read; agents is a list the client formats.",
+      "placeholders": {
+        "agents": "string"
+      }
+    },
+    "workbench.library.hook.modified": {
+      "value": "You changed or removed this entry, so it is yours; click its circle to stop managing it — the file is left as it is.",
+      "comment": "Hook state when the entry Vibe Bar wrote was edited or removed by the user."
+    },
+    "workbench.library.hook.releaseNote": {
+      "value": "The entry Vibe Bar wrote is gone or you changed it. Vibe Bar only forgets it; the file stays exactly as it is.",
+      "comment": "Note in the confirmation for Stop managing it."
+    },
+    "workbench.library.hook.outdated": {
+      "value": "Written from an older version; share again to update.",
+      "comment": "Hook state when an agent's file holds an older version of the hook."
+    },
+    "workbench.library.hook.savedReshare": {
+      "value": "Saved. Agents keep the previous command until you share again.",
+      "comment": "Toast after editing a hook that is already shared."
+    },
+    "workbench.library.hook.confirmDelete": {
+      "value": "Delete {name}? Remove it from every agent first.",
+      "comment": "Confirmation before deleting a Library hook.",
+      "placeholders": {
+        "name": "string"
+      }
+    },
+    "workbench.library.hook.empty": {
+      "value": "No Library hooks yet.",
+      "comment": "Empty state of the Library hooks section."
+    },
+    "workbench.library.block.section": {
+      "value": "Managed blocks",
+      "comment": "Section heading: managed blocks in instruction files."
+    },
+    "workbench.library.block.intro": {
+      "value": "A managed block is a marked section Vibe Bar keeps inside an instruction file; the rest of the file stays yours.",
+      "comment": "Intro of the managed blocks section."
+    },
+    "workbench.library.block.new": {
+      "value": "New block",
+      "comment": "Button that creates a managed block."
+    },
+    "workbench.library.block.id": {
+      "value": "Block id",
+      "comment": "Field label in the managed block editor."
+    },
+    "workbench.library.block.idHelp": {
+      "value": "Lowercase letters, digits and -, up to 64 characters.",
+      "comment": "Help under the Block id field."
+    },
+    "workbench.library.block.content": {
+      "value": "Content",
+      "comment": "Field label in the managed block editor."
+    },
+    "workbench.library.block.targets": {
+      "value": "Write into",
+      "comment": "Field label in the managed block editor: the instruction files the block goes into."
+    },
+    "workbench.library.block.affects": {
+      "value": "Read by: {agents}",
+      "comment": "Line under a block target file; agents is a list the client formats.",
+      "placeholders": {
+        "agents": "string"
+      }
+    },
+    "workbench.library.block.linked": {
+      "value": "This file links to a shared file: the block goes into that file, for every agent reading it. The link stays a link.",
+      "comment": "Note on a block target that is a link to the shared instructions."
+    },
+    "workbench.library.block.modified": {
+      "value": "Changed outside Vibe Bar; yours now",
+      "comment": "Block state when its content was edited outside Vibe Bar."
+    },
+    "workbench.library.block.foreign": {
+      "value": "Not written by Vibe Bar",
+      "comment": "Block state for a marked block Vibe Bar has no record of."
+    },
+    "workbench.library.block.corrupt": {
+      "value": "Block markers in this file are broken, repeated or nested; nothing is written until they are fixed.",
+      "comment": "Block state when a target file's markers are malformed."
+    },
+    "workbench.library.block.removeFrom": {
+      "value": "Remove from {file}",
+      "comment": "Button that removes a block from one file; file is a file name.",
+      "placeholders": {
+        "file": "string"
+      }
+    },
+    "workbench.library.block.empty": {
+      "value": "No managed blocks yet.",
+      "comment": "Empty state of the managed blocks section."
+    },
+    "workbench.library.instructions.compatReaders": {
+      "value": "Also read this file while a compatibility setting is on: {agents}. If both files lead to the shared instructions, the instructions are read twice. Vibe Bar does not change that setting.",
+      "comment": "Note on an instruction file another agent reads through a compatibility setting; agents is a list the client formats.",
+      "placeholders": {
+        "agents": "string"
+      }
+    },
+    "workbench.library.provided.section": {
+      "value": "Loaded by the agent",
+      "comment": "Section heading: content agents load from their own built-in folders and plugins."
+    },
+    "workbench.library.provided.intro": {
+      "value": "Agents load these from their own built-in folders and plugins. Vibe Bar only lists them: they are not shared, edited or adopted.",
+      "comment": "Intro of the agent-provided section."
+    },
+    "workbench.library.provided.builtIn": {
+      "value": "Built in",
+      "comment": "Source label: shipped inside the agent."
+    },
+    "workbench.library.provided.plugin": {
+      "value": "Plugin: {name}",
+      "comment": "Source label: loaded from an agent plugin; name is the plugin's name.",
+      "placeholders": {
+        "name": "string"
+      }
+    },
+    "workbench.library.provided.off": {
+      "value": "Off in the agent",
+      "comment": "State label: the agent has this item switched off."
+    },
+    "workbench.library.provided.empty": {
+      "value": "Nothing found",
+      "comment": "Empty state of the agent-provided section."
+    },
+    "workbench.library.error.targetBusy": {
+      "value": "The agent is saving this file right now; nothing was written. Try again.",
+      "comment": "Library error when the target agent holds its config lock."
+    },
+    "workbench.library.error.stillShared": {
+      "value": "Still written into an agent; remove it there first.",
+      "comment": "Library error when deleting a definition that is still shared."
+    },
+    "workbench.library.error.confirmationMismatch": {
+      "value": "Something changed since you confirmed; nothing was written. Review it again.",
+      "comment": "Library error when the plan changed between confirmation and write."
+    },
+    "workbench.library.error.corruptMarkers": {
+      "value": "Block markers are broken, repeated or nested; nothing was written.",
+      "comment": "Library error when a managed block's markers are malformed."
+    },
+    "workbench.library.error.renderedTooLarge": {
+      "value": "Written out for this agent, the file would be larger than the Library can read back (512 KB), so nothing was written. Shorten the prompt.",
+      "comment": "Library error when a definition rendered for one agent exceeds the read-back limit."
+    },
+    "quota.window.notStarted": {
+      "value": "Not started · starts on first use",
+      "comment": "Quota bar caption for a window that has not begun counting."
+    },
+    "quota.window.notStartedShort": {
+      "value": "Not started",
+      "comment": "Compact form of quota.window.notStarted for the mini window and other tight surfaces."
+    },
+    "quota.window.notStartedHelp": {
+      "value": "This window has not begun. It starts counting at your next request, so there is no reset to count down to.",
+      "comment": "Tooltip on a not-started quota window."
+    },
+    "quota.capacity.estimate": {
+      "value": "Whole window ≈ {tokens} tokens · ≈ {cost} (this Mac's usage only)",
+      "comment": "Window-size estimate under a quota bar; tokens is a compact number and cost a currency amount, both formatted by the client.",
+      "placeholders": {
+        "tokens": "string",
+        "cost": "string"
+      }
+    },
+    "quota.capacity.estimateTokensOnly": {
+      "value": "Whole window ≈ {tokens} tokens (this Mac's usage only)",
+      "comment": "Window-size estimate when no price is known; tokens is a compact number the client formats.",
+      "placeholders": {
+        "tokens": "string"
+      }
+    },
+    "quota.capacity.help": {
+      "value": "Requests this Mac logged since the window began, divided by the share of the window used, at API list prices. Use on the web, in the desktop app, in cloud tasks or on other machines draws on the same allowance unseen, so the real window is at least this large.",
+      "comment": "Tooltip on the window-size estimate."
+    },
+    "quota.alert.usageThreshold.title": {
+      "value": "{provider}: {window} {percent}% used",
+      "comment": "Notification title when a quota window passes a usage threshold; window is the window's display name.",
+      "placeholders": {
+        "provider": "string",
+        "window": "string",
+        "percent": "int"
+      }
+    },
+    "quota.alert.usageThreshold.body": {
+      "value": "Past your {threshold}% alert.",
+      "comment": "Notification body for a usage-threshold alert.",
+      "placeholders": {
+        "threshold": "int"
+      }
+    },
+    "quota.alert.unusedBeforeReset.title": {
+      "value": "{provider}: {window} renews soon",
+      "comment": "Notification title when a long window is about to reset with much unused.",
+      "placeholders": {
+        "provider": "string",
+        "window": "string"
+      }
+    },
+    "quota.alert.unusedBeforeReset.body": {
+      "value": "{percent}% of it is still unused.",
+      "comment": "Notification body for the unused-before-reset alert.",
+      "placeholders": {
+        "percent": "int"
+      }
+    },
+    "quota.alert.resetCredits.title": {
+      "value": "{provider}: reset credits expiring",
+      "comment": "Notification title when manual reset credits are about to expire.",
+      "placeholders": {
+        "provider": "string"
+      }
+    },
+    "quota.alert.resetCredits.body": {
+      "value": "Reset credits expiring soon: {count}. The first lapses in {when}.",
+      "comment": "Notification body; when is a compact duration the client formats.",
+      "placeholders": {
+        "count": "int",
+        "when": "string"
+      }
+    },
+    "quota.alert.lowBalance.title": {
+      "value": "{provider}: balance low",
+      "comment": "Notification title when a provider wallet balance falls to the alert amount.",
+      "placeholders": {
+        "provider": "string"
+      }
+    },
+    "quota.alert.lowBalance.body": {
+      "value": "Balance {amount}, at or below your {threshold} alert.",
+      "comment": "Notification body; both values are currency amounts the client formats.",
+      "placeholders": {
+        "amount": "string",
+        "threshold": "string"
+      }
+    },
+    "quota.alert.lowBalance.bodyPrivate": {
+      "value": "The balance is at or below the amount you set.",
+      "comment": "Low-balance notification body in privacy mode, without amounts."
+    },
+    "settings.section.quotaAlerts": {
+      "value": "Quota Alerts",
+      "comment": "Settings sidebar entry and section title."
+    },
+    "settings.quotaAlerts.intro": {
+      "value": "Optional macOS notifications when a quota needs attention. They are checked after each refresh, each is sent once per window cycle, and numbers kept from a failed refresh never send one.",
+      "comment": "Intro paragraph of the Quota Alerts settings section."
+    },
+    "settings.quotaAlerts.enable": {
+      "value": "Send quota alerts",
+      "comment": "Master toggle in Quota Alerts settings."
+    },
+    "settings.quotaAlerts.firstLook": {
+      "value": "Turning alerts on records what is already past a threshold without notifying.",
+      "comment": "Note under the master toggle."
+    },
+    "settings.quotaAlerts.permission": {
+      "value": "Permission",
+      "comment": "Row label for the macOS notification permission state."
+    },
+    "settings.quotaAlerts.permissionAllowed": {
+      "value": "Allowed",
+      "comment": "Notification permission state: granted. distinct-from: workbench.sessions.verdict.allow — macOS notification permission and an Auto Review verdict are different things."
+    },
+    "settings.quotaAlerts.permissionDenied": {
+      "value": "Off for Vibe Bar in System Settings. No alerts can be shown.",
+      "comment": "Notification permission state: denied."
+    },
+    "settings.quotaAlerts.permissionNotAsked": {
+      "value": "Not asked yet. Turning alerts on asks macOS once.",
+      "comment": "Notification permission state: not determined."
+    },
+    "settings.quotaAlerts.permissionUnavailable": {
+      "value": "Notifications are unavailable here: Vibe Bar is not running from its app bundle.",
+      "comment": "Notification permission state when the process has no app bundle."
+    },
+    "settings.quotaAlerts.permissionRequestFailed": {
+      "value": "macOS did not register Vibe Bar for notifications. Check System Settings › Notifications; no alerts can be shown until it is listed and allowed there.",
+      "comment": "Notification permission state when the authorization request failed."
+    },
+    "settings.quotaAlerts.openNotificationSettings": {
+      "value": "Open Notification Settings…",
+      "comment": "Button that opens the macOS Notifications settings pane."
+    },
+    "settings.quotaAlerts.demoMode": {
+      "value": "Demo mode never sends notifications.",
+      "comment": "Note in Quota Alerts settings while demo mode is on."
+    },
+    "settings.quotaAlerts.privacyMode": {
+      "value": "With privacy mode on, alerts leave out dollar amounts.",
+      "comment": "Note in Quota Alerts settings while privacy mode is on."
+    },
+    "settings.quotaAlerts.notify": {
+      "value": "Notify",
+      "comment": "Heading over the list of alert kinds."
+    },
+    "settings.quotaAlerts.usageThreshold": {
+      "value": "When a window reaches a threshold",
+      "comment": "Toggle for usage-threshold alerts."
+    },
+    "settings.quotaAlerts.thresholds": {
+      "value": "Thresholds (% used)",
+      "comment": "Field label for the threshold list."
+    },
+    "settings.quotaAlerts.thresholdsDetail": {
+      "value": "Up to four, separated by commas. A read past two at once sends only the higher.",
+      "comment": "Help under the thresholds field."
+    },
+    "settings.quotaAlerts.unusedBeforeReset": {
+      "value": "Before a weekly or longer window renews with much unused",
+      "comment": "Toggle for unused-before-reset alerts."
+    },
+    "settings.quotaAlerts.hoursBeforeReset": {
+      "value": "Within {hours} h of the reset",
+      "comment": "Stepper label for the unused-before-reset lead time.",
+      "placeholders": {
+        "hours": "int"
+      }
+    },
+    "settings.quotaAlerts.minimumUnused": {
+      "value": "At least {percent}% unused",
+      "comment": "Stepper label for the unused-before-reset minimum.",
+      "placeholders": {
+        "percent": "int"
+      }
+    },
+    "settings.quotaAlerts.resetCredits": {
+      "value": "Before reset credits expire",
+      "comment": "Toggle for reset-credit expiry alerts."
+    },
+    "settings.quotaAlerts.hoursBeforeExpiry": {
+      "value": "Within {hours} h of expiry",
+      "comment": "Stepper label for the reset-credit expiry lead time.",
+      "placeholders": {
+        "hours": "int"
+      }
+    },
+    "settings.quotaAlerts.lowBalance": {
+      "value": "When a balance falls to an amount",
+      "comment": "Toggle for low-balance alerts."
+    },
+    "settings.quotaAlerts.lowBalanceAmount": {
+      "value": "At or below {amount}",
+      "comment": "Stepper label for the low-balance amount; amount is a currency amount the client formats.",
+      "placeholders": {
+        "amount": "string"
+      }
+    },
+    "settings.quotaAlerts.lowBalanceDetail": {
+      "value": "For providers that report a dollar balance: Codex credits, OpenRouter, Ollama.",
+      "comment": "Help under the low-balance toggle."
+    },
+    "settings.quotaAlerts.mute": {
+      "value": "Alerts by provider",
+      "comment": "Heading over the per-provider alert switches."
+    },
+    "settings.quotaAlerts.muteDetail": {
+      "value": "A provider switched off here is still tracked, so switching it back on does not send a backlog.",
+      "comment": "Help under the per-provider alert switches."
+    },
+    "workbench.sessions.project.outside": {
+      "value": "Outside projects",
+      "comment": "Sessions project bucket for sessions their harness started outside any project; replaces workbench.sessions.project.projectless."
+    },
+    "workbench.sessions.project.noFolder": {
+      "value": "No folder recorded",
+      "comment": "Sessions project bucket for sessions that recorded no working directory; replaces workbench.sessions.project.none."
+    },
+    "workbench.sessions.export.menu": {
+      "value": "Export Markdown…",
+      "comment": "Session context-menu item that saves a Markdown file."
+    },
+    "workbench.sessions.export.copy": {
+      "value": "Copy as Markdown",
+      "comment": "Session context-menu item that copies Markdown."
+    },
+    "workbench.sessions.export.scopeLabel": {
+      "value": "Include",
+      "comment": "Picker label in the Markdown export panel."
+    },
+    "workbench.sessions.export.scopeConversation": {
+      "value": "Whole conversation, with tool calls",
+      "comment": "Export scope option."
+    },
+    "workbench.sessions.export.scopeMessages": {
+      "value": "Messages only",
+      "comment": "Export scope option."
+    },
+    "workbench.sessions.export.includeThinking": {
+      "value": "Include thinking summaries",
+      "comment": "Checkbox in the Markdown export panel."
+    },
+    "workbench.sessions.export.progress": {
+      "value": "Exporting Markdown…",
+      "comment": "Progress label while exporting."
+    },
+    "workbench.sessions.export.saved": {
+      "value": "Saved {file}.",
+      "comment": "Toast after saving a Markdown export; file is the file name.",
+      "placeholders": {
+        "file": "string"
+      }
+    },
+    "workbench.sessions.export.copied": {
+      "value": "Markdown copied to the clipboard.",
+      "comment": "Toast after copying a session as Markdown."
+    },
+    "workbench.sessions.export.failed": {
+      "value": "The Markdown could not be saved: {reason}",
+      "comment": "Toast when saving the export failed; reason is a system error description.",
+      "placeholders": {
+        "reason": "string"
+      }
+    },
+    "workbench.sessions.export.unreadable": {
+      "value": "This session's log could not be read for export.",
+      "comment": "Toast when the session log could not be read for export."
+    },
+    "workbench.sessions.export.partial": {
+      "value": "Only the first {count} messages of a larger log are included; load the entire transcript to export all of it.",
+      "comment": "Note when the export covers only the loaded part of a large log; count is a formatted number.",
+      "placeholders": {
+        "count": "string"
+      }
+    },
+    "workbench.sessions.export.field.project": {
+      "value": "Project folder",
+      "comment": "Field label in the exported Markdown's header."
+    },
+    "workbench.sessions.export.field.models": {
+      "value": "Models",
+      "comment": "Field label in the exported Markdown's header: the models the session used. distinct-from: settings.section.models — a session's model list and a settings section are different things."
+    },
+    "workbench.sessions.export.field.sessionID": {
+      "value": "Session ID",
+      "comment": "Field label in the exported Markdown's header."
+    },
+    "workbench.sessions.empty.filtersNoMatchDetail": {
+      "value": "No indexed session matches the current harness, date and folder filters. Widen them to see more.",
+      "comment": "Empty-state detail when the Sessions filters exclude everything."
+    },
+    "workbench.sessions.list.searchCapNotice": {
+      "value": "Showing the first {count} matches. Add words to the search to narrow them.",
+      "comment": "Notice under a capped search result list; count is a formatted number.",
+      "placeholders": {
+        "count": "string"
+      }
+    },
+    "workbench.sessions.trash.menu": {
+      "value": "Move to Trash…",
+      "comment": "Session context-menu item; replaces the old delete item. distinct-from: workbench.sessions.trash.button — the menu item opens a confirmation and keeps its ellipsis; the button in that confirmation acts."
+    },
+    "workbench.sessions.trash.button": {
+      "value": "Move to Trash",
+      "comment": "Confirm button that moves sessions to the Trash."
+    },
+    "workbench.sessions.trash.countButton": {
+      "value": "Move {count} to Trash",
+      "comment": "Toolbar button for a multi-selection.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "workbench.sessions.trash.confirm": {
+      "value": "{count, plural, one {Move # session to the Trash?} other {Move # sessions to the Trash?}}",
+      "comment": "Title of the move-to-Trash confirmation.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "workbench.sessions.trash.message": {
+      "value": "The session logs and their companion files go to the Trash. Until the Trash is emptied you can put them back from there.",
+      "comment": "Body of the move-to-Trash confirmation."
+    },
+    "workbench.sessions.toast.trashed": {
+      "value": "{count, plural, one {Moved # session to the Trash. Put it back from the Trash if you need it.} other {Moved # sessions to the Trash. Put them back from the Trash if you need them.}}",
+      "comment": "Toast after moving sessions to the Trash.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "workbench.sessions.toast.trashedPartial": {
+      "value": "Moved {trashed} to the Trash, kept {kept}: {reason}",
+      "comment": "Toast when some sessions could not be moved; reason is the first failure's description.",
+      "placeholders": {
+        "trashed": "int",
+        "kept": "int",
+        "reason": "string"
+      }
+    },
+    "workbench.sessions.trash.unavailableTitle": {
+      "value": "{count, plural, one {# session could not go to the Trash} other {# sessions could not go to the Trash}}",
+      "comment": "Alert title when a volume has no Trash.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "workbench.sessions.trash.unavailableMessage": {
+      "value": "Their disk has no Trash, so nothing was deleted. Delete them permanently instead? This cannot be undone.",
+      "comment": "Alert body when a volume has no Trash."
+    },
+    "workbench.sessions.trash.deletePermanently": {
+      "value": "Delete Permanently",
+      "comment": "Destructive button in the no-Trash alert."
+    },
+    "workbench.sessions.trash.keep": {
+      "value": "Keep Them",
+      "comment": "Cancel button in the no-Trash alert."
+    },
+    "workbench.sessions.convert.menu": {
+      "value": "Convert to {harness} Session…",
+      "comment": "Session context-menu item; harness is Codex or Claude Code.",
+      "placeholders": {
+        "harness": "string"
+      }
+    },
+    "workbench.sessions.convert.confirm": {
+      "value": "Convert to a {harness} session?",
+      "comment": "Title of the convert confirmation.",
+      "placeholders": {
+        "harness": "string"
+      }
+    },
+    "workbench.sessions.convert.message": {
+      "value": "Vibe Bar writes a new {harness} session into that harness's own session folder, with this conversation's messages, working directory and times, so it can be resumed there. The original session is left as it is. Tool calls the target harness has no tool for are carried as text; thinking and encrypted content are not carried.",
+      "comment": "Body of the convert confirmation; harness is Codex or Claude Code.",
+      "placeholders": {
+        "harness": "string"
+      }
+    },
+    "workbench.sessions.convert.button": {
+      "value": "Convert",
+      "comment": "Confirm button in the convert dialog."
+    },
+    "workbench.sessions.convert.progress": {
+      "value": "Converting…",
+      "comment": "Progress label while converting."
+    },
+    "workbench.sessions.convert.doneTitle": {
+      "value": "Converted to a {harness} session",
+      "comment": "Title of the result after converting.",
+      "placeholders": {
+        "harness": "string"
+      }
+    },
+    "workbench.sessions.convert.doneMessage": {
+      "value": "Kept {messages, plural, one {# message} other {# messages}} and {kept, plural, one {# tool call} other {# tool calls}} with their output. Summarized {summarized, plural, one {# tool call} other {# tool calls}} as text. Left out {omitted, plural, one {# item} other {# items}} (thinking, encrypted content, harness context). The original session is unchanged.",
+      "comment": "Result summary after converting.",
+      "placeholders": {
+        "messages": "int",
+        "kept": "int",
+        "summarized": "int",
+        "omitted": "int"
+      }
+    },
+    "workbench.sessions.convert.failed": {
+      "value": "The session could not be converted: {reason}",
+      "comment": "Error when conversion failed; reason is one of the workbench.sessions.convert.error.* strings.",
+      "placeholders": {
+        "reason": "string"
+      }
+    },
+    "workbench.sessions.convert.error.unsupportedSource": {
+      "value": "Only Claude Code and Codex sessions can be converted.",
+      "comment": "Session converter refusal shown in the convert error."
+    },
+    "workbench.sessions.convert.error.sourceNotVerified": {
+      "value": "The session's log could not be verified; refresh the list and try again.",
+      "comment": "Session converter refusal shown in the convert error."
+    },
+    "workbench.sessions.convert.error.noWorkingDirectory": {
+      "value": "The session recorded no working directory to resume it in.",
+      "comment": "Session converter refusal shown in the convert error."
+    },
+    "workbench.sessions.convert.error.workingDirectoryUnsupported": {
+      "value": "Claude Code cannot resume sessions for a folder path this long.",
+      "comment": "Session converter refusal shown in the convert error."
+    },
+    "workbench.sessions.convert.error.nothingToConvert": {
+      "value": "The session has no user message to carry over.",
+      "comment": "Session converter refusal shown in the convert error."
+    },
+    "workbench.sessions.convert.error.targetDirectoryMissing": {
+      "value": "The target harness's {folder} folder does not exist yet; run it once first.",
+      "comment": "Session converter refusal shown in the convert error. folder is a folder name such as ~/.codex/sessions.",
+      "placeholders": {
+        "folder": "string"
+      }
+    },
+    "workbench.sessions.convert.error.targetPathRejected": {
+      "value": "The target session folder is not a plain folder inside the harness's own directory.",
+      "comment": "Session converter refusal shown in the convert error."
+    },
+    "workbench.sessions.convert.error.targetExists": {
+      "value": "A session file with the new name already exists; nothing was written.",
+      "comment": "Session converter refusal shown in the convert error."
+    },
+    "workbench.sessions.convert.error.writeFailed": {
+      "value": "The new session could not be written: {reason}",
+      "comment": "Session converter refusal shown in the convert error. reason is a system error description.",
+      "placeholders": {
+        "reason": "string"
+      }
+    },
+    "workbench.sessions.convert.error.verificationFailed": {
+      "value": "The new session did not read back correctly and was removed.",
+      "comment": "Session converter refusal shown in the convert error."
+    },
+    "workbench.memory.title": {
+      "value": "Memory",
+      "comment": "Workbench sidebar entry and page title for shared memory."
+    },
+    "workbench.memory.subtitle": {
+      "value": "One Obsidian vault as every agent's long-term memory",
+      "comment": "Subtitle of the Memory page."
+    },
+    "workbench.memory.status.notes": {
+      "value": "{count, plural, one {# note} other {# notes}}",
+      "comment": "Memory page status: how many notes the index holds.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "workbench.memory.status.off": {
+      "value": "Not bound",
+      "comment": "Memory page status when no vault is bound."
+    },
+    "workbench.memory.binding.title": {
+      "value": "Vault",
+      "comment": "Heading of the vault binding card; 'Vault' is Obsidian's term."
+    },
+    "workbench.memory.binding.intro": {
+      "value": "Pick a vault Obsidian already knows. Vibe Bar indexes it, answers agents' memory tools from it, and writes only through those tools.",
+      "comment": "Intro of the vault binding card."
+    },
+    "workbench.memory.binding.choose": {
+      "value": "Choose a vault",
+      "comment": "Picker placeholder for the vault list."
+    },
+    "workbench.memory.binding.none": {
+      "value": "Obsidian has no registered vaults on this Mac.",
+      "comment": "Shown when Obsidian's vault registry is empty."
+    },
+    "workbench.memory.binding.bind": {
+      "value": "Bind",
+      "comment": "Button that binds the chosen vault."
+    },
+    "workbench.memory.binding.unbind": {
+      "value": "Unbind",
+      "comment": "Button that unbinds the vault."
+    },
+    "workbench.memory.binding.initialise": {
+      "value": "Initialise vault",
+      "comment": "Button that writes the memory scaffold into an empty vault."
+    },
+    "workbench.memory.binding.initialiseDetail": {
+      "value": "This vault is empty. Initialise writes _system/memory.json, the folders and three Bases views. Nothing else is touched.",
+      "comment": "Help beside the Initialise vault button; 'Bases' is Obsidian's feature name."
+    },
+    "workbench.memory.binding.migration": {
+      "value": "This vault needs migrating to format 2 ({reason}). Use the separate migration tool; Vibe Bar does not migrate notes.",
+      "comment": "Binding state when the vault uses an older memory format; reason is a short description from the format check.",
+      "placeholders": {
+        "reason": "string"
+      }
+    },
+    "workbench.memory.binding.missing.registry": {
+      "value": "The bound vault is no longer in Obsidian's list. Memory is paused.",
+      "comment": "Binding state: the vault left Obsidian's registry."
+    },
+    "workbench.memory.binding.missing.path": {
+      "value": "The bound vault's folder is missing. Memory is paused.",
+      "comment": "Binding state: the vault folder is gone."
+    },
+    "workbench.memory.binding.missing.moved": {
+      "value": "The vault moved since it was bound. Bind it again to continue.",
+      "comment": "Binding state: the vault moved."
+    },
+    "workbench.memory.binding.missing.demo": {
+      "value": "Demo mode only binds vaults inside the demo home.",
+      "comment": "Binding state in demo mode for a vault outside the demo home."
+    },
+    "workbench.memory.binding.generator.this": {
+      "value": "This Mac writes the daily brief and hub blocks.",
+      "comment": "Binding card line: this Mac is the brief generator."
+    },
+    "workbench.memory.binding.generator.other": {
+      "value": "Another Mac writes the daily brief and hub blocks.",
+      "comment": "Binding card line: another Mac is the brief generator."
+    },
+    "workbench.memory.binding.generator.takeOver": {
+      "value": "Make this Mac the generator",
+      "comment": "Button that makes this Mac the brief generator."
+    },
+    "workbench.memory.binding.generator.confirm": {
+      "value": "Only one Mac should write BRIEF.md and hub blocks. Take over from the other Mac?",
+      "comment": "Confirmation before taking over brief generation."
+    },
+    "workbench.memory.binding.rebuild": {
+      "value": "Rebuild index",
+      "comment": "Button that rebuilds the memory index from the vault. distinct-from: workbench.sessions.options.rebuildIndex — the memory index and the session index are different indexes, and only the session one opens a confirmation."
+    },
+    "workbench.memory.binding.indexing": {
+      "value": "Indexing…",
+      "comment": "Progress label while the memory index builds."
+    },
+    "workbench.memory.search.placeholder": {
+      "value": "Search memory",
+      "comment": "Search field placeholder on the Memory page."
+    },
+    "workbench.memory.recent": {
+      "value": "Recent",
+      "comment": "Memory list tab: recently changed notes."
+    },
+    "workbench.memory.pinned": {
+      "value": "Pinned",
+      "comment": "Memory list tab: pinned notes."
+    },
+    "workbench.memory.review": {
+      "value": "Review queue",
+      "comment": "Memory list tab: notes waiting for review."
+    },
+    "workbench.memory.results": {
+      "value": "Results",
+      "comment": "Memory list heading over search results."
+    },
+    "workbench.memory.empty": {
+      "value": "Nothing here yet.",
+      "comment": "Empty state of a Memory list."
+    },
+    "workbench.memory.reviewEmpty": {
+      "value": "The review queue is empty.",
+      "comment": "Empty state of the review queue."
+    },
+    "workbench.memory.openInObsidian": {
+      "value": "Open in Obsidian",
+      "comment": "Button that opens a note in Obsidian."
+    },
+    "workbench.memory.preview.missing": {
+      "value": "This note is no longer in the index.",
+      "comment": "Note preview when the note left the index."
+    },
+    "workbench.memory.review.category.candidate": {
+      "value": "Candidate",
+      "comment": "Review queue category label."
+    },
+    "workbench.memory.review.category.conflict": {
+      "value": "Conflict",
+      "comment": "Review queue category label."
+    },
+    "workbench.memory.review.category.stale": {
+      "value": "Stale",
+      "comment": "Review queue category label. distinct-from: popover.machines.freshness.stale — a memory note due for re-verification and a machine's stale data are different things."
+    },
+    "workbench.memory.review.category.oversized": {
+      "value": "Oversized",
+      "comment": "Review queue category label."
+    },
+    "workbench.memory.review.category.nonconforming": {
+      "value": "Non-conforming",
+      "comment": "Review queue category label."
+    },
+    "workbench.memory.review.category.duplicate": {
+      "value": "Duplicate name",
+      "comment": "Review queue category label."
+    },
+    "workbench.memory.review.category.proposal": {
+      "value": "Proposal",
+      "comment": "Review queue category label."
+    },
+    "workbench.memory.review.category.pending": {
+      "value": "Interrupted write",
+      "comment": "Review queue category label."
+    },
+    "settings.memory.title": {
+      "value": "Shared memory",
+      "comment": "Settings section title for shared memory."
+    },
+    "settings.memory.allowWrite": {
+      "value": "Allow agents to write memory",
+      "comment": "Toggle in memory settings."
+    },
+    "settings.memory.allowWriteDetail": {
+      "value": "memory.save, verify, supersede and forget. They write only into the bound vault: new notes under notes/, named front-matter fields, hub blocks and the brief.",
+      "comment": "Help under the write toggle; memory.save and the others are MCP tool names and stay as spelled."
+    },
+    "settings.memory.dailyBrief": {
+      "value": "Write the daily brief",
+      "comment": "Toggle in memory settings."
+    },
+    "settings.memory.dailyBriefDetail": {
+      "value": "_system/BRIEF.md and hub blocks, once a day, on the generator Mac only. Segregated domains get their own brief inside their folder.",
+      "comment": "Help under the daily brief toggle."
+    },
+    "settings.memory.openPage": {
+      "value": "Bind a vault on the Workbench Memory page.",
+      "comment": "Memory settings note while no vault is bound."
+    },
+    "workbench.usage.requests.searchPlaceholder": {
+      "value": "Search model, project or session",
+      "comment": "Search field placeholder over the request log."
+    },
+    "workbench.usage.requests.searchHelp": {
+      "value": "Matches the model, the harness, the project and the session's title. Codex and ChatGPT Work requests carry no session id, so their session titles cannot be matched.",
+      "comment": "Tooltip on the request search field."
+    },
+    "workbench.usage.requests.matches": {
+      "value": "{count} matches loaded",
+      "comment": "Request log caption during a search; count is a formatted number.",
+      "placeholders": {
+        "count": "string"
+      }
+    },
+    "workbench.usage.requests.noMatches": {
+      "value": "No request in this range matches the search",
+      "comment": "Request log empty state during a search."
+    },
+    "workbench.usage.requests.searching": {
+      "value": "Searching…",
+      "comment": "Progress label while the request log is searched."
+    },
+    "workbench.usage.requests.searchFurther": {
+      "value": "Search further",
+      "comment": "Button that searches older requests."
+    },
+    "workbench.usage.requests.searchedBackTo": {
+      "value": "No match yet — searched back to {date}. Older requests are not searched yet.",
+      "comment": "Request log status during a paged search; date is a formatted date.",
+      "placeholders": {
+        "date": "string"
+      }
+    },
+    "workbench.usage.requests.searchedRows": {
+      "value": "No match yet in the {count} requests searched. More remain to search.",
+      "comment": "Request log status during a paged search; count is a formatted number.",
+      "placeholders": {
+        "count": "string"
+      }
+    },
+    "workbench.usage.requests.sessionHelp": {
+      "value": "Session: {title}",
+      "comment": "Tooltip on a request row naming its session.",
+      "placeholders": {
+        "title": "string"
+      }
+    },
+    "workbench.usage.requests.speed.kindsHelp": {
+      "value": "A plain figure is measured: the reply was written over time. ≈ is estimated: the log has no separate first block, so the whole span is used. ≥ is a lower bound: the reply was written in one go, so the real speed is at least this.",
+      "comment": "Second paragraph of the speed column's tooltip, explaining the ≈ and ≥ marks."
+    },
+    "workbench.usage.requests.speed.measured": {
+      "value": "Measured from the session log's timestamps",
+      "comment": "Tooltip on a measured speed value."
+    },
+    "workbench.usage.requests.speed.estimated": {
+      "value": "Estimated: no separate first block in the log, so waiting time is included",
+      "comment": "Tooltip on an estimated (≈) speed value."
+    },
+    "workbench.usage.requests.speed.lowerBound": {
+      "value": "Lower bound: the reply was written in one go, so the real speed is at least this",
+      "comment": "Tooltip on a lower-bound (≥) speed value."
+    },
+    "workbench.usage.export.button": {
+      "value": "Export CSV…",
+      "comment": "Usage page button that saves the request log as CSV."
+    },
+    "workbench.usage.export.help": {
+      "value": "Save every request the current filters and search select as a CSV file",
+      "comment": "Tooltip on the Export CSV button."
+    },
+    "workbench.usage.export.running": {
+      "value": "Exporting…",
+      "comment": "Progress label while the CSV export runs."
+    },
+    "workbench.usage.export.saved": {
+      "value": "Saved {count} requests to {file}.",
+      "comment": "Toast after the CSV export; count is a formatted number, file the file name.",
+      "placeholders": {
+        "count": "string",
+        "file": "string"
+      }
+    },
+    "workbench.usage.export.truncated": {
+      "value": "Saved the first {count} requests to {file}.",
+      "comment": "Toast when the CSV export hit its row cap.",
+      "placeholders": {
+        "count": "string",
+        "file": "string"
+      }
+    },
+    "workbench.usage.export.cancel": {
+      "value": "Cancel export",
+      "comment": "Button that stops a running CSV export."
+    },
+    "workbench.usage.export.cancelled": {
+      "value": "Export cancelled; no file was written.",
+      "comment": "Toast after the CSV export was cancelled."
+    },
+    "workbench.usage.export.failed": {
+      "value": "The CSV could not be saved: {reason}",
+      "comment": "Toast when the CSV export failed; reason is a system error description.",
+      "placeholders": {
+        "reason": "string"
+      }
+    },
+    "workbench.usage.trend.splitLabel": {
+      "value": "Split bars by",
+      "comment": "Picker label over the trend chart."
+    },
+    "workbench.usage.trend.splitNone": {
+      "value": "Total",
+      "comment": "Trend split option that draws one undivided bar. distinct-from: cost.history.metricTotal — a chart option and a summary figure are different things."
+    },
+    "workbench.usage.trend.splitLoading": {
+      "value": "Reading the split…",
+      "comment": "Progress label while the split loads."
+    },
+    "workbench.usage.trend.otherProjects": {
+      "value": "Other or no project",
+      "comment": "Remainder segment in the trend's project split."
+    },
+    "workbench.usage.ranking.metricLabel": {
+      "value": "Rank by",
+      "comment": "Picker label over the rankings."
+    },
+    "workbench.usage.range.customHelp": {
+      "value": "{count, plural, one {# day, local calendar} other {# days, local calendar}}",
+      "comment": "Caption under the custom date range.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "workbench.usage.heatmap.modeWeek": {
+      "value": "Week × hour",
+      "comment": "Heatmap view option: weekday by hour."
+    },
+    "workbench.usage.heatmap.modeYear": {
+      "value": "Past year",
+      "comment": "Heatmap view option: one cell per day."
+    },
+    "workbench.usage.heatmap.yearSubtitle": {
+      "value": "One cell per local day; blank cells have no record on this Mac",
+      "comment": "Subtitle of the year heatmap."
+    },
+    "workbench.usage.heatmap.yearNoRecord": {
+      "value": "{date} · no record",
+      "comment": "Tooltip on an empty year-heatmap cell; date is a formatted date.",
+      "placeholders": {
+        "date": "string"
+      }
+    },
+    "workbench.usage.heatmap.yearCoverage": {
+      "value": "Recorded from {date}",
+      "comment": "Caption under the year heatmap; date is a formatted date.",
+      "placeholders": {
+        "date": "string"
+      }
+    },
+    "workbench.usage.heatmap.yearLoading": {
+      "value": "Reading the year…",
+      "comment": "Progress label while the year heatmap loads."
+    },
+    "workbench.usage.heatmap.yearEmpty": {
+      "value": "No usage recorded in the past year",
+      "comment": "Empty state of the year heatmap."
+    },
+    "workbench.usage.heatmap.modeLabel": {
+      "value": "Heatmap view",
+      "comment": "Accessibility label of the heatmap view picker."
+    },
+    "workbench.usage.quota.title": {
+      "value": "Quotas",
+      "comment": "Usage page section title for quota cards."
+    },
+    "workbench.usage.quota.cards": {
+      "value": "Cards",
+      "comment": "Quota layout option."
+    },
+    "workbench.usage.quota.layoutLabel": {
+      "value": "Quota layout",
+      "comment": "Accessibility label of the quota layout picker."
+    },
+    "workbench.usage.quota.modeLabel": {
+      "value": "Show used or remaining",
+      "comment": "Accessibility label of the used/remaining picker."
+    },
+    "workbench.usage.quota.mask": {
+      "value": "Mask accounts",
+      "comment": "Toggle that masks account names on the page."
+    },
+    "workbench.usage.quota.maskHelp": {
+      "value": "Draw account e-mails and names masked on this page, e.g. for a screenshot",
+      "comment": "Tooltip on the Mask accounts toggle."
+    },
+    "workbench.usage.quota.empty": {
+      "value": "No quota has been read on this Mac yet",
+      "comment": "Empty state of the quota section."
+    },
+    "workbench.usage.quota.column.account": {
+      "value": "Account",
+      "comment": "Quota table column header."
+    },
+    "workbench.usage.quota.column.window": {
+      "value": "Window",
+      "comment": "Quota table column header: the quota window's name. distinct-from: settings.eink.studio.period — a quota window's name and an e-ink chart's time span are different things."
+    },
+    "workbench.usage.quota.column.resets": {
+      "value": "Resets",
+      "comment": "Quota table column header: when the window resets. distinct-from: workbench.page.resets.title — a column of reset times and the Resets page are different things."
+    },
+    "workbench.usage.quota.countPartial": {
+      "value": "partial",
+      "comment": "Suffix beside a count whose history was not fully read; lower case because it follows the number."
+    },
+    "workbench.usage.quota.unknown": {
+      "value": "Unknown",
+      "comment": "Quota table value when nothing is known."
+    },
+    "workbench.usage.quota.countHelp": {
+      "value": "This allowance reports a count, not a percent: its limit is not known, or its history was not fully read.",
+      "comment": "Tooltip on a count-only quota value."
+    },
+    "settings.section.models": {
+      "value": "Models",
+      "comment": "Settings sidebar entry and section title for model endpoints. distinct-from: usage.breakdown.models — a settings section and a breakdown tab are different things."
+    },
+    "settings.models.intro": {
+      "value": "Optional. Lets Vibe Bar features ask a model you configure. Off by default: nothing is sent until you turn this on, add an endpoint, route a use to it and allow a kind of data.",
+      "comment": "Intro paragraph of the Models settings section."
+    },
+    "settings.models.enable": {
+      "value": "Use models",
+      "comment": "Master toggle in Models settings."
+    },
+    "settings.models.disclosure": {
+      "value": "What leaves this Mac: only the text a feature puts in a request, sent to the base URL you entered, with that endpoint's key. Keys stay in the Keychain. Requests and responses are never written to disk or to logs.",
+      "comment": "Data disclosure under the master toggle."
+    },
+    "settings.models.privacyModeBlocks": {
+      "value": "Privacy mode is on, so nothing is sent — connection tests included.",
+      "comment": "Note in Models settings while privacy mode is on."
+    },
+    "settings.models.demoModeNote": {
+      "value": "Demo mode: nothing is sent and connection tests are simulated.",
+      "comment": "Note in Models settings while demo mode is on."
+    },
+    "settings.models.generative.title": {
+      "value": "Generative Endpoints",
+      "comment": "Heading of the generative endpoint list."
+    },
+    "settings.models.generative.intro": {
+      "value": "Models that answer with text. Gemini's OpenAI-compatible entry works as OpenAI-compatible with the base URL https://generativelanguage.googleapis.com/v1beta/openai.",
+      "comment": "Intro of the generative endpoint list; the URL is a public endpoint and stays as written."
+    },
+    "settings.models.generative.add": {
+      "value": "Add Endpoint",
+      "comment": "Button that adds a generative endpoint."
+    },
+    "settings.models.generative.empty": {
+      "value": "No endpoints yet.",
+      "comment": "Empty state of the generative endpoint list."
+    },
+    "settings.models.generative.defaultName": {
+      "value": "{protocolName} endpoint",
+      "comment": "Default name of a new endpoint; protocolName is one of the settings.models.protocol.* labels.",
+      "placeholders": {
+        "protocolName": "string"
+      }
+    },
+    "settings.models.protocols.openAIChat": {
+      "value": "OpenAI-compatible (Chat Completions)",
+      "comment": "Protocol picker option; 'Chat Completions' is the API's name."
+    },
+    "settings.models.protocols.anthropicMessages": {
+      "value": "Anthropic-compatible (Messages)",
+      "comment": "Protocol picker option; 'Messages' is the API's name."
+    },
+    "settings.models.protocols.geminiGenerateContent": {
+      "value": "Google Gemini (generateContent)",
+      "comment": "Protocol picker option; 'generateContent' is the API's method name."
+    },
+    "settings.models.field.protocol": {
+      "value": "Protocol",
+      "comment": "Endpoint field label."
+    },
+    "settings.models.field.baseURL": {
+      "value": "Base URL",
+      "comment": "Endpoint field label; stays as spelled."
+    },
+    "settings.models.field.modelID": {
+      "value": "Model ID",
+      "comment": "Endpoint field label."
+    },
+    "settings.models.field.apiKey": {
+      "value": "API key",
+      "comment": "Endpoint field label."
+    },
+    "settings.models.field.urlRejected": {
+      "value": "Use an https:// URL without a query. Plain http:// is allowed only for localhost, 127.0.0.1 and [::1].",
+      "comment": "Validation error under the base URL field."
+    },
+    "settings.models.key.missing": {
+      "value": "No key saved. A model server on this Mac can run without one.",
+      "comment": "API key field state when no key is saved."
+    },
+    "settings.models.key.remove": {
+      "value": "Remove key",
+      "comment": "Button that deletes the endpoint's key."
+    },
+    "settings.models.test.button": {
+      "value": "Test Connection",
+      "comment": "Button that sends one test request."
+    },
+    "settings.models.test.running": {
+      "value": "Testing…",
+      "comment": "Progress label while the connection test runs."
+    },
+    "settings.models.test.succeeded": {
+      "value": "Connected · {milliseconds} ms",
+      "comment": "Connection test result; milliseconds is a formatted number.",
+      "placeholders": {
+        "milliseconds": "string"
+      }
+    },
+    "settings.models.test.simulated": {
+      "value": "Connected (simulated in demo mode)",
+      "comment": "Connection test result in demo mode."
+    },
+    "settings.models.test.failed": {
+      "value": "{reason} · {milliseconds} ms",
+      "comment": "Connection test failure; reason is one of the settings.models.error.* labels, milliseconds a formatted number.",
+      "placeholders": {
+        "reason": "string",
+        "milliseconds": "string"
+      }
+    },
+    "settings.models.test.note": {
+      "value": "A test sends one fixed sentence and no data of yours. It works while models are off, and counts as one request.",
+      "comment": "Help beside the Test Connection button."
+    },
+    "settings.models.decision.title": {
+      "value": "Decision Models",
+      "comment": "Heading of the decision model list."
+    },
+    "settings.models.decision.intro": {
+      "value": "Models that return typed judgments — a choice, a yes/no probability, or a score — instead of text. Without one, the generative fallback approximates them with an endpoint above.",
+      "comment": "Intro of the decision model list."
+    },
+    "settings.models.decision.add": {
+      "value": "Add Provider",
+      "comment": "Button that adds a decision model provider."
+    },
+    "settings.models.decision.empty": {
+      "value": "No decision models yet.",
+      "comment": "Empty state of the decision model list."
+    },
+    "settings.models.decision.kind.typeSafe": {
+      "value": "TypeSafe (Jev)",
+      "comment": "Decision provider kind; product names stay as spelled."
+    },
+    "settings.models.decision.kind.openAI": {
+      "value": "OpenAI Decisions",
+      "comment": "Decision provider kind; a product name."
+    },
+    "settings.models.decision.kind.gemini": {
+      "value": "Gemini Decisions",
+      "comment": "Decision provider kind; a product name."
+    },
+    "settings.models.decision.kind.fallback": {
+      "value": "Generative fallback",
+      "comment": "Decision provider kind that approximates judgments with a generative endpoint."
+    },
+    "settings.models.decision.fallbackEndpoint": {
+      "value": "Uses endpoint",
+      "comment": "Picker label: which generative endpoint the fallback uses."
+    },
+    "settings.models.decision.calibrated": {
+      "value": "Calibrated probabilities.",
+      "comment": "Decision provider note."
+    },
+    "settings.models.decision.notCalibrated": {
+      "value": "Probabilities are the model's own estimates, not calibrated.",
+      "comment": "Decision provider note."
+    },
+    "settings.models.routing.title": {
+      "value": "Uses",
+      "comment": "Heading of the routing rows: which provider serves each kind of use."
+    },
+    "settings.models.routing.decision": {
+      "value": "Judgments",
+      "comment": "Routing row: uses that need a typed judgment."
+    },
+    "settings.models.routing.generation": {
+      "value": "Text generation",
+      "comment": "Routing row: uses that need generated text."
+    },
+    "settings.models.routing.off": {
+      "value": "Off",
+      "comment": "Routing picker option: no provider serves this use. distinct-from: common.off — a picker option and a toggle's state read back in a summary row are different things."
+    },
+    "settings.models.routing.note": {
+      "value": "A use set to Off makes every feature that needs it skip that step.",
+      "comment": "Help under the routing rows."
+    },
+    "settings.models.data.title": {
+      "value": "Data That May Be Sent",
+      "comment": "Heading of the data-class switches."
+    },
+    "settings.models.data.intro": {
+      "value": "Every request names the kind of data it carries. A kind that is off is never sent.",
+      "comment": "Intro of the data-class switches."
+    },
+    "settings.models.data.metadataOnly": {
+      "value": "Metadata only",
+      "comment": "Data class switch."
+    },
+    "settings.models.data.metadataOnlyDetail": {
+      "value": "Counts, tool names, model IDs and times — no text you or an agent wrote.",
+      "comment": "Help under the Metadata only switch."
+    },
+    "settings.models.data.memoryNote": {
+      "value": "Memory notes",
+      "comment": "Data class switch."
+    },
+    "settings.models.data.memoryNoteDetail": {
+      "value": "Notes Vibe Bar derived and you can read in the app.",
+      "comment": "Help under the Memory notes switch."
+    },
+    "settings.models.data.sessionExcerpt": {
+      "value": "Session excerpts",
+      "comment": "Data class switch."
+    },
+    "settings.models.data.sessionExcerptDetail": {
+      "value": "Text quoted from your agent session logs.",
+      "comment": "Help under the Session excerpts switch."
+    },
+    "settings.models.budget.title": {
+      "value": "Daily Budget",
+      "comment": "Heading of the budget fields."
+    },
+    "settings.models.budget.requests": {
+      "value": "Requests per day",
+      "comment": "Budget field label."
+    },
+    "settings.models.budget.tokens": {
+      "value": "Tokens per day",
+      "comment": "Budget field label."
+    },
+    "settings.models.budget.concurrency": {
+      "value": "Concurrent requests",
+      "comment": "Budget field label."
+    },
+    "settings.models.budget.timeout": {
+      "value": "Timeout (seconds)",
+      "comment": "Budget field label."
+    },
+    "settings.models.budget.today": {
+      "value": "Today: {requests} requests · {tokens} tokens",
+      "comment": "Today's usage under the budget; both values are formatted numbers.",
+      "placeholders": {
+        "requests": "string",
+        "tokens": "string"
+      }
+    },
+    "settings.models.budget.exhausted": {
+      "value": "Today's budget is used up. Calls are refused until tomorrow.",
+      "comment": "Budget state when the daily budget is spent."
+    },
+    "settings.models.budget.lastError": {
+      "value": "Last error: {reason} · {time}",
+      "comment": "Last model-call error; reason is a settings.models.error.* label, time a formatted time.",
+      "placeholders": {
+        "reason": "string",
+        "time": "string"
+      }
+    },
+    "settings.models.reason.disabled": {
+      "value": "Models are off",
+      "comment": "Why a model call cannot run, shown beside a routing row."
+    },
+    "settings.models.reason.notPermitted": {
+      "value": "This kind of data is not allowed",
+      "comment": "Why a model call cannot run, shown beside a routing row."
+    },
+    "settings.models.reason.privacyMode": {
+      "value": "Privacy mode is on",
+      "comment": "Why a model call cannot run, shown beside a routing row."
+    },
+    "settings.models.reason.demoMode": {
+      "value": "Demo mode",
+      "comment": "Why a model call cannot run, shown beside a routing row."
+    },
+    "settings.models.reason.budgetExhausted": {
+      "value": "Daily budget used up",
+      "comment": "Why a model call cannot run, shown beside a routing row."
+    },
+    "settings.models.reason.missingAPIKey": {
+      "value": "No API key saved",
+      "comment": "Why a model call cannot run, shown beside a routing row."
+    },
+    "settings.models.reason.credentialUnavailable": {
+      "value": "Keychain unavailable",
+      "comment": "Why a model call cannot run, shown beside a routing row."
+    },
+    "settings.models.reason.usageStateUnreadable": {
+      "value": "Today's usage record is unreadable; calls resume tomorrow",
+      "comment": "Why a model call cannot run, shown beside a routing row."
+    },
+    "settings.models.reason.invalidConfiguration": {
+      "value": "Check the base URL and model ID",
+      "comment": "Why a model call cannot run, shown beside a routing row."
+    },
+    "settings.models.error.authentication": {
+      "value": "API key rejected",
+      "comment": "Model-call error category label."
+    },
+    "settings.models.error.modelNotFound": {
+      "value": "Model not found",
+      "comment": "Model-call error category label."
+    },
+    "settings.models.error.contextLengthExceeded": {
+      "value": "Input too long",
+      "comment": "Model-call error category label."
+    },
+    "settings.models.error.refused": {
+      "value": "Declined by the model",
+      "comment": "Model-call error category label."
+    },
+    "settings.models.error.timeout": {
+      "value": "Timed out",
+      "comment": "Model-call error category label."
+    },
+    "settings.models.error.cancelled": {
+      "value": "Cancelled",
+      "comment": "Model-call error category label."
+    },
+    "settings.models.error.responseTooLarge": {
+      "value": "Response too large",
+      "comment": "Model-call error category label."
+    },
+    "settings.models.error.redirectRefused": {
+      "value": "Redirect refused",
+      "comment": "Model-call error category label."
+    },
+    "settings.models.error.invalidResponse": {
+      "value": "Unreadable response",
+      "comment": "Model-call error category label."
+    },
+    "settings.models.error.invalidRequest": {
+      "value": "Invalid request",
+      "comment": "Model-call error category label."
+    },
+    "settings.models.error.server": {
+      "value": "Server error (HTTP {status})",
+      "comment": "Model-call error category label; status is the HTTP status code.",
+      "placeholders": {
+        "status": "int"
+      }
+    },
+    "settings.models.error.http": {
+      "value": "Request failed (HTTP {status})",
+      "comment": "Model-call error category label; status is the HTTP status code.",
+      "placeholders": {
+        "status": "int"
+      }
+    },
+    "workbench.sessions.insights.status.waitingReply": {
+      "value": "Waiting for your reply",
+      "comment": "Session attention state label in the Sessions list."
+    },
+    "workbench.sessions.insights.status.waitingApproval": {
+      "value": "Waiting for approval",
+      "comment": "Session attention state label in the Sessions list."
+    },
+    "workbench.sessions.insights.status.running": {
+      "value": "Running",
+      "comment": "Session attention state label in the Sessions list."
+    },
+    "workbench.sessions.insights.status.ended": {
+      "value": "Ended",
+      "comment": "Session attention state label in the Sessions list."
+    },
+    "workbench.sessions.insights.status.error": {
+      "value": "Error",
+      "comment": "Session attention state label: the session stopped on an error. distinct-from: error.unknown — a session's state and an unclassified quota failure are different things."
+    },
+    "workbench.sessions.insights.status.uncertain": {
+      "value": "Uncertain",
+      "comment": "Label when neither rules nor the decision model could judge a session's state or work category."
+    },
+    "workbench.sessions.insights.status.filter": {
+      "value": "Status",
+      "comment": "Picker label over the Sessions attention filter. distinct-from: settings.mcp.status — a session filter and the MCP socket's listening state are different things."
+    },
+    "workbench.sessions.insights.status.all": {
+      "value": "All sessions",
+      "comment": "Attention filter option."
+    },
+    "workbench.sessions.insights.status.needsMe": {
+      "value": "Waiting for me",
+      "comment": "Attention filter option."
+    },
+    "workbench.sessions.insights.status.groupTitle": {
+      "value": "Waiting for me ({count})",
+      "comment": "Group heading over sessions waiting for the user.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "workbench.sessions.insights.status.noneWaiting": {
+      "value": "Nothing is waiting for you.",
+      "comment": "Empty state of the Waiting for me filter."
+    },
+    "workbench.sessions.insights.status.byModel": {
+      "value": "Judged by the decision model",
+      "comment": "Tooltip naming who judged a state."
+    },
+    "workbench.sessions.insights.status.byRules": {
+      "value": "Judged from the session's structure",
+      "comment": "Tooltip naming who judged a state."
+    },
+    "workbench.sessions.insights.category.feature": {
+      "value": "New feature",
+      "comment": "Work category of a session."
+    },
+    "workbench.sessions.insights.category.bugFix": {
+      "value": "Bug fix",
+      "comment": "Work category of a session."
+    },
+    "workbench.sessions.insights.category.refactor": {
+      "value": "Refactor",
+      "comment": "Work category of a session."
+    },
+    "workbench.sessions.insights.category.research": {
+      "value": "Research & reading",
+      "comment": "Work category of a session."
+    },
+    "workbench.sessions.insights.category.ops": {
+      "value": "Ops & release",
+      "comment": "Work category of a session."
+    },
+    "workbench.sessions.insights.category.writing": {
+      "value": "Writing & docs",
+      "comment": "Work category of a session."
+    },
+    "workbench.sessions.insights.category.other": {
+      "value": "Other",
+      "comment": "Work category of a session that fits none of the named kinds. distinct-from: quota.group.other — a work category and a quota bucket without a group are different remainders."
+    },
+    "workbench.sessions.insights.category.title": {
+      "value": "Spend by kind of work",
+      "comment": "Title of the work-mix panel."
+    },
+    "workbench.sessions.insights.category.button": {
+      "value": "Work mix",
+      "comment": "Toolbar button that opens the work-mix panel."
+    },
+    "workbench.sessions.insights.category.coverage": {
+      "value": "Covers {judged} of the {total} sessions in the list (sessions whose stats are not read yet are left out).",
+      "comment": "Caption in the work-mix panel.",
+      "placeholders": {
+        "judged": "int",
+        "total": "int"
+      }
+    },
+    "workbench.sessions.insights.category.estimated": {
+      "value": "{count} estimated",
+      "comment": "Work-mix row caption: how many of its sessions were categorised by estimate.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "workbench.sessions.insights.category.estimateNote": {
+      "value": "Estimated categories come from title keywords and tool counts; the decision model, when allowed, judges from metadata only.",
+      "comment": "Footnote in the work-mix panel."
+    },
+    "workbench.sessions.insights.category.lowerBound": {
+      "value": "Some usage could not be priced; costs are a lower bound.",
+      "comment": "Footnote in the work-mix panel when some usage is unpriced."
+    },
+    "workbench.sessions.insights.category.empty": {
+      "value": "No session stats to group yet.",
+      "comment": "Empty state of the work-mix panel."
+    },
+    "workbench.sessions.insights.project.button": {
+      "value": "Projects ({count})",
+      "comment": "Toolbar button that opens project suggestions; count is how many suggestions there are.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "workbench.sessions.insights.project.title": {
+      "value": "Sessions outside projects",
+      "comment": "Title of the project suggestions panel."
+    },
+    "workbench.sessions.insights.project.intro": {
+      "value": "Accepting a suggestion assigns the session to that project in Vibe Bar only. The agent's session files are not changed.",
+      "comment": "Intro of the project suggestions panel."
+    },
+    "workbench.sessions.insights.project.suggestion": {
+      "value": "Probably {project}",
+      "comment": "Suggestion row; project is a project folder name.",
+      "placeholders": {
+        "project": "string"
+      }
+    },
+    "workbench.sessions.insights.project.reason.pathInside": {
+      "value": "It used files inside this project.",
+      "comment": "Why a project was suggested for a session."
+    },
+    "workbench.sessions.insights.project.reason.nameMentioned": {
+      "value": "Its title or first prompt names this project.",
+      "comment": "Why a project was suggested for a session."
+    },
+    "workbench.sessions.insights.project.reason.model": {
+      "value": "Picked by the decision model from its title and paths.",
+      "comment": "Why a project was suggested for a session."
+    },
+    "workbench.sessions.insights.project.accept": {
+      "value": "Accept",
+      "comment": "Button that accepts a project suggestion."
+    },
+    "workbench.sessions.insights.project.ignore": {
+      "value": "Ignore",
+      "comment": "Button that dismisses a project suggestion."
+    },
+    "workbench.sessions.insights.project.none": {
+      "value": "No suggestions for the sessions in the list.",
+      "comment": "Empty state of the project suggestions panel."
+    },
+    "workbench.skills.diagnostics.title": {
+      "value": "Skill diagnostics",
+      "comment": "Title of the skill diagnostics section, also the settings label for that feature."
+    },
+    "workbench.skills.diagnostics.intro": {
+      "value": "Read-only findings from usage counts and descriptions. Nothing here changes a skill.",
+      "comment": "Intro of the skill diagnostics section."
+    },
+    "workbench.skills.diagnostics.run": {
+      "value": "Diagnose",
+      "comment": "Button that runs skill diagnostics."
+    },
+    "workbench.skills.diagnostics.running": {
+      "value": "Reading usage…",
+      "comment": "Progress label while diagnostics run."
+    },
+    "workbench.skills.diagnostics.none": {
+      "value": "No findings.",
+      "comment": "Result when diagnostics found nothing."
+    },
+    "workbench.skills.diagnostics.scanned": {
+      "value": "Usage from {count, plural, one {# session} other {# sessions}} in the last {days, plural, one {# day} other {# days}}.",
+      "comment": "Caption over diagnostics findings.",
+      "placeholders": {
+        "count": "int",
+        "days": "int"
+      }
+    },
+    "workbench.skills.diagnostics.noUsage": {
+      "value": "Too few scanned sessions to judge usage; open Usage Stats once to fill the activity cache.",
+      "comment": "Caption when too few sessions were scanned."
+    },
+    "workbench.skills.diagnostics.finding.neverTriggered": {
+      "value": "Never triggered in the last {days, plural, one {# day} other {# days}}.",
+      "comment": "Skill diagnostics finding.",
+      "placeholders": {
+        "days": "int"
+      }
+    },
+    "workbench.skills.diagnostics.finding.overlaps": {
+      "value": "Its description overlaps {skill}; the agent may pick the wrong one.",
+      "comment": "Skill diagnostics finding; skill is the other skill's name.",
+      "placeholders": {
+        "skill": "string"
+      }
+    },
+    "workbench.skills.diagnostics.finding.descriptionTooLong": {
+      "value": "Description is {characters} characters; agents may cut it at 1,024.",
+      "comment": "Skill diagnostics finding; characters is always above 1,024.",
+      "placeholders": {
+        "characters": "int"
+      }
+    },
+    "workbench.skills.diagnostics.finding.missingTrigger": {
+      "value": "Description does not say when to use it.",
+      "comment": "Skill diagnostics finding."
+    },
+    "workbench.skills.diagnostics.finding.oftenAbandoned": {
+      "value": "Triggered in {triggered, plural, one {# session} other {# sessions}}; {abandoned} ended right after it.",
+      "comment": "Skill diagnostics finding.",
+      "placeholders": {
+        "triggered": "int",
+        "abandoned": "int"
+      }
+    },
+    "settings.models.insights.title": {
+      "value": "Session intelligence",
+      "comment": "Heading of the session intelligence group in Models settings."
+    },
+    "settings.models.insights.intro": {
+      "value": "Each feature works from rules on this Mac. When the model layer is on, routed for decisions and allowed the feature's data class, it also asks the decision model for the few cases its rules cannot settle.",
+      "comment": "Intro of the session intelligence group."
+    },
+    "settings.models.insights.sessionStatus": {
+      "value": "Session status (“waiting for me”)",
+      "comment": "Session intelligence feature toggle."
+    },
+    "settings.models.insights.workCategory": {
+      "value": "Work categories and spend by category",
+      "comment": "Session intelligence feature toggle."
+    },
+    "settings.models.insights.projectAttribution": {
+      "value": "Project suggestions for sessions outside projects",
+      "comment": "Session intelligence feature toggle."
+    },
+    "settings.models.insights.memory": {
+      "value": "Memory engine uses the decision model",
+      "comment": "Session intelligence feature toggle for the memory engine."
+    },
+    "settings.models.insights.sends.sessionStatus": {
+      "value": "May send the end of an agent's last message (at most 600 characters, secrets and emails masked) — Session excerpts.",
+      "comment": "What a session intelligence feature may send; the closing phrase names its data class (settings.models.data.*)."
+    },
+    "settings.models.insights.sends.workCategory": {
+      "value": "May send titles, project folder names, branch names and action counts — Metadata only.",
+      "comment": "What a session intelligence feature may send; the closing phrase names its data class (settings.models.data.*)."
+    },
+    "settings.models.insights.sends.skillOverlap": {
+      "value": "May send skill names and descriptions — Metadata only.",
+      "comment": "What a session intelligence feature may send; the closing phrase names its data class (settings.models.data.*)."
+    },
+    "settings.models.insights.sends.projectAttribution": {
+      "value": "May send a session's title, the paths it used and project folder paths (home shown as ~) — Metadata only.",
+      "comment": "What a session intelligence feature may send; the closing phrase names its data class (settings.models.data.*)."
+    },
+    "settings.models.insights.sends.memory": {
+      "value": "May send memory note text — Memory notes. Embeddings stay off: no configured protocol offers them.",
+      "comment": "What a session intelligence feature may send; the closing phrase names its data class (settings.models.data.*)."
+    },
+    "settings.models.insights.notifications": {
+      "value": "Notify when a session starts waiting for me",
+      "comment": "Toggle for session-waiting notifications."
+    },
+    "settings.models.insights.notificationsNote": {
+      "value": "Once per turn, and not while you are looking at that session. Uses the same macOS permission as quota alerts.",
+      "comment": "Help under the notifications toggle."
+    },
+    "settings.models.insights.dailyCap": {
+      "value": "Requests per feature per day",
+      "comment": "Stepper label."
+    },
+    "settings.models.insights.today": {
+      "value": "Today: {count}",
+      "comment": "Today's request count for a feature.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "settings.models.insights.modelReady": {
+      "value": "Decision model available",
+      "comment": "State of the session intelligence group."
+    },
+    "settings.models.insights.rulesOnly": {
+      "value": "Rules only",
+      "comment": "State of the session intelligence group."
+    },
+    "session.notification.waitingApproval": {
+      "value": "{harness} needs your approval",
+      "comment": "Notification title when a session waits for a permission approval; harness is a harness name.",
+      "placeholders": {
+        "harness": "string"
+      }
+    },
+    "session.notification.waitingReply": {
+      "value": "{harness} is waiting for your reply",
+      "comment": "Notification title when a session waits for the user's reply; harness is a harness name.",
+      "placeholders": {
+        "harness": "string"
+      }
     }
   }
 }

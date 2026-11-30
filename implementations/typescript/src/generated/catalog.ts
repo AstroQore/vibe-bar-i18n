@@ -441,6 +441,15 @@ export type MessageKey =
   | "popover.tab.misc"
   | "popover.tab.miscShort"
   | "popover.tab.overview"
+  | "quota.alert.lowBalance.body"
+  | "quota.alert.lowBalance.bodyPrivate"
+  | "quota.alert.lowBalance.title"
+  | "quota.alert.resetCredits.body"
+  | "quota.alert.resetCredits.title"
+  | "quota.alert.unusedBeforeReset.body"
+  | "quota.alert.unusedBeforeReset.title"
+  | "quota.alert.usageThreshold.body"
+  | "quota.alert.usageThreshold.title"
   | "quota.awaitingFirstObservation"
   | "quota.bridge.empty"
   | "quota.bridge.refresh"
@@ -448,6 +457,9 @@ export type MessageKey =
   | "quota.bridge.subtitleVersion"
   | "quota.bridge.title"
   | "quota.bucket.noResetInfo"
+  | "quota.capacity.estimate"
+  | "quota.capacity.estimateTokensOnly"
+  | "quota.capacity.help"
   | "quota.chat.allowanceLearningHelp"
   | "quota.chat.astraLimit"
   | "quota.chat.astraReset"
@@ -664,6 +676,9 @@ export type MessageKey =
   | "quota.usedPercent"
   | "quota.window.dayOfDays"
   | "quota.window.elapsedOfWindow"
+  | "quota.window.notStarted"
+  | "quota.window.notStartedHelp"
+  | "quota.window.notStartedShort"
   | "quota.window.resetsSoon"
   | "resetHistory.a11y.empty"
   | "resetHistory.a11y.more"
@@ -744,6 +759,8 @@ export type MessageKey =
   | "resetJournal.sourceUnknown"
   | "resetJournal.title"
   | "resetJournal.unknown"
+  | "session.notification.waitingApproval"
+  | "session.notification.waitingReply"
   | "settings.antigravityCookieEnabled"
   | "settings.antigravityLocalOnly"
   | "settings.antigravitySource"
@@ -1109,6 +1126,12 @@ export type MessageKey =
   | "settings.mcp.status"
   | "settings.mcp.title"
   | "settings.mcp.whatAgentsMayDo"
+  | "settings.memory.allowWrite"
+  | "settings.memory.allowWriteDetail"
+  | "settings.memory.dailyBrief"
+  | "settings.memory.dailyBriefDetail"
+  | "settings.memory.openPage"
+  | "settings.memory.title"
   | "settings.menuBarHealthUnavailable"
   | "settings.metaAI.intro"
   | "settings.metaAI.networkNote"
@@ -1238,6 +1261,102 @@ export type MessageKey =
   | "settings.misc.waiting"
   | "settings.misc.workspaceNote"
   | "settings.mistralAIIntro"
+  | "settings.models.budget.concurrency"
+  | "settings.models.budget.exhausted"
+  | "settings.models.budget.lastError"
+  | "settings.models.budget.requests"
+  | "settings.models.budget.timeout"
+  | "settings.models.budget.title"
+  | "settings.models.budget.today"
+  | "settings.models.budget.tokens"
+  | "settings.models.data.intro"
+  | "settings.models.data.memoryNote"
+  | "settings.models.data.memoryNoteDetail"
+  | "settings.models.data.metadataOnly"
+  | "settings.models.data.metadataOnlyDetail"
+  | "settings.models.data.sessionExcerpt"
+  | "settings.models.data.sessionExcerptDetail"
+  | "settings.models.data.title"
+  | "settings.models.decision.add"
+  | "settings.models.decision.calibrated"
+  | "settings.models.decision.empty"
+  | "settings.models.decision.fallbackEndpoint"
+  | "settings.models.decision.intro"
+  | "settings.models.decision.kind.fallback"
+  | "settings.models.decision.kind.gemini"
+  | "settings.models.decision.kind.openAI"
+  | "settings.models.decision.kind.typeSafe"
+  | "settings.models.decision.notCalibrated"
+  | "settings.models.decision.title"
+  | "settings.models.demoModeNote"
+  | "settings.models.disclosure"
+  | "settings.models.enable"
+  | "settings.models.error.authentication"
+  | "settings.models.error.cancelled"
+  | "settings.models.error.contextLengthExceeded"
+  | "settings.models.error.http"
+  | "settings.models.error.invalidRequest"
+  | "settings.models.error.invalidResponse"
+  | "settings.models.error.modelNotFound"
+  | "settings.models.error.redirectRefused"
+  | "settings.models.error.refused"
+  | "settings.models.error.responseTooLarge"
+  | "settings.models.error.server"
+  | "settings.models.error.timeout"
+  | "settings.models.field.apiKey"
+  | "settings.models.field.baseURL"
+  | "settings.models.field.modelID"
+  | "settings.models.field.protocol"
+  | "settings.models.field.urlRejected"
+  | "settings.models.generative.add"
+  | "settings.models.generative.defaultName"
+  | "settings.models.generative.empty"
+  | "settings.models.generative.intro"
+  | "settings.models.generative.title"
+  | "settings.models.insights.dailyCap"
+  | "settings.models.insights.intro"
+  | "settings.models.insights.memory"
+  | "settings.models.insights.modelReady"
+  | "settings.models.insights.notifications"
+  | "settings.models.insights.notificationsNote"
+  | "settings.models.insights.projectAttribution"
+  | "settings.models.insights.rulesOnly"
+  | "settings.models.insights.sends.memory"
+  | "settings.models.insights.sends.projectAttribution"
+  | "settings.models.insights.sends.sessionStatus"
+  | "settings.models.insights.sends.skillOverlap"
+  | "settings.models.insights.sends.workCategory"
+  | "settings.models.insights.sessionStatus"
+  | "settings.models.insights.title"
+  | "settings.models.insights.today"
+  | "settings.models.insights.workCategory"
+  | "settings.models.intro"
+  | "settings.models.key.missing"
+  | "settings.models.key.remove"
+  | "settings.models.privacyModeBlocks"
+  | "settings.models.protocols.anthropicMessages"
+  | "settings.models.protocols.geminiGenerateContent"
+  | "settings.models.protocols.openAIChat"
+  | "settings.models.reason.budgetExhausted"
+  | "settings.models.reason.credentialUnavailable"
+  | "settings.models.reason.demoMode"
+  | "settings.models.reason.disabled"
+  | "settings.models.reason.invalidConfiguration"
+  | "settings.models.reason.missingAPIKey"
+  | "settings.models.reason.notPermitted"
+  | "settings.models.reason.privacyMode"
+  | "settings.models.reason.usageStateUnreadable"
+  | "settings.models.routing.decision"
+  | "settings.models.routing.generation"
+  | "settings.models.routing.note"
+  | "settings.models.routing.off"
+  | "settings.models.routing.title"
+  | "settings.models.test.button"
+  | "settings.models.test.failed"
+  | "settings.models.test.note"
+  | "settings.models.test.running"
+  | "settings.models.test.simulated"
+  | "settings.models.test.succeeded"
   | "settings.muse.allowKeychainAccess"
   | "settings.muse.allowKeychainAccessHelp"
   | "settings.muse.keychainAccessAllowed"
@@ -1298,6 +1417,32 @@ export type MessageKey =
   | "settings.privacyMode"
   | "settings.privacyModeDetail"
   | "settings.providerSource"
+  | "settings.quotaAlerts.demoMode"
+  | "settings.quotaAlerts.enable"
+  | "settings.quotaAlerts.firstLook"
+  | "settings.quotaAlerts.hoursBeforeExpiry"
+  | "settings.quotaAlerts.hoursBeforeReset"
+  | "settings.quotaAlerts.intro"
+  | "settings.quotaAlerts.lowBalance"
+  | "settings.quotaAlerts.lowBalanceAmount"
+  | "settings.quotaAlerts.lowBalanceDetail"
+  | "settings.quotaAlerts.minimumUnused"
+  | "settings.quotaAlerts.mute"
+  | "settings.quotaAlerts.muteDetail"
+  | "settings.quotaAlerts.notify"
+  | "settings.quotaAlerts.openNotificationSettings"
+  | "settings.quotaAlerts.permission"
+  | "settings.quotaAlerts.permissionAllowed"
+  | "settings.quotaAlerts.permissionDenied"
+  | "settings.quotaAlerts.permissionNotAsked"
+  | "settings.quotaAlerts.permissionRequestFailed"
+  | "settings.quotaAlerts.permissionUnavailable"
+  | "settings.quotaAlerts.privacyMode"
+  | "settings.quotaAlerts.resetCredits"
+  | "settings.quotaAlerts.thresholds"
+  | "settings.quotaAlerts.thresholdsDetail"
+  | "settings.quotaAlerts.unusedBeforeReset"
+  | "settings.quotaAlerts.usageThreshold"
   | "settings.ready"
   | "settings.refreshEvery"
   | "settings.refreshOnPopoverOpen"
@@ -1388,7 +1533,9 @@ export type MessageKey =
   | "settings.section.menuBar"
   | "settings.section.menuBarHealth"
   | "settings.section.miniWindows"
+  | "settings.section.models"
   | "settings.section.privacy"
+  | "settings.section.quotaAlerts"
   | "settings.section.refreshing"
   | "settings.section.remoteProbes"
   | "settings.section.system"
@@ -1655,23 +1802,46 @@ export type MessageKey =
   | "workbench.filter.soloHint"
   | "workbench.header.refreshPage"
   | "workbench.library.addMCP"
+  | "workbench.library.adopt"
+  | "workbench.library.adoptHelp"
   | "workbench.library.adoptLink"
   | "workbench.library.adoptLinkHelp"
   | "workbench.library.arguments"
   | "workbench.library.availableTo"
+  | "workbench.library.block.affects"
+  | "workbench.library.block.content"
+  | "workbench.library.block.corrupt"
+  | "workbench.library.block.empty"
+  | "workbench.library.block.foreign"
+  | "workbench.library.block.id"
+  | "workbench.library.block.idHelp"
+  | "workbench.library.block.intro"
+  | "workbench.library.block.linked"
+  | "workbench.library.block.modified"
+  | "workbench.library.block.new"
+  | "workbench.library.block.removeFrom"
+  | "workbench.library.block.section"
+  | "workbench.library.block.targets"
   | "workbench.library.brokenLink"
   | "workbench.library.canonical"
   | "workbench.library.command"
+  | "workbench.library.commands"
   | "workbench.library.confirmDelete"
+  | "workbench.library.confirmDeleteResource"
   | "workbench.library.cyclicLink"
+  | "workbench.library.description"
   | "workbench.library.discovered"
   | "workbench.library.discoveredDetail"
   | "workbench.library.edit"
   | "workbench.library.editInstructions"
+  | "workbench.library.emptyHooks"
   | "workbench.library.emptyMCP"
+  | "workbench.library.emptyResources"
   | "workbench.library.environment"
   | "workbench.library.error.ambiguousDefinition"
   | "workbench.library.error.backupMissing"
+  | "workbench.library.error.confirmationMismatch"
+  | "workbench.library.error.corruptMarkers"
   | "workbench.library.error.invalidBackup"
   | "workbench.library.error.invalidDefinition"
   | "workbench.library.error.invalidDocument"
@@ -1683,17 +1853,62 @@ export type MessageKey =
   | "workbench.library.error.notOwnedProjection"
   | "workbench.library.error.oversizedFile"
   | "workbench.library.error.projectionModified"
+  | "workbench.library.error.renderedTooLarge"
   | "workbench.library.error.sameNameConflict"
   | "workbench.library.error.staleRevision"
+  | "workbench.library.error.stillShared"
   | "workbench.library.error.symlinkLoop"
+  | "workbench.library.error.targetBusy"
   | "workbench.library.error.unsafePath"
   | "workbench.library.error.unsupportedConversion"
   | "workbench.library.error.unsupportedTOML"
   | "workbench.library.error.unsupportedTarget"
   | "workbench.library.error.unsupportedTransport"
   | "workbench.library.failed"
+  | "workbench.library.foundInAgents"
   | "workbench.library.headers"
+  | "workbench.library.hook.action.add"
+  | "workbench.library.hook.action.release"
+  | "workbench.library.hook.action.reuse"
+  | "workbench.library.hook.action.reuseRemovingOwn"
+  | "workbench.library.hook.action.unchanged"
+  | "workbench.library.hook.action.update"
+  | "workbench.library.hook.allTools"
+  | "workbench.library.hook.alsoRunBy"
+  | "workbench.library.hook.codexAwaiting"
+  | "workbench.library.hook.codexRecorded"
+  | "workbench.library.hook.codexReview"
+  | "workbench.library.hook.confirmBody"
+  | "workbench.library.hook.confirmDelete"
+  | "workbench.library.hook.confirmShare"
+  | "workbench.library.hook.confirmWithdraw"
+  | "workbench.library.hook.confirmWrite"
+  | "workbench.library.hook.empty"
+  | "workbench.library.hook.event"
+  | "workbench.library.hook.event.afterTool"
+  | "workbench.library.hook.event.beforeTool"
+  | "workbench.library.hook.event.prompt"
+  | "workbench.library.hook.event.sessionStart"
+  | "workbench.library.hook.event.turnEnd"
+  | "workbench.library.hook.file"
+  | "workbench.library.hook.intro"
+  | "workbench.library.hook.matcher"
+  | "workbench.library.hook.matcherHelp"
+  | "workbench.library.hook.modified"
+  | "workbench.library.hook.nativeName"
+  | "workbench.library.hook.new"
+  | "workbench.library.hook.outdated"
+  | "workbench.library.hook.ownEvent"
+  | "workbench.library.hook.releaseNote"
+  | "workbench.library.hook.savedReshare"
+  | "workbench.library.hook.section"
+  | "workbench.library.hook.shareAll"
+  | "workbench.library.hook.timeout"
+  | "workbench.library.hooks"
+  | "workbench.library.hooksFound"
   | "workbench.library.instructions"
+  | "workbench.library.instructions.compatReaders"
+  | "workbench.library.keptFor"
   | "workbench.library.linkInstructions"
   | "workbench.library.linkMissing"
   | "workbench.library.linkReplacedDetail"
@@ -1701,14 +1916,26 @@ export type MessageKey =
   | "workbench.library.managed"
   | "workbench.library.mcp"
   | "workbench.library.missingSkillFile"
+  | "workbench.library.newCommand"
+  | "workbench.library.newSubagent"
+  | "workbench.library.notAvailableFor"
   | "workbench.library.notCreated"
   | "workbench.library.overrideActive"
+  | "workbench.library.prompt"
+  | "workbench.library.provided.builtIn"
+  | "workbench.library.provided.empty"
+  | "workbench.library.provided.intro"
+  | "workbench.library.provided.off"
+  | "workbench.library.provided.plugin"
+  | "workbench.library.provided.section"
   | "workbench.library.readOnlySource"
   | "workbench.library.readable"
   | "workbench.library.removeProjection"
+  | "workbench.library.resources"
   | "workbench.library.saveResult"
   | "workbench.library.sourceChanged"
   | "workbench.library.sourceChangedDetail"
+  | "workbench.library.subagents"
   | "workbench.library.subtitle"
   | "workbench.library.target"
   | "workbench.library.targets"
@@ -1716,7 +1943,49 @@ export type MessageKey =
   | "workbench.library.tooLarge"
   | "workbench.library.transport"
   | "workbench.library.unreadable"
+  | "workbench.library.unsupportedFolder"
   | "workbench.library.url"
+  | "workbench.library.willNotInclude"
+  | "workbench.memory.binding.bind"
+  | "workbench.memory.binding.choose"
+  | "workbench.memory.binding.generator.confirm"
+  | "workbench.memory.binding.generator.other"
+  | "workbench.memory.binding.generator.takeOver"
+  | "workbench.memory.binding.generator.this"
+  | "workbench.memory.binding.indexing"
+  | "workbench.memory.binding.initialise"
+  | "workbench.memory.binding.initialiseDetail"
+  | "workbench.memory.binding.intro"
+  | "workbench.memory.binding.migration"
+  | "workbench.memory.binding.missing.demo"
+  | "workbench.memory.binding.missing.moved"
+  | "workbench.memory.binding.missing.path"
+  | "workbench.memory.binding.missing.registry"
+  | "workbench.memory.binding.none"
+  | "workbench.memory.binding.rebuild"
+  | "workbench.memory.binding.title"
+  | "workbench.memory.binding.unbind"
+  | "workbench.memory.empty"
+  | "workbench.memory.openInObsidian"
+  | "workbench.memory.pinned"
+  | "workbench.memory.preview.missing"
+  | "workbench.memory.recent"
+  | "workbench.memory.results"
+  | "workbench.memory.review"
+  | "workbench.memory.review.category.candidate"
+  | "workbench.memory.review.category.conflict"
+  | "workbench.memory.review.category.duplicate"
+  | "workbench.memory.review.category.nonconforming"
+  | "workbench.memory.review.category.oversized"
+  | "workbench.memory.review.category.pending"
+  | "workbench.memory.review.category.proposal"
+  | "workbench.memory.review.category.stale"
+  | "workbench.memory.reviewEmpty"
+  | "workbench.memory.search.placeholder"
+  | "workbench.memory.status.notes"
+  | "workbench.memory.status.off"
+  | "workbench.memory.subtitle"
+  | "workbench.memory.title"
   | "workbench.page.resets.subtitle"
   | "workbench.page.resets.title"
   | "workbench.page.sessions.subtitle"
@@ -1770,6 +2039,24 @@ export type MessageKey =
   | "workbench.sessions.conversation.unreadable"
   | "workbench.sessions.conversation.viewRaw"
   | "workbench.sessions.conversation.windowed"
+  | "workbench.sessions.convert.button"
+  | "workbench.sessions.convert.confirm"
+  | "workbench.sessions.convert.doneMessage"
+  | "workbench.sessions.convert.doneTitle"
+  | "workbench.sessions.convert.error.noWorkingDirectory"
+  | "workbench.sessions.convert.error.nothingToConvert"
+  | "workbench.sessions.convert.error.sourceNotVerified"
+  | "workbench.sessions.convert.error.targetDirectoryMissing"
+  | "workbench.sessions.convert.error.targetExists"
+  | "workbench.sessions.convert.error.targetPathRejected"
+  | "workbench.sessions.convert.error.unsupportedSource"
+  | "workbench.sessions.convert.error.verificationFailed"
+  | "workbench.sessions.convert.error.workingDirectoryUnsupported"
+  | "workbench.sessions.convert.error.writeFailed"
+  | "workbench.sessions.convert.failed"
+  | "workbench.sessions.convert.menu"
+  | "workbench.sessions.convert.message"
+  | "workbench.sessions.convert.progress"
   | "workbench.sessions.copyResumeCommand"
   | "workbench.sessions.copySessionID"
   | "workbench.sessions.copySessionIDLabel"
@@ -1786,12 +2073,28 @@ export type MessageKey =
   | "workbench.sessions.details.expanded"
   | "workbench.sessions.duration.lessThanSecond"
   | "workbench.sessions.duration.seconds"
+  | "workbench.sessions.empty.filtersNoMatchDetail"
   | "workbench.sessions.empty.indexUnavailableDetail"
   | "workbench.sessions.empty.indexUnavailableTitle"
   | "workbench.sessions.empty.noLogsDetail"
   | "workbench.sessions.empty.noMatchTitle"
   | "workbench.sessions.empty.scanningDetail"
   | "workbench.sessions.empty.searchNoMatchDetail"
+  | "workbench.sessions.export.copied"
+  | "workbench.sessions.export.copy"
+  | "workbench.sessions.export.failed"
+  | "workbench.sessions.export.field.models"
+  | "workbench.sessions.export.field.project"
+  | "workbench.sessions.export.field.sessionID"
+  | "workbench.sessions.export.includeThinking"
+  | "workbench.sessions.export.menu"
+  | "workbench.sessions.export.partial"
+  | "workbench.sessions.export.progress"
+  | "workbench.sessions.export.saved"
+  | "workbench.sessions.export.scopeConversation"
+  | "workbench.sessions.export.scopeLabel"
+  | "workbench.sessions.export.scopeMessages"
+  | "workbench.sessions.export.unreadable"
   | "workbench.sessions.fact.created"
   | "workbench.sessions.fact.cwd"
   | "workbench.sessions.fact.id"
@@ -1823,6 +2126,43 @@ export type MessageKey =
   | "workbench.sessions.groupByProject"
   | "workbench.sessions.index.scanning"
   | "workbench.sessions.index.unavailable"
+  | "workbench.sessions.insights.category.bugFix"
+  | "workbench.sessions.insights.category.button"
+  | "workbench.sessions.insights.category.coverage"
+  | "workbench.sessions.insights.category.empty"
+  | "workbench.sessions.insights.category.estimateNote"
+  | "workbench.sessions.insights.category.estimated"
+  | "workbench.sessions.insights.category.feature"
+  | "workbench.sessions.insights.category.lowerBound"
+  | "workbench.sessions.insights.category.ops"
+  | "workbench.sessions.insights.category.other"
+  | "workbench.sessions.insights.category.refactor"
+  | "workbench.sessions.insights.category.research"
+  | "workbench.sessions.insights.category.title"
+  | "workbench.sessions.insights.category.writing"
+  | "workbench.sessions.insights.project.accept"
+  | "workbench.sessions.insights.project.button"
+  | "workbench.sessions.insights.project.ignore"
+  | "workbench.sessions.insights.project.intro"
+  | "workbench.sessions.insights.project.none"
+  | "workbench.sessions.insights.project.reason.model"
+  | "workbench.sessions.insights.project.reason.nameMentioned"
+  | "workbench.sessions.insights.project.reason.pathInside"
+  | "workbench.sessions.insights.project.suggestion"
+  | "workbench.sessions.insights.project.title"
+  | "workbench.sessions.insights.status.all"
+  | "workbench.sessions.insights.status.byModel"
+  | "workbench.sessions.insights.status.byRules"
+  | "workbench.sessions.insights.status.ended"
+  | "workbench.sessions.insights.status.error"
+  | "workbench.sessions.insights.status.filter"
+  | "workbench.sessions.insights.status.groupTitle"
+  | "workbench.sessions.insights.status.needsMe"
+  | "workbench.sessions.insights.status.noneWaiting"
+  | "workbench.sessions.insights.status.running"
+  | "workbench.sessions.insights.status.uncertain"
+  | "workbench.sessions.insights.status.waitingApproval"
+  | "workbench.sessions.insights.status.waitingReply"
   | "workbench.sessions.kind.agentCreated"
   | "workbench.sessions.kind.automation"
   | "workbench.sessions.kind.exec"
@@ -1834,6 +2174,7 @@ export type MessageKey =
   | "workbench.sessions.list.costHelp"
   | "workbench.sessions.list.expandThreads"
   | "workbench.sessions.list.loadingThreads"
+  | "workbench.sessions.list.searchCapNotice"
   | "workbench.sessions.list.threadCount"
   | "workbench.sessions.list.tokensHelp"
   | "workbench.sessions.list.untitled"
@@ -1872,7 +2213,9 @@ export type MessageKey =
   | "workbench.sessions.outline.label"
   | "workbench.sessions.page.next"
   | "workbench.sessions.page.previous"
+  | "workbench.sessions.project.noFolder"
   | "workbench.sessions.project.none"
+  | "workbench.sessions.project.outside"
   | "workbench.sessions.project.projectless"
   | "workbench.sessions.rail.allHelp"
   | "workbench.sessions.rail.collapse"
@@ -1947,6 +2290,8 @@ export type MessageKey =
   | "workbench.sessions.toast.openedIn"
   | "workbench.sessions.toast.sessionIDCopied"
   | "workbench.sessions.toast.sourcePathCopied"
+  | "workbench.sessions.toast.trashed"
+  | "workbench.sessions.toast.trashedPartial"
   | "workbench.sessions.toc.heading"
   | "workbench.sessions.toc.hide"
   | "workbench.sessions.toc.unsupported"
@@ -1962,6 +2307,15 @@ export type MessageKey =
   | "workbench.sessions.transcript.readFailed"
   | "workbench.sessions.transcript.truncatedDetail"
   | "workbench.sessions.transcript.truncatedTitle"
+  | "workbench.sessions.trash.button"
+  | "workbench.sessions.trash.confirm"
+  | "workbench.sessions.trash.countButton"
+  | "workbench.sessions.trash.deletePermanently"
+  | "workbench.sessions.trash.keep"
+  | "workbench.sessions.trash.menu"
+  | "workbench.sessions.trash.message"
+  | "workbench.sessions.trash.unavailableMessage"
+  | "workbench.sessions.trash.unavailableTitle"
   | "workbench.sessions.turn.answerCopied"
   | "workbench.sessions.turn.commands"
   | "workbench.sessions.turn.continueLoading"
@@ -2014,17 +2368,34 @@ export type MessageKey =
   | "workbench.skills.backups.restoreHelp"
   | "workbench.skills.backups.subtitle"
   | "workbench.skills.backups.title"
+  | "workbench.skills.badge.checkFailed"
   | "workbench.skills.badge.copies"
   | "workbench.skills.badge.copiesHelp"
+  | "workbench.skills.badge.differsFromUpstream"
+  | "workbench.skills.badge.differsFromUpstreamHelp"
   | "workbench.skills.badge.installed"
+  | "workbench.skills.badge.locallyModifiedUpstreamHelp"
   | "workbench.skills.badge.modified"
   | "workbench.skills.badge.modifiedHelp"
   | "workbench.skills.badge.nativeOff"
   | "workbench.skills.badge.nativeOffHelp"
   | "workbench.skills.badge.nativeUnknown"
   | "workbench.skills.badge.nativeUnknownHelp"
+  | "workbench.skills.badge.tryLater"
+  | "workbench.skills.badge.unavailableHelp.localCopyUnreadable"
+  | "workbench.skills.badge.unavailableHelp.network"
+  | "workbench.skills.badge.unavailableHelp.rateLimited"
+  | "workbench.skills.badge.unavailableHelp.rateLimitedUntil"
+  | "workbench.skills.badge.unavailableHelp.repositoryUnreachable"
+  | "workbench.skills.badge.unavailableHelp.sourceUnknown"
+  | "workbench.skills.badge.upToDate"
+  | "workbench.skills.badge.upToDateHelp"
   | "workbench.skills.badge.update"
+  | "workbench.skills.badge.updateAvailableHelp"
   | "workbench.skills.badge.updateHelpModified"
+  | "workbench.skills.badge.updateWithLocalChangesHelp"
+  | "workbench.skills.badge.upstreamRemoved"
+  | "workbench.skills.badge.upstreamRemovedHelp"
   | "workbench.skills.builtInCount"
   | "workbench.skills.bulk.apply"
   | "workbench.skills.bulk.confirmDisableTitle"
@@ -2114,6 +2485,18 @@ export type MessageKey =
   | "workbench.skills.copies.useCompared"
   | "workbench.skills.countFiltered"
   | "workbench.skills.countTotal"
+  | "workbench.skills.diagnostics.finding.descriptionTooLong"
+  | "workbench.skills.diagnostics.finding.missingTrigger"
+  | "workbench.skills.diagnostics.finding.neverTriggered"
+  | "workbench.skills.diagnostics.finding.oftenAbandoned"
+  | "workbench.skills.diagnostics.finding.overlaps"
+  | "workbench.skills.diagnostics.intro"
+  | "workbench.skills.diagnostics.noUsage"
+  | "workbench.skills.diagnostics.none"
+  | "workbench.skills.diagnostics.run"
+  | "workbench.skills.diagnostics.running"
+  | "workbench.skills.diagnostics.scanned"
+  | "workbench.skills.diagnostics.title"
   | "workbench.skills.discover"
   | "workbench.skills.discover.availableEmpty"
   | "workbench.skills.discover.availableTitle"
@@ -2215,6 +2598,13 @@ export type MessageKey =
   | "workbench.skills.toast.archiveEmpty"
   | "workbench.skills.toast.bulkDone"
   | "workbench.skills.toast.bulkPartial"
+  | "workbench.skills.toast.bulkUpdated"
+  | "workbench.skills.toast.bulkUpdatedFailed"
+  | "workbench.skills.toast.bulkUpdatedSkipped"
+  | "workbench.skills.toast.bulkUpdatedSkippedFailed"
+  | "workbench.skills.toast.checkIncomplete"
+  | "workbench.skills.toast.checkInconclusive"
+  | "workbench.skills.toast.checkInconclusiveBaseline"
   | "workbench.skills.toast.convertedToCopy"
   | "workbench.skills.toast.copiedToShared"
   | "workbench.skills.toast.disabledKeptProjection"
@@ -2230,6 +2620,7 @@ export type MessageKey =
   | "workbench.skills.toast.noSkillsFound"
   | "workbench.skills.toast.notFoundInRepo"
   | "workbench.skills.toast.projectionClearedFolderKept"
+  | "workbench.skills.toast.rateLimited"
   | "workbench.skills.toast.reconfirmedSource"
   | "workbench.skills.toast.recorded"
   | "workbench.skills.toast.replacedShared"
@@ -2242,6 +2633,7 @@ export type MessageKey =
   | "workbench.skills.toast.uninstalledLeftInPlace"
   | "workbench.skills.toast.unlinked"
   | "workbench.skills.toast.unlinkedLeftInPlace"
+  | "workbench.skills.toast.updateNeedsConfirmation"
   | "workbench.skills.toast.updated"
   | "workbench.skills.toast.updatesAvailable"
   | "workbench.skills.toggleHelp.installInto"
@@ -2261,6 +2653,19 @@ export type MessageKey =
   | "workbench.skills.unlink"
   | "workbench.skills.unlinkConfirmMessage"
   | "workbench.skills.unlinkConfirmTitle"
+  | "workbench.skills.update.all"
+  | "workbench.skills.update.allHelp"
+  | "workbench.skills.update.checkHelp"
+  | "workbench.skills.update.confirmMessage"
+  | "workbench.skills.update.confirmTitle"
+  | "workbench.skills.update.confirmTitleUnknown"
+  | "workbench.skills.update.lastChecked"
+  | "workbench.skills.update.neverChecked"
+  | "workbench.skills.update.notApplicableLinked"
+  | "workbench.skills.update.notApplicableLocal"
+  | "workbench.skills.update.periodic"
+  | "workbench.skills.update.periodicHelp"
+  | "workbench.skills.update.updateAnyway"
   | "workbench.skills.wiring.footer"
   | "workbench.skills.wiring.mechanismGeminiCompat"
   | "workbench.skills.wiring.mechanismSharedRoot"
@@ -2292,6 +2697,14 @@ export type MessageKey =
   | "workbench.usage.count.calls"
   | "workbench.usage.count.sessions"
   | "workbench.usage.count.uses"
+  | "workbench.usage.export.button"
+  | "workbench.usage.export.cancel"
+  | "workbench.usage.export.cancelled"
+  | "workbench.usage.export.failed"
+  | "workbench.usage.export.help"
+  | "workbench.usage.export.running"
+  | "workbench.usage.export.saved"
+  | "workbench.usage.export.truncated"
   | "workbench.usage.filter.allProjects"
   | "workbench.usage.filter.clearHelp"
   | "workbench.usage.filter.project"
@@ -2322,8 +2735,16 @@ export type MessageKey =
   | "workbench.usage.heatmap.busiest"
   | "workbench.usage.heatmap.cell"
   | "workbench.usage.heatmap.empty"
+  | "workbench.usage.heatmap.modeLabel"
+  | "workbench.usage.heatmap.modeWeek"
+  | "workbench.usage.heatmap.modeYear"
   | "workbench.usage.heatmap.subtitle"
   | "workbench.usage.heatmap.title"
+  | "workbench.usage.heatmap.yearCoverage"
+  | "workbench.usage.heatmap.yearEmpty"
+  | "workbench.usage.heatmap.yearLoading"
+  | "workbench.usage.heatmap.yearNoRecord"
+  | "workbench.usage.heatmap.yearSubtitle"
   | "workbench.usage.hero.activeDetail"
   | "workbench.usage.hero.activeTime"
   | "workbench.usage.hero.cacheDetail"
@@ -2334,14 +2755,42 @@ export type MessageKey =
   | "workbench.usage.hero.sessionsDetail"
   | "workbench.usage.hero.tokensDetail"
   | "workbench.usage.hero.tokensHelp"
+  | "workbench.usage.quota.cards"
+  | "workbench.usage.quota.column.account"
+  | "workbench.usage.quota.column.resets"
+  | "workbench.usage.quota.column.window"
+  | "workbench.usage.quota.countHelp"
+  | "workbench.usage.quota.countPartial"
+  | "workbench.usage.quota.empty"
+  | "workbench.usage.quota.layoutLabel"
+  | "workbench.usage.quota.mask"
+  | "workbench.usage.quota.maskHelp"
+  | "workbench.usage.quota.modeLabel"
+  | "workbench.usage.quota.title"
+  | "workbench.usage.quota.unknown"
+  | "workbench.usage.range.customHelp"
   | "workbench.usage.range.quarter"
   | "workbench.usage.ranking.emptyModels"
   | "workbench.usage.ranking.emptyProjects"
+  | "workbench.usage.ranking.metricLabel"
   | "workbench.usage.ranking.more"
   | "workbench.usage.recent.noMatch"
   | "workbench.usage.recent.showing"
   | "workbench.usage.recent.title"
   | "workbench.usage.recent.tokens"
+  | "workbench.usage.requests.matches"
+  | "workbench.usage.requests.noMatches"
+  | "workbench.usage.requests.searchFurther"
+  | "workbench.usage.requests.searchHelp"
+  | "workbench.usage.requests.searchPlaceholder"
+  | "workbench.usage.requests.searchedBackTo"
+  | "workbench.usage.requests.searchedRows"
+  | "workbench.usage.requests.searching"
+  | "workbench.usage.requests.sessionHelp"
+  | "workbench.usage.requests.speed.estimated"
+  | "workbench.usage.requests.speed.kindsHelp"
+  | "workbench.usage.requests.speed.lowerBound"
+  | "workbench.usage.requests.speed.measured"
   | "workbench.usage.session.empty"
   | "workbench.usage.session.noTokens"
   | "workbench.usage.session.openHelp"
@@ -2393,7 +2842,11 @@ export type MessageKey =
   | "workbench.usage.trend.metric.active"
   | "workbench.usage.trend.metric.messages"
   | "workbench.usage.trend.metric.output"
+  | "workbench.usage.trend.otherProjects"
   | "workbench.usage.trend.splitFlow"
+  | "workbench.usage.trend.splitLabel"
+  | "workbench.usage.trend.splitLoading"
+  | "workbench.usage.trend.splitNone"
   | "workbench.usage.trend.titleDaily"
   | "workbench.usage.trend.titleWeekly";
 
@@ -2829,6 +3282,15 @@ export interface MessageParams {
   "popover.tab.misc": undefined;
   "popover.tab.miscShort": undefined;
   "popover.tab.overview": undefined;
+  "quota.alert.lowBalance.body": { "amount": string; "threshold": string };
+  "quota.alert.lowBalance.bodyPrivate": undefined;
+  "quota.alert.lowBalance.title": { "provider": string };
+  "quota.alert.resetCredits.body": { "count": number; "when": string };
+  "quota.alert.resetCredits.title": { "provider": string };
+  "quota.alert.unusedBeforeReset.body": { "percent": number };
+  "quota.alert.unusedBeforeReset.title": { "provider": string; "window": string };
+  "quota.alert.usageThreshold.body": { "threshold": number };
+  "quota.alert.usageThreshold.title": { "provider": string; "window": string; "percent": number };
   "quota.awaitingFirstObservation": undefined;
   "quota.bridge.empty": undefined;
   "quota.bridge.refresh": undefined;
@@ -2836,6 +3298,9 @@ export interface MessageParams {
   "quota.bridge.subtitleVersion": { "version": string };
   "quota.bridge.title": undefined;
   "quota.bucket.noResetInfo": undefined;
+  "quota.capacity.estimate": { "tokens": string; "cost": string };
+  "quota.capacity.estimateTokensOnly": { "tokens": string };
+  "quota.capacity.help": undefined;
   "quota.chat.allowanceLearningHelp": undefined;
   "quota.chat.astraLimit": undefined;
   "quota.chat.astraReset": undefined;
@@ -3052,6 +3517,9 @@ export interface MessageParams {
   "quota.usedPercent": { "percent": number };
   "quota.window.dayOfDays": { "day": number; "total": number; "value": string };
   "quota.window.elapsedOfWindow": { "elapsed": string; "window": string; "value": string };
+  "quota.window.notStarted": undefined;
+  "quota.window.notStartedHelp": undefined;
+  "quota.window.notStartedShort": undefined;
   "quota.window.resetsSoon": { "value": string };
   "resetHistory.a11y.empty": { "verdict": string };
   "resetHistory.a11y.more": { "count": number };
@@ -3132,6 +3600,8 @@ export interface MessageParams {
   "resetJournal.sourceUnknown": undefined;
   "resetJournal.title": undefined;
   "resetJournal.unknown": undefined;
+  "session.notification.waitingApproval": { "harness": string };
+  "session.notification.waitingReply": { "harness": string };
   "settings.antigravityCookieEnabled": undefined;
   "settings.antigravityLocalOnly": undefined;
   "settings.antigravitySource": undefined;
@@ -3497,6 +3967,12 @@ export interface MessageParams {
   "settings.mcp.status": undefined;
   "settings.mcp.title": undefined;
   "settings.mcp.whatAgentsMayDo": undefined;
+  "settings.memory.allowWrite": undefined;
+  "settings.memory.allowWriteDetail": undefined;
+  "settings.memory.dailyBrief": undefined;
+  "settings.memory.dailyBriefDetail": undefined;
+  "settings.memory.openPage": undefined;
+  "settings.memory.title": undefined;
   "settings.menuBarHealthUnavailable": undefined;
   "settings.metaAI.intro": undefined;
   "settings.metaAI.networkNote": undefined;
@@ -3626,6 +4102,102 @@ export interface MessageParams {
   "settings.misc.waiting": undefined;
   "settings.misc.workspaceNote": undefined;
   "settings.mistralAIIntro": undefined;
+  "settings.models.budget.concurrency": undefined;
+  "settings.models.budget.exhausted": undefined;
+  "settings.models.budget.lastError": { "reason": string; "time": string };
+  "settings.models.budget.requests": undefined;
+  "settings.models.budget.timeout": undefined;
+  "settings.models.budget.title": undefined;
+  "settings.models.budget.today": { "requests": string; "tokens": string };
+  "settings.models.budget.tokens": undefined;
+  "settings.models.data.intro": undefined;
+  "settings.models.data.memoryNote": undefined;
+  "settings.models.data.memoryNoteDetail": undefined;
+  "settings.models.data.metadataOnly": undefined;
+  "settings.models.data.metadataOnlyDetail": undefined;
+  "settings.models.data.sessionExcerpt": undefined;
+  "settings.models.data.sessionExcerptDetail": undefined;
+  "settings.models.data.title": undefined;
+  "settings.models.decision.add": undefined;
+  "settings.models.decision.calibrated": undefined;
+  "settings.models.decision.empty": undefined;
+  "settings.models.decision.fallbackEndpoint": undefined;
+  "settings.models.decision.intro": undefined;
+  "settings.models.decision.kind.fallback": undefined;
+  "settings.models.decision.kind.gemini": undefined;
+  "settings.models.decision.kind.openAI": undefined;
+  "settings.models.decision.kind.typeSafe": undefined;
+  "settings.models.decision.notCalibrated": undefined;
+  "settings.models.decision.title": undefined;
+  "settings.models.demoModeNote": undefined;
+  "settings.models.disclosure": undefined;
+  "settings.models.enable": undefined;
+  "settings.models.error.authentication": undefined;
+  "settings.models.error.cancelled": undefined;
+  "settings.models.error.contextLengthExceeded": undefined;
+  "settings.models.error.http": { "status": number };
+  "settings.models.error.invalidRequest": undefined;
+  "settings.models.error.invalidResponse": undefined;
+  "settings.models.error.modelNotFound": undefined;
+  "settings.models.error.redirectRefused": undefined;
+  "settings.models.error.refused": undefined;
+  "settings.models.error.responseTooLarge": undefined;
+  "settings.models.error.server": { "status": number };
+  "settings.models.error.timeout": undefined;
+  "settings.models.field.apiKey": undefined;
+  "settings.models.field.baseURL": undefined;
+  "settings.models.field.modelID": undefined;
+  "settings.models.field.protocol": undefined;
+  "settings.models.field.urlRejected": undefined;
+  "settings.models.generative.add": undefined;
+  "settings.models.generative.defaultName": { "protocolName": string };
+  "settings.models.generative.empty": undefined;
+  "settings.models.generative.intro": undefined;
+  "settings.models.generative.title": undefined;
+  "settings.models.insights.dailyCap": undefined;
+  "settings.models.insights.intro": undefined;
+  "settings.models.insights.memory": undefined;
+  "settings.models.insights.modelReady": undefined;
+  "settings.models.insights.notifications": undefined;
+  "settings.models.insights.notificationsNote": undefined;
+  "settings.models.insights.projectAttribution": undefined;
+  "settings.models.insights.rulesOnly": undefined;
+  "settings.models.insights.sends.memory": undefined;
+  "settings.models.insights.sends.projectAttribution": undefined;
+  "settings.models.insights.sends.sessionStatus": undefined;
+  "settings.models.insights.sends.skillOverlap": undefined;
+  "settings.models.insights.sends.workCategory": undefined;
+  "settings.models.insights.sessionStatus": undefined;
+  "settings.models.insights.title": undefined;
+  "settings.models.insights.today": { "count": number };
+  "settings.models.insights.workCategory": undefined;
+  "settings.models.intro": undefined;
+  "settings.models.key.missing": undefined;
+  "settings.models.key.remove": undefined;
+  "settings.models.privacyModeBlocks": undefined;
+  "settings.models.protocols.anthropicMessages": undefined;
+  "settings.models.protocols.geminiGenerateContent": undefined;
+  "settings.models.protocols.openAIChat": undefined;
+  "settings.models.reason.budgetExhausted": undefined;
+  "settings.models.reason.credentialUnavailable": undefined;
+  "settings.models.reason.demoMode": undefined;
+  "settings.models.reason.disabled": undefined;
+  "settings.models.reason.invalidConfiguration": undefined;
+  "settings.models.reason.missingAPIKey": undefined;
+  "settings.models.reason.notPermitted": undefined;
+  "settings.models.reason.privacyMode": undefined;
+  "settings.models.reason.usageStateUnreadable": undefined;
+  "settings.models.routing.decision": undefined;
+  "settings.models.routing.generation": undefined;
+  "settings.models.routing.note": undefined;
+  "settings.models.routing.off": undefined;
+  "settings.models.routing.title": undefined;
+  "settings.models.test.button": undefined;
+  "settings.models.test.failed": { "reason": string; "milliseconds": string };
+  "settings.models.test.note": undefined;
+  "settings.models.test.running": undefined;
+  "settings.models.test.simulated": undefined;
+  "settings.models.test.succeeded": { "milliseconds": string };
   "settings.muse.allowKeychainAccess": undefined;
   "settings.muse.allowKeychainAccessHelp": undefined;
   "settings.muse.keychainAccessAllowed": undefined;
@@ -3686,6 +4258,32 @@ export interface MessageParams {
   "settings.privacyMode": undefined;
   "settings.privacyModeDetail": undefined;
   "settings.providerSource": { "provider": string };
+  "settings.quotaAlerts.demoMode": undefined;
+  "settings.quotaAlerts.enable": undefined;
+  "settings.quotaAlerts.firstLook": undefined;
+  "settings.quotaAlerts.hoursBeforeExpiry": { "hours": number };
+  "settings.quotaAlerts.hoursBeforeReset": { "hours": number };
+  "settings.quotaAlerts.intro": undefined;
+  "settings.quotaAlerts.lowBalance": undefined;
+  "settings.quotaAlerts.lowBalanceAmount": { "amount": string };
+  "settings.quotaAlerts.lowBalanceDetail": undefined;
+  "settings.quotaAlerts.minimumUnused": { "percent": number };
+  "settings.quotaAlerts.mute": undefined;
+  "settings.quotaAlerts.muteDetail": undefined;
+  "settings.quotaAlerts.notify": undefined;
+  "settings.quotaAlerts.openNotificationSettings": undefined;
+  "settings.quotaAlerts.permission": undefined;
+  "settings.quotaAlerts.permissionAllowed": undefined;
+  "settings.quotaAlerts.permissionDenied": undefined;
+  "settings.quotaAlerts.permissionNotAsked": undefined;
+  "settings.quotaAlerts.permissionRequestFailed": undefined;
+  "settings.quotaAlerts.permissionUnavailable": undefined;
+  "settings.quotaAlerts.privacyMode": undefined;
+  "settings.quotaAlerts.resetCredits": undefined;
+  "settings.quotaAlerts.thresholds": undefined;
+  "settings.quotaAlerts.thresholdsDetail": undefined;
+  "settings.quotaAlerts.unusedBeforeReset": undefined;
+  "settings.quotaAlerts.usageThreshold": undefined;
   "settings.ready": undefined;
   "settings.refreshEvery": undefined;
   "settings.refreshOnPopoverOpen": undefined;
@@ -3776,7 +4374,9 @@ export interface MessageParams {
   "settings.section.menuBar": undefined;
   "settings.section.menuBarHealth": undefined;
   "settings.section.miniWindows": undefined;
+  "settings.section.models": undefined;
   "settings.section.privacy": undefined;
+  "settings.section.quotaAlerts": undefined;
   "settings.section.refreshing": undefined;
   "settings.section.remoteProbes": undefined;
   "settings.section.system": undefined;
@@ -4043,23 +4643,46 @@ export interface MessageParams {
   "workbench.filter.soloHint": undefined;
   "workbench.header.refreshPage": { "page": string };
   "workbench.library.addMCP": undefined;
+  "workbench.library.adopt": undefined;
+  "workbench.library.adoptHelp": undefined;
   "workbench.library.adoptLink": undefined;
   "workbench.library.adoptLinkHelp": undefined;
   "workbench.library.arguments": undefined;
   "workbench.library.availableTo": { "agents": string };
+  "workbench.library.block.affects": { "agents": string };
+  "workbench.library.block.content": undefined;
+  "workbench.library.block.corrupt": undefined;
+  "workbench.library.block.empty": undefined;
+  "workbench.library.block.foreign": undefined;
+  "workbench.library.block.id": undefined;
+  "workbench.library.block.idHelp": undefined;
+  "workbench.library.block.intro": undefined;
+  "workbench.library.block.linked": undefined;
+  "workbench.library.block.modified": undefined;
+  "workbench.library.block.new": undefined;
+  "workbench.library.block.removeFrom": { "file": string };
+  "workbench.library.block.section": undefined;
+  "workbench.library.block.targets": undefined;
   "workbench.library.brokenLink": undefined;
   "workbench.library.canonical": undefined;
   "workbench.library.command": undefined;
+  "workbench.library.commands": undefined;
   "workbench.library.confirmDelete": { "name": string };
+  "workbench.library.confirmDeleteResource": { "name": string };
   "workbench.library.cyclicLink": undefined;
+  "workbench.library.description": undefined;
   "workbench.library.discovered": undefined;
   "workbench.library.discoveredDetail": undefined;
   "workbench.library.edit": undefined;
   "workbench.library.editInstructions": undefined;
+  "workbench.library.emptyHooks": undefined;
   "workbench.library.emptyMCP": undefined;
+  "workbench.library.emptyResources": undefined;
   "workbench.library.environment": undefined;
   "workbench.library.error.ambiguousDefinition": undefined;
   "workbench.library.error.backupMissing": undefined;
+  "workbench.library.error.confirmationMismatch": undefined;
+  "workbench.library.error.corruptMarkers": undefined;
   "workbench.library.error.invalidBackup": undefined;
   "workbench.library.error.invalidDefinition": undefined;
   "workbench.library.error.invalidDocument": undefined;
@@ -4071,17 +4694,62 @@ export interface MessageParams {
   "workbench.library.error.notOwnedProjection": undefined;
   "workbench.library.error.oversizedFile": undefined;
   "workbench.library.error.projectionModified": undefined;
+  "workbench.library.error.renderedTooLarge": undefined;
   "workbench.library.error.sameNameConflict": undefined;
   "workbench.library.error.staleRevision": undefined;
+  "workbench.library.error.stillShared": undefined;
   "workbench.library.error.symlinkLoop": undefined;
+  "workbench.library.error.targetBusy": undefined;
   "workbench.library.error.unsafePath": undefined;
   "workbench.library.error.unsupportedConversion": undefined;
   "workbench.library.error.unsupportedTOML": undefined;
   "workbench.library.error.unsupportedTarget": undefined;
   "workbench.library.error.unsupportedTransport": undefined;
   "workbench.library.failed": { "code": string };
+  "workbench.library.foundInAgents": undefined;
   "workbench.library.headers": undefined;
+  "workbench.library.hook.action.add": undefined;
+  "workbench.library.hook.action.release": undefined;
+  "workbench.library.hook.action.reuse": undefined;
+  "workbench.library.hook.action.reuseRemovingOwn": undefined;
+  "workbench.library.hook.action.unchanged": undefined;
+  "workbench.library.hook.action.update": undefined;
+  "workbench.library.hook.allTools": undefined;
+  "workbench.library.hook.alsoRunBy": { "agents": string };
+  "workbench.library.hook.codexAwaiting": undefined;
+  "workbench.library.hook.codexRecorded": undefined;
+  "workbench.library.hook.codexReview": undefined;
+  "workbench.library.hook.confirmBody": undefined;
+  "workbench.library.hook.confirmDelete": { "name": string };
+  "workbench.library.hook.confirmShare": undefined;
+  "workbench.library.hook.confirmWithdraw": undefined;
+  "workbench.library.hook.confirmWrite": undefined;
+  "workbench.library.hook.empty": undefined;
+  "workbench.library.hook.event": undefined;
+  "workbench.library.hook.event.afterTool": undefined;
+  "workbench.library.hook.event.beforeTool": undefined;
+  "workbench.library.hook.event.prompt": undefined;
+  "workbench.library.hook.event.sessionStart": undefined;
+  "workbench.library.hook.event.turnEnd": undefined;
+  "workbench.library.hook.file": undefined;
+  "workbench.library.hook.intro": undefined;
+  "workbench.library.hook.matcher": undefined;
+  "workbench.library.hook.matcherHelp": undefined;
+  "workbench.library.hook.modified": undefined;
+  "workbench.library.hook.nativeName": undefined;
+  "workbench.library.hook.new": undefined;
+  "workbench.library.hook.outdated": undefined;
+  "workbench.library.hook.ownEvent": { "agent": string };
+  "workbench.library.hook.releaseNote": undefined;
+  "workbench.library.hook.savedReshare": undefined;
+  "workbench.library.hook.section": undefined;
+  "workbench.library.hook.shareAll": undefined;
+  "workbench.library.hook.timeout": undefined;
+  "workbench.library.hooks": undefined;
+  "workbench.library.hooksFound": undefined;
   "workbench.library.instructions": undefined;
+  "workbench.library.instructions.compatReaders": { "agents": string };
+  "workbench.library.keptFor": { "agent": string; "fields": string };
   "workbench.library.linkInstructions": undefined;
   "workbench.library.linkMissing": undefined;
   "workbench.library.linkReplacedDetail": undefined;
@@ -4089,14 +4757,26 @@ export interface MessageParams {
   "workbench.library.managed": undefined;
   "workbench.library.mcp": undefined;
   "workbench.library.missingSkillFile": undefined;
+  "workbench.library.newCommand": undefined;
+  "workbench.library.newSubagent": undefined;
+  "workbench.library.notAvailableFor": { "agents": string };
   "workbench.library.notCreated": undefined;
   "workbench.library.overrideActive": { "file": string };
+  "workbench.library.prompt": undefined;
+  "workbench.library.provided.builtIn": undefined;
+  "workbench.library.provided.empty": undefined;
+  "workbench.library.provided.intro": undefined;
+  "workbench.library.provided.off": undefined;
+  "workbench.library.provided.plugin": { "name": string };
+  "workbench.library.provided.section": undefined;
   "workbench.library.readOnlySource": undefined;
   "workbench.library.readable": undefined;
   "workbench.library.removeProjection": undefined;
+  "workbench.library.resources": undefined;
   "workbench.library.saveResult": undefined;
   "workbench.library.sourceChanged": undefined;
   "workbench.library.sourceChangedDetail": undefined;
+  "workbench.library.subagents": undefined;
   "workbench.library.subtitle": undefined;
   "workbench.library.target": undefined;
   "workbench.library.targets": undefined;
@@ -4104,7 +4784,49 @@ export interface MessageParams {
   "workbench.library.tooLarge": undefined;
   "workbench.library.transport": undefined;
   "workbench.library.unreadable": undefined;
+  "workbench.library.unsupportedFolder": { "agent": string };
   "workbench.library.url": undefined;
+  "workbench.library.willNotInclude": { "agent": string; "fields": string };
+  "workbench.memory.binding.bind": undefined;
+  "workbench.memory.binding.choose": undefined;
+  "workbench.memory.binding.generator.confirm": undefined;
+  "workbench.memory.binding.generator.other": undefined;
+  "workbench.memory.binding.generator.takeOver": undefined;
+  "workbench.memory.binding.generator.this": undefined;
+  "workbench.memory.binding.indexing": undefined;
+  "workbench.memory.binding.initialise": undefined;
+  "workbench.memory.binding.initialiseDetail": undefined;
+  "workbench.memory.binding.intro": undefined;
+  "workbench.memory.binding.migration": { "reason": string };
+  "workbench.memory.binding.missing.demo": undefined;
+  "workbench.memory.binding.missing.moved": undefined;
+  "workbench.memory.binding.missing.path": undefined;
+  "workbench.memory.binding.missing.registry": undefined;
+  "workbench.memory.binding.none": undefined;
+  "workbench.memory.binding.rebuild": undefined;
+  "workbench.memory.binding.title": undefined;
+  "workbench.memory.binding.unbind": undefined;
+  "workbench.memory.empty": undefined;
+  "workbench.memory.openInObsidian": undefined;
+  "workbench.memory.pinned": undefined;
+  "workbench.memory.preview.missing": undefined;
+  "workbench.memory.recent": undefined;
+  "workbench.memory.results": undefined;
+  "workbench.memory.review": undefined;
+  "workbench.memory.review.category.candidate": undefined;
+  "workbench.memory.review.category.conflict": undefined;
+  "workbench.memory.review.category.duplicate": undefined;
+  "workbench.memory.review.category.nonconforming": undefined;
+  "workbench.memory.review.category.oversized": undefined;
+  "workbench.memory.review.category.pending": undefined;
+  "workbench.memory.review.category.proposal": undefined;
+  "workbench.memory.review.category.stale": undefined;
+  "workbench.memory.reviewEmpty": undefined;
+  "workbench.memory.search.placeholder": undefined;
+  "workbench.memory.status.notes": { "count": number };
+  "workbench.memory.status.off": undefined;
+  "workbench.memory.subtitle": undefined;
+  "workbench.memory.title": undefined;
   "workbench.page.resets.subtitle": undefined;
   "workbench.page.resets.title": undefined;
   "workbench.page.sessions.subtitle": undefined;
@@ -4158,6 +4880,24 @@ export interface MessageParams {
   "workbench.sessions.conversation.unreadable": undefined;
   "workbench.sessions.conversation.viewRaw": undefined;
   "workbench.sessions.conversation.windowed": undefined;
+  "workbench.sessions.convert.button": undefined;
+  "workbench.sessions.convert.confirm": { "harness": string };
+  "workbench.sessions.convert.doneMessage": { "messages": number; "kept": number; "summarized": number; "omitted": number };
+  "workbench.sessions.convert.doneTitle": { "harness": string };
+  "workbench.sessions.convert.error.noWorkingDirectory": undefined;
+  "workbench.sessions.convert.error.nothingToConvert": undefined;
+  "workbench.sessions.convert.error.sourceNotVerified": undefined;
+  "workbench.sessions.convert.error.targetDirectoryMissing": { "folder": string };
+  "workbench.sessions.convert.error.targetExists": undefined;
+  "workbench.sessions.convert.error.targetPathRejected": undefined;
+  "workbench.sessions.convert.error.unsupportedSource": undefined;
+  "workbench.sessions.convert.error.verificationFailed": undefined;
+  "workbench.sessions.convert.error.workingDirectoryUnsupported": undefined;
+  "workbench.sessions.convert.error.writeFailed": { "reason": string };
+  "workbench.sessions.convert.failed": { "reason": string };
+  "workbench.sessions.convert.menu": { "harness": string };
+  "workbench.sessions.convert.message": { "harness": string };
+  "workbench.sessions.convert.progress": undefined;
   "workbench.sessions.copyResumeCommand": undefined;
   "workbench.sessions.copySessionID": undefined;
   "workbench.sessions.copySessionIDLabel": { "id": string };
@@ -4174,12 +4914,28 @@ export interface MessageParams {
   "workbench.sessions.details.expanded": undefined;
   "workbench.sessions.duration.lessThanSecond": undefined;
   "workbench.sessions.duration.seconds": { "seconds": string };
+  "workbench.sessions.empty.filtersNoMatchDetail": undefined;
   "workbench.sessions.empty.indexUnavailableDetail": undefined;
   "workbench.sessions.empty.indexUnavailableTitle": undefined;
   "workbench.sessions.empty.noLogsDetail": { "count": number };
   "workbench.sessions.empty.noMatchTitle": undefined;
   "workbench.sessions.empty.scanningDetail": undefined;
   "workbench.sessions.empty.searchNoMatchDetail": undefined;
+  "workbench.sessions.export.copied": undefined;
+  "workbench.sessions.export.copy": undefined;
+  "workbench.sessions.export.failed": { "reason": string };
+  "workbench.sessions.export.field.models": undefined;
+  "workbench.sessions.export.field.project": undefined;
+  "workbench.sessions.export.field.sessionID": undefined;
+  "workbench.sessions.export.includeThinking": undefined;
+  "workbench.sessions.export.menu": undefined;
+  "workbench.sessions.export.partial": { "count": string };
+  "workbench.sessions.export.progress": undefined;
+  "workbench.sessions.export.saved": { "file": string };
+  "workbench.sessions.export.scopeConversation": undefined;
+  "workbench.sessions.export.scopeLabel": undefined;
+  "workbench.sessions.export.scopeMessages": undefined;
+  "workbench.sessions.export.unreadable": undefined;
   "workbench.sessions.fact.created": undefined;
   "workbench.sessions.fact.cwd": undefined;
   "workbench.sessions.fact.id": undefined;
@@ -4211,6 +4967,43 @@ export interface MessageParams {
   "workbench.sessions.groupByProject": undefined;
   "workbench.sessions.index.scanning": undefined;
   "workbench.sessions.index.unavailable": undefined;
+  "workbench.sessions.insights.category.bugFix": undefined;
+  "workbench.sessions.insights.category.button": undefined;
+  "workbench.sessions.insights.category.coverage": { "judged": number; "total": number };
+  "workbench.sessions.insights.category.empty": undefined;
+  "workbench.sessions.insights.category.estimateNote": undefined;
+  "workbench.sessions.insights.category.estimated": { "count": number };
+  "workbench.sessions.insights.category.feature": undefined;
+  "workbench.sessions.insights.category.lowerBound": undefined;
+  "workbench.sessions.insights.category.ops": undefined;
+  "workbench.sessions.insights.category.other": undefined;
+  "workbench.sessions.insights.category.refactor": undefined;
+  "workbench.sessions.insights.category.research": undefined;
+  "workbench.sessions.insights.category.title": undefined;
+  "workbench.sessions.insights.category.writing": undefined;
+  "workbench.sessions.insights.project.accept": undefined;
+  "workbench.sessions.insights.project.button": { "count": number };
+  "workbench.sessions.insights.project.ignore": undefined;
+  "workbench.sessions.insights.project.intro": undefined;
+  "workbench.sessions.insights.project.none": undefined;
+  "workbench.sessions.insights.project.reason.model": undefined;
+  "workbench.sessions.insights.project.reason.nameMentioned": undefined;
+  "workbench.sessions.insights.project.reason.pathInside": undefined;
+  "workbench.sessions.insights.project.suggestion": { "project": string };
+  "workbench.sessions.insights.project.title": undefined;
+  "workbench.sessions.insights.status.all": undefined;
+  "workbench.sessions.insights.status.byModel": undefined;
+  "workbench.sessions.insights.status.byRules": undefined;
+  "workbench.sessions.insights.status.ended": undefined;
+  "workbench.sessions.insights.status.error": undefined;
+  "workbench.sessions.insights.status.filter": undefined;
+  "workbench.sessions.insights.status.groupTitle": { "count": number };
+  "workbench.sessions.insights.status.needsMe": undefined;
+  "workbench.sessions.insights.status.noneWaiting": undefined;
+  "workbench.sessions.insights.status.running": undefined;
+  "workbench.sessions.insights.status.uncertain": undefined;
+  "workbench.sessions.insights.status.waitingApproval": undefined;
+  "workbench.sessions.insights.status.waitingReply": undefined;
   "workbench.sessions.kind.agentCreated": undefined;
   "workbench.sessions.kind.automation": undefined;
   "workbench.sessions.kind.exec": undefined;
@@ -4222,6 +5015,7 @@ export interface MessageParams {
   "workbench.sessions.list.costHelp": { "cost": string };
   "workbench.sessions.list.expandThreads": undefined;
   "workbench.sessions.list.loadingThreads": undefined;
+  "workbench.sessions.list.searchCapNotice": { "count": string };
   "workbench.sessions.list.threadCount": { "count": number };
   "workbench.sessions.list.tokensHelp": { "tokens": string };
   "workbench.sessions.list.untitled": undefined;
@@ -4260,7 +5054,9 @@ export interface MessageParams {
   "workbench.sessions.outline.label": undefined;
   "workbench.sessions.page.next": undefined;
   "workbench.sessions.page.previous": undefined;
+  "workbench.sessions.project.noFolder": undefined;
   "workbench.sessions.project.none": undefined;
+  "workbench.sessions.project.outside": undefined;
   "workbench.sessions.project.projectless": undefined;
   "workbench.sessions.rail.allHelp": undefined;
   "workbench.sessions.rail.collapse": undefined;
@@ -4335,6 +5131,8 @@ export interface MessageParams {
   "workbench.sessions.toast.openedIn": { "terminal": string };
   "workbench.sessions.toast.sessionIDCopied": undefined;
   "workbench.sessions.toast.sourcePathCopied": undefined;
+  "workbench.sessions.toast.trashed": { "count": number };
+  "workbench.sessions.toast.trashedPartial": { "trashed": number; "kept": number; "reason": string };
   "workbench.sessions.toc.heading": undefined;
   "workbench.sessions.toc.hide": undefined;
   "workbench.sessions.toc.unsupported": undefined;
@@ -4350,6 +5148,15 @@ export interface MessageParams {
   "workbench.sessions.transcript.readFailed": undefined;
   "workbench.sessions.transcript.truncatedDetail": { "parsed": string; "file": string };
   "workbench.sessions.transcript.truncatedTitle": { "count": number };
+  "workbench.sessions.trash.button": undefined;
+  "workbench.sessions.trash.confirm": { "count": number };
+  "workbench.sessions.trash.countButton": { "count": number };
+  "workbench.sessions.trash.deletePermanently": undefined;
+  "workbench.sessions.trash.keep": undefined;
+  "workbench.sessions.trash.menu": undefined;
+  "workbench.sessions.trash.message": undefined;
+  "workbench.sessions.trash.unavailableMessage": undefined;
+  "workbench.sessions.trash.unavailableTitle": { "count": number };
   "workbench.sessions.turn.answerCopied": undefined;
   "workbench.sessions.turn.commands": { "count": number };
   "workbench.sessions.turn.continueLoading": undefined;
@@ -4402,17 +5209,34 @@ export interface MessageParams {
   "workbench.skills.backups.restoreHelp": undefined;
   "workbench.skills.backups.subtitle": undefined;
   "workbench.skills.backups.title": undefined;
+  "workbench.skills.badge.checkFailed": undefined;
   "workbench.skills.badge.copies": { "count": number };
   "workbench.skills.badge.copiesHelp": undefined;
+  "workbench.skills.badge.differsFromUpstream": undefined;
+  "workbench.skills.badge.differsFromUpstreamHelp": undefined;
   "workbench.skills.badge.installed": undefined;
+  "workbench.skills.badge.locallyModifiedUpstreamHelp": undefined;
   "workbench.skills.badge.modified": undefined;
   "workbench.skills.badge.modifiedHelp": undefined;
   "workbench.skills.badge.nativeOff": { "app": string };
   "workbench.skills.badge.nativeOffHelp": undefined;
   "workbench.skills.badge.nativeUnknown": undefined;
   "workbench.skills.badge.nativeUnknownHelp": undefined;
+  "workbench.skills.badge.tryLater": undefined;
+  "workbench.skills.badge.unavailableHelp.localCopyUnreadable": undefined;
+  "workbench.skills.badge.unavailableHelp.network": undefined;
+  "workbench.skills.badge.unavailableHelp.rateLimited": undefined;
+  "workbench.skills.badge.unavailableHelp.rateLimitedUntil": { "time": string };
+  "workbench.skills.badge.unavailableHelp.repositoryUnreachable": undefined;
+  "workbench.skills.badge.unavailableHelp.sourceUnknown": undefined;
+  "workbench.skills.badge.upToDate": undefined;
+  "workbench.skills.badge.upToDateHelp": undefined;
   "workbench.skills.badge.update": undefined;
+  "workbench.skills.badge.updateAvailableHelp": undefined;
   "workbench.skills.badge.updateHelpModified": undefined;
+  "workbench.skills.badge.updateWithLocalChangesHelp": undefined;
+  "workbench.skills.badge.upstreamRemoved": undefined;
+  "workbench.skills.badge.upstreamRemovedHelp": undefined;
   "workbench.skills.builtInCount": { "count": number };
   "workbench.skills.bulk.apply": undefined;
   "workbench.skills.bulk.confirmDisableTitle": { "app": string; "count": number };
@@ -4502,6 +5326,18 @@ export interface MessageParams {
   "workbench.skills.copies.useCompared": undefined;
   "workbench.skills.countFiltered": { "shown": number; "total": number };
   "workbench.skills.countTotal": { "count": number };
+  "workbench.skills.diagnostics.finding.descriptionTooLong": { "characters": number };
+  "workbench.skills.diagnostics.finding.missingTrigger": undefined;
+  "workbench.skills.diagnostics.finding.neverTriggered": { "days": number };
+  "workbench.skills.diagnostics.finding.oftenAbandoned": { "triggered": number; "abandoned": number };
+  "workbench.skills.diagnostics.finding.overlaps": { "skill": string };
+  "workbench.skills.diagnostics.intro": undefined;
+  "workbench.skills.diagnostics.noUsage": undefined;
+  "workbench.skills.diagnostics.none": undefined;
+  "workbench.skills.diagnostics.run": undefined;
+  "workbench.skills.diagnostics.running": undefined;
+  "workbench.skills.diagnostics.scanned": { "count": number; "days": number };
+  "workbench.skills.diagnostics.title": undefined;
   "workbench.skills.discover": undefined;
   "workbench.skills.discover.availableEmpty": undefined;
   "workbench.skills.discover.availableTitle": undefined;
@@ -4603,6 +5439,13 @@ export interface MessageParams {
   "workbench.skills.toast.archiveEmpty": undefined;
   "workbench.skills.toast.bulkDone": { "app": string; "succeeded": number };
   "workbench.skills.toast.bulkPartial": { "app": string; "succeeded": number; "failed": number };
+  "workbench.skills.toast.bulkUpdated": { "updated": number };
+  "workbench.skills.toast.bulkUpdatedFailed": { "updated": number; "failed": number };
+  "workbench.skills.toast.bulkUpdatedSkipped": { "updated": number; "skipped": number };
+  "workbench.skills.toast.bulkUpdatedSkippedFailed": { "updated": number; "skipped": number; "failed": number };
+  "workbench.skills.toast.checkIncomplete": { "count": number };
+  "workbench.skills.toast.checkInconclusive": { "unavailable": number; "baselineUnknown": number };
+  "workbench.skills.toast.checkInconclusiveBaseline": { "count": number };
   "workbench.skills.toast.convertedToCopy": { "skill": string };
   "workbench.skills.toast.copiedToShared": { "skill": string };
   "workbench.skills.toast.disabledKeptProjection": { "skill": string; "app": string };
@@ -4618,6 +5461,7 @@ export interface MessageParams {
   "workbench.skills.toast.noSkillsFound": undefined;
   "workbench.skills.toast.notFoundInRepo": { "skill": string; "repo": string };
   "workbench.skills.toast.projectionClearedFolderKept": { "skill": string; "app": string };
+  "workbench.skills.toast.rateLimited": undefined;
   "workbench.skills.toast.reconfirmedSource": { "skill": string };
   "workbench.skills.toast.recorded": { "count": number };
   "workbench.skills.toast.replacedShared": { "skill": string };
@@ -4630,6 +5474,7 @@ export interface MessageParams {
   "workbench.skills.toast.uninstalledLeftInPlace": { "skill": string; "apps": string };
   "workbench.skills.toast.unlinked": { "skill": string };
   "workbench.skills.toast.unlinkedLeftInPlace": { "skill": string; "apps": string };
+  "workbench.skills.toast.updateNeedsConfirmation": { "skill": string };
   "workbench.skills.toast.updated": { "skill": string };
   "workbench.skills.toast.updatesAvailable": { "count": number };
   "workbench.skills.toggleHelp.installInto": { "app": string };
@@ -4649,6 +5494,19 @@ export interface MessageParams {
   "workbench.skills.unlink": undefined;
   "workbench.skills.unlinkConfirmMessage": undefined;
   "workbench.skills.unlinkConfirmTitle": { "skill": string };
+  "workbench.skills.update.all": { "count": string };
+  "workbench.skills.update.allHelp": undefined;
+  "workbench.skills.update.checkHelp": undefined;
+  "workbench.skills.update.confirmMessage": undefined;
+  "workbench.skills.update.confirmTitle": { "skill": string };
+  "workbench.skills.update.confirmTitleUnknown": { "skill": string };
+  "workbench.skills.update.lastChecked": { "when": string };
+  "workbench.skills.update.neverChecked": undefined;
+  "workbench.skills.update.notApplicableLinked": undefined;
+  "workbench.skills.update.notApplicableLocal": undefined;
+  "workbench.skills.update.periodic": undefined;
+  "workbench.skills.update.periodicHelp": undefined;
+  "workbench.skills.update.updateAnyway": undefined;
   "workbench.skills.wiring.footer": undefined;
   "workbench.skills.wiring.mechanismGeminiCompat": undefined;
   "workbench.skills.wiring.mechanismSharedRoot": undefined;
@@ -4680,6 +5538,14 @@ export interface MessageParams {
   "workbench.usage.count.calls": { "count": number };
   "workbench.usage.count.sessions": { "count": number };
   "workbench.usage.count.uses": { "count": number };
+  "workbench.usage.export.button": undefined;
+  "workbench.usage.export.cancel": undefined;
+  "workbench.usage.export.cancelled": undefined;
+  "workbench.usage.export.failed": { "reason": string };
+  "workbench.usage.export.help": undefined;
+  "workbench.usage.export.running": undefined;
+  "workbench.usage.export.saved": { "count": string; "file": string };
+  "workbench.usage.export.truncated": { "count": string; "file": string };
   "workbench.usage.filter.allProjects": undefined;
   "workbench.usage.filter.clearHelp": undefined;
   "workbench.usage.filter.project": undefined;
@@ -4710,8 +5576,16 @@ export interface MessageParams {
   "workbench.usage.heatmap.busiest": { "slot": string };
   "workbench.usage.heatmap.cell": { "slot": string; "count": number };
   "workbench.usage.heatmap.empty": undefined;
+  "workbench.usage.heatmap.modeLabel": undefined;
+  "workbench.usage.heatmap.modeWeek": undefined;
+  "workbench.usage.heatmap.modeYear": undefined;
   "workbench.usage.heatmap.subtitle": undefined;
   "workbench.usage.heatmap.title": undefined;
+  "workbench.usage.heatmap.yearCoverage": { "date": string };
+  "workbench.usage.heatmap.yearEmpty": undefined;
+  "workbench.usage.heatmap.yearLoading": undefined;
+  "workbench.usage.heatmap.yearNoRecord": { "date": string };
+  "workbench.usage.heatmap.yearSubtitle": undefined;
   "workbench.usage.hero.activeDetail": { "count": number };
   "workbench.usage.hero.activeTime": undefined;
   "workbench.usage.hero.cacheDetail": { "rate": string };
@@ -4722,14 +5596,42 @@ export interface MessageParams {
   "workbench.usage.hero.sessionsDetail": { "median": string; "p90": string };
   "workbench.usage.hero.tokensDetail": { "input": string; "output": string };
   "workbench.usage.hero.tokensHelp": undefined;
+  "workbench.usage.quota.cards": undefined;
+  "workbench.usage.quota.column.account": undefined;
+  "workbench.usage.quota.column.resets": undefined;
+  "workbench.usage.quota.column.window": undefined;
+  "workbench.usage.quota.countHelp": undefined;
+  "workbench.usage.quota.countPartial": undefined;
+  "workbench.usage.quota.empty": undefined;
+  "workbench.usage.quota.layoutLabel": undefined;
+  "workbench.usage.quota.mask": undefined;
+  "workbench.usage.quota.maskHelp": undefined;
+  "workbench.usage.quota.modeLabel": undefined;
+  "workbench.usage.quota.title": undefined;
+  "workbench.usage.quota.unknown": undefined;
+  "workbench.usage.range.customHelp": { "count": number };
   "workbench.usage.range.quarter": undefined;
   "workbench.usage.ranking.emptyModels": undefined;
   "workbench.usage.ranking.emptyProjects": undefined;
+  "workbench.usage.ranking.metricLabel": undefined;
   "workbench.usage.ranking.more": { "count": number; "tokens": string };
   "workbench.usage.recent.noMatch": { "query": string };
   "workbench.usage.recent.showing": { "shown": string; "total": string };
   "workbench.usage.recent.title": undefined;
   "workbench.usage.recent.tokens": { "input": string; "output": string; "cache": string };
+  "workbench.usage.requests.matches": { "count": string };
+  "workbench.usage.requests.noMatches": undefined;
+  "workbench.usage.requests.searchFurther": undefined;
+  "workbench.usage.requests.searchHelp": undefined;
+  "workbench.usage.requests.searchPlaceholder": undefined;
+  "workbench.usage.requests.searchedBackTo": { "date": string };
+  "workbench.usage.requests.searchedRows": { "count": string };
+  "workbench.usage.requests.searching": undefined;
+  "workbench.usage.requests.sessionHelp": { "title": string };
+  "workbench.usage.requests.speed.estimated": undefined;
+  "workbench.usage.requests.speed.kindsHelp": undefined;
+  "workbench.usage.requests.speed.lowerBound": undefined;
+  "workbench.usage.requests.speed.measured": undefined;
   "workbench.usage.session.empty": undefined;
   "workbench.usage.session.noTokens": undefined;
   "workbench.usage.session.openHelp": undefined;
@@ -4781,7 +5683,11 @@ export interface MessageParams {
   "workbench.usage.trend.metric.active": undefined;
   "workbench.usage.trend.metric.messages": undefined;
   "workbench.usage.trend.metric.output": undefined;
+  "workbench.usage.trend.otherProjects": undefined;
   "workbench.usage.trend.splitFlow": undefined;
+  "workbench.usage.trend.splitLabel": undefined;
+  "workbench.usage.trend.splitLoading": undefined;
+  "workbench.usage.trend.splitNone": undefined;
   "workbench.usage.trend.titleDaily": undefined;
   "workbench.usage.trend.titleWeekly": undefined;
 }
@@ -5218,6 +6124,15 @@ export const messages: {
     "popover.tab.misc": "Misc Providers",
     "popover.tab.miscShort": "Misc",
     "popover.tab.overview": "Overview",
+    "quota.alert.lowBalance.body": "Balance {amount}, at or below your {threshold} alert.",
+    "quota.alert.lowBalance.bodyPrivate": "The balance is at or below the amount you set.",
+    "quota.alert.lowBalance.title": "{provider}: balance low",
+    "quota.alert.resetCredits.body": "Reset credits expiring soon: {count}. The first lapses in {when}.",
+    "quota.alert.resetCredits.title": "{provider}: reset credits expiring",
+    "quota.alert.unusedBeforeReset.body": "{percent}% of it is still unused.",
+    "quota.alert.unusedBeforeReset.title": "{provider}: {window} renews soon",
+    "quota.alert.usageThreshold.body": "Past your {threshold}% alert.",
+    "quota.alert.usageThreshold.title": "{provider}: {window} {percent}% used",
     "quota.awaitingFirstObservation": "Waiting for the first quota observation",
     "quota.bridge.empty": "No enabled CodexBar-only provider returned a quota window. Overlapping providers remain on Vibe Bar's native cards.",
     "quota.bridge.refresh": "Refresh CodexBar providers",
@@ -5225,6 +6140,9 @@ export const messages: {
     "quota.bridge.subtitleVersion": "CodexBar {version} · read-only",
     "quota.bridge.title": "CodexBar Bridge",
     "quota.bucket.noResetInfo": "No reset info",
+    "quota.capacity.estimate": "Whole window ≈ {tokens} tokens · ≈ {cost} (this Mac's usage only)",
+    "quota.capacity.estimateTokensOnly": "Whole window ≈ {tokens} tokens (this Mac's usage only)",
+    "quota.capacity.help": "Requests this Mac logged since the window began, divided by the share of the window used, at API list prices. Use on the web, in the desktop app, in cloud tasks or on other machines draws on the same allowance unseen, so the real window is at least this large.",
     "quota.chat.allowanceLearningHelp": "Allowances are learned after resets. Changing your plan starts learning again.",
     "quota.chat.astraLimit": "GPT-6 Pro weekly limit",
     "quota.chat.astraReset": "Set GPT-6 Pro reset time",
@@ -5441,6 +6359,9 @@ export const messages: {
     "quota.usedPercent": "{percent}% used",
     "quota.window.dayOfDays": "Day {day} of {total} · {value}",
     "quota.window.elapsedOfWindow": "{elapsed} of {window} · {value}",
+    "quota.window.notStarted": "Not started · starts on first use",
+    "quota.window.notStartedHelp": "This window has not begun. It starts counting at your next request, so there is no reset to count down to.",
+    "quota.window.notStartedShort": "Not started",
     "quota.window.resetsSoon": "Resets soon · {value}",
     "resetHistory.a11y.empty": "Reset history comparison. {verdict}",
     "resetHistory.a11y.more": " And {count} more quotas.",
@@ -5521,6 +6442,8 @@ export const messages: {
     "resetJournal.sourceUnknown": "Extra reset · source unconfirmed",
     "resetJournal.title": "Reset records",
     "resetJournal.unknown": "Reset · type uncertain",
+    "session.notification.waitingApproval": "{harness} needs your approval",
+    "session.notification.waitingReply": "{harness} is waiting for your reply",
     "settings.antigravityCookieEnabled": "Antigravity cookie import is enabled — sign in at antigravity.google first.",
     "settings.antigravityLocalOnly": "Antigravity reads the locally running language server. Cookie import is deferred until the Antigravity Cloud endpoint ships.",
     "settings.antigravitySource": "Antigravity source",
@@ -5886,6 +6809,12 @@ export const messages: {
     "settings.mcp.status": "Status",
     "settings.mcp.title": "MCP Server",
     "settings.mcp.whatAgentsMayDo": "What agents may do",
+    "settings.memory.allowWrite": "Allow agents to write memory",
+    "settings.memory.allowWriteDetail": "memory.save, verify, supersede and forget. They write only into the bound vault: new notes under notes/, named front-matter fields, hub blocks and the brief.",
+    "settings.memory.dailyBrief": "Write the daily brief",
+    "settings.memory.dailyBriefDetail": "_system/BRIEF.md and hub blocks, once a day, on the generator Mac only. Segregated domains get their own brief inside their folder.",
+    "settings.memory.openPage": "Bind a vault on the Workbench Memory page.",
+    "settings.memory.title": "Shared memory",
     "settings.menuBarHealthUnavailable": "The menu bar health monitor is not attached in this process.",
     "settings.metaAI.intro": "The Meta AI page tracks Muse Code and Muse. Muse Code's quota comes from the login `muse login` saved in the macOS Keychain; its token usage comes from Muse Code's local session logs, and its cost is what the same tokens would cost at Meta's API rates. Muse's weekly quota comes from your muse.ai session, imported from a browser signed in to muse.ai. Muse keeps no model or token counts on this Mac, so it has quota and sessions but no cost.",
     "settings.metaAI.networkNote": "api.meta.ai and muse.ai must be reachable from this Mac. If your network needs a proxy for them, set that proxy as the macOS system proxy — Vibe Bar does not read a shell's HTTPS_PROXY.",
@@ -6015,6 +6944,102 @@ export const messages: {
     "settings.misc.waiting": "Waiting...",
     "settings.misc.workspaceNote": "Only needed when the account owns more than one workspace — otherwise Vibe Bar uses the first one it finds.",
     "settings.mistralAIIntro": "The Mistral AI page tracks Mistral Vibe. The Monthly quota comes from your Mistral AI console session, imported from a browser signed in to console.mistral.ai; the plan name comes from the Mistral Vibe CLI's own cache. Token usage comes from Mistral Vibe's local session logs, priced at Mistral AI's API rates.",
+    "settings.models.budget.concurrency": "Concurrent requests",
+    "settings.models.budget.exhausted": "Today's budget is used up. Calls are refused until tomorrow.",
+    "settings.models.budget.lastError": "Last error: {reason} · {time}",
+    "settings.models.budget.requests": "Requests per day",
+    "settings.models.budget.timeout": "Timeout (seconds)",
+    "settings.models.budget.title": "Daily Budget",
+    "settings.models.budget.today": "Today: {requests} requests · {tokens} tokens",
+    "settings.models.budget.tokens": "Tokens per day",
+    "settings.models.data.intro": "Every request names the kind of data it carries. A kind that is off is never sent.",
+    "settings.models.data.memoryNote": "Memory notes",
+    "settings.models.data.memoryNoteDetail": "Notes Vibe Bar derived and you can read in the app.",
+    "settings.models.data.metadataOnly": "Metadata only",
+    "settings.models.data.metadataOnlyDetail": "Counts, tool names, model IDs and times — no text you or an agent wrote.",
+    "settings.models.data.sessionExcerpt": "Session excerpts",
+    "settings.models.data.sessionExcerptDetail": "Text quoted from your agent session logs.",
+    "settings.models.data.title": "Data That May Be Sent",
+    "settings.models.decision.add": "Add Provider",
+    "settings.models.decision.calibrated": "Calibrated probabilities.",
+    "settings.models.decision.empty": "No decision models yet.",
+    "settings.models.decision.fallbackEndpoint": "Uses endpoint",
+    "settings.models.decision.intro": "Models that return typed judgments — a choice, a yes/no probability, or a score — instead of text. Without one, the generative fallback approximates them with an endpoint above.",
+    "settings.models.decision.kind.fallback": "Generative fallback",
+    "settings.models.decision.kind.gemini": "Gemini Decisions",
+    "settings.models.decision.kind.openAI": "OpenAI Decisions",
+    "settings.models.decision.kind.typeSafe": "TypeSafe (Jev)",
+    "settings.models.decision.notCalibrated": "Probabilities are the model's own estimates, not calibrated.",
+    "settings.models.decision.title": "Decision Models",
+    "settings.models.demoModeNote": "Demo mode: nothing is sent and connection tests are simulated.",
+    "settings.models.disclosure": "What leaves this Mac: only the text a feature puts in a request, sent to the base URL you entered, with that endpoint's key. Keys stay in the Keychain. Requests and responses are never written to disk or to logs.",
+    "settings.models.enable": "Use models",
+    "settings.models.error.authentication": "API key rejected",
+    "settings.models.error.cancelled": "Cancelled",
+    "settings.models.error.contextLengthExceeded": "Input too long",
+    "settings.models.error.http": "Request failed (HTTP {status})",
+    "settings.models.error.invalidRequest": "Invalid request",
+    "settings.models.error.invalidResponse": "Unreadable response",
+    "settings.models.error.modelNotFound": "Model not found",
+    "settings.models.error.redirectRefused": "Redirect refused",
+    "settings.models.error.refused": "Declined by the model",
+    "settings.models.error.responseTooLarge": "Response too large",
+    "settings.models.error.server": "Server error (HTTP {status})",
+    "settings.models.error.timeout": "Timed out",
+    "settings.models.field.apiKey": "API key",
+    "settings.models.field.baseURL": "Base URL",
+    "settings.models.field.modelID": "Model ID",
+    "settings.models.field.protocol": "Protocol",
+    "settings.models.field.urlRejected": "Use an https:// URL without a query. Plain http:// is allowed only for localhost, 127.0.0.1 and [::1].",
+    "settings.models.generative.add": "Add Endpoint",
+    "settings.models.generative.defaultName": "{protocolName} endpoint",
+    "settings.models.generative.empty": "No endpoints yet.",
+    "settings.models.generative.intro": "Models that answer with text. Gemini's OpenAI-compatible entry works as OpenAI-compatible with the base URL https://generativelanguage.googleapis.com/v1beta/openai.",
+    "settings.models.generative.title": "Generative Endpoints",
+    "settings.models.insights.dailyCap": "Requests per feature per day",
+    "settings.models.insights.intro": "Each feature works from rules on this Mac. When the model layer is on, routed for decisions and allowed the feature's data class, it also asks the decision model for the few cases its rules cannot settle.",
+    "settings.models.insights.memory": "Memory engine uses the decision model",
+    "settings.models.insights.modelReady": "Decision model available",
+    "settings.models.insights.notifications": "Notify when a session starts waiting for me",
+    "settings.models.insights.notificationsNote": "Once per turn, and not while you are looking at that session. Uses the same macOS permission as quota alerts.",
+    "settings.models.insights.projectAttribution": "Project suggestions for sessions outside projects",
+    "settings.models.insights.rulesOnly": "Rules only",
+    "settings.models.insights.sends.memory": "May send memory note text — Memory notes. Embeddings stay off: no configured protocol offers them.",
+    "settings.models.insights.sends.projectAttribution": "May send a session's title, the paths it used and project folder paths (home shown as ~) — Metadata only.",
+    "settings.models.insights.sends.sessionStatus": "May send the end of an agent's last message (at most 600 characters, secrets and emails masked) — Session excerpts.",
+    "settings.models.insights.sends.skillOverlap": "May send skill names and descriptions — Metadata only.",
+    "settings.models.insights.sends.workCategory": "May send titles, project folder names, branch names and action counts — Metadata only.",
+    "settings.models.insights.sessionStatus": "Session status (“waiting for me”)",
+    "settings.models.insights.title": "Session intelligence",
+    "settings.models.insights.today": "Today: {count}",
+    "settings.models.insights.workCategory": "Work categories and spend by category",
+    "settings.models.intro": "Optional. Lets Vibe Bar features ask a model you configure. Off by default: nothing is sent until you turn this on, add an endpoint, route a use to it and allow a kind of data.",
+    "settings.models.key.missing": "No key saved. A model server on this Mac can run without one.",
+    "settings.models.key.remove": "Remove key",
+    "settings.models.privacyModeBlocks": "Privacy mode is on, so nothing is sent — connection tests included.",
+    "settings.models.protocols.anthropicMessages": "Anthropic-compatible (Messages)",
+    "settings.models.protocols.geminiGenerateContent": "Google Gemini (generateContent)",
+    "settings.models.protocols.openAIChat": "OpenAI-compatible (Chat Completions)",
+    "settings.models.reason.budgetExhausted": "Daily budget used up",
+    "settings.models.reason.credentialUnavailable": "Keychain unavailable",
+    "settings.models.reason.demoMode": "Demo mode",
+    "settings.models.reason.disabled": "Models are off",
+    "settings.models.reason.invalidConfiguration": "Check the base URL and model ID",
+    "settings.models.reason.missingAPIKey": "No API key saved",
+    "settings.models.reason.notPermitted": "This kind of data is not allowed",
+    "settings.models.reason.privacyMode": "Privacy mode is on",
+    "settings.models.reason.usageStateUnreadable": "Today's usage record is unreadable; calls resume tomorrow",
+    "settings.models.routing.decision": "Judgments",
+    "settings.models.routing.generation": "Text generation",
+    "settings.models.routing.note": "A use set to Off makes every feature that needs it skip that step.",
+    "settings.models.routing.off": "Off",
+    "settings.models.routing.title": "Uses",
+    "settings.models.test.button": "Test Connection",
+    "settings.models.test.failed": "{reason} · {milliseconds} ms",
+    "settings.models.test.note": "A test sends one fixed sentence and no data of yours. It works while models are off, and counts as one request.",
+    "settings.models.test.running": "Testing…",
+    "settings.models.test.simulated": "Connected (simulated in demo mode)",
+    "settings.models.test.succeeded": "Connected · {milliseconds} ms",
     "settings.muse.allowKeychainAccess": "Allow Keychain Access…",
     "settings.muse.allowKeychainAccessHelp": "macOS asks once whether Vibe Bar may read the login the muse CLI saved. Choose Always Allow so background refreshes can read it without asking again.",
     "settings.muse.keychainAccessAllowed": "Vibe Bar can read the Muse Code login.",
@@ -6075,6 +7100,32 @@ export const messages: {
     "settings.privacyMode": "Privacy mode",
     "settings.privacyModeDetail": "Privacy mode keeps cost data off disk and clears local cost history, snapshots, and scan cache.",
     "settings.providerSource": "{provider} source",
+    "settings.quotaAlerts.demoMode": "Demo mode never sends notifications.",
+    "settings.quotaAlerts.enable": "Send quota alerts",
+    "settings.quotaAlerts.firstLook": "Turning alerts on records what is already past a threshold without notifying.",
+    "settings.quotaAlerts.hoursBeforeExpiry": "Within {hours} h of expiry",
+    "settings.quotaAlerts.hoursBeforeReset": "Within {hours} h of the reset",
+    "settings.quotaAlerts.intro": "Optional macOS notifications when a quota needs attention. They are checked after each refresh, each is sent once per window cycle, and numbers kept from a failed refresh never send one.",
+    "settings.quotaAlerts.lowBalance": "When a balance falls to an amount",
+    "settings.quotaAlerts.lowBalanceAmount": "At or below {amount}",
+    "settings.quotaAlerts.lowBalanceDetail": "For providers that report a dollar balance: Codex credits, OpenRouter, Ollama.",
+    "settings.quotaAlerts.minimumUnused": "At least {percent}% unused",
+    "settings.quotaAlerts.mute": "Alerts by provider",
+    "settings.quotaAlerts.muteDetail": "A provider switched off here is still tracked, so switching it back on does not send a backlog.",
+    "settings.quotaAlerts.notify": "Notify",
+    "settings.quotaAlerts.openNotificationSettings": "Open Notification Settings…",
+    "settings.quotaAlerts.permission": "Permission",
+    "settings.quotaAlerts.permissionAllowed": "Allowed",
+    "settings.quotaAlerts.permissionDenied": "Off for Vibe Bar in System Settings. No alerts can be shown.",
+    "settings.quotaAlerts.permissionNotAsked": "Not asked yet. Turning alerts on asks macOS once.",
+    "settings.quotaAlerts.permissionRequestFailed": "macOS did not register Vibe Bar for notifications. Check System Settings › Notifications; no alerts can be shown until it is listed and allowed there.",
+    "settings.quotaAlerts.permissionUnavailable": "Notifications are unavailable here: Vibe Bar is not running from its app bundle.",
+    "settings.quotaAlerts.privacyMode": "With privacy mode on, alerts leave out dollar amounts.",
+    "settings.quotaAlerts.resetCredits": "Before reset credits expire",
+    "settings.quotaAlerts.thresholds": "Thresholds (% used)",
+    "settings.quotaAlerts.thresholdsDetail": "Up to four, separated by commas. A read past two at once sends only the higher.",
+    "settings.quotaAlerts.unusedBeforeReset": "Before a weekly or longer window renews with much unused",
+    "settings.quotaAlerts.usageThreshold": "When a window reaches a threshold",
     "settings.ready": "Ready",
     "settings.refreshEvery": "Refresh every",
     "settings.refreshOnPopoverOpen": "Refresh when the popover opens",
@@ -6165,7 +7216,9 @@ export const messages: {
     "settings.section.menuBar": "Menu Bar",
     "settings.section.menuBarHealth": "Menu Bar Health",
     "settings.section.miniWindows": "Mini Windows",
+    "settings.section.models": "Models",
     "settings.section.privacy": "Privacy",
+    "settings.section.quotaAlerts": "Quota Alerts",
     "settings.section.refreshing": "Refreshing",
     "settings.section.remoteProbes": "Remote Probes",
     "settings.section.system": "System",
@@ -6432,23 +7485,46 @@ export const messages: {
     "workbench.filter.soloHint": "⌥-click keeps only that one",
     "workbench.header.refreshPage": "Refresh {page}",
     "workbench.library.addMCP": "Add MCP server",
+    "workbench.library.adopt": "Adopt",
+    "workbench.library.adoptHelp": "Record this file as a Library definition so it can be shared with other agents. The file is not moved or rewritten.",
     "workbench.library.adoptLink": "Adopt link",
     "workbench.library.adoptLinkHelp": "Record this link so Vibe Bar can switch it per agent. Nothing on disk changes, and the folder it points to is never written.",
     "workbench.library.arguments": "Arguments (JSON array)",
     "workbench.library.availableTo": "Available to {agents}",
+    "workbench.library.block.affects": "Read by: {agents}",
+    "workbench.library.block.content": "Content",
+    "workbench.library.block.corrupt": "Block markers in this file are broken, repeated or nested; nothing is written until they are fixed.",
+    "workbench.library.block.empty": "No managed blocks yet.",
+    "workbench.library.block.foreign": "Not written by Vibe Bar",
+    "workbench.library.block.id": "Block id",
+    "workbench.library.block.idHelp": "Lowercase letters, digits and -, up to 64 characters.",
+    "workbench.library.block.intro": "A managed block is a marked section Vibe Bar keeps inside an instruction file; the rest of the file stays yours.",
+    "workbench.library.block.linked": "This file links to a shared file: the block goes into that file, for every agent reading it. The link stays a link.",
+    "workbench.library.block.modified": "Changed outside Vibe Bar; yours now",
+    "workbench.library.block.new": "New block",
+    "workbench.library.block.removeFrom": "Remove from {file}",
+    "workbench.library.block.section": "Managed blocks",
+    "workbench.library.block.targets": "Write into",
     "workbench.library.brokenLink": "Broken link",
     "workbench.library.canonical": "Shared instructions",
     "workbench.library.command": "Command",
+    "workbench.library.commands": "Slash commands",
     "workbench.library.confirmDelete": "Delete {name}?",
+    "workbench.library.confirmDeleteResource": "Delete {name}? Copies Vibe Bar manages are removed (backed up first); copies you changed stay.",
     "workbench.library.cyclicLink": "Link cycle",
+    "workbench.library.description": "Description",
     "workbench.library.discovered": "Discovered on disk",
     "workbench.library.discoveredDetail": "Shared resources found on disk, with source links.",
     "workbench.library.edit": "Edit",
     "workbench.library.editInstructions": "Edit instructions",
+    "workbench.library.emptyHooks": "No hooks found",
     "workbench.library.emptyMCP": "No MCP servers found",
+    "workbench.library.emptyResources": "Nothing in the Library yet. Create one, or adopt a file an agent already has.",
     "workbench.library.environment": "Environment variables (JSON object)",
     "workbench.library.error.ambiguousDefinition": "Multiple definitions use the same name. Check the source file.",
     "workbench.library.error.backupMissing": "The backup is no longer available.",
+    "workbench.library.error.confirmationMismatch": "Something changed since you confirmed; nothing was written. Review it again.",
+    "workbench.library.error.corruptMarkers": "Block markers are broken, repeated or nested; nothing was written.",
     "workbench.library.error.invalidBackup": "This backup could not be verified.",
     "workbench.library.error.invalidDefinition": "Check the server name, transport, and required fields.",
     "workbench.library.error.invalidDocument": "The configuration could not be parsed. Open the source file to check it.",
@@ -6460,17 +7536,62 @@ export const messages: {
     "workbench.library.error.notOwnedProjection": "This link is managed elsewhere. Open its source to change it.",
     "workbench.library.error.oversizedFile": "This file exceeds the editor's size limit.",
     "workbench.library.error.projectionModified": "The link was changed outside Vibe Bar. Refresh to inspect it.",
+    "workbench.library.error.renderedTooLarge": "Written out for this agent, the file would be larger than the Library can read back (512 KB), so nothing was written. Shorten the prompt.",
     "workbench.library.error.sameNameConflict": "A different resource already uses this name in the target.",
     "workbench.library.error.staleRevision": "The source changed. Refresh before saving.",
+    "workbench.library.error.stillShared": "Still written into an agent; remove it there first.",
     "workbench.library.error.symlinkLoop": "This link forms a cycle. Open its location to repair it.",
+    "workbench.library.error.targetBusy": "The agent is saving this file right now; nothing was written. Try again.",
     "workbench.library.error.unsafePath": "This path is outside the supported resource locations.",
     "workbench.library.error.unsupportedConversion": "This definition has settings that cannot be shared with the selected agent.",
     "workbench.library.error.unsupportedTOML": "This TOML syntax needs to be edited in the source file.",
     "workbench.library.error.unsupportedTarget": "This agent does not support this file-based operation.",
     "workbench.library.error.unsupportedTransport": "This agent does not support the selected transport.",
     "workbench.library.failed": "Operation could not complete ({code}).",
+    "workbench.library.foundInAgents": "Found in agents",
     "workbench.library.headers": "HTTP headers (JSON object)",
+    "workbench.library.hook.action.add": "Add",
+    "workbench.library.hook.action.release": "Stop managing it",
+    "workbench.library.hook.action.reuse": "Already there (yours); nothing written",
+    "workbench.library.hook.action.reuseRemovingOwn": "Yours already matches; remove the entry Vibe Bar wrote",
+    "workbench.library.hook.action.unchanged": "Already up to date",
+    "workbench.library.hook.action.update": "Update the entry Vibe Bar wrote",
+    "workbench.library.hook.allTools": "every tool",
+    "workbench.library.hook.alsoRunBy": "Also run hooks from this file: {agents}. A command an agent already has in its own file is skipped.",
+    "workbench.library.hook.codexAwaiting": "Written — waiting for your approval in Codex (start Codex and choose Review hooks)",
+    "workbench.library.hook.codexRecorded": "Codex has a review record here; it asks again if the command changed",
+    "workbench.library.hook.codexReview": "Codex runs it only after you trust it: the next time Codex starts it asks you to review new or changed hooks. Vibe Bar never approves hooks for you.",
+    "workbench.library.hook.confirmBody": "The command below is written exactly as shown, and the agent will run it on its own from then on. Only this confirmation allows it.",
+    "workbench.library.hook.confirmDelete": "Delete {name}? Remove it from every agent first.",
+    "workbench.library.hook.confirmShare": "Write this hook into these agents?",
+    "workbench.library.hook.confirmWithdraw": "Remove this hook from the agent?",
+    "workbench.library.hook.confirmWrite": "Write",
+    "workbench.library.hook.empty": "No Library hooks yet.",
+    "workbench.library.hook.event": "Event",
+    "workbench.library.hook.event.afterTool": "After a tool runs",
+    "workbench.library.hook.event.beforeTool": "Before a tool runs",
+    "workbench.library.hook.event.prompt": "When a prompt is sent",
+    "workbench.library.hook.event.sessionStart": "When a session starts",
+    "workbench.library.hook.event.turnEnd": "When a turn ends",
+    "workbench.library.hook.file": "File",
+    "workbench.library.hook.intro": "A hook makes an agent run a shell command on its own. Each share and each removal shows exactly what will be written and needs your confirmation; nothing is ever shared ahead of time.",
+    "workbench.library.hook.matcher": "Matcher (optional)",
+    "workbench.library.hook.matcherHelp": "Only for an agent's own event, written as you type it. Portable events run for every tool.",
+    "workbench.library.hook.modified": "You changed or removed this entry, so it is yours; click its circle to stop managing it — the file is left as it is.",
+    "workbench.library.hook.nativeName": "Event name",
+    "workbench.library.hook.new": "New hook",
+    "workbench.library.hook.outdated": "Written from an older version; share again to update.",
+    "workbench.library.hook.ownEvent": "{agent}'s own event",
+    "workbench.library.hook.releaseNote": "The entry Vibe Bar wrote is gone or you changed it. Vibe Bar only forgets it; the file stays exactly as it is.",
+    "workbench.library.hook.savedReshare": "Saved. Agents keep the previous command until you share again.",
+    "workbench.library.hook.section": "Library hooks",
+    "workbench.library.hook.shareAll": "Share…",
+    "workbench.library.hook.timeout": "Timeout (seconds, optional)",
+    "workbench.library.hooks": "Hooks",
+    "workbench.library.hooksFound": "Hooks already in each agent's file. Nothing here is run; credential-like text is hidden.",
     "workbench.library.instructions": "AGENTS.md",
+    "workbench.library.instructions.compatReaders": "Also read this file while a compatibility setting is on: {agents}. If both files lead to the shared instructions, the instructions are read twice. Vibe Bar does not change that setting.",
+    "workbench.library.keptFor": "Kept only for {agent}: {fields}",
     "workbench.library.linkInstructions": "Link shared instructions",
     "workbench.library.linkMissing": "Link removed",
     "workbench.library.linkReplacedDetail": "The adopted link was replaced by a folder. Use Import Existing to manage that folder instead.",
@@ -6478,14 +7599,26 @@ export const messages: {
     "workbench.library.managed": "Managed",
     "workbench.library.mcp": "MCP servers",
     "workbench.library.missingSkillFile": "SKILL.md missing",
+    "workbench.library.newCommand": "New command",
+    "workbench.library.newSubagent": "New subagent",
+    "workbench.library.notAvailableFor": "Not available for {agents}",
     "workbench.library.notCreated": "Not created",
     "workbench.library.overrideActive": "{file} takes precedence over these instructions.",
+    "workbench.library.prompt": "Prompt",
+    "workbench.library.provided.builtIn": "Built in",
+    "workbench.library.provided.empty": "Nothing found",
+    "workbench.library.provided.intro": "Agents load these from their own built-in folders and plugins. Vibe Bar only lists them: they are not shared, edited or adopted.",
+    "workbench.library.provided.off": "Off in the agent",
+    "workbench.library.provided.plugin": "Plugin: {name}",
+    "workbench.library.provided.section": "Loaded by the agent",
     "workbench.library.readOnlySource": "Files remain in their source folder.",
     "workbench.library.readable": "Readable",
     "workbench.library.removeProjection": "Remove link",
+    "workbench.library.resources": "Agents & commands",
     "workbench.library.saveResult": "Saved",
     "workbench.library.sourceChanged": "Source changed",
     "workbench.library.sourceChangedDetail": "This link no longer points where Vibe Bar recorded it. Changes are paused until you re-confirm its source or unlink it.",
+    "workbench.library.subagents": "Subagents",
     "workbench.library.subtitle": "Skills, MCP servers, and shared agent instructions",
     "workbench.library.target": "Target",
     "workbench.library.targets": "Share with",
@@ -6493,7 +7626,49 @@ export const messages: {
     "workbench.library.tooLarge": "Preview exceeds the read limit",
     "workbench.library.transport": "Transport",
     "workbench.library.unreadable": "Cannot read resource",
+    "workbench.library.unsupportedFolder": "{agent} no longer reads this folder",
     "workbench.library.url": "Server URL",
+    "workbench.library.willNotInclude": "Sharing to {agent} will not include: {fields}",
+    "workbench.memory.binding.bind": "Bind",
+    "workbench.memory.binding.choose": "Choose a vault",
+    "workbench.memory.binding.generator.confirm": "Only one Mac should write BRIEF.md and hub blocks. Take over from the other Mac?",
+    "workbench.memory.binding.generator.other": "Another Mac writes the daily brief and hub blocks.",
+    "workbench.memory.binding.generator.takeOver": "Make this Mac the generator",
+    "workbench.memory.binding.generator.this": "This Mac writes the daily brief and hub blocks.",
+    "workbench.memory.binding.indexing": "Indexing…",
+    "workbench.memory.binding.initialise": "Initialise vault",
+    "workbench.memory.binding.initialiseDetail": "This vault is empty. Initialise writes _system/memory.json, the folders and three Bases views. Nothing else is touched.",
+    "workbench.memory.binding.intro": "Pick a vault Obsidian already knows. Vibe Bar indexes it, answers agents' memory tools from it, and writes only through those tools.",
+    "workbench.memory.binding.migration": "This vault needs migrating to format 2 ({reason}). Use the separate migration tool; Vibe Bar does not migrate notes.",
+    "workbench.memory.binding.missing.demo": "Demo mode only binds vaults inside the demo home.",
+    "workbench.memory.binding.missing.moved": "The vault moved since it was bound. Bind it again to continue.",
+    "workbench.memory.binding.missing.path": "The bound vault's folder is missing. Memory is paused.",
+    "workbench.memory.binding.missing.registry": "The bound vault is no longer in Obsidian's list. Memory is paused.",
+    "workbench.memory.binding.none": "Obsidian has no registered vaults on this Mac.",
+    "workbench.memory.binding.rebuild": "Rebuild index",
+    "workbench.memory.binding.title": "Vault",
+    "workbench.memory.binding.unbind": "Unbind",
+    "workbench.memory.empty": "Nothing here yet.",
+    "workbench.memory.openInObsidian": "Open in Obsidian",
+    "workbench.memory.pinned": "Pinned",
+    "workbench.memory.preview.missing": "This note is no longer in the index.",
+    "workbench.memory.recent": "Recent",
+    "workbench.memory.results": "Results",
+    "workbench.memory.review": "Review queue",
+    "workbench.memory.review.category.candidate": "Candidate",
+    "workbench.memory.review.category.conflict": "Conflict",
+    "workbench.memory.review.category.duplicate": "Duplicate name",
+    "workbench.memory.review.category.nonconforming": "Non-conforming",
+    "workbench.memory.review.category.oversized": "Oversized",
+    "workbench.memory.review.category.pending": "Interrupted write",
+    "workbench.memory.review.category.proposal": "Proposal",
+    "workbench.memory.review.category.stale": "Stale",
+    "workbench.memory.reviewEmpty": "The review queue is empty.",
+    "workbench.memory.search.placeholder": "Search memory",
+    "workbench.memory.status.notes": "{count, plural, one {# note} other {# notes}}",
+    "workbench.memory.status.off": "Not bound",
+    "workbench.memory.subtitle": "One Obsidian vault as every agent's long-term memory",
+    "workbench.memory.title": "Memory",
     "workbench.page.resets.subtitle": "Cycles, refills, and run-out forecasts",
     "workbench.page.resets.title": "Resets",
     "workbench.page.sessions.subtitle": "Search and resume local agent sessions",
@@ -6547,6 +7722,24 @@ export const messages: {
     "workbench.sessions.conversation.unreadable": "This session's structure could not be read.",
     "workbench.sessions.conversation.viewRaw": "Open the raw transcript",
     "workbench.sessions.conversation.windowed": "Large log: turns are read one at a time.",
+    "workbench.sessions.convert.button": "Convert",
+    "workbench.sessions.convert.confirm": "Convert to a {harness} session?",
+    "workbench.sessions.convert.doneMessage": "Kept {messages, plural, one {# message} other {# messages}} and {kept, plural, one {# tool call} other {# tool calls}} with their output. Summarized {summarized, plural, one {# tool call} other {# tool calls}} as text. Left out {omitted, plural, one {# item} other {# items}} (thinking, encrypted content, harness context). The original session is unchanged.",
+    "workbench.sessions.convert.doneTitle": "Converted to a {harness} session",
+    "workbench.sessions.convert.error.noWorkingDirectory": "The session recorded no working directory to resume it in.",
+    "workbench.sessions.convert.error.nothingToConvert": "The session has no user message to carry over.",
+    "workbench.sessions.convert.error.sourceNotVerified": "The session's log could not be verified; refresh the list and try again.",
+    "workbench.sessions.convert.error.targetDirectoryMissing": "The target harness's {folder} folder does not exist yet; run it once first.",
+    "workbench.sessions.convert.error.targetExists": "A session file with the new name already exists; nothing was written.",
+    "workbench.sessions.convert.error.targetPathRejected": "The target session folder is not a plain folder inside the harness's own directory.",
+    "workbench.sessions.convert.error.unsupportedSource": "Only Claude Code and Codex sessions can be converted.",
+    "workbench.sessions.convert.error.verificationFailed": "The new session did not read back correctly and was removed.",
+    "workbench.sessions.convert.error.workingDirectoryUnsupported": "Claude Code cannot resume sessions for a folder path this long.",
+    "workbench.sessions.convert.error.writeFailed": "The new session could not be written: {reason}",
+    "workbench.sessions.convert.failed": "The session could not be converted: {reason}",
+    "workbench.sessions.convert.menu": "Convert to {harness} Session…",
+    "workbench.sessions.convert.message": "Vibe Bar writes a new {harness} session into that harness's own session folder, with this conversation's messages, working directory and times, so it can be resumed there. The original session is left as it is. Tool calls the target harness has no tool for are carried as text; thinking and encrypted content are not carried.",
+    "workbench.sessions.convert.progress": "Converting…",
     "workbench.sessions.copyResumeCommand": "Copy resume command",
     "workbench.sessions.copySessionID": "Copy session ID",
     "workbench.sessions.copySessionIDLabel": "Session ID {id}. Copy",
@@ -6563,12 +7756,28 @@ export const messages: {
     "workbench.sessions.details.expanded": "Expanded",
     "workbench.sessions.duration.lessThanSecond": "<1s",
     "workbench.sessions.duration.seconds": "{seconds}s",
+    "workbench.sessions.empty.filtersNoMatchDetail": "No indexed session matches the current harness, date and folder filters. Widen them to see more.",
     "workbench.sessions.empty.indexUnavailableDetail": "The index under ~/.vibebar could not be opened, so sessions cannot be listed this session.",
     "workbench.sessions.empty.indexUnavailableTitle": "Session index unavailable",
     "workbench.sessions.empty.noLogsDetail": "No session logs were found on this Mac for any of the {count} harnesses Vibe Bar scans.",
     "workbench.sessions.empty.noMatchTitle": "No sessions match",
     "workbench.sessions.empty.scanningDetail": "Still scanning the session logs on disk.",
     "workbench.sessions.empty.searchNoMatchDetail": "Nothing in the indexed sessions matches that search.",
+    "workbench.sessions.export.copied": "Markdown copied to the clipboard.",
+    "workbench.sessions.export.copy": "Copy as Markdown",
+    "workbench.sessions.export.failed": "The Markdown could not be saved: {reason}",
+    "workbench.sessions.export.field.models": "Models",
+    "workbench.sessions.export.field.project": "Project folder",
+    "workbench.sessions.export.field.sessionID": "Session ID",
+    "workbench.sessions.export.includeThinking": "Include thinking summaries",
+    "workbench.sessions.export.menu": "Export Markdown…",
+    "workbench.sessions.export.partial": "Only the first {count} messages of a larger log are included; load the entire transcript to export all of it.",
+    "workbench.sessions.export.progress": "Exporting Markdown…",
+    "workbench.sessions.export.saved": "Saved {file}.",
+    "workbench.sessions.export.scopeConversation": "Whole conversation, with tool calls",
+    "workbench.sessions.export.scopeLabel": "Include",
+    "workbench.sessions.export.scopeMessages": "Messages only",
+    "workbench.sessions.export.unreadable": "This session's log could not be read for export.",
     "workbench.sessions.fact.created": "Created",
     "workbench.sessions.fact.cwd": "CWD",
     "workbench.sessions.fact.id": "ID",
@@ -6600,6 +7809,43 @@ export const messages: {
     "workbench.sessions.groupByProject": "Group by project",
     "workbench.sessions.index.scanning": "scanning…",
     "workbench.sessions.index.unavailable": "index unavailable",
+    "workbench.sessions.insights.category.bugFix": "Bug fix",
+    "workbench.sessions.insights.category.button": "Work mix",
+    "workbench.sessions.insights.category.coverage": "Covers {judged} of the {total} sessions in the list (sessions whose stats are not read yet are left out).",
+    "workbench.sessions.insights.category.empty": "No session stats to group yet.",
+    "workbench.sessions.insights.category.estimateNote": "Estimated categories come from title keywords and tool counts; the decision model, when allowed, judges from metadata only.",
+    "workbench.sessions.insights.category.estimated": "{count} estimated",
+    "workbench.sessions.insights.category.feature": "New feature",
+    "workbench.sessions.insights.category.lowerBound": "Some usage could not be priced; costs are a lower bound.",
+    "workbench.sessions.insights.category.ops": "Ops & release",
+    "workbench.sessions.insights.category.other": "Other",
+    "workbench.sessions.insights.category.refactor": "Refactor",
+    "workbench.sessions.insights.category.research": "Research & reading",
+    "workbench.sessions.insights.category.title": "Spend by kind of work",
+    "workbench.sessions.insights.category.writing": "Writing & docs",
+    "workbench.sessions.insights.project.accept": "Accept",
+    "workbench.sessions.insights.project.button": "Projects ({count})",
+    "workbench.sessions.insights.project.ignore": "Ignore",
+    "workbench.sessions.insights.project.intro": "Accepting a suggestion assigns the session to that project in Vibe Bar only. The agent's session files are not changed.",
+    "workbench.sessions.insights.project.none": "No suggestions for the sessions in the list.",
+    "workbench.sessions.insights.project.reason.model": "Picked by the decision model from its title and paths.",
+    "workbench.sessions.insights.project.reason.nameMentioned": "Its title or first prompt names this project.",
+    "workbench.sessions.insights.project.reason.pathInside": "It used files inside this project.",
+    "workbench.sessions.insights.project.suggestion": "Probably {project}",
+    "workbench.sessions.insights.project.title": "Sessions outside projects",
+    "workbench.sessions.insights.status.all": "All sessions",
+    "workbench.sessions.insights.status.byModel": "Judged by the decision model",
+    "workbench.sessions.insights.status.byRules": "Judged from the session's structure",
+    "workbench.sessions.insights.status.ended": "Ended",
+    "workbench.sessions.insights.status.error": "Error",
+    "workbench.sessions.insights.status.filter": "Status",
+    "workbench.sessions.insights.status.groupTitle": "Waiting for me ({count})",
+    "workbench.sessions.insights.status.needsMe": "Waiting for me",
+    "workbench.sessions.insights.status.noneWaiting": "Nothing is waiting for you.",
+    "workbench.sessions.insights.status.running": "Running",
+    "workbench.sessions.insights.status.uncertain": "Uncertain",
+    "workbench.sessions.insights.status.waitingApproval": "Waiting for approval",
+    "workbench.sessions.insights.status.waitingReply": "Waiting for your reply",
     "workbench.sessions.kind.agentCreated": "Agent thread",
     "workbench.sessions.kind.automation": "Automation",
     "workbench.sessions.kind.exec": "Headless",
@@ -6611,6 +7857,7 @@ export const messages: {
     "workbench.sessions.list.costHelp": "Estimated cost at list prices: {cost}",
     "workbench.sessions.list.expandThreads": "Show the threads this session started",
     "workbench.sessions.list.loadingThreads": "Reading threads…",
+    "workbench.sessions.list.searchCapNotice": "Showing the first {count} matches. Add words to the search to narrow them.",
     "workbench.sessions.list.threadCount": "{count, plural, one {1 thread} other {# threads}}",
     "workbench.sessions.list.tokensHelp": "{tokens} tokens in this session",
     "workbench.sessions.list.untitled": "Untitled session",
@@ -6649,7 +7896,9 @@ export const messages: {
     "workbench.sessions.outline.label": "Show the transcript outline",
     "workbench.sessions.page.next": "Next",
     "workbench.sessions.page.previous": "Previous",
+    "workbench.sessions.project.noFolder": "No folder recorded",
     "workbench.sessions.project.none": "No project",
+    "workbench.sessions.project.outside": "Outside projects",
     "workbench.sessions.project.projectless": "Projectless",
     "workbench.sessions.rail.allHelp": "Show sessions from every harness",
     "workbench.sessions.rail.collapse": "Collapse the harness column",
@@ -6724,6 +7973,8 @@ export const messages: {
     "workbench.sessions.toast.openedIn": "Opened in {terminal}.",
     "workbench.sessions.toast.sessionIDCopied": "Session ID copied.",
     "workbench.sessions.toast.sourcePathCopied": "Source path copied.",
+    "workbench.sessions.toast.trashed": "{count, plural, one {Moved # session to the Trash. Put it back from the Trash if you need it.} other {Moved # sessions to the Trash. Put them back from the Trash if you need them.}}",
+    "workbench.sessions.toast.trashedPartial": "Moved {trashed} to the Trash, kept {kept}: {reason}",
     "workbench.sessions.toc.heading": "Contents",
     "workbench.sessions.toc.hide": "Hide the contents",
     "workbench.sessions.toc.unsupported": "Turn contents are available for Codex and Claude Code sessions. The raw transcript has its own outline.",
@@ -6739,6 +7990,15 @@ export const messages: {
     "workbench.sessions.transcript.readFailed": "This session's log could not be read.",
     "workbench.sessions.transcript.truncatedDetail": "{parsed} read of {file}. Reading all of it holds the whole transcript in memory.",
     "workbench.sessions.transcript.truncatedTitle": "Showing the first {count, plural, one {# message} other {# messages}} of a very large log",
+    "workbench.sessions.trash.button": "Move to Trash",
+    "workbench.sessions.trash.confirm": "{count, plural, one {Move # session to the Trash?} other {Move # sessions to the Trash?}}",
+    "workbench.sessions.trash.countButton": "Move {count} to Trash",
+    "workbench.sessions.trash.deletePermanently": "Delete Permanently",
+    "workbench.sessions.trash.keep": "Keep Them",
+    "workbench.sessions.trash.menu": "Move to Trash…",
+    "workbench.sessions.trash.message": "The session logs and their companion files go to the Trash. Until the Trash is emptied you can put them back from there.",
+    "workbench.sessions.trash.unavailableMessage": "Their disk has no Trash, so nothing was deleted. Delete them permanently instead? This cannot be undone.",
+    "workbench.sessions.trash.unavailableTitle": "{count, plural, one {# session could not go to the Trash} other {# sessions could not go to the Trash}}",
     "workbench.sessions.turn.answerCopied": "Answer copied.",
     "workbench.sessions.turn.commands": "{count, plural, one {1 command} other {# commands}}",
     "workbench.sessions.turn.continueLoading": "Continue reading",
@@ -6791,17 +8051,34 @@ export const messages: {
     "workbench.skills.backups.restoreHelp": "Copy the snapshot back into ~/.agents/skills",
     "workbench.skills.backups.subtitle": "Taken automatically before an uninstall or an update.",
     "workbench.skills.backups.title": "Skill Backups",
+    "workbench.skills.badge.checkFailed": "CAN'T CHECK",
     "workbench.skills.badge.copies": "{count, plural, one {# OTHER COPY} other {# OTHER COPIES}}",
     "workbench.skills.badge.copiesHelp": "The same skill name exists elsewhere on this Mac. Click to compare.",
+    "workbench.skills.badge.differsFromUpstream": "DIFFERS FROM UPSTREAM",
+    "workbench.skills.badge.differsFromUpstreamHelp": "This copy differs from the repository, and it was installed before Vibe Bar recorded what it installed, so it cannot tell whether the repository changed or the copy was edited. Updating asks first and backs the copy up.",
     "workbench.skills.badge.installed": "INSTALLED",
+    "workbench.skills.badge.locallyModifiedUpstreamHelp": "Edited here since it was installed; the repository has not changed.",
     "workbench.skills.badge.modified": "MODIFIED",
     "workbench.skills.badge.modifiedHelp": "Files in the shared copy changed since Vibe Bar last recorded them",
     "workbench.skills.badge.nativeOff": "{app} OFF",
     "workbench.skills.badge.nativeOffHelp": "Projected, but disabled by the harness's own configuration",
     "workbench.skills.badge.nativeUnknown": "NATIVE STATE ?",
     "workbench.skills.badge.nativeUnknownHelp": "The harness configuration could not be parsed safely",
+    "workbench.skills.badge.tryLater": "TRY LATER",
+    "workbench.skills.badge.unavailableHelp.localCopyUnreadable": "The shared copy could not be read, so it was not compared.",
+    "workbench.skills.badge.unavailableHelp.network": "The check did not reach GitHub. Nothing is known about updates until it does.",
+    "workbench.skills.badge.unavailableHelp.rateLimited": "GitHub's limit for unauthenticated requests is used up. Try again later.",
+    "workbench.skills.badge.unavailableHelp.rateLimitedUntil": "GitHub's limit for unauthenticated requests is used up. Try again after {time}.",
+    "workbench.skills.badge.unavailableHelp.repositoryUnreachable": "The repository or branch could not be reached — it may be deleted, renamed, or private.",
+    "workbench.skills.badge.unavailableHelp.sourceUnknown": "Its source repository is unknown, so it cannot be checked.",
+    "workbench.skills.badge.upToDate": "UP TO DATE",
+    "workbench.skills.badge.upToDateHelp": "Matches the repository as of the last check.",
     "workbench.skills.badge.update": "UPDATE",
+    "workbench.skills.badge.updateAvailableHelp": "The repository has newer content and this copy has no local edits. Updating backs it up first.",
     "workbench.skills.badge.updateHelpModified": "The repository has newer content. Updating backs up and then replaces your local edits.",
+    "workbench.skills.badge.updateWithLocalChangesHelp": "The repository has newer content, and this copy was edited here. Vibe Bar will not replace the edits unless you choose Update Anyway.",
+    "workbench.skills.badge.upstreamRemoved": "REMOVED UPSTREAM",
+    "workbench.skills.badge.upstreamRemovedHelp": "The repository no longer has this skill. Your copy stays as it is.",
     "workbench.skills.builtInCount": "{count, plural, one {# built-in} other {# built-in}}",
     "workbench.skills.bulk.apply": "Apply",
     "workbench.skills.bulk.confirmDisableTitle": "Disable {app} for {count, plural, one {# skill} other {# skills}}?",
@@ -6891,6 +8168,18 @@ export const messages: {
     "workbench.skills.copies.useCompared": "Use Compared",
     "workbench.skills.countFiltered": "{shown} of {total} skills",
     "workbench.skills.countTotal": "{count, plural, one {# skill} other {# skills}}",
+    "workbench.skills.diagnostics.finding.descriptionTooLong": "Description is {characters} characters; agents may cut it at 1,024.",
+    "workbench.skills.diagnostics.finding.missingTrigger": "Description does not say when to use it.",
+    "workbench.skills.diagnostics.finding.neverTriggered": "Never triggered in the last {days, plural, one {# day} other {# days}}.",
+    "workbench.skills.diagnostics.finding.oftenAbandoned": "Triggered in {triggered, plural, one {# session} other {# sessions}}; {abandoned} ended right after it.",
+    "workbench.skills.diagnostics.finding.overlaps": "Its description overlaps {skill}; the agent may pick the wrong one.",
+    "workbench.skills.diagnostics.intro": "Read-only findings from usage counts and descriptions. Nothing here changes a skill.",
+    "workbench.skills.diagnostics.noUsage": "Too few scanned sessions to judge usage; open Usage Stats once to fill the activity cache.",
+    "workbench.skills.diagnostics.none": "No findings.",
+    "workbench.skills.diagnostics.run": "Diagnose",
+    "workbench.skills.diagnostics.running": "Reading usage…",
+    "workbench.skills.diagnostics.scanned": "Usage from {count, plural, one {# session} other {# sessions}} in the last {days, plural, one {# day} other {# days}}.",
+    "workbench.skills.diagnostics.title": "Skill diagnostics",
     "workbench.skills.discover": "Discover",
     "workbench.skills.discover.availableEmpty": "Scan the configured repositories, or install a skills.sh result, to list what is available.",
     "workbench.skills.discover.availableTitle": "Available skills",
@@ -6992,6 +8281,13 @@ export const messages: {
     "workbench.skills.toast.archiveEmpty": "Nothing in that archive could be installed.",
     "workbench.skills.toast.bulkDone": "Changed {app} for {succeeded, plural, one {# skill} other {# skills}}.",
     "workbench.skills.toast.bulkPartial": "Changed {app} for {succeeded} skills; {failed} failed.",
+    "workbench.skills.toast.bulkUpdated": "Updated {updated}",
+    "workbench.skills.toast.bulkUpdatedFailed": "Updated {updated} · {failed} failed",
+    "workbench.skills.toast.bulkUpdatedSkipped": "Updated {updated} · {skipped} left alone for local changes",
+    "workbench.skills.toast.bulkUpdatedSkippedFailed": "Updated {updated} · {skipped} left alone for local changes · {failed} failed",
+    "workbench.skills.toast.checkIncomplete": "{count, plural, one {# skill could not be checked} other {# skills could not be checked}} — that is unknown, not up to date.",
+    "workbench.skills.toast.checkInconclusive": "{unavailable, plural, one {# skill could not be checked} other {# skills could not be checked}} and {baselineUnknown, plural, one {# differs from its source} other {# differ from their source}} with no known baseline — that is unknown, not up to date.",
+    "workbench.skills.toast.checkInconclusiveBaseline": "{count, plural, one {# skill differs from its source} other {# skills differ from their source}} and Vibe Bar cannot tell which side changed — that is unknown, not up to date.",
     "workbench.skills.toast.convertedToCopy": "{skill} is now a copy in the shared library.",
     "workbench.skills.toast.copiedToShared": "Copied {skill} into the shared library.",
     "workbench.skills.toast.disabledKeptProjection": "Disabled {skill} in {app} and kept its projection.",
@@ -7007,6 +8303,7 @@ export const messages: {
     "workbench.skills.toast.noSkillsFound": "No skills were found in the configured repositories.",
     "workbench.skills.toast.notFoundInRepo": "{skill} was not found in {repo}.",
     "workbench.skills.toast.projectionClearedFolderKept": "{skill}'s Vibe Bar projection was cleared for {app}, but the existing folder was left in place.",
+    "workbench.skills.toast.rateLimited": "GitHub's rate limit was reached. Try again later.",
     "workbench.skills.toast.reconfirmedSource": "Recorded the current source of {skill}.",
     "workbench.skills.toast.recorded": "Recorded {count, plural, one {# skill} other {# skills}}.",
     "workbench.skills.toast.replacedShared": "Replaced the shared copy of {skill}.",
@@ -7019,6 +8316,7 @@ export const messages: {
     "workbench.skills.toast.uninstalledLeftInPlace": "Uninstalled {skill}. Left in place for {apps}.",
     "workbench.skills.toast.unlinked": "Unlinked {skill}. The folder it pointed to was not changed.",
     "workbench.skills.toast.unlinkedLeftInPlace": "Unlinked {skill}. Left in place for {apps}.",
+    "workbench.skills.toast.updateNeedsConfirmation": "{skill} has local changes, so it was not updated.",
     "workbench.skills.toast.updated": "Updated {skill}.",
     "workbench.skills.toast.updatesAvailable": "{count, plural, one {# skill} other {# skills}} can be updated.",
     "workbench.skills.toggleHelp.installInto": "Install into {app}",
@@ -7038,6 +8336,19 @@ export const messages: {
     "workbench.skills.unlink": "Unlink",
     "workbench.skills.unlinkConfirmMessage": "Vibe Bar removes the link in ~/.agents/skills, every projection of it, and its per-skill switches. The folder it points to is not touched; a backup records where the link pointed.",
     "workbench.skills.unlinkConfirmTitle": "Unlink {skill}?",
+    "workbench.skills.update.all": "Update All · {count}",
+    "workbench.skills.update.allHelp": "Updates every skill with newer upstream content and no local edits. Each one is backed up first; edited skills are left for you to review.",
+    "workbench.skills.update.checkHelp": "Asks GitHub whether the repositories your skills came from have changed. Nothing is updated without your confirmation.",
+    "workbench.skills.update.confirmMessage": "Updating replaces this copy with the repository's version. Your current copy is backed up first and can be restored from Backups.",
+    "workbench.skills.update.confirmTitle": "{skill} has local changes",
+    "workbench.skills.update.confirmTitleUnknown": "{skill} differs from its repository",
+    "workbench.skills.update.lastChecked": "Checked {when}",
+    "workbench.skills.update.neverChecked": "Never checked",
+    "workbench.skills.update.notApplicableLinked": "Linked skills are not updated from a repository: their files belong to the folder they link to.",
+    "workbench.skills.update.notApplicableLocal": "Installed without a repository source, so there is nothing to check for updates.",
+    "workbench.skills.update.periodic": "Check Daily",
+    "workbench.skills.update.periodicHelp": "Off by default. When on, Vibe Bar asks GitHub about the repositories your skills came from at most once a day, while the app is idle. It only checks — updating always waits for your click.",
+    "workbench.skills.update.updateAnyway": "Update Anyway (Back Up Local Copy)",
     "workbench.skills.wiring.footer": "Vibe Bar writes only inside the skills folders above and the four listed config files, and backs a skill up before uninstalling it.",
     "workbench.skills.wiring.mechanismGeminiCompat": "Also reads the Gemini CLI skills folder, which holds this skill's Gemini projection.",
     "workbench.skills.wiring.mechanismSharedRoot": "Scans the shared root itself — no per-app link needed.",
@@ -7069,6 +8380,14 @@ export const messages: {
     "workbench.usage.count.calls": "{count, plural, one {# call} other {# calls}}",
     "workbench.usage.count.sessions": "{count, plural, one {# session} other {# sessions}}",
     "workbench.usage.count.uses": "{count, plural, one {# use} other {# uses}}",
+    "workbench.usage.export.button": "Export CSV…",
+    "workbench.usage.export.cancel": "Cancel export",
+    "workbench.usage.export.cancelled": "Export cancelled; no file was written.",
+    "workbench.usage.export.failed": "The CSV could not be saved: {reason}",
+    "workbench.usage.export.help": "Save every request the current filters and search select as a CSV file",
+    "workbench.usage.export.running": "Exporting…",
+    "workbench.usage.export.saved": "Saved {count} requests to {file}.",
+    "workbench.usage.export.truncated": "Saved the first {count} requests to {file}.",
     "workbench.usage.filter.allProjects": "All projects",
     "workbench.usage.filter.clearHelp": "Clear the harness, model and project filters",
     "workbench.usage.filter.project": "Project",
@@ -7099,8 +8418,16 @@ export const messages: {
     "workbench.usage.heatmap.busiest": "Busiest: {slot}",
     "workbench.usage.heatmap.cell": "{slot} · {count, plural, one {# request} other {# requests}}",
     "workbench.usage.heatmap.empty": "No request-level history in this range",
+    "workbench.usage.heatmap.modeLabel": "Heatmap view",
+    "workbench.usage.heatmap.modeWeek": "Week × hour",
+    "workbench.usage.heatmap.modeYear": "Past year",
     "workbench.usage.heatmap.subtitle": "Requests by weekday and hour, local time",
     "workbench.usage.heatmap.title": "By hour",
+    "workbench.usage.heatmap.yearCoverage": "Recorded from {date}",
+    "workbench.usage.heatmap.yearEmpty": "No usage recorded in the past year",
+    "workbench.usage.heatmap.yearLoading": "Reading the year…",
+    "workbench.usage.heatmap.yearNoRecord": "{date} · no record",
+    "workbench.usage.heatmap.yearSubtitle": "One cell per local day; blank cells have no record on this Mac",
     "workbench.usage.hero.activeDetail": "Across {count, plural, one {# day} other {# days}}",
     "workbench.usage.hero.activeTime": "Active time",
     "workbench.usage.hero.cacheDetail": "{rate} hit rate",
@@ -7111,14 +8438,42 @@ export const messages: {
     "workbench.usage.hero.sessionsDetail": "Median {median} · p90 {p90} tokens",
     "workbench.usage.hero.tokensDetail": "Prompt {input} · Out {output}",
     "workbench.usage.hero.tokensHelp": "Every token in the range: fresh input + output + cache write + cache read. The menu bar popover's token totals count the same four parts.",
+    "workbench.usage.quota.cards": "Cards",
+    "workbench.usage.quota.column.account": "Account",
+    "workbench.usage.quota.column.resets": "Resets",
+    "workbench.usage.quota.column.window": "Window",
+    "workbench.usage.quota.countHelp": "This allowance reports a count, not a percent: its limit is not known, or its history was not fully read.",
+    "workbench.usage.quota.countPartial": "partial",
+    "workbench.usage.quota.empty": "No quota has been read on this Mac yet",
+    "workbench.usage.quota.layoutLabel": "Quota layout",
+    "workbench.usage.quota.mask": "Mask accounts",
+    "workbench.usage.quota.maskHelp": "Draw account e-mails and names masked on this page, e.g. for a screenshot",
+    "workbench.usage.quota.modeLabel": "Show used or remaining",
+    "workbench.usage.quota.title": "Quotas",
+    "workbench.usage.quota.unknown": "Unknown",
+    "workbench.usage.range.customHelp": "{count, plural, one {# day, local calendar} other {# days, local calendar}}",
     "workbench.usage.range.quarter": "90 days",
     "workbench.usage.ranking.emptyModels": "No model recorded in this range",
     "workbench.usage.ranking.emptyProjects": "No project recorded in this range",
+    "workbench.usage.ranking.metricLabel": "Rank by",
     "workbench.usage.ranking.more": "+{count} more · {tokens}",
     "workbench.usage.recent.noMatch": "No session matches “{query}”",
     "workbench.usage.recent.showing": "Showing {shown} of {total}",
     "workbench.usage.recent.title": "Recent sessions",
     "workbench.usage.recent.tokens": "In {input} · Out {output} · Cache {cache}",
+    "workbench.usage.requests.matches": "{count} matches loaded",
+    "workbench.usage.requests.noMatches": "No request in this range matches the search",
+    "workbench.usage.requests.searchFurther": "Search further",
+    "workbench.usage.requests.searchHelp": "Matches the model, the harness, the project and the session's title. Codex and ChatGPT Work requests carry no session id, so their session titles cannot be matched.",
+    "workbench.usage.requests.searchPlaceholder": "Search model, project or session",
+    "workbench.usage.requests.searchedBackTo": "No match yet — searched back to {date}. Older requests are not searched yet.",
+    "workbench.usage.requests.searchedRows": "No match yet in the {count} requests searched. More remain to search.",
+    "workbench.usage.requests.searching": "Searching…",
+    "workbench.usage.requests.sessionHelp": "Session: {title}",
+    "workbench.usage.requests.speed.estimated": "Estimated: no separate first block in the log, so waiting time is included",
+    "workbench.usage.requests.speed.kindsHelp": "A plain figure is measured: the reply was written over time. ≈ is estimated: the log has no separate first block, so the whole span is used. ≥ is a lower bound: the reply was written in one go, so the real speed is at least this.",
+    "workbench.usage.requests.speed.lowerBound": "Lower bound: the reply was written in one go, so the real speed is at least this",
+    "workbench.usage.requests.speed.measured": "Measured from the session log's timestamps",
     "workbench.usage.session.empty": "No sessions in this range",
     "workbench.usage.session.noTokens": "No local token record",
     "workbench.usage.session.openHelp": "Open in Sessions",
@@ -7170,7 +8525,11 @@ export const messages: {
     "workbench.usage.trend.metric.active": "Active",
     "workbench.usage.trend.metric.messages": "Messages",
     "workbench.usage.trend.metric.output": "Output tokens",
+    "workbench.usage.trend.otherProjects": "Other or no project",
     "workbench.usage.trend.splitFlow": "Prompt · Out",
+    "workbench.usage.trend.splitLabel": "Split bars by",
+    "workbench.usage.trend.splitLoading": "Reading the split…",
+    "workbench.usage.trend.splitNone": "Total",
     "workbench.usage.trend.titleDaily": "Daily trend",
     "workbench.usage.trend.titleWeekly": "Weekly trend",
   },
@@ -7602,6 +8961,15 @@ export const messages: {
     "popover.tab.misc": "其他厂商",
     "popover.tab.miscShort": "其他",
     "popover.tab.overview": "总览",
+    "quota.alert.lowBalance.body": "余额 {amount}，已不高于你设置的 {threshold}。",
+    "quota.alert.lowBalance.bodyPrivate": "余额已不高于你设置的金额。",
+    "quota.alert.lowBalance.title": "{provider}：余额偏低",
+    "quota.alert.resetCredits.body": "即将过期的重置券：{count} 张，最早一张 {when} 后过期。",
+    "quota.alert.resetCredits.title": "{provider}：重置券即将过期",
+    "quota.alert.unusedBeforeReset.body": "仍有 {percent}% 未使用。",
+    "quota.alert.unusedBeforeReset.title": "{provider}：{window} 即将重置",
+    "quota.alert.usageThreshold.body": "已超过你设置的 {threshold}% 提醒线。",
+    "quota.alert.usageThreshold.title": "{provider}：{window} 已用 {percent}%",
     "quota.awaitingFirstObservation": "等待首次额度观测",
     "quota.bridge.empty": "没有仅存在于 CodexBar 的厂商返回额度窗口。重叠的厂商仍显示在 Vibe Bar 自己的卡片上。",
     "quota.bridge.refresh": "刷新 CodexBar 厂商",
@@ -7609,6 +8977,9 @@ export const messages: {
     "quota.bridge.subtitleVersion": "CodexBar {version} · 只读",
     "quota.bridge.title": "CodexBar 桥接",
     "quota.bucket.noResetInfo": "无重置信息",
+    "quota.capacity.estimate": "本窗口约 ≈ {tokens} tokens · ≈ {cost}（仅按本机用量估算）",
+    "quota.capacity.estimateTokensOnly": "本窗口约 ≈ {tokens} tokens（仅按本机用量估算）",
+    "quota.capacity.help": "按窗口开始以来本机记录的请求量除以已用比例估算，花费按 API 列表价折算。网页端、桌面应用、云端任务或其他电脑的用量也消耗同一额度但这里看不到，所以实际窗口至少有这么大。",
     "quota.chat.allowanceLearningHelp": "额度会在重置后自动学习，套餐变更后重新学习。",
     "quota.chat.astraLimit": "GPT-6 Pro 每周上限",
     "quota.chat.astraReset": "设置 GPT-6 Pro 重置时间",
@@ -7825,6 +9196,9 @@ export const messages: {
     "quota.usedPercent": "已用 {percent}%",
     "quota.window.dayOfDays": "第 {day}/{total} 天 · {value}",
     "quota.window.elapsedOfWindow": "{window} 已过 {elapsed} · {value}",
+    "quota.window.notStarted": "未开始 · 首次使用后开始计时",
+    "quota.window.notStartedHelp": "该窗口尚未开始，会在你下一次请求时开始计时，因此没有可倒数的重置时间。",
+    "quota.window.notStartedShort": "未开始",
     "quota.window.resetsSoon": "即将重置 · {value}",
     "resetHistory.a11y.empty": "重置历史对比。{verdict}",
     "resetHistory.a11y.more": " 另有 {count} 个额度。",
@@ -7905,6 +9279,8 @@ export const messages: {
     "resetJournal.sourceUnknown": "额外重置 · 来源待确认",
     "resetJournal.title": "重置记录",
     "resetJournal.unknown": "重置 · 类型待确认",
+    "session.notification.waitingApproval": "{harness} 等你批准",
+    "session.notification.waitingReply": "{harness} 等你回复",
     "settings.antigravityCookieEnabled": "Antigravity 的 cookie 导入已启用 — 请先在 antigravity.google 登录。",
     "settings.antigravityLocalOnly": "Antigravity 读取本机运行的语言服务。cookie 导入将等到 Antigravity Cloud 端点上线后再启用。",
     "settings.antigravitySource": "Antigravity 来源",
@@ -8270,6 +9646,12 @@ export const messages: {
     "settings.mcp.status": "状态",
     "settings.mcp.title": "MCP 服务",
     "settings.mcp.whatAgentsMayDo": "agent 的权限范围",
+    "settings.memory.allowWrite": "允许 agent 写入记忆",
+    "settings.memory.allowWriteDetail": "memory.save、verify、supersede 与 forget。它们只写入已绑定的 Vault：notes/ 下的新笔记、被点名的 front matter 字段、hub 受管块和简报。",
+    "settings.memory.dailyBrief": "生成每日简报",
+    "settings.memory.dailyBriefDetail": "每天一次生成 _system/BRIEF.md 与 hub 受管块，仅在负责生成的 Mac 上执行。隔离域在自己的目录内单独生成简报。",
+    "settings.memory.openPage": "请在 Workbench 的「记忆」页面绑定 Vault。",
+    "settings.memory.title": "共享记忆",
     "settings.menuBarHealthUnavailable": "本进程未接入菜单栏健康监控。",
     "settings.metaAI.intro": "Meta AI 页面追踪 Muse Code 与 Muse。Muse Code 的额度来自 `muse login` 保存在 macOS Keychain 中的登录信息；token 用量来自 Muse Code 的本地会话日志，成本按 Meta API 的单价折算。Muse 的每周额度来自 muse.ai 的登录会话，从已登录 muse.ai 的浏览器导入。Muse 不在本机记录模型和 token 数，因此只有额度与会话，没有成本。",
     "settings.metaAI.networkNote": "此 Mac 需要能访问 api.meta.ai 和 muse.ai。如果你的网络需要代理才能访问，请把代理设为 macOS 系统代理——Vibe Bar 不读取 shell 的 HTTPS_PROXY。",
@@ -8399,6 +9781,102 @@ export const messages: {
     "settings.misc.waiting": "等待中…",
     "settings.misc.workspaceNote": "仅当账号拥有多个工作区时才需要填写 — 否则 Vibe Bar 使用找到的第一个。",
     "settings.mistralAIIntro": "Mistral AI 页面追踪 Mistral Vibe。Monthly 额度来自 Mistral AI 控制台的登录会话，从已登录 console.mistral.ai 的浏览器导入；套餐名来自 Mistral Vibe CLI 自己的缓存。token 用量来自 Mistral Vibe 的本地会话日志，成本按 Mistral AI 的 API 单价折算。",
+    "settings.models.budget.concurrency": "并发请求数",
+    "settings.models.budget.exhausted": "今日预算已用完，明天之前的调用都会被拒绝。",
+    "settings.models.budget.lastError": "最近错误：{reason} · {time}",
+    "settings.models.budget.requests": "每日请求数",
+    "settings.models.budget.timeout": "超时（秒）",
+    "settings.models.budget.title": "每日预算",
+    "settings.models.budget.today": "今日：{requests} 次请求 · {tokens} tokens",
+    "settings.models.budget.tokens": "每日 token 数",
+    "settings.models.data.intro": "每个请求都会声明所含数据的类别。未允许的类别永远不会发送。",
+    "settings.models.data.memoryNote": "记忆笔记",
+    "settings.models.data.memoryNoteDetail": "Vibe Bar 整理出、你可以在应用里查看的笔记。",
+    "settings.models.data.metadataOnly": "仅元数据",
+    "settings.models.data.metadataOnlyDetail": "计数、工具名、模型 ID 与时间，不含你或 agent 写下的文字。",
+    "settings.models.data.sessionExcerpt": "会话摘录",
+    "settings.models.data.sessionExcerptDetail": "引用自 agent 会话日志的原文。",
+    "settings.models.data.title": "允许外发的数据",
+    "settings.models.decision.add": "添加提供方",
+    "settings.models.decision.calibrated": "概率经过校准。",
+    "settings.models.decision.empty": "尚未添加决策模型。",
+    "settings.models.decision.fallbackEndpoint": "使用端点",
+    "settings.models.decision.intro": "返回类型化判断（选项、是/否概率或评分）而非文本的模型。没有决策模型时，可用生成式兜底借助上方的端点近似。",
+    "settings.models.decision.kind.fallback": "生成式兜底",
+    "settings.models.decision.kind.gemini": "Gemini Decisions",
+    "settings.models.decision.kind.openAI": "OpenAI Decisions",
+    "settings.models.decision.kind.typeSafe": "TypeSafe（Jev）",
+    "settings.models.decision.notCalibrated": "概率为模型自行估计，未经校准。",
+    "settings.models.decision.title": "决策模型",
+    "settings.models.demoModeNote": "演示模式：不会发送任何内容，测试连接为模拟结果。",
+    "settings.models.disclosure": "离开本机的内容：仅限功能放进请求里的文字，发送到你填写的 Base URL，并附带该端点的密钥。密钥只保存在 Keychain 中。请求与响应正文不会写入磁盘或日志。",
+    "settings.models.enable": "启用模型调用",
+    "settings.models.error.authentication": "API 密钥被拒绝",
+    "settings.models.error.cancelled": "已取消",
+    "settings.models.error.contextLengthExceeded": "输入超出上下文",
+    "settings.models.error.http": "请求失败（HTTP {status}）",
+    "settings.models.error.invalidRequest": "请求无效",
+    "settings.models.error.invalidResponse": "无法解析的响应",
+    "settings.models.error.modelNotFound": "找不到模型",
+    "settings.models.error.redirectRefused": "已拒绝重定向",
+    "settings.models.error.refused": "模型拒绝作答",
+    "settings.models.error.responseTooLarge": "响应过大",
+    "settings.models.error.server": "服务器错误（HTTP {status}）",
+    "settings.models.error.timeout": "请求超时",
+    "settings.models.field.apiKey": "API 密钥",
+    "settings.models.field.baseURL": "Base URL",
+    "settings.models.field.modelID": "模型 ID",
+    "settings.models.field.protocol": "协议",
+    "settings.models.field.urlRejected": "请使用不带查询参数的 https:// 地址。http:// 仅允许 localhost、127.0.0.1 和 [::1]。",
+    "settings.models.generative.add": "添加端点",
+    "settings.models.generative.defaultName": "{protocolName} 端点",
+    "settings.models.generative.empty": "尚未添加端点。",
+    "settings.models.generative.intro": "以文本作答的模型。Gemini 的 OpenAI 兼容入口可选 OpenAI 兼容协议，Base URL 填 https://generativelanguage.googleapis.com/v1beta/openai。",
+    "settings.models.generative.title": "生成式端点",
+    "settings.models.insights.dailyCap": "每项功能每日请求上限",
+    "settings.models.insights.intro": "每项功能都先在本机用规则判断。只有模型层已开启、已为决策路由并允许该功能的数据类别时，才会就规则无法判断的少数情况询问决策模型。",
+    "settings.models.insights.memory": "记忆引擎使用决策模型",
+    "settings.models.insights.modelReady": "决策模型可用",
+    "settings.models.insights.notifications": "会话开始等我处理时发送通知",
+    "settings.models.insights.notificationsNote": "每一轮只通知一次；正在查看该会话时不通知。与额度提醒共用 macOS 通知权限。",
+    "settings.models.insights.projectAttribution": "项目外会话的归属建议",
+    "settings.models.insights.rulesOnly": "仅规则",
+    "settings.models.insights.sends.memory": "可能发送记忆笔记文本——记忆笔记。向量检索保持关闭：当前协议均无向量接口。",
+    "settings.models.insights.sends.projectAttribution": "可能发送会话标题、使用过的路径与项目文件夹路径（主目录显示为 ~）——仅元数据。",
+    "settings.models.insights.sends.sessionStatus": "可能发送 agent 最后一条消息的结尾（最多 600 字符，密钥与邮箱已遮蔽）——会话摘录。",
+    "settings.models.insights.sends.skillOverlap": "可能发送 skill 名称与描述——仅元数据。",
+    "settings.models.insights.sends.workCategory": "可能发送标题、项目文件夹名、分支名与操作计数——仅元数据。",
+    "settings.models.insights.sessionStatus": "会话状态（“等我处理”）",
+    "settings.models.insights.title": "会话智能",
+    "settings.models.insights.today": "今日：{count}",
+    "settings.models.insights.workCategory": "工作类别与按类别的花费",
+    "settings.models.intro": "可选功能。让 Vibe Bar 的功能调用你自己配置的模型。默认关闭：只有在你打开开关、添加端点、为用途选择端点并允许某类数据外发之后，才会发送内容。",
+    "settings.models.key.missing": "尚未保存密钥。本机上的模型服务可以不填。",
+    "settings.models.key.remove": "移除密钥",
+    "settings.models.privacyModeBlocks": "隐私模式已开启，不会发送任何内容（包括测试连接）。",
+    "settings.models.protocols.anthropicMessages": "Anthropic 兼容（Messages）",
+    "settings.models.protocols.geminiGenerateContent": "Google Gemini（generateContent）",
+    "settings.models.protocols.openAIChat": "OpenAI 兼容（Chat Completions）",
+    "settings.models.reason.budgetExhausted": "今日预算已用完",
+    "settings.models.reason.credentialUnavailable": "Keychain 不可用",
+    "settings.models.reason.demoMode": "演示模式",
+    "settings.models.reason.disabled": "模型调用已关闭",
+    "settings.models.reason.invalidConfiguration": "请检查 Base URL 与模型 ID",
+    "settings.models.reason.missingAPIKey": "尚未保存 API 密钥",
+    "settings.models.reason.notPermitted": "该类数据未被允许",
+    "settings.models.reason.privacyMode": "隐私模式已开启",
+    "settings.models.reason.usageStateUnreadable": "今日用量记录无法读取，明天恢复调用",
+    "settings.models.routing.decision": "判断类",
+    "settings.models.routing.generation": "生成类",
+    "settings.models.routing.note": "设为关闭的用途，依赖它的功能会跳过相应步骤。",
+    "settings.models.routing.off": "关闭",
+    "settings.models.routing.title": "用途路由",
+    "settings.models.test.button": "测试连接",
+    "settings.models.test.failed": "{reason} · {milliseconds} 毫秒",
+    "settings.models.test.note": "测试只发送一句固定文字，不含你的任何数据。模型调用关闭时也可测试，并计为一次请求。",
+    "settings.models.test.running": "测试中…",
+    "settings.models.test.simulated": "连接成功（演示模式模拟）",
+    "settings.models.test.succeeded": "连接成功 · {milliseconds} 毫秒",
     "settings.muse.allowKeychainAccess": "允许 Keychain 访问…",
     "settings.muse.allowKeychainAccessHelp": "macOS 会询问一次是否允许 Vibe Bar 读取 muse CLI 保存的登录信息。请选择「始终允许」，之后后台刷新就无需再次询问。",
     "settings.muse.keychainAccessAllowed": "Vibe Bar 已可读取 Muse Code 登录信息。",
@@ -8459,6 +9937,32 @@ export const messages: {
     "settings.privacyMode": "隐私模式",
     "settings.privacyModeDetail": "隐私模式不将花费数据写入磁盘，并清除本地花费历史、快照与扫描缓存。",
     "settings.providerSource": "{provider} 来源",
+    "settings.quotaAlerts.demoMode": "演示模式下不会发送通知。",
+    "settings.quotaAlerts.enable": "发送额度提醒",
+    "settings.quotaAlerts.firstLook": "打开提醒时，已越过阈值的窗口只静默记录，不补发通知。",
+    "settings.quotaAlerts.hoursBeforeExpiry": "过期前 {hours} 小时内",
+    "settings.quotaAlerts.hoursBeforeReset": "重置前 {hours} 小时内",
+    "settings.quotaAlerts.intro": "额度需要注意时，可选地通过 macOS 通知提醒你。每次刷新后检查，每个窗口周期只提醒一次；刷新失败时保留的旧数据不会触发提醒。",
+    "settings.quotaAlerts.lowBalance": "余额低于设定金额时",
+    "settings.quotaAlerts.lowBalanceAmount": "不高于 {amount}",
+    "settings.quotaAlerts.lowBalanceDetail": "适用于报告美元余额的服务商：Codex 额度、OpenRouter、Ollama。",
+    "settings.quotaAlerts.minimumUnused": "剩余至少 {percent}%",
+    "settings.quotaAlerts.mute": "按服务商",
+    "settings.quotaAlerts.muteDetail": "这里关闭的服务商仍会静默记录，重新打开时不会补发积压的提醒。",
+    "settings.quotaAlerts.notify": "提醒",
+    "settings.quotaAlerts.openNotificationSettings": "打开通知设置…",
+    "settings.quotaAlerts.permission": "通知权限",
+    "settings.quotaAlerts.permissionAllowed": "已允许",
+    "settings.quotaAlerts.permissionDenied": "Vibe Bar 的通知已在系统设置中关闭，无法显示提醒。",
+    "settings.quotaAlerts.permissionNotAsked": "尚未请求。打开提醒时会向 macOS 请求一次。",
+    "settings.quotaAlerts.permissionRequestFailed": "macOS 没有为 Vibe Bar 注册通知。请检查「系统设置 › 通知」；在那里出现并被允许之前，无法显示提醒。",
+    "settings.quotaAlerts.permissionUnavailable": "此处无法使用通知：Vibe Bar 不是以 .app 应用包运行的。",
+    "settings.quotaAlerts.privacyMode": "隐私模式开启时，提醒中不含金额。",
+    "settings.quotaAlerts.resetCredits": "重置券过期前",
+    "settings.quotaAlerts.thresholds": "阈值（已用 %）",
+    "settings.quotaAlerts.thresholdsDetail": "最多四个，用逗号分隔。一次越过两个阈值时只提醒较高的那个。",
+    "settings.quotaAlerts.unusedBeforeReset": "周及更长窗口重置前仍有大量剩余时",
+    "settings.quotaAlerts.usageThreshold": "窗口用量达到阈值时",
     "settings.ready": "就绪",
     "settings.refreshEvery": "刷新间隔",
     "settings.refreshOnPopoverOpen": "打开面板时刷新",
@@ -8549,7 +10053,9 @@ export const messages: {
     "settings.section.menuBar": "菜单栏",
     "settings.section.menuBarHealth": "菜单栏健康",
     "settings.section.miniWindows": "迷你窗口",
+    "settings.section.models": "模型",
     "settings.section.privacy": "隐私",
+    "settings.section.quotaAlerts": "额度提醒",
     "settings.section.refreshing": "刷新",
     "settings.section.remoteProbes": "远程探针",
     "settings.section.system": "系统",
@@ -8816,23 +10322,46 @@ export const messages: {
     "workbench.filter.soloHint": "⌥ 点按只保留这一个",
     "workbench.header.refreshPage": "刷新{page}",
     "workbench.library.addMCP": "新增 MCP 服务器",
+    "workbench.library.adopt": "采纳",
+    "workbench.library.adoptHelp": "把这个文件登记为资源库定义，以便共享给其他 agent。文件不会被移动或改写。",
     "workbench.library.adoptLink": "接管链接",
     "workbench.library.adoptLinkHelp": "记录这个链接，以便 Vibe Bar 按 agent 开关它。磁盘上不会有任何改动，它指向的文件夹也永远不会被写入。",
     "workbench.library.arguments": "参数（JSON 数组）",
     "workbench.library.availableTo": "可供 {agents} 读取",
+    "workbench.library.block.affects": "读取者：{agents}",
+    "workbench.library.block.content": "内容",
+    "workbench.library.block.corrupt": "该文件中的块标记损坏、重复或嵌套；修复前不会写入。",
+    "workbench.library.block.empty": "还没有受管内容块。",
+    "workbench.library.block.foreign": "非 Vibe Bar 写入",
+    "workbench.library.block.id": "块 id",
+    "workbench.library.block.idHelp": "小写字母、数字和 -，最多 64 个字符。",
+    "workbench.library.block.intro": "受管内容块是 Vibe Bar 在指令文件中维护的一段带标记的内容；文件其余部分归你所有。",
+    "workbench.library.block.linked": "该文件链接到共享文件：内容块会写入那个文件，影响所有读取它的 agent。链接保持不变。",
+    "workbench.library.block.modified": "已在 Vibe Bar 之外被改动，现归你所有",
+    "workbench.library.block.new": "新建内容块",
+    "workbench.library.block.removeFrom": "从 {file} 移除",
+    "workbench.library.block.section": "受管内容块",
+    "workbench.library.block.targets": "写入",
     "workbench.library.brokenLink": "链接已断开",
     "workbench.library.canonical": "共享指令",
     "workbench.library.command": "命令",
+    "workbench.library.commands": "斜杠命令",
     "workbench.library.confirmDelete": "删除 {name}？",
+    "workbench.library.confirmDeleteResource": "删除 {name}？Vibe Bar 管理的副本会被移除（先备份）；你改过的副本保留。",
     "workbench.library.cyclicLink": "链接形成循环",
+    "workbench.library.description": "描述",
     "workbench.library.discovered": "磁盘发现",
     "workbench.library.discoveredDetail": "磁盘中的共享资源及其来源链接。",
     "workbench.library.edit": "编辑",
     "workbench.library.editInstructions": "编辑指令",
+    "workbench.library.emptyHooks": "未发现 hooks",
     "workbench.library.emptyMCP": "未发现 MCP 服务器",
+    "workbench.library.emptyResources": "资源库里还没有内容。新建一个，或采纳某个 agent 已有的文件。",
     "workbench.library.environment": "环境变量（JSON 对象）",
     "workbench.library.error.ambiguousDefinition": "有多条配置使用同一名称，请检查源文件。",
     "workbench.library.error.backupMissing": "备份已不可用。",
+    "workbench.library.error.confirmationMismatch": "确认后内容有变化，未写入任何内容。请重新查看。",
+    "workbench.library.error.corruptMarkers": "块标记损坏、重复或嵌套，未写入任何内容。",
     "workbench.library.error.invalidBackup": "无法验证此备份。",
     "workbench.library.error.invalidDefinition": "请检查服务器名称、传输方式和必填字段。",
     "workbench.library.error.invalidDocument": "无法解析配置，请打开源文件检查。",
@@ -8844,17 +10373,62 @@ export const messages: {
     "workbench.library.error.notOwnedProjection": "该链接由其他工具管理，请打开来源修改。",
     "workbench.library.error.oversizedFile": "该文件超出编辑器的大小限制。",
     "workbench.library.error.projectionModified": "链接已在 Vibe Bar 外被修改，请刷新检查。",
+    "workbench.library.error.renderedTooLarge": "按该 agent 的格式写出后，文件会超过资源库能读回的上限（512 KB），因此未写入任何内容。请缩短提示词。",
     "workbench.library.error.sameNameConflict": "目标中已有内容不同的同名资源。",
     "workbench.library.error.staleRevision": "源文件已变化，请刷新后再保存。",
+    "workbench.library.error.stillShared": "仍写在某个 agent 中；请先从那里撤回。",
     "workbench.library.error.symlinkLoop": "该链接形成循环，请打开所在目录修复。",
+    "workbench.library.error.targetBusy": "该 agent 正在保存这个文件，未写入任何内容。请重试。",
     "workbench.library.error.unsafePath": "该路径不在支持的资源位置内。",
     "workbench.library.error.unsupportedConversion": "此配置包含目标 Agent 无法使用的设置。",
     "workbench.library.error.unsupportedTOML": "此 TOML 语法需要在源文件中编辑。",
     "workbench.library.error.unsupportedTarget": "该 Agent 不支持此文件操作。",
     "workbench.library.error.unsupportedTransport": "该 Agent 不支持所选传输方式。",
     "workbench.library.failed": "操作未完成（{code}）。",
+    "workbench.library.foundInAgents": "在 agent 中发现",
     "workbench.library.headers": "HTTP 请求头（JSON 对象）",
+    "workbench.library.hook.action.add": "新增",
+    "workbench.library.hook.action.release": "不再管理",
+    "workbench.library.hook.action.reuse": "已存在（属于你），不写入",
+    "workbench.library.hook.action.reuseRemovingOwn": "你已有相同条目；移除 Vibe Bar 写入的条目",
+    "workbench.library.hook.action.unchanged": "已是最新",
+    "workbench.library.hook.action.update": "更新 Vibe Bar 写入的条目",
+    "workbench.library.hook.allTools": "所有工具",
+    "workbench.library.hook.alsoRunBy": "以下 agent 也会运行此文件里的 hooks：{agents}。某个 agent 自身文件中已有的同一命令会被跳过。",
+    "workbench.library.hook.codexAwaiting": "已写入，等待你在 Codex 里批准（启动 Codex 并选择 Review hooks）",
+    "workbench.library.hook.codexRecorded": "Codex 在此位置有审阅记录；命令变化时会再次询问",
+    "workbench.library.hook.codexReview": "Codex 只会在你信任后运行它：Codex 下次启动时会请你审阅新增或改动的 hooks。Vibe Bar 不会替你批准。",
+    "workbench.library.hook.confirmBody": "下面的命令会按原文写入，此后由该 agent 自行执行。仅本次确认有效。",
+    "workbench.library.hook.confirmDelete": "删除 {name}？请先从所有 agent 撤回。",
+    "workbench.library.hook.confirmShare": "将这个 hook 写入以下 agent？",
+    "workbench.library.hook.confirmWithdraw": "从该 agent 移除这个 hook？",
+    "workbench.library.hook.confirmWrite": "写入",
+    "workbench.library.hook.empty": "资源库还没有 hook。",
+    "workbench.library.hook.event": "事件",
+    "workbench.library.hook.event.afterTool": "工具运行后",
+    "workbench.library.hook.event.beforeTool": "工具运行前",
+    "workbench.library.hook.event.prompt": "提交提示词时",
+    "workbench.library.hook.event.sessionStart": "会话开始时",
+    "workbench.library.hook.event.turnEnd": "回合结束时",
+    "workbench.library.hook.file": "文件",
+    "workbench.library.hook.intro": "Hook 会让 agent 自行执行 shell 命令。每一次共享和撤回都会先展示将写入的全部内容，并需要你确认；不会有“以后都允许”。",
+    "workbench.library.hook.matcher": "Matcher（可选）",
+    "workbench.library.hook.matcherHelp": "仅用于某个 agent 的原生事件，按原样写入。可移植事件对所有工具生效。",
+    "workbench.library.hook.modified": "这个条目已被你改动或删除，归你所有；点它的圆圈即可放弃管理，文件内容保持原样。",
+    "workbench.library.hook.nativeName": "事件名",
+    "workbench.library.hook.new": "新建 hook",
+    "workbench.library.hook.outdated": "写入的是旧版本；再次共享以更新。",
+    "workbench.library.hook.ownEvent": "{agent} 的原生事件",
+    "workbench.library.hook.releaseNote": "Vibe Bar 写入的条目已不存在或被你改过。Vibe Bar 只放弃对它的管理，文件内容保持原样。",
+    "workbench.library.hook.savedReshare": "已保存。在你再次共享前，各 agent 仍使用之前的命令。",
+    "workbench.library.hook.section": "资源库 hooks",
+    "workbench.library.hook.shareAll": "共享…",
+    "workbench.library.hook.timeout": "超时（秒，可选）",
+    "workbench.library.hooks": "Hooks",
+    "workbench.library.hooksFound": "各 agent 文件里已有的 hooks。这里不会运行任何命令；疑似凭据的文本已隐藏。",
     "workbench.library.instructions": "AGENTS.md",
+    "workbench.library.instructions.compatReaders": "以下 agent 在兼容开关开启时也会读取此文件：{agents}。若两处都链到共享指令，指令会被读取两次。Vibe Bar 不会修改该开关。",
+    "workbench.library.keptFor": "仅为 {agent} 保留：{fields}",
     "workbench.library.linkInstructions": "链接共享指令",
     "workbench.library.linkMissing": "链接已移除",
     "workbench.library.linkReplacedDetail": "已接管的链接被一个文件夹取代。请使用“导入已有技能”来管理这个文件夹。",
@@ -8862,14 +10436,26 @@ export const messages: {
     "workbench.library.managed": "已管理",
     "workbench.library.mcp": "MCP 服务器",
     "workbench.library.missingSkillFile": "缺少 SKILL.md",
+    "workbench.library.newCommand": "新建命令",
+    "workbench.library.newSubagent": "新建子代理",
+    "workbench.library.notAvailableFor": "不适用于 {agents}",
     "workbench.library.notCreated": "尚未创建",
     "workbench.library.overrideActive": "{file} 会优先于此指令生效。",
+    "workbench.library.prompt": "提示词",
+    "workbench.library.provided.builtIn": "内置",
+    "workbench.library.provided.empty": "未发现",
+    "workbench.library.provided.intro": "这些内容由各 agent 通过自带目录和插件加载。Vibe Bar 只做展示：不共享、不编辑、不采纳。",
+    "workbench.library.provided.off": "在 agent 中已关闭",
+    "workbench.library.provided.plugin": "插件：{name}",
+    "workbench.library.provided.section": "由 agent 自己加载",
     "workbench.library.readOnlySource": "文件保留在其来源目录。",
     "workbench.library.readable": "可读取",
     "workbench.library.removeProjection": "移除链接",
+    "workbench.library.resources": "子代理与命令",
     "workbench.library.saveResult": "已保存",
     "workbench.library.sourceChanged": "来源已变更",
     "workbench.library.sourceChangedDetail": "这个链接已不再指向 Vibe Bar 记录的位置。在你重新确认来源或解除链接之前，对它的修改都会暂停。",
+    "workbench.library.subagents": "子代理",
     "workbench.library.subtitle": "技能、MCP 服务器与共享指令",
     "workbench.library.target": "目标",
     "workbench.library.targets": "共享至",
@@ -8877,7 +10463,49 @@ export const messages: {
     "workbench.library.tooLarge": "预览超出读取上限",
     "workbench.library.transport": "传输方式",
     "workbench.library.unreadable": "无法读取资源",
+    "workbench.library.unsupportedFolder": "{agent} 已不再读取这个文件夹",
     "workbench.library.url": "服务器 URL",
+    "workbench.library.willNotInclude": "共享到 {agent} 时不包含：{fields}",
+    "workbench.memory.binding.bind": "绑定",
+    "workbench.memory.binding.choose": "选择 Vault",
+    "workbench.memory.binding.generator.confirm": "同一时间只应有一台 Mac 写 BRIEF.md 和 hub 受管块。确定从另一台 Mac 接管吗？",
+    "workbench.memory.binding.generator.other": "另一台 Mac 负责生成每日简报和 hub 受管块。",
+    "workbench.memory.binding.generator.takeOver": "改由这台 Mac 生成",
+    "workbench.memory.binding.generator.this": "这台 Mac 负责生成每日简报和 hub 受管块。",
+    "workbench.memory.binding.indexing": "正在索引…",
+    "workbench.memory.binding.initialise": "初始化 Vault",
+    "workbench.memory.binding.initialiseDetail": "这个 Vault 是空的。初始化会写入 _system/memory.json、目录结构和三个 Bases 视图，不会改动其他内容。",
+    "workbench.memory.binding.intro": "从 Obsidian 已登记的 Vault 中选择一个。Vibe Bar 为它建立索引、用它回答 agent 的记忆工具，且只通过这些工具写入。",
+    "workbench.memory.binding.migration": "这个 Vault 需要迁移到格式 2（{reason}）。请使用独立的迁移工具；Vibe Bar 不会迁移笔记。",
+    "workbench.memory.binding.missing.demo": "演示模式只能绑定演示目录内的 Vault。",
+    "workbench.memory.binding.missing.moved": "绑定后 Vault 位置已变化，请重新绑定。",
+    "workbench.memory.binding.missing.path": "已绑定 Vault 的文件夹不存在，记忆已暂停。",
+    "workbench.memory.binding.missing.registry": "已绑定的 Vault 不在 Obsidian 的列表中了，记忆已暂停。",
+    "workbench.memory.binding.none": "这台 Mac 上的 Obsidian 没有已登记的 Vault。",
+    "workbench.memory.binding.rebuild": "重建索引",
+    "workbench.memory.binding.title": "Vault",
+    "workbench.memory.binding.unbind": "解除绑定",
+    "workbench.memory.empty": "暂无内容。",
+    "workbench.memory.openInObsidian": "在 Obsidian 中打开",
+    "workbench.memory.pinned": "置顶",
+    "workbench.memory.preview.missing": "索引中已没有这条笔记。",
+    "workbench.memory.recent": "最近",
+    "workbench.memory.results": "搜索结果",
+    "workbench.memory.review": "待审队列",
+    "workbench.memory.review.category.candidate": "候选",
+    "workbench.memory.review.category.conflict": "冲突",
+    "workbench.memory.review.category.duplicate": "重名",
+    "workbench.memory.review.category.nonconforming": "不合规",
+    "workbench.memory.review.category.oversized": "过大",
+    "workbench.memory.review.category.pending": "写入中断",
+    "workbench.memory.review.category.proposal": "建议",
+    "workbench.memory.review.category.stale": "过期",
+    "workbench.memory.reviewEmpty": "待审队列为空。",
+    "workbench.memory.search.placeholder": "搜索记忆",
+    "workbench.memory.status.notes": "{count, plural, other {# 条笔记}}",
+    "workbench.memory.status.off": "未绑定",
+    "workbench.memory.subtitle": "用一个 Obsidian Vault 作为所有 agent 的长期记忆",
+    "workbench.memory.title": "记忆",
     "workbench.page.resets.subtitle": "周期、补额与耗尽预测",
     "workbench.page.resets.title": "重置",
     "workbench.page.sessions.subtitle": "搜索并恢复本机 agent 会话",
@@ -8931,6 +10559,24 @@ export const messages: {
     "workbench.sessions.conversation.unreadable": "无法读取此会话的结构。",
     "workbench.sessions.conversation.viewRaw": "打开原始记录",
     "workbench.sessions.conversation.windowed": "大型日志：按回合逐个读取。",
+    "workbench.sessions.convert.button": "转换",
+    "workbench.sessions.convert.confirm": "转为 {harness} 会话？",
+    "workbench.sessions.convert.doneMessage": "保留 {messages, plural, other {# 条消息}}和 {kept, plural, other {# 个工具调用}}（含输出）；{summarized, plural, other {# 个工具调用}}降级为文本摘要；未迁移 {omitted, plural, other {# 项}}（思考过程、加密内容、harness 上下文）。原会话未改动。",
+    "workbench.sessions.convert.doneTitle": "已转为 {harness} 会话",
+    "workbench.sessions.convert.error.noWorkingDirectory": "该会话没有记录可续接的工作目录。",
+    "workbench.sessions.convert.error.nothingToConvert": "该会话没有可迁移的用户消息。",
+    "workbench.sessions.convert.error.sourceNotVerified": "无法核验该会话日志，请刷新列表后重试。",
+    "workbench.sessions.convert.error.targetDirectoryMissing": "目标 harness 的 {folder} 目录尚不存在，请先运行一次。",
+    "workbench.sessions.convert.error.targetExists": "同名会话文件已存在，未写入任何内容。",
+    "workbench.sessions.convert.error.targetPathRejected": "目标会话目录不是 harness 自身目录下的普通文件夹。",
+    "workbench.sessions.convert.error.unsupportedSource": "只有 Claude Code 与 Codex 会话可以转换。",
+    "workbench.sessions.convert.error.verificationFailed": "新会话回读校验失败，已移除。",
+    "workbench.sessions.convert.error.workingDirectoryUnsupported": "该目录路径过长，Claude Code 无法续接。",
+    "workbench.sessions.convert.error.writeFailed": "无法写入新会话：{reason}",
+    "workbench.sessions.convert.failed": "无法转换该会话：{reason}",
+    "workbench.sessions.convert.menu": "转为 {harness} 会话…",
+    "workbench.sessions.convert.message": "Vibe Bar 会依据这段对话的消息、工作目录和时间，在 {harness} 自己的会话目录中新建一个可续接的会话，原会话保持不变。目标 harness 没有对应工具的工具调用会以文本摘要保留；思考过程与加密内容不会迁移。",
+    "workbench.sessions.convert.progress": "正在转换…",
     "workbench.sessions.copyResumeCommand": "复制恢复命令",
     "workbench.sessions.copySessionID": "复制会话 ID",
     "workbench.sessions.copySessionIDLabel": "会话 ID {id}。复制",
@@ -8947,12 +10593,28 @@ export const messages: {
     "workbench.sessions.details.expanded": "已展开",
     "workbench.sessions.duration.lessThanSecond": "<1 秒",
     "workbench.sessions.duration.seconds": "{seconds} 秒",
+    "workbench.sessions.empty.filtersNoMatchDetail": "已索引的会话中没有符合当前 harness、时间与目录筛选的会话。放宽筛选即可看到更多。",
     "workbench.sessions.empty.indexUnavailableDetail": "无法打开 ~/.vibebar 下的会话索引，本次运行期间无法列出会话。",
     "workbench.sessions.empty.indexUnavailableTitle": "会话索引不可用",
     "workbench.sessions.empty.noLogsDetail": "这台 Mac 上没有找到 Vibe Bar 扫描的 {count} 个 harness 的任何会话日志。",
     "workbench.sessions.empty.noMatchTitle": "没有匹配的会话",
     "workbench.sessions.empty.scanningDetail": "仍在扫描磁盘上的会话日志。",
     "workbench.sessions.empty.searchNoMatchDetail": "已索引的会话中没有匹配该搜索的内容。",
+    "workbench.sessions.export.copied": "Markdown 已复制到剪贴板。",
+    "workbench.sessions.export.copy": "复制为 Markdown",
+    "workbench.sessions.export.failed": "无法保存 Markdown：{reason}",
+    "workbench.sessions.export.field.models": "模型",
+    "workbench.sessions.export.field.project": "项目目录",
+    "workbench.sessions.export.field.sessionID": "会话 ID",
+    "workbench.sessions.export.includeThinking": "包含思考摘要",
+    "workbench.sessions.export.menu": "导出 Markdown…",
+    "workbench.sessions.export.partial": "仅包含这份大型日志的前 {count} 条消息；加载完整对话记录后可导出全部内容。",
+    "workbench.sessions.export.progress": "正在导出 Markdown…",
+    "workbench.sessions.export.saved": "已保存 {file}。",
+    "workbench.sessions.export.scopeConversation": "完整对话（含工具调用）",
+    "workbench.sessions.export.scopeLabel": "导出内容",
+    "workbench.sessions.export.scopeMessages": "仅消息",
+    "workbench.sessions.export.unreadable": "无法读取该会话日志，导出失败。",
     "workbench.sessions.fact.created": "创建时间",
     "workbench.sessions.fact.cwd": "工作目录",
     "workbench.sessions.fact.id": "ID",
@@ -8984,6 +10646,43 @@ export const messages: {
     "workbench.sessions.groupByProject": "按项目分组",
     "workbench.sessions.index.scanning": "扫描中…",
     "workbench.sessions.index.unavailable": "索引不可用",
+    "workbench.sessions.insights.category.bugFix": "修 bug",
+    "workbench.sessions.insights.category.button": "工作类别",
+    "workbench.sessions.insights.category.coverage": "覆盖列表中 {total} 个会话里的 {judged} 个（尚未读取统计的会话不计入）。",
+    "workbench.sessions.insights.category.empty": "暂无可分组的会话统计。",
+    "workbench.sessions.insights.category.estimateNote": "“估计”的类别来自标题关键词与工具调用计数；若允许，决策模型只依据元数据判断。",
+    "workbench.sessions.insights.category.estimated": "{count} 个为估计",
+    "workbench.sessions.insights.category.feature": "新功能",
+    "workbench.sessions.insights.category.lowerBound": "部分用量无法定价，费用为下限。",
+    "workbench.sessions.insights.category.ops": "运维/发布",
+    "workbench.sessions.insights.category.other": "其他",
+    "workbench.sessions.insights.category.refactor": "重构",
+    "workbench.sessions.insights.category.research": "调研/阅读",
+    "workbench.sessions.insights.category.title": "钱花在哪类工作上",
+    "workbench.sessions.insights.category.writing": "写作/文档",
+    "workbench.sessions.insights.project.accept": "接受",
+    "workbench.sessions.insights.project.button": "项目归属（{count}）",
+    "workbench.sessions.insights.project.ignore": "忽略",
+    "workbench.sessions.insights.project.intro": "接受后只在 Vibe Bar 内把会话归入该项目，不会改动会话文件本身。",
+    "workbench.sessions.insights.project.none": "列表中的会话暂无建议。",
+    "workbench.sessions.insights.project.reason.model": "由决策模型依据标题与路径选出。",
+    "workbench.sessions.insights.project.reason.nameMentioned": "标题或首条提示提到了该项目。",
+    "workbench.sessions.insights.project.reason.pathInside": "它使用了该项目内的文件。",
+    "workbench.sessions.insights.project.suggestion": "可能属于 {project}",
+    "workbench.sessions.insights.project.title": "项目外会话的归属建议",
+    "workbench.sessions.insights.status.all": "全部会话",
+    "workbench.sessions.insights.status.byModel": "由决策模型判断",
+    "workbench.sessions.insights.status.byRules": "根据会话结构判断",
+    "workbench.sessions.insights.status.ended": "已结束",
+    "workbench.sessions.insights.status.error": "出错",
+    "workbench.sessions.insights.status.filter": "状态",
+    "workbench.sessions.insights.status.groupTitle": "等我处理（{count}）",
+    "workbench.sessions.insights.status.needsMe": "等我处理",
+    "workbench.sessions.insights.status.noneWaiting": "没有会话在等你。",
+    "workbench.sessions.insights.status.running": "进行中",
+    "workbench.sessions.insights.status.uncertain": "不确定",
+    "workbench.sessions.insights.status.waitingApproval": "等我批准",
+    "workbench.sessions.insights.status.waitingReply": "等我回复",
     "workbench.sessions.kind.agentCreated": "代理线程",
     "workbench.sessions.kind.automation": "自动化",
     "workbench.sessions.kind.exec": "无头运行",
@@ -8995,6 +10694,7 @@ export const messages: {
     "workbench.sessions.list.costHelp": "按公开价格估算的费用：{cost}",
     "workbench.sessions.list.expandThreads": "显示此会话发起的子线程",
     "workbench.sessions.list.loadingThreads": "正在读取子线程…",
+    "workbench.sessions.list.searchCapNotice": "仅显示前 {count} 条匹配。补充搜索词可缩小范围。",
     "workbench.sessions.list.threadCount": "{count, plural, other {# 个}}子线程",
     "workbench.sessions.list.tokensHelp": "本会话共 {tokens} tokens",
     "workbench.sessions.list.untitled": "未命名会话",
@@ -9033,7 +10733,9 @@ export const messages: {
     "workbench.sessions.outline.label": "显示对话记录大纲",
     "workbench.sessions.page.next": "下一页",
     "workbench.sessions.page.previous": "上一页",
+    "workbench.sessions.project.noFolder": "未记录工作目录",
     "workbench.sessions.project.none": "无项目",
+    "workbench.sessions.project.outside": "项目外",
     "workbench.sessions.project.projectless": "未指定项目",
     "workbench.sessions.rail.allHelp": "显示所有 Harness 的会话",
     "workbench.sessions.rail.collapse": "收起 Harness 栏",
@@ -9108,6 +10810,8 @@ export const messages: {
     "workbench.sessions.toast.openedIn": "已在 {terminal} 中打开。",
     "workbench.sessions.toast.sessionIDCopied": "会话 ID 已复制。",
     "workbench.sessions.toast.sourcePathCopied": "源文件路径已复制。",
+    "workbench.sessions.toast.trashed": "{count, plural, other {已将 # 个会话移到废纸篓，需要时可从废纸篓放回。}}",
+    "workbench.sessions.toast.trashedPartial": "已将 {trashed} 个移到废纸篓，保留 {kept} 个：{reason}",
     "workbench.sessions.toc.heading": "目录",
     "workbench.sessions.toc.hide": "隐藏目录",
     "workbench.sessions.toc.unsupported": "回合目录仅支持 Codex 与 Claude Code 会话；原始记录有自己的提问目录。",
@@ -9123,6 +10827,15 @@ export const messages: {
     "workbench.sessions.transcript.readFailed": "无法读取该会话的日志。",
     "workbench.sessions.transcript.truncatedDetail": "已读取 {file} 中的 {parsed}。完整读取会把整份对话记录留在内存中。",
     "workbench.sessions.transcript.truncatedTitle": "已显示这份超大日志中的前 {count, plural, other {# 条消息}}",
+    "workbench.sessions.trash.button": "移到废纸篓",
+    "workbench.sessions.trash.confirm": "{count, plural, other {将 # 个会话移到废纸篓？}}",
+    "workbench.sessions.trash.countButton": "将 {count} 个移到废纸篓",
+    "workbench.sessions.trash.deletePermanently": "永久删除",
+    "workbench.sessions.trash.keep": "保留",
+    "workbench.sessions.trash.menu": "移到废纸篓…",
+    "workbench.sessions.trash.message": "会话日志及其附属文件将移到废纸篓。清倒废纸篓之前，都可以从废纸篓中放回原处。",
+    "workbench.sessions.trash.unavailableMessage": "它们所在的磁盘没有废纸篓，因此没有删除任何内容。要改为永久删除吗？此操作无法撤销。",
+    "workbench.sessions.trash.unavailableTitle": "{count, plural, other {# 个会话无法移到废纸篓}}",
     "workbench.sessions.turn.answerCopied": "回答已复制。",
     "workbench.sessions.turn.commands": "{count, plural, other {# 个}}命令",
     "workbench.sessions.turn.continueLoading": "继续读取",
@@ -9175,17 +10888,34 @@ export const messages: {
     "workbench.skills.backups.restoreHelp": "把快照复制回 ~/.agents/skills",
     "workbench.skills.backups.subtitle": "在卸载或更新前自动创建。",
     "workbench.skills.backups.title": "技能备份",
+    "workbench.skills.badge.checkFailed": "无法检查",
     "workbench.skills.badge.copies": "{count, plural, other {# 个其他副本}}",
     "workbench.skills.badge.copiesHelp": "这台 Mac 上还有同名 skill。点击查看对比。",
+    "workbench.skills.badge.differsFromUpstream": "与上游不同",
+    "workbench.skills.badge.differsFromUpstreamHelp": "本地副本与仓库不同。它安装于 Vibe Bar 记录安装内容之前，因此无法判断是仓库更新了还是本地被改动了。更新前会先确认并备份。",
     "workbench.skills.badge.installed": "已安装",
+    "workbench.skills.badge.locallyModifiedUpstreamHelp": "安装后在本机被改动过；仓库没有变化。",
     "workbench.skills.badge.modified": "已修改",
     "workbench.skills.badge.modifiedHelp": "共享目录中的文件在 Vibe Bar 上次记录后被修改过",
     "workbench.skills.badge.nativeOff": "{app} 已关闭",
     "workbench.skills.badge.nativeOffHelp": "已投影，但被 harness 自身的配置停用",
     "workbench.skills.badge.nativeUnknown": "原生状态未知",
     "workbench.skills.badge.nativeUnknownHelp": "无法安全解析 harness 的配置",
+    "workbench.skills.badge.tryLater": "稍后再试",
+    "workbench.skills.badge.unavailableHelp.localCopyUnreadable": "无法读取共享副本，因此没有比较。",
+    "workbench.skills.badge.unavailableHelp.network": "检查没有连上 GitHub。在连上之前，无法得知是否有更新。",
+    "workbench.skills.badge.unavailableHelp.rateLimited": "GitHub 未认证请求的额度已用完，请稍后再试。",
+    "workbench.skills.badge.unavailableHelp.rateLimitedUntil": "GitHub 未认证请求的额度已用完，请在 {time} 之后再试。",
+    "workbench.skills.badge.unavailableHelp.repositoryUnreachable": "无法访问该仓库或分支——它可能已被删除、改名或设为私有。",
+    "workbench.skills.badge.unavailableHelp.sourceUnknown": "来源仓库未知，无法检查。",
+    "workbench.skills.badge.upToDate": "最新",
+    "workbench.skills.badge.upToDateHelp": "上次检查时与仓库内容一致。",
     "workbench.skills.badge.update": "可更新",
+    "workbench.skills.badge.updateAvailableHelp": "仓库有更新的内容，本地副本没有改动。更新前会先备份。",
     "workbench.skills.badge.updateHelpModified": "仓库有更新内容。更新会先备份，然后覆盖本地修改。",
+    "workbench.skills.badge.updateWithLocalChangesHelp": "仓库有更新的内容，而本地副本也被改动过。除非你选择「仍然更新」，Vibe Bar 不会覆盖这些改动。",
+    "workbench.skills.badge.upstreamRemoved": "上游已移除",
+    "workbench.skills.badge.upstreamRemovedHelp": "仓库里已没有这个技能。本地副本保持不变。",
     "workbench.skills.builtInCount": "{count, plural, other {# 个内置}}",
     "workbench.skills.bulk.apply": "应用",
     "workbench.skills.bulk.confirmDisableTitle": "为 {count, plural, other {# 个 skill}} 停用 {app}？",
@@ -9275,6 +11005,18 @@ export const messages: {
     "workbench.skills.copies.useCompared": "采用 Compared",
     "workbench.skills.countFiltered": "{total} 个技能中的 {shown} 个",
     "workbench.skills.countTotal": "{count, plural, other {# 个技能}}",
+    "workbench.skills.diagnostics.finding.descriptionTooLong": "描述长 {characters} 字符，agent 可能在 1024 处截断。",
+    "workbench.skills.diagnostics.finding.missingTrigger": "描述没有写明何时使用。",
+    "workbench.skills.diagnostics.finding.neverTriggered": "最近 {days, plural, other {# 天}}从未被触发。",
+    "workbench.skills.diagnostics.finding.oftenAbandoned": "在 {triggered, plural, other {# 个会话}}中被触发，其中 {abandoned} 个随后立即结束。",
+    "workbench.skills.diagnostics.finding.overlaps": "描述与 {skill} 重叠，agent 可能选错。",
+    "workbench.skills.diagnostics.intro": "根据使用计数与描述给出的只读发现，不会改动任何 skill。",
+    "workbench.skills.diagnostics.noUsage": "已扫描的会话太少，无法判断使用情况；可先打开一次用量统计页以填充活动缓存。",
+    "workbench.skills.diagnostics.none": "没有发现问题。",
+    "workbench.skills.diagnostics.run": "诊断",
+    "workbench.skills.diagnostics.running": "正在读取使用记录…",
+    "workbench.skills.diagnostics.scanned": "使用记录来自最近 {days, plural, other {# 天}}的 {count, plural, other {# 个会话}}。",
+    "workbench.skills.diagnostics.title": "Skill 诊断",
     "workbench.skills.discover": "发现",
     "workbench.skills.discover.availableEmpty": "扫描已配置的仓库，或安装一条 skills.sh 结果，即可列出可用技能。",
     "workbench.skills.discover.availableTitle": "可用技能",
@@ -9376,6 +11118,13 @@ export const messages: {
     "workbench.skills.toast.archiveEmpty": "该压缩包中没有可安装的内容。",
     "workbench.skills.toast.bulkDone": "已为 {succeeded, plural, other {# 个 skill}} 更改 {app}。",
     "workbench.skills.toast.bulkPartial": "已为 {succeeded} 个 skill 更改 {app}，{failed} 个失败。",
+    "workbench.skills.toast.bulkUpdated": "已更新 {updated} 个",
+    "workbench.skills.toast.bulkUpdatedFailed": "已更新 {updated} 个 · {failed} 个失败",
+    "workbench.skills.toast.bulkUpdatedSkipped": "已更新 {updated} 个 · {skipped} 个因有本地改动而保留",
+    "workbench.skills.toast.bulkUpdatedSkippedFailed": "已更新 {updated} 个 · {skipped} 个因有本地改动而保留 · {failed} 个失败",
+    "workbench.skills.toast.checkIncomplete": "{count, plural, other {# 个技能无法检查}}——这表示未知，而非已是最新。",
+    "workbench.skills.toast.checkInconclusive": "{unavailable, plural, other {# 个技能无法检查}}，另有 {baselineUnknown, plural, other {# 个与来源不一致}}且基线未知——这表示未知，而非已是最新。",
+    "workbench.skills.toast.checkInconclusiveBaseline": "{count, plural, other {# 个技能与来源不一致}}，且 Vibe Bar 无法判断是哪一方改动——这表示未知，而非已是最新。",
     "workbench.skills.toast.convertedToCopy": "{skill} 现在是共享库中的一份副本。",
     "workbench.skills.toast.copiedToShared": "已把 {skill} 复制到共享库。",
     "workbench.skills.toast.disabledKeptProjection": "已在 {app} 中停用 {skill}，并保留其投影。",
@@ -9391,6 +11140,7 @@ export const messages: {
     "workbench.skills.toast.noSkillsFound": "在已配置的仓库中没有找到技能。",
     "workbench.skills.toast.notFoundInRepo": "在 {repo} 中未找到 {skill}。",
     "workbench.skills.toast.projectionClearedFolderKept": "已清除 {skill} 在 {app} 的 Vibe Bar 投影记录，但原有文件夹保留在原处。",
+    "workbench.skills.toast.rateLimited": "已达到 GitHub 的请求限额，请稍后再试。",
     "workbench.skills.toast.reconfirmedSource": "已记录 {skill} 的当前来源。",
     "workbench.skills.toast.recorded": "已记录 {count, plural, other {# 个技能}}。",
     "workbench.skills.toast.replacedShared": "已替换 {skill} 的共享副本。",
@@ -9403,6 +11153,7 @@ export const messages: {
     "workbench.skills.toast.uninstalledLeftInPlace": "已卸载 {skill}。在 {apps} 中保持原样。",
     "workbench.skills.toast.unlinked": "已解除 {skill} 的链接。它指向的文件夹未被改动。",
     "workbench.skills.toast.unlinkedLeftInPlace": "已解除 {skill} 的链接。在 {apps} 中保持原样。",
+    "workbench.skills.toast.updateNeedsConfirmation": "{skill} 有本地改动，因此没有更新。",
     "workbench.skills.toast.updated": "已更新 {skill}。",
     "workbench.skills.toast.updatesAvailable": "有 {count, plural, other {# 个技能}}可以更新。",
     "workbench.skills.toggleHelp.installInto": "安装到 {app}",
@@ -9422,6 +11173,19 @@ export const messages: {
     "workbench.skills.unlink": "解除链接",
     "workbench.skills.unlinkConfirmMessage": "Vibe Bar 会移除 ~/.agents/skills 中的链接、它的所有投影以及它的单技能开关。它指向的文件夹不会被改动；备份会记录链接原本指向的位置。",
     "workbench.skills.unlinkConfirmTitle": "解除 {skill} 的链接？",
+    "workbench.skills.update.all": "全部更新 · {count}",
+    "workbench.skills.update.allHelp": "更新所有上游有新内容且本地未改动的技能。每个都会先备份；有本地改动的技能留给你逐个确认。",
+    "workbench.skills.update.checkHelp": "向 GitHub 查询技能来源仓库是否有变化。未经你确认，不会更新任何技能。",
+    "workbench.skills.update.confirmMessage": "更新会用仓库版本替换本地副本。当前副本会先备份，可在「备份」中恢复。",
+    "workbench.skills.update.confirmTitle": "{skill} 有本地改动",
+    "workbench.skills.update.confirmTitleUnknown": "{skill} 与其仓库不同",
+    "workbench.skills.update.lastChecked": "检查于{when}",
+    "workbench.skills.update.neverChecked": "从未检查",
+    "workbench.skills.update.notApplicableLinked": "链接技能不从仓库更新：它的文件属于所链接的文件夹。",
+    "workbench.skills.update.notApplicableLocal": "安装时没有仓库来源，因此无可检查的更新。",
+    "workbench.skills.update.periodic": "每日检查",
+    "workbench.skills.update.periodicHelp": "默认关闭。开启后，Vibe Bar 每天最多一次、在应用空闲时向 GitHub 查询你的技能来源仓库。它只检查，不会自动更新——更新总是等你点击。",
+    "workbench.skills.update.updateAnyway": "仍然更新（备份本地版本）",
     "workbench.skills.wiring.footer": "Vibe Bar 只写入上面的技能目录和列出的四个配置文件，并在卸载前先备份技能。",
     "workbench.skills.wiring.mechanismGeminiCompat": "同时读取 Gemini CLI 的技能目录，该技能的 Gemini 投影就在其中。",
     "workbench.skills.wiring.mechanismSharedRoot": "自行扫描共享根目录 — 无需为其单独建立链接。",
@@ -9453,6 +11217,14 @@ export const messages: {
     "workbench.usage.count.calls": "{count, plural, other {# 次调用}}",
     "workbench.usage.count.sessions": "{count, plural, other {# 个会话}}",
     "workbench.usage.count.uses": "{count, plural, other {# 次}}",
+    "workbench.usage.export.button": "导出 CSV…",
+    "workbench.usage.export.cancel": "取消导出",
+    "workbench.usage.export.cancelled": "已取消导出，未写入文件。",
+    "workbench.usage.export.failed": "无法保存 CSV：{reason}",
+    "workbench.usage.export.help": "将当前筛选与搜索选中的全部请求保存为 CSV 文件",
+    "workbench.usage.export.running": "正在导出…",
+    "workbench.usage.export.saved": "已将 {count} 条请求保存到 {file}。",
+    "workbench.usage.export.truncated": "已将前 {count} 条请求保存到 {file}。",
     "workbench.usage.filter.allProjects": "全部项目",
     "workbench.usage.filter.clearHelp": "清除 harness、模型与项目筛选",
     "workbench.usage.filter.project": "项目",
@@ -9483,8 +11255,16 @@ export const messages: {
     "workbench.usage.heatmap.busiest": "最忙：{slot}",
     "workbench.usage.heatmap.cell": "{slot} · {count, plural, other {# 条请求}}",
     "workbench.usage.heatmap.empty": "此范围内没有逐请求记录",
+    "workbench.usage.heatmap.modeLabel": "热力图视图",
+    "workbench.usage.heatmap.modeWeek": "星期 × 小时",
+    "workbench.usage.heatmap.modeYear": "过去一年",
     "workbench.usage.heatmap.subtitle": "按星期与小时统计的请求（本地时间）",
     "workbench.usage.heatmap.title": "按时段",
+    "workbench.usage.heatmap.yearCoverage": "记录始于 {date}",
+    "workbench.usage.heatmap.yearEmpty": "过去一年没有用量记录",
+    "workbench.usage.heatmap.yearLoading": "正在读取全年数据…",
+    "workbench.usage.heatmap.yearNoRecord": "{date} · 无记录",
+    "workbench.usage.heatmap.yearSubtitle": "每格为一个本地日；空白格表示本机没有记录",
     "workbench.usage.hero.activeDetail": "分布在 {count, plural, other {# 天}}",
     "workbench.usage.hero.activeTime": "活跃时长",
     "workbench.usage.hero.cacheDetail": "命中率 {rate}",
@@ -9495,14 +11275,42 @@ export const messages: {
     "workbench.usage.hero.sessionsDetail": "中位 {median} · p90 {p90} token",
     "workbench.usage.hero.tokensDetail": "提示词 {input} · 输出 {output}",
     "workbench.usage.hero.tokensHelp": "范围内的全部 token：新输入 + 输出 + 缓存写入 + 缓存读取。菜单栏面板的 token 合计按相同的四部分计算。",
+    "workbench.usage.quota.cards": "卡片",
+    "workbench.usage.quota.column.account": "账户",
+    "workbench.usage.quota.column.resets": "重置",
+    "workbench.usage.quota.column.window": "窗口",
+    "workbench.usage.quota.countHelp": "此额度只报告次数，没有百分比：上限未知，或历史没有读全。",
+    "workbench.usage.quota.countPartial": "不完整",
+    "workbench.usage.quota.empty": "本机尚未读取到任何额度",
+    "workbench.usage.quota.layoutLabel": "额度布局",
+    "workbench.usage.quota.mask": "隐藏账户名",
+    "workbench.usage.quota.maskHelp": "在本页以遮蔽形式显示账户邮箱与名称，便于截图",
+    "workbench.usage.quota.modeLabel": "显示已用或剩余",
+    "workbench.usage.quota.title": "额度",
+    "workbench.usage.quota.unknown": "未知",
+    "workbench.usage.range.customHelp": "{count, plural, other {# 天，按本地日历}}",
     "workbench.usage.range.quarter": "90 天",
     "workbench.usage.ranking.emptyModels": "此范围内没有模型记录",
     "workbench.usage.ranking.emptyProjects": "此范围内没有项目记录",
+    "workbench.usage.ranking.metricLabel": "排序依据",
     "workbench.usage.ranking.more": "另 {count} 项 · {tokens}",
     "workbench.usage.recent.noMatch": "没有会话匹配“{query}”",
     "workbench.usage.recent.showing": "显示 {shown}/{total}",
     "workbench.usage.recent.title": "最近会话",
     "workbench.usage.recent.tokens": "输入 {input} · 输出 {output} · 缓存 {cache}",
+    "workbench.usage.requests.matches": "已加载 {count} 条匹配",
+    "workbench.usage.requests.noMatches": "此范围内没有匹配搜索的请求",
+    "workbench.usage.requests.searchFurther": "继续搜索",
+    "workbench.usage.requests.searchHelp": "匹配模型、harness、项目与会话标题。Codex 与 ChatGPT Work 的请求不带会话 ID，无法按会话标题匹配。",
+    "workbench.usage.requests.searchPlaceholder": "搜索模型、项目或会话",
+    "workbench.usage.requests.searchedBackTo": "尚未找到匹配 — 已搜索到 {date}，更早的请求还没有搜索。",
+    "workbench.usage.requests.searchedRows": "已搜索的 {count} 条请求中尚未找到匹配，还有更多可继续搜索。",
+    "workbench.usage.requests.searching": "正在搜索…",
+    "workbench.usage.requests.sessionHelp": "会话：{title}",
+    "workbench.usage.requests.speed.estimated": "估算：日志中没有单独的首个内容块，包含了等待时间",
+    "workbench.usage.requests.speed.kindsHelp": "无标记为实测：回复是逐段写入的。≈ 为估算：日志里没有单独的首个内容块，只能用整段时长。≥ 为下限：回复一次性写入，真实速度不低于此值。",
+    "workbench.usage.requests.speed.lowerBound": "下限：回复一次性写入，真实速度不低于此值",
+    "workbench.usage.requests.speed.measured": "根据会话日志时间戳实测",
     "workbench.usage.session.empty": "此范围内没有会话",
     "workbench.usage.session.noTokens": "本机无 token 记录",
     "workbench.usage.session.openHelp": "在会话页中打开",
@@ -9554,7 +11362,11 @@ export const messages: {
     "workbench.usage.trend.metric.active": "活跃",
     "workbench.usage.trend.metric.messages": "消息",
     "workbench.usage.trend.metric.output": "输出 Token",
+    "workbench.usage.trend.otherProjects": "其他或无项目",
     "workbench.usage.trend.splitFlow": "提示词 · 输出",
+    "workbench.usage.trend.splitLabel": "柱形拆分方式",
+    "workbench.usage.trend.splitLoading": "正在读取拆分数据…",
+    "workbench.usage.trend.splitNone": "合计",
     "workbench.usage.trend.titleDaily": "每日趋势",
     "workbench.usage.trend.titleWeekly": "每周趋势",
   },

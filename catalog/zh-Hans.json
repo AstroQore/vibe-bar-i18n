@@ -7147,6 +7147,1365 @@
     },
     "quota.misc.monthlyCreditsUsed": {
       "value": "月度已用"
+    },
+    "workbench.skills.badge.upToDate": {
+      "value": "最新"
+    },
+    "workbench.skills.badge.upstreamRemoved": {
+      "value": "上游已移除"
+    },
+    "workbench.skills.badge.differsFromUpstream": {
+      "value": "与上游不同"
+    },
+    "workbench.skills.badge.checkFailed": {
+      "value": "无法检查"
+    },
+    "workbench.skills.badge.tryLater": {
+      "value": "稍后再试"
+    },
+    "workbench.skills.badge.upToDateHelp": {
+      "value": "上次检查时与仓库内容一致。"
+    },
+    "workbench.skills.badge.updateAvailableHelp": {
+      "value": "仓库有更新的内容，本地副本没有改动。更新前会先备份。"
+    },
+    "workbench.skills.badge.updateWithLocalChangesHelp": {
+      "value": "仓库有更新的内容，而本地副本也被改动过。除非你选择「仍然更新」，Vibe Bar 不会覆盖这些改动。"
+    },
+    "workbench.skills.badge.locallyModifiedUpstreamHelp": {
+      "value": "安装后在本机被改动过；仓库没有变化。"
+    },
+    "workbench.skills.badge.upstreamRemovedHelp": {
+      "value": "仓库里已没有这个技能。本地副本保持不变。"
+    },
+    "workbench.skills.badge.differsFromUpstreamHelp": {
+      "value": "本地副本与仓库不同。它安装于 Vibe Bar 记录安装内容之前，因此无法判断是仓库更新了还是本地被改动了。更新前会先确认并备份。"
+    },
+    "workbench.skills.badge.unavailableHelp.sourceUnknown": {
+      "value": "来源仓库未知，无法检查。"
+    },
+    "workbench.skills.badge.unavailableHelp.localCopyUnreadable": {
+      "value": "无法读取共享副本，因此没有比较。"
+    },
+    "workbench.skills.badge.unavailableHelp.network": {
+      "value": "检查没有连上 GitHub。在连上之前，无法得知是否有更新。"
+    },
+    "workbench.skills.badge.unavailableHelp.repositoryUnreachable": {
+      "value": "无法访问该仓库或分支——它可能已被删除、改名或设为私有。"
+    },
+    "workbench.skills.badge.unavailableHelp.rateLimited": {
+      "value": "GitHub 未认证请求的额度已用完，请稍后再试。"
+    },
+    "workbench.skills.badge.unavailableHelp.rateLimitedUntil": {
+      "value": "GitHub 未认证请求的额度已用完，请在 {time} 之后再试。"
+    },
+    "workbench.skills.update.notApplicableLinked": {
+      "value": "链接技能不从仓库更新：它的文件属于所链接的文件夹。"
+    },
+    "workbench.skills.update.notApplicableLocal": {
+      "value": "安装时没有仓库来源，因此无可检查的更新。"
+    },
+    "workbench.skills.update.all": {
+      "value": "全部更新 · {count}"
+    },
+    "workbench.skills.update.allHelp": {
+      "value": "更新所有上游有新内容且本地未改动的技能。每个都会先备份；有本地改动的技能留给你逐个确认。"
+    },
+    "workbench.skills.update.periodic": {
+      "value": "每日检查"
+    },
+    "workbench.skills.update.periodicHelp": {
+      "value": "默认关闭。开启后，Vibe Bar 每天最多一次、在应用空闲时向 GitHub 查询你的技能来源仓库。它只检查，不会自动更新——更新总是等你点击。"
+    },
+    "workbench.skills.update.neverChecked": {
+      "value": "从未检查"
+    },
+    "workbench.skills.update.lastChecked": {
+      "value": "检查于{when}"
+    },
+    "workbench.skills.update.checkHelp": {
+      "value": "向 GitHub 查询技能来源仓库是否有变化。未经你确认，不会更新任何技能。"
+    },
+    "workbench.skills.update.confirmTitle": {
+      "value": "{skill} 有本地改动"
+    },
+    "workbench.skills.update.confirmTitleUnknown": {
+      "value": "{skill} 与其仓库不同"
+    },
+    "workbench.skills.update.confirmMessage": {
+      "value": "更新会用仓库版本替换本地副本。当前副本会先备份，可在「备份」中恢复。"
+    },
+    "workbench.skills.update.updateAnyway": {
+      "value": "仍然更新（备份本地版本）"
+    },
+    "workbench.skills.toast.checkIncomplete": {
+      "value": "{count, plural, other {# 个技能无法检查}}——这表示未知，而非已是最新。"
+    },
+    "workbench.skills.toast.checkInconclusiveBaseline": {
+      "value": "{count, plural, other {# 个技能与来源不一致}}，且 Vibe Bar 无法判断是哪一方改动——这表示未知，而非已是最新。"
+    },
+    "workbench.skills.toast.checkInconclusive": {
+      "value": "{unavailable, plural, other {# 个技能无法检查}}，另有 {baselineUnknown, plural, other {# 个与来源不一致}}且基线未知——这表示未知，而非已是最新。"
+    },
+    "workbench.skills.toast.rateLimited": {
+      "value": "已达到 GitHub 的请求限额，请稍后再试。"
+    },
+    "workbench.skills.toast.bulkUpdated": {
+      "value": "已更新 {updated} 个"
+    },
+    "workbench.skills.toast.bulkUpdatedSkipped": {
+      "value": "已更新 {updated} 个 · {skipped} 个因有本地改动而保留"
+    },
+    "workbench.skills.toast.bulkUpdatedFailed": {
+      "value": "已更新 {updated} 个 · {failed} 个失败"
+    },
+    "workbench.skills.toast.bulkUpdatedSkippedFailed": {
+      "value": "已更新 {updated} 个 · {skipped} 个因有本地改动而保留 · {failed} 个失败"
+    },
+    "workbench.skills.toast.updateNeedsConfirmation": {
+      "value": "{skill} 有本地改动，因此没有更新。"
+    },
+    "workbench.library.resources": {
+      "value": "子代理与命令"
+    },
+    "workbench.library.subagents": {
+      "value": "子代理"
+    },
+    "workbench.library.commands": {
+      "value": "斜杠命令"
+    },
+    "workbench.library.hooks": {
+      "value": "Hooks"
+    },
+    "workbench.library.newSubagent": {
+      "value": "新建子代理"
+    },
+    "workbench.library.newCommand": {
+      "value": "新建命令"
+    },
+    "workbench.library.description": {
+      "value": "描述"
+    },
+    "workbench.library.prompt": {
+      "value": "提示词"
+    },
+    "workbench.library.adopt": {
+      "value": "采纳"
+    },
+    "workbench.library.adoptHelp": {
+      "value": "把这个文件登记为资源库定义，以便共享给其他 agent。文件不会被移动或改写。"
+    },
+    "workbench.library.emptyResources": {
+      "value": "资源库里还没有内容。新建一个，或采纳某个 agent 已有的文件。"
+    },
+    "workbench.library.foundInAgents": {
+      "value": "在 agent 中发现"
+    },
+    "workbench.library.willNotInclude": {
+      "value": "共享到 {agent} 时不包含：{fields}"
+    },
+    "workbench.library.keptFor": {
+      "value": "仅为 {agent} 保留：{fields}"
+    },
+    "workbench.library.confirmDeleteResource": {
+      "value": "删除 {name}？Vibe Bar 管理的副本会被移除（先备份）；你改过的副本保留。"
+    },
+    "workbench.library.hooksFound": {
+      "value": "各 agent 文件里已有的 hooks。这里不会运行任何命令；疑似凭据的文本已隐藏。"
+    },
+    "workbench.library.emptyHooks": {
+      "value": "未发现 hooks"
+    },
+    "workbench.library.unsupportedFolder": {
+      "value": "{agent} 已不再读取这个文件夹"
+    },
+    "workbench.library.notAvailableFor": {
+      "value": "不适用于 {agents}"
+    },
+    "workbench.library.hook.section": {
+      "value": "资源库 hooks"
+    },
+    "workbench.library.hook.intro": {
+      "value": "Hook 会让 agent 自行执行 shell 命令。每一次共享和撤回都会先展示将写入的全部内容，并需要你确认；不会有“以后都允许”。"
+    },
+    "workbench.library.hook.new": {
+      "value": "新建 hook"
+    },
+    "workbench.library.hook.event": {
+      "value": "事件"
+    },
+    "workbench.library.hook.ownEvent": {
+      "value": "{agent} 的原生事件"
+    },
+    "workbench.library.hook.nativeName": {
+      "value": "事件名"
+    },
+    "workbench.library.hook.matcher": {
+      "value": "Matcher（可选）"
+    },
+    "workbench.library.hook.matcherHelp": {
+      "value": "仅用于某个 agent 的原生事件，按原样写入。可移植事件对所有工具生效。"
+    },
+    "workbench.library.hook.timeout": {
+      "value": "超时（秒，可选）"
+    },
+    "workbench.library.hook.event.turnEnd": {
+      "value": "回合结束时"
+    },
+    "workbench.library.hook.event.beforeTool": {
+      "value": "工具运行前"
+    },
+    "workbench.library.hook.event.afterTool": {
+      "value": "工具运行后"
+    },
+    "workbench.library.hook.event.prompt": {
+      "value": "提交提示词时"
+    },
+    "workbench.library.hook.event.sessionStart": {
+      "value": "会话开始时"
+    },
+    "workbench.library.hook.shareAll": {
+      "value": "共享…"
+    },
+    "workbench.library.hook.confirmShare": {
+      "value": "将这个 hook 写入以下 agent？"
+    },
+    "workbench.library.hook.confirmWithdraw": {
+      "value": "从该 agent 移除这个 hook？"
+    },
+    "workbench.library.hook.confirmBody": {
+      "value": "下面的命令会按原文写入，此后由该 agent 自行执行。仅本次确认有效。"
+    },
+    "workbench.library.hook.confirmWrite": {
+      "value": "写入"
+    },
+    "workbench.library.hook.action.add": {
+      "value": "新增"
+    },
+    "workbench.library.hook.action.update": {
+      "value": "更新 Vibe Bar 写入的条目"
+    },
+    "workbench.library.hook.action.unchanged": {
+      "value": "已是最新"
+    },
+    "workbench.library.hook.action.reuse": {
+      "value": "已存在（属于你），不写入"
+    },
+    "workbench.library.hook.action.release": {
+      "value": "不再管理"
+    },
+    "workbench.library.hook.action.reuseRemovingOwn": {
+      "value": "你已有相同条目；移除 Vibe Bar 写入的条目"
+    },
+    "workbench.library.hook.file": {
+      "value": "文件"
+    },
+    "workbench.library.hook.allTools": {
+      "value": "所有工具"
+    },
+    "workbench.library.hook.codexReview": {
+      "value": "Codex 只会在你信任后运行它：Codex 下次启动时会请你审阅新增或改动的 hooks。Vibe Bar 不会替你批准。"
+    },
+    "workbench.library.hook.codexAwaiting": {
+      "value": "已写入，等待你在 Codex 里批准（启动 Codex 并选择 Review hooks）"
+    },
+    "workbench.library.hook.codexRecorded": {
+      "value": "Codex 在此位置有审阅记录；命令变化时会再次询问"
+    },
+    "workbench.library.hook.alsoRunBy": {
+      "value": "以下 agent 也会运行此文件里的 hooks：{agents}。某个 agent 自身文件中已有的同一命令会被跳过。"
+    },
+    "workbench.library.hook.modified": {
+      "value": "这个条目已被你改动或删除，归你所有；点它的圆圈即可放弃管理，文件内容保持原样。"
+    },
+    "workbench.library.hook.releaseNote": {
+      "value": "Vibe Bar 写入的条目已不存在或被你改过。Vibe Bar 只放弃对它的管理，文件内容保持原样。"
+    },
+    "workbench.library.hook.outdated": {
+      "value": "写入的是旧版本；再次共享以更新。"
+    },
+    "workbench.library.hook.savedReshare": {
+      "value": "已保存。在你再次共享前，各 agent 仍使用之前的命令。"
+    },
+    "workbench.library.hook.confirmDelete": {
+      "value": "删除 {name}？请先从所有 agent 撤回。"
+    },
+    "workbench.library.hook.empty": {
+      "value": "资源库还没有 hook。"
+    },
+    "workbench.library.block.section": {
+      "value": "受管内容块"
+    },
+    "workbench.library.block.intro": {
+      "value": "受管内容块是 Vibe Bar 在指令文件中维护的一段带标记的内容；文件其余部分归你所有。"
+    },
+    "workbench.library.block.new": {
+      "value": "新建内容块"
+    },
+    "workbench.library.block.id": {
+      "value": "块 id"
+    },
+    "workbench.library.block.idHelp": {
+      "value": "小写字母、数字和 -，最多 64 个字符。"
+    },
+    "workbench.library.block.content": {
+      "value": "内容"
+    },
+    "workbench.library.block.targets": {
+      "value": "写入"
+    },
+    "workbench.library.block.affects": {
+      "value": "读取者：{agents}"
+    },
+    "workbench.library.block.linked": {
+      "value": "该文件链接到共享文件：内容块会写入那个文件，影响所有读取它的 agent。链接保持不变。"
+    },
+    "workbench.library.block.modified": {
+      "value": "已在 Vibe Bar 之外被改动，现归你所有"
+    },
+    "workbench.library.block.foreign": {
+      "value": "非 Vibe Bar 写入"
+    },
+    "workbench.library.block.corrupt": {
+      "value": "该文件中的块标记损坏、重复或嵌套；修复前不会写入。"
+    },
+    "workbench.library.block.removeFrom": {
+      "value": "从 {file} 移除"
+    },
+    "workbench.library.block.empty": {
+      "value": "还没有受管内容块。"
+    },
+    "workbench.library.instructions.compatReaders": {
+      "value": "以下 agent 在兼容开关开启时也会读取此文件：{agents}。若两处都链到共享指令，指令会被读取两次。Vibe Bar 不会修改该开关。"
+    },
+    "workbench.library.provided.section": {
+      "value": "由 agent 自己加载"
+    },
+    "workbench.library.provided.intro": {
+      "value": "这些内容由各 agent 通过自带目录和插件加载。Vibe Bar 只做展示：不共享、不编辑、不采纳。"
+    },
+    "workbench.library.provided.builtIn": {
+      "value": "内置"
+    },
+    "workbench.library.provided.plugin": {
+      "value": "插件：{name}"
+    },
+    "workbench.library.provided.off": {
+      "value": "在 agent 中已关闭"
+    },
+    "workbench.library.provided.empty": {
+      "value": "未发现"
+    },
+    "workbench.library.error.targetBusy": {
+      "value": "该 agent 正在保存这个文件，未写入任何内容。请重试。"
+    },
+    "workbench.library.error.stillShared": {
+      "value": "仍写在某个 agent 中；请先从那里撤回。"
+    },
+    "workbench.library.error.confirmationMismatch": {
+      "value": "确认后内容有变化，未写入任何内容。请重新查看。"
+    },
+    "workbench.library.error.corruptMarkers": {
+      "value": "块标记损坏、重复或嵌套，未写入任何内容。"
+    },
+    "workbench.library.error.renderedTooLarge": {
+      "value": "按该 agent 的格式写出后，文件会超过资源库能读回的上限（512 KB），因此未写入任何内容。请缩短提示词。"
+    },
+    "quota.window.notStarted": {
+      "value": "未开始 · 首次使用后开始计时"
+    },
+    "quota.window.notStartedShort": {
+      "value": "未开始"
+    },
+    "quota.window.notStartedHelp": {
+      "value": "该窗口尚未开始，会在你下一次请求时开始计时，因此没有可倒数的重置时间。"
+    },
+    "quota.capacity.estimate": {
+      "value": "本窗口约 ≈ {tokens} tokens · ≈ {cost}（仅按本机用量估算）"
+    },
+    "quota.capacity.estimateTokensOnly": {
+      "value": "本窗口约 ≈ {tokens} tokens（仅按本机用量估算）"
+    },
+    "quota.capacity.help": {
+      "value": "按窗口开始以来本机记录的请求量除以已用比例估算，花费按 API 列表价折算。网页端、桌面应用、云端任务或其他电脑的用量也消耗同一额度但这里看不到，所以实际窗口至少有这么大。"
+    },
+    "quota.alert.usageThreshold.title": {
+      "value": "{provider}：{window} 已用 {percent}%"
+    },
+    "quota.alert.usageThreshold.body": {
+      "value": "已超过你设置的 {threshold}% 提醒线。"
+    },
+    "quota.alert.unusedBeforeReset.title": {
+      "value": "{provider}：{window} 即将重置"
+    },
+    "quota.alert.unusedBeforeReset.body": {
+      "value": "仍有 {percent}% 未使用。"
+    },
+    "quota.alert.resetCredits.title": {
+      "value": "{provider}：重置券即将过期"
+    },
+    "quota.alert.resetCredits.body": {
+      "value": "即将过期的重置券：{count} 张，最早一张 {when} 后过期。"
+    },
+    "quota.alert.lowBalance.title": {
+      "value": "{provider}：余额偏低"
+    },
+    "quota.alert.lowBalance.body": {
+      "value": "余额 {amount}，已不高于你设置的 {threshold}。"
+    },
+    "quota.alert.lowBalance.bodyPrivate": {
+      "value": "余额已不高于你设置的金额。"
+    },
+    "settings.section.quotaAlerts": {
+      "value": "额度提醒"
+    },
+    "settings.quotaAlerts.intro": {
+      "value": "额度需要注意时，可选地通过 macOS 通知提醒你。每次刷新后检查，每个窗口周期只提醒一次；刷新失败时保留的旧数据不会触发提醒。"
+    },
+    "settings.quotaAlerts.enable": {
+      "value": "发送额度提醒"
+    },
+    "settings.quotaAlerts.firstLook": {
+      "value": "打开提醒时，已越过阈值的窗口只静默记录，不补发通知。"
+    },
+    "settings.quotaAlerts.permission": {
+      "value": "通知权限"
+    },
+    "settings.quotaAlerts.permissionAllowed": {
+      "value": "已允许"
+    },
+    "settings.quotaAlerts.permissionDenied": {
+      "value": "Vibe Bar 的通知已在系统设置中关闭，无法显示提醒。"
+    },
+    "settings.quotaAlerts.permissionNotAsked": {
+      "value": "尚未请求。打开提醒时会向 macOS 请求一次。"
+    },
+    "settings.quotaAlerts.permissionUnavailable": {
+      "value": "此处无法使用通知：Vibe Bar 不是以 .app 应用包运行的。"
+    },
+    "settings.quotaAlerts.permissionRequestFailed": {
+      "value": "macOS 没有为 Vibe Bar 注册通知。请检查「系统设置 › 通知」；在那里出现并被允许之前，无法显示提醒。"
+    },
+    "settings.quotaAlerts.openNotificationSettings": {
+      "value": "打开通知设置…"
+    },
+    "settings.quotaAlerts.demoMode": {
+      "value": "演示模式下不会发送通知。"
+    },
+    "settings.quotaAlerts.privacyMode": {
+      "value": "隐私模式开启时，提醒中不含金额。"
+    },
+    "settings.quotaAlerts.notify": {
+      "value": "提醒"
+    },
+    "settings.quotaAlerts.usageThreshold": {
+      "value": "窗口用量达到阈值时"
+    },
+    "settings.quotaAlerts.thresholds": {
+      "value": "阈值（已用 %）"
+    },
+    "settings.quotaAlerts.thresholdsDetail": {
+      "value": "最多四个，用逗号分隔。一次越过两个阈值时只提醒较高的那个。"
+    },
+    "settings.quotaAlerts.unusedBeforeReset": {
+      "value": "周及更长窗口重置前仍有大量剩余时"
+    },
+    "settings.quotaAlerts.hoursBeforeReset": {
+      "value": "重置前 {hours} 小时内"
+    },
+    "settings.quotaAlerts.minimumUnused": {
+      "value": "剩余至少 {percent}%"
+    },
+    "settings.quotaAlerts.resetCredits": {
+      "value": "重置券过期前"
+    },
+    "settings.quotaAlerts.hoursBeforeExpiry": {
+      "value": "过期前 {hours} 小时内"
+    },
+    "settings.quotaAlerts.lowBalance": {
+      "value": "余额低于设定金额时"
+    },
+    "settings.quotaAlerts.lowBalanceAmount": {
+      "value": "不高于 {amount}"
+    },
+    "settings.quotaAlerts.lowBalanceDetail": {
+      "value": "适用于报告美元余额的服务商：Codex 额度、OpenRouter、Ollama。"
+    },
+    "settings.quotaAlerts.mute": {
+      "value": "按服务商"
+    },
+    "settings.quotaAlerts.muteDetail": {
+      "value": "这里关闭的服务商仍会静默记录，重新打开时不会补发积压的提醒。"
+    },
+    "workbench.sessions.project.outside": {
+      "value": "项目外"
+    },
+    "workbench.sessions.project.noFolder": {
+      "value": "未记录工作目录"
+    },
+    "workbench.sessions.export.menu": {
+      "value": "导出 Markdown…"
+    },
+    "workbench.sessions.export.copy": {
+      "value": "复制为 Markdown"
+    },
+    "workbench.sessions.export.scopeLabel": {
+      "value": "导出内容"
+    },
+    "workbench.sessions.export.scopeConversation": {
+      "value": "完整对话（含工具调用）"
+    },
+    "workbench.sessions.export.scopeMessages": {
+      "value": "仅消息"
+    },
+    "workbench.sessions.export.includeThinking": {
+      "value": "包含思考摘要"
+    },
+    "workbench.sessions.export.progress": {
+      "value": "正在导出 Markdown…"
+    },
+    "workbench.sessions.export.saved": {
+      "value": "已保存 {file}。"
+    },
+    "workbench.sessions.export.copied": {
+      "value": "Markdown 已复制到剪贴板。"
+    },
+    "workbench.sessions.export.failed": {
+      "value": "无法保存 Markdown：{reason}"
+    },
+    "workbench.sessions.export.unreadable": {
+      "value": "无法读取该会话日志，导出失败。"
+    },
+    "workbench.sessions.export.partial": {
+      "value": "仅包含这份大型日志的前 {count} 条消息；加载完整对话记录后可导出全部内容。"
+    },
+    "workbench.sessions.export.field.project": {
+      "value": "项目目录"
+    },
+    "workbench.sessions.export.field.models": {
+      "value": "模型"
+    },
+    "workbench.sessions.export.field.sessionID": {
+      "value": "会话 ID"
+    },
+    "workbench.sessions.empty.filtersNoMatchDetail": {
+      "value": "已索引的会话中没有符合当前 harness、时间与目录筛选的会话。放宽筛选即可看到更多。"
+    },
+    "workbench.sessions.list.searchCapNotice": {
+      "value": "仅显示前 {count} 条匹配。补充搜索词可缩小范围。"
+    },
+    "workbench.sessions.trash.menu": {
+      "value": "移到废纸篓…"
+    },
+    "workbench.sessions.trash.button": {
+      "value": "移到废纸篓"
+    },
+    "workbench.sessions.trash.countButton": {
+      "value": "将 {count} 个移到废纸篓"
+    },
+    "workbench.sessions.trash.confirm": {
+      "value": "{count, plural, other {将 # 个会话移到废纸篓？}}"
+    },
+    "workbench.sessions.trash.message": {
+      "value": "会话日志及其附属文件将移到废纸篓。清倒废纸篓之前，都可以从废纸篓中放回原处。"
+    },
+    "workbench.sessions.toast.trashed": {
+      "value": "{count, plural, other {已将 # 个会话移到废纸篓，需要时可从废纸篓放回。}}"
+    },
+    "workbench.sessions.toast.trashedPartial": {
+      "value": "已将 {trashed} 个移到废纸篓，保留 {kept} 个：{reason}"
+    },
+    "workbench.sessions.trash.unavailableTitle": {
+      "value": "{count, plural, other {# 个会话无法移到废纸篓}}"
+    },
+    "workbench.sessions.trash.unavailableMessage": {
+      "value": "它们所在的磁盘没有废纸篓，因此没有删除任何内容。要改为永久删除吗？此操作无法撤销。"
+    },
+    "workbench.sessions.trash.deletePermanently": {
+      "value": "永久删除"
+    },
+    "workbench.sessions.trash.keep": {
+      "value": "保留"
+    },
+    "workbench.sessions.convert.menu": {
+      "value": "转为 {harness} 会话…"
+    },
+    "workbench.sessions.convert.confirm": {
+      "value": "转为 {harness} 会话？"
+    },
+    "workbench.sessions.convert.message": {
+      "value": "Vibe Bar 会依据这段对话的消息、工作目录和时间，在 {harness} 自己的会话目录中新建一个可续接的会话，原会话保持不变。目标 harness 没有对应工具的工具调用会以文本摘要保留；思考过程与加密内容不会迁移。"
+    },
+    "workbench.sessions.convert.button": {
+      "value": "转换"
+    },
+    "workbench.sessions.convert.progress": {
+      "value": "正在转换…"
+    },
+    "workbench.sessions.convert.doneTitle": {
+      "value": "已转为 {harness} 会话"
+    },
+    "workbench.sessions.convert.doneMessage": {
+      "value": "保留 {messages, plural, other {# 条消息}}和 {kept, plural, other {# 个工具调用}}（含输出）；{summarized, plural, other {# 个工具调用}}降级为文本摘要；未迁移 {omitted, plural, other {# 项}}（思考过程、加密内容、harness 上下文）。原会话未改动。"
+    },
+    "workbench.sessions.convert.failed": {
+      "value": "无法转换该会话：{reason}"
+    },
+    "workbench.sessions.convert.error.unsupportedSource": {
+      "value": "只有 Claude Code 与 Codex 会话可以转换。"
+    },
+    "workbench.sessions.convert.error.sourceNotVerified": {
+      "value": "无法核验该会话日志，请刷新列表后重试。"
+    },
+    "workbench.sessions.convert.error.noWorkingDirectory": {
+      "value": "该会话没有记录可续接的工作目录。"
+    },
+    "workbench.sessions.convert.error.workingDirectoryUnsupported": {
+      "value": "该目录路径过长，Claude Code 无法续接。"
+    },
+    "workbench.sessions.convert.error.nothingToConvert": {
+      "value": "该会话没有可迁移的用户消息。"
+    },
+    "workbench.sessions.convert.error.targetDirectoryMissing": {
+      "value": "目标 harness 的 {folder} 目录尚不存在，请先运行一次。"
+    },
+    "workbench.sessions.convert.error.targetPathRejected": {
+      "value": "目标会话目录不是 harness 自身目录下的普通文件夹。"
+    },
+    "workbench.sessions.convert.error.targetExists": {
+      "value": "同名会话文件已存在，未写入任何内容。"
+    },
+    "workbench.sessions.convert.error.writeFailed": {
+      "value": "无法写入新会话：{reason}"
+    },
+    "workbench.sessions.convert.error.verificationFailed": {
+      "value": "新会话回读校验失败，已移除。"
+    },
+    "workbench.memory.title": {
+      "value": "记忆"
+    },
+    "workbench.memory.subtitle": {
+      "value": "用一个 Obsidian Vault 作为所有 agent 的长期记忆"
+    },
+    "workbench.memory.status.notes": {
+      "value": "{count, plural, other {# 条笔记}}"
+    },
+    "workbench.memory.status.off": {
+      "value": "未绑定"
+    },
+    "workbench.memory.binding.title": {
+      "value": "Vault"
+    },
+    "workbench.memory.binding.intro": {
+      "value": "从 Obsidian 已登记的 Vault 中选择一个。Vibe Bar 为它建立索引、用它回答 agent 的记忆工具，且只通过这些工具写入。"
+    },
+    "workbench.memory.binding.choose": {
+      "value": "选择 Vault"
+    },
+    "workbench.memory.binding.none": {
+      "value": "这台 Mac 上的 Obsidian 没有已登记的 Vault。"
+    },
+    "workbench.memory.binding.bind": {
+      "value": "绑定"
+    },
+    "workbench.memory.binding.unbind": {
+      "value": "解除绑定"
+    },
+    "workbench.memory.binding.initialise": {
+      "value": "初始化 Vault"
+    },
+    "workbench.memory.binding.initialiseDetail": {
+      "value": "这个 Vault 是空的。初始化会写入 _system/memory.json、目录结构和三个 Bases 视图，不会改动其他内容。"
+    },
+    "workbench.memory.binding.migration": {
+      "value": "这个 Vault 需要迁移到格式 2（{reason}）。请使用独立的迁移工具；Vibe Bar 不会迁移笔记。"
+    },
+    "workbench.memory.binding.missing.registry": {
+      "value": "已绑定的 Vault 不在 Obsidian 的列表中了，记忆已暂停。"
+    },
+    "workbench.memory.binding.missing.path": {
+      "value": "已绑定 Vault 的文件夹不存在，记忆已暂停。"
+    },
+    "workbench.memory.binding.missing.moved": {
+      "value": "绑定后 Vault 位置已变化，请重新绑定。"
+    },
+    "workbench.memory.binding.missing.demo": {
+      "value": "演示模式只能绑定演示目录内的 Vault。"
+    },
+    "workbench.memory.binding.generator.this": {
+      "value": "这台 Mac 负责生成每日简报和 hub 受管块。"
+    },
+    "workbench.memory.binding.generator.other": {
+      "value": "另一台 Mac 负责生成每日简报和 hub 受管块。"
+    },
+    "workbench.memory.binding.generator.takeOver": {
+      "value": "改由这台 Mac 生成"
+    },
+    "workbench.memory.binding.generator.confirm": {
+      "value": "同一时间只应有一台 Mac 写 BRIEF.md 和 hub 受管块。确定从另一台 Mac 接管吗？"
+    },
+    "workbench.memory.binding.rebuild": {
+      "value": "重建索引"
+    },
+    "workbench.memory.binding.indexing": {
+      "value": "正在索引…"
+    },
+    "workbench.memory.search.placeholder": {
+      "value": "搜索记忆"
+    },
+    "workbench.memory.recent": {
+      "value": "最近"
+    },
+    "workbench.memory.pinned": {
+      "value": "置顶"
+    },
+    "workbench.memory.review": {
+      "value": "待审队列"
+    },
+    "workbench.memory.results": {
+      "value": "搜索结果"
+    },
+    "workbench.memory.empty": {
+      "value": "暂无内容。"
+    },
+    "workbench.memory.reviewEmpty": {
+      "value": "待审队列为空。"
+    },
+    "workbench.memory.openInObsidian": {
+      "value": "在 Obsidian 中打开"
+    },
+    "workbench.memory.preview.missing": {
+      "value": "索引中已没有这条笔记。"
+    },
+    "workbench.memory.review.category.candidate": {
+      "value": "候选"
+    },
+    "workbench.memory.review.category.conflict": {
+      "value": "冲突"
+    },
+    "workbench.memory.review.category.stale": {
+      "value": "过期"
+    },
+    "workbench.memory.review.category.oversized": {
+      "value": "过大"
+    },
+    "workbench.memory.review.category.nonconforming": {
+      "value": "不合规"
+    },
+    "workbench.memory.review.category.duplicate": {
+      "value": "重名"
+    },
+    "workbench.memory.review.category.proposal": {
+      "value": "建议"
+    },
+    "workbench.memory.review.category.pending": {
+      "value": "写入中断"
+    },
+    "settings.memory.title": {
+      "value": "共享记忆"
+    },
+    "settings.memory.allowWrite": {
+      "value": "允许 agent 写入记忆"
+    },
+    "settings.memory.allowWriteDetail": {
+      "value": "memory.save、verify、supersede 与 forget。它们只写入已绑定的 Vault：notes/ 下的新笔记、被点名的 front matter 字段、hub 受管块和简报。"
+    },
+    "settings.memory.dailyBrief": {
+      "value": "生成每日简报"
+    },
+    "settings.memory.dailyBriefDetail": {
+      "value": "每天一次生成 _system/BRIEF.md 与 hub 受管块，仅在负责生成的 Mac 上执行。隔离域在自己的目录内单独生成简报。"
+    },
+    "settings.memory.openPage": {
+      "value": "请在 Workbench 的「记忆」页面绑定 Vault。"
+    },
+    "workbench.usage.requests.searchPlaceholder": {
+      "value": "搜索模型、项目或会话"
+    },
+    "workbench.usage.requests.searchHelp": {
+      "value": "匹配模型、harness、项目与会话标题。Codex 与 ChatGPT Work 的请求不带会话 ID，无法按会话标题匹配。"
+    },
+    "workbench.usage.requests.matches": {
+      "value": "已加载 {count} 条匹配"
+    },
+    "workbench.usage.requests.noMatches": {
+      "value": "此范围内没有匹配搜索的请求"
+    },
+    "workbench.usage.requests.searching": {
+      "value": "正在搜索…"
+    },
+    "workbench.usage.requests.searchFurther": {
+      "value": "继续搜索"
+    },
+    "workbench.usage.requests.searchedBackTo": {
+      "value": "尚未找到匹配 — 已搜索到 {date}，更早的请求还没有搜索。"
+    },
+    "workbench.usage.requests.searchedRows": {
+      "value": "已搜索的 {count} 条请求中尚未找到匹配，还有更多可继续搜索。"
+    },
+    "workbench.usage.requests.sessionHelp": {
+      "value": "会话：{title}"
+    },
+    "workbench.usage.requests.speed.kindsHelp": {
+      "value": "无标记为实测：回复是逐段写入的。≈ 为估算：日志里没有单独的首个内容块，只能用整段时长。≥ 为下限：回复一次性写入，真实速度不低于此值。"
+    },
+    "workbench.usage.requests.speed.measured": {
+      "value": "根据会话日志时间戳实测"
+    },
+    "workbench.usage.requests.speed.estimated": {
+      "value": "估算：日志中没有单独的首个内容块，包含了等待时间"
+    },
+    "workbench.usage.requests.speed.lowerBound": {
+      "value": "下限：回复一次性写入，真实速度不低于此值"
+    },
+    "workbench.usage.export.button": {
+      "value": "导出 CSV…"
+    },
+    "workbench.usage.export.help": {
+      "value": "将当前筛选与搜索选中的全部请求保存为 CSV 文件"
+    },
+    "workbench.usage.export.running": {
+      "value": "正在导出…"
+    },
+    "workbench.usage.export.saved": {
+      "value": "已将 {count} 条请求保存到 {file}。"
+    },
+    "workbench.usage.export.truncated": {
+      "value": "已将前 {count} 条请求保存到 {file}。"
+    },
+    "workbench.usage.export.cancel": {
+      "value": "取消导出"
+    },
+    "workbench.usage.export.cancelled": {
+      "value": "已取消导出，未写入文件。"
+    },
+    "workbench.usage.export.failed": {
+      "value": "无法保存 CSV：{reason}"
+    },
+    "workbench.usage.trend.splitLabel": {
+      "value": "柱形拆分方式"
+    },
+    "workbench.usage.trend.splitNone": {
+      "value": "合计"
+    },
+    "workbench.usage.trend.splitLoading": {
+      "value": "正在读取拆分数据…"
+    },
+    "workbench.usage.trend.otherProjects": {
+      "value": "其他或无项目"
+    },
+    "workbench.usage.ranking.metricLabel": {
+      "value": "排序依据"
+    },
+    "workbench.usage.range.customHelp": {
+      "value": "{count, plural, other {# 天，按本地日历}}"
+    },
+    "workbench.usage.heatmap.modeWeek": {
+      "value": "星期 × 小时"
+    },
+    "workbench.usage.heatmap.modeYear": {
+      "value": "过去一年"
+    },
+    "workbench.usage.heatmap.yearSubtitle": {
+      "value": "每格为一个本地日；空白格表示本机没有记录"
+    },
+    "workbench.usage.heatmap.yearNoRecord": {
+      "value": "{date} · 无记录"
+    },
+    "workbench.usage.heatmap.yearCoverage": {
+      "value": "记录始于 {date}"
+    },
+    "workbench.usage.heatmap.yearLoading": {
+      "value": "正在读取全年数据…"
+    },
+    "workbench.usage.heatmap.yearEmpty": {
+      "value": "过去一年没有用量记录"
+    },
+    "workbench.usage.heatmap.modeLabel": {
+      "value": "热力图视图"
+    },
+    "workbench.usage.quota.title": {
+      "value": "额度"
+    },
+    "workbench.usage.quota.cards": {
+      "value": "卡片"
+    },
+    "workbench.usage.quota.layoutLabel": {
+      "value": "额度布局"
+    },
+    "workbench.usage.quota.modeLabel": {
+      "value": "显示已用或剩余"
+    },
+    "workbench.usage.quota.mask": {
+      "value": "隐藏账户名"
+    },
+    "workbench.usage.quota.maskHelp": {
+      "value": "在本页以遮蔽形式显示账户邮箱与名称，便于截图"
+    },
+    "workbench.usage.quota.empty": {
+      "value": "本机尚未读取到任何额度"
+    },
+    "workbench.usage.quota.column.account": {
+      "value": "账户"
+    },
+    "workbench.usage.quota.column.window": {
+      "value": "窗口"
+    },
+    "workbench.usage.quota.column.resets": {
+      "value": "重置"
+    },
+    "workbench.usage.quota.countPartial": {
+      "value": "不完整"
+    },
+    "workbench.usage.quota.unknown": {
+      "value": "未知"
+    },
+    "workbench.usage.quota.countHelp": {
+      "value": "此额度只报告次数，没有百分比：上限未知，或历史没有读全。"
+    },
+    "settings.section.models": {
+      "value": "模型"
+    },
+    "settings.models.intro": {
+      "value": "可选功能。让 Vibe Bar 的功能调用你自己配置的模型。默认关闭：只有在你打开开关、添加端点、为用途选择端点并允许某类数据外发之后，才会发送内容。"
+    },
+    "settings.models.enable": {
+      "value": "启用模型调用"
+    },
+    "settings.models.disclosure": {
+      "value": "离开本机的内容：仅限功能放进请求里的文字，发送到你填写的 Base URL，并附带该端点的密钥。密钥只保存在 Keychain 中。请求与响应正文不会写入磁盘或日志。"
+    },
+    "settings.models.privacyModeBlocks": {
+      "value": "隐私模式已开启，不会发送任何内容（包括测试连接）。"
+    },
+    "settings.models.demoModeNote": {
+      "value": "演示模式：不会发送任何内容，测试连接为模拟结果。"
+    },
+    "settings.models.generative.title": {
+      "value": "生成式端点"
+    },
+    "settings.models.generative.intro": {
+      "value": "以文本作答的模型。Gemini 的 OpenAI 兼容入口可选 OpenAI 兼容协议，Base URL 填 https://generativelanguage.googleapis.com/v1beta/openai。"
+    },
+    "settings.models.generative.add": {
+      "value": "添加端点"
+    },
+    "settings.models.generative.empty": {
+      "value": "尚未添加端点。"
+    },
+    "settings.models.generative.defaultName": {
+      "value": "{protocolName} 端点"
+    },
+    "settings.models.protocols.openAIChat": {
+      "value": "OpenAI 兼容（Chat Completions）"
+    },
+    "settings.models.protocols.anthropicMessages": {
+      "value": "Anthropic 兼容（Messages）"
+    },
+    "settings.models.protocols.geminiGenerateContent": {
+      "value": "Google Gemini（generateContent）"
+    },
+    "settings.models.field.protocol": {
+      "value": "协议"
+    },
+    "settings.models.field.baseURL": {
+      "value": "Base URL"
+    },
+    "settings.models.field.modelID": {
+      "value": "模型 ID"
+    },
+    "settings.models.field.apiKey": {
+      "value": "API 密钥"
+    },
+    "settings.models.field.urlRejected": {
+      "value": "请使用不带查询参数的 https:// 地址。http:// 仅允许 localhost、127.0.0.1 和 [::1]。"
+    },
+    "settings.models.key.missing": {
+      "value": "尚未保存密钥。本机上的模型服务可以不填。"
+    },
+    "settings.models.key.remove": {
+      "value": "移除密钥"
+    },
+    "settings.models.test.button": {
+      "value": "测试连接"
+    },
+    "settings.models.test.running": {
+      "value": "测试中…"
+    },
+    "settings.models.test.succeeded": {
+      "value": "连接成功 · {milliseconds} 毫秒"
+    },
+    "settings.models.test.simulated": {
+      "value": "连接成功（演示模式模拟）"
+    },
+    "settings.models.test.failed": {
+      "value": "{reason} · {milliseconds} 毫秒"
+    },
+    "settings.models.test.note": {
+      "value": "测试只发送一句固定文字，不含你的任何数据。模型调用关闭时也可测试，并计为一次请求。"
+    },
+    "settings.models.decision.title": {
+      "value": "决策模型"
+    },
+    "settings.models.decision.intro": {
+      "value": "返回类型化判断（选项、是/否概率或评分）而非文本的模型。没有决策模型时，可用生成式兜底借助上方的端点近似。"
+    },
+    "settings.models.decision.add": {
+      "value": "添加提供方"
+    },
+    "settings.models.decision.empty": {
+      "value": "尚未添加决策模型。"
+    },
+    "settings.models.decision.kind.typeSafe": {
+      "value": "TypeSafe（Jev）"
+    },
+    "settings.models.decision.kind.openAI": {
+      "value": "OpenAI Decisions"
+    },
+    "settings.models.decision.kind.gemini": {
+      "value": "Gemini Decisions"
+    },
+    "settings.models.decision.kind.fallback": {
+      "value": "生成式兜底"
+    },
+    "settings.models.decision.fallbackEndpoint": {
+      "value": "使用端点"
+    },
+    "settings.models.decision.calibrated": {
+      "value": "概率经过校准。"
+    },
+    "settings.models.decision.notCalibrated": {
+      "value": "概率为模型自行估计，未经校准。"
+    },
+    "settings.models.routing.title": {
+      "value": "用途路由"
+    },
+    "settings.models.routing.decision": {
+      "value": "判断类"
+    },
+    "settings.models.routing.generation": {
+      "value": "生成类"
+    },
+    "settings.models.routing.off": {
+      "value": "关闭"
+    },
+    "settings.models.routing.note": {
+      "value": "设为关闭的用途，依赖它的功能会跳过相应步骤。"
+    },
+    "settings.models.data.title": {
+      "value": "允许外发的数据"
+    },
+    "settings.models.data.intro": {
+      "value": "每个请求都会声明所含数据的类别。未允许的类别永远不会发送。"
+    },
+    "settings.models.data.metadataOnly": {
+      "value": "仅元数据"
+    },
+    "settings.models.data.metadataOnlyDetail": {
+      "value": "计数、工具名、模型 ID 与时间，不含你或 agent 写下的文字。"
+    },
+    "settings.models.data.memoryNote": {
+      "value": "记忆笔记"
+    },
+    "settings.models.data.memoryNoteDetail": {
+      "value": "Vibe Bar 整理出、你可以在应用里查看的笔记。"
+    },
+    "settings.models.data.sessionExcerpt": {
+      "value": "会话摘录"
+    },
+    "settings.models.data.sessionExcerptDetail": {
+      "value": "引用自 agent 会话日志的原文。"
+    },
+    "settings.models.budget.title": {
+      "value": "每日预算"
+    },
+    "settings.models.budget.requests": {
+      "value": "每日请求数"
+    },
+    "settings.models.budget.tokens": {
+      "value": "每日 token 数"
+    },
+    "settings.models.budget.concurrency": {
+      "value": "并发请求数"
+    },
+    "settings.models.budget.timeout": {
+      "value": "超时（秒）"
+    },
+    "settings.models.budget.today": {
+      "value": "今日：{requests} 次请求 · {tokens} tokens"
+    },
+    "settings.models.budget.exhausted": {
+      "value": "今日预算已用完，明天之前的调用都会被拒绝。"
+    },
+    "settings.models.budget.lastError": {
+      "value": "最近错误：{reason} · {time}"
+    },
+    "settings.models.reason.disabled": {
+      "value": "模型调用已关闭"
+    },
+    "settings.models.reason.notPermitted": {
+      "value": "该类数据未被允许"
+    },
+    "settings.models.reason.privacyMode": {
+      "value": "隐私模式已开启"
+    },
+    "settings.models.reason.demoMode": {
+      "value": "演示模式"
+    },
+    "settings.models.reason.budgetExhausted": {
+      "value": "今日预算已用完"
+    },
+    "settings.models.reason.missingAPIKey": {
+      "value": "尚未保存 API 密钥"
+    },
+    "settings.models.reason.credentialUnavailable": {
+      "value": "Keychain 不可用"
+    },
+    "settings.models.reason.usageStateUnreadable": {
+      "value": "今日用量记录无法读取，明天恢复调用"
+    },
+    "settings.models.reason.invalidConfiguration": {
+      "value": "请检查 Base URL 与模型 ID"
+    },
+    "settings.models.error.authentication": {
+      "value": "API 密钥被拒绝"
+    },
+    "settings.models.error.modelNotFound": {
+      "value": "找不到模型"
+    },
+    "settings.models.error.contextLengthExceeded": {
+      "value": "输入超出上下文"
+    },
+    "settings.models.error.refused": {
+      "value": "模型拒绝作答"
+    },
+    "settings.models.error.timeout": {
+      "value": "请求超时"
+    },
+    "settings.models.error.cancelled": {
+      "value": "已取消"
+    },
+    "settings.models.error.responseTooLarge": {
+      "value": "响应过大"
+    },
+    "settings.models.error.redirectRefused": {
+      "value": "已拒绝重定向"
+    },
+    "settings.models.error.invalidResponse": {
+      "value": "无法解析的响应"
+    },
+    "settings.models.error.invalidRequest": {
+      "value": "请求无效"
+    },
+    "settings.models.error.server": {
+      "value": "服务器错误（HTTP {status}）"
+    },
+    "settings.models.error.http": {
+      "value": "请求失败（HTTP {status}）"
+    },
+    "workbench.sessions.insights.status.waitingReply": {
+      "value": "等我回复"
+    },
+    "workbench.sessions.insights.status.waitingApproval": {
+      "value": "等我批准"
+    },
+    "workbench.sessions.insights.status.running": {
+      "value": "进行中"
+    },
+    "workbench.sessions.insights.status.ended": {
+      "value": "已结束"
+    },
+    "workbench.sessions.insights.status.error": {
+      "value": "出错"
+    },
+    "workbench.sessions.insights.status.uncertain": {
+      "value": "不确定"
+    },
+    "workbench.sessions.insights.status.filter": {
+      "value": "状态"
+    },
+    "workbench.sessions.insights.status.all": {
+      "value": "全部会话"
+    },
+    "workbench.sessions.insights.status.needsMe": {
+      "value": "等我处理"
+    },
+    "workbench.sessions.insights.status.groupTitle": {
+      "value": "等我处理（{count}）"
+    },
+    "workbench.sessions.insights.status.noneWaiting": {
+      "value": "没有会话在等你。"
+    },
+    "workbench.sessions.insights.status.byModel": {
+      "value": "由决策模型判断"
+    },
+    "workbench.sessions.insights.status.byRules": {
+      "value": "根据会话结构判断"
+    },
+    "workbench.sessions.insights.category.feature": {
+      "value": "新功能"
+    },
+    "workbench.sessions.insights.category.bugFix": {
+      "value": "修 bug"
+    },
+    "workbench.sessions.insights.category.refactor": {
+      "value": "重构"
+    },
+    "workbench.sessions.insights.category.research": {
+      "value": "调研/阅读"
+    },
+    "workbench.sessions.insights.category.ops": {
+      "value": "运维/发布"
+    },
+    "workbench.sessions.insights.category.writing": {
+      "value": "写作/文档"
+    },
+    "workbench.sessions.insights.category.other": {
+      "value": "其他"
+    },
+    "workbench.sessions.insights.category.title": {
+      "value": "钱花在哪类工作上"
+    },
+    "workbench.sessions.insights.category.button": {
+      "value": "工作类别"
+    },
+    "workbench.sessions.insights.category.coverage": {
+      "value": "覆盖列表中 {total} 个会话里的 {judged} 个（尚未读取统计的会话不计入）。"
+    },
+    "workbench.sessions.insights.category.estimated": {
+      "value": "{count} 个为估计"
+    },
+    "workbench.sessions.insights.category.estimateNote": {
+      "value": "“估计”的类别来自标题关键词与工具调用计数；若允许，决策模型只依据元数据判断。"
+    },
+    "workbench.sessions.insights.category.lowerBound": {
+      "value": "部分用量无法定价，费用为下限。"
+    },
+    "workbench.sessions.insights.category.empty": {
+      "value": "暂无可分组的会话统计。"
+    },
+    "workbench.sessions.insights.project.button": {
+      "value": "项目归属（{count}）"
+    },
+    "workbench.sessions.insights.project.title": {
+      "value": "项目外会话的归属建议"
+    },
+    "workbench.sessions.insights.project.intro": {
+      "value": "接受后只在 Vibe Bar 内把会话归入该项目，不会改动会话文件本身。"
+    },
+    "workbench.sessions.insights.project.suggestion": {
+      "value": "可能属于 {project}"
+    },
+    "workbench.sessions.insights.project.reason.pathInside": {
+      "value": "它使用了该项目内的文件。"
+    },
+    "workbench.sessions.insights.project.reason.nameMentioned": {
+      "value": "标题或首条提示提到了该项目。"
+    },
+    "workbench.sessions.insights.project.reason.model": {
+      "value": "由决策模型依据标题与路径选出。"
+    },
+    "workbench.sessions.insights.project.accept": {
+      "value": "接受"
+    },
+    "workbench.sessions.insights.project.ignore": {
+      "value": "忽略"
+    },
+    "workbench.sessions.insights.project.none": {
+      "value": "列表中的会话暂无建议。"
+    },
+    "workbench.skills.diagnostics.title": {
+      "value": "Skill 诊断"
+    },
+    "workbench.skills.diagnostics.intro": {
+      "value": "根据使用计数与描述给出的只读发现，不会改动任何 skill。"
+    },
+    "workbench.skills.diagnostics.run": {
+      "value": "诊断"
+    },
+    "workbench.skills.diagnostics.running": {
+      "value": "正在读取使用记录…"
+    },
+    "workbench.skills.diagnostics.none": {
+      "value": "没有发现问题。"
+    },
+    "workbench.skills.diagnostics.scanned": {
+      "value": "使用记录来自最近 {days, plural, other {# 天}}的 {count, plural, other {# 个会话}}。"
+    },
+    "workbench.skills.diagnostics.noUsage": {
+      "value": "已扫描的会话太少，无法判断使用情况；可先打开一次用量统计页以填充活动缓存。"
+    },
+    "workbench.skills.diagnostics.finding.neverTriggered": {
+      "value": "最近 {days, plural, other {# 天}}从未被触发。"
+    },
+    "workbench.skills.diagnostics.finding.overlaps": {
+      "value": "描述与 {skill} 重叠，agent 可能选错。"
+    },
+    "workbench.skills.diagnostics.finding.descriptionTooLong": {
+      "value": "描述长 {characters} 字符，agent 可能在 1024 处截断。"
+    },
+    "workbench.skills.diagnostics.finding.missingTrigger": {
+      "value": "描述没有写明何时使用。"
+    },
+    "workbench.skills.diagnostics.finding.oftenAbandoned": {
+      "value": "在 {triggered, plural, other {# 个会话}}中被触发，其中 {abandoned} 个随后立即结束。"
+    },
+    "settings.models.insights.title": {
+      "value": "会话智能"
+    },
+    "settings.models.insights.intro": {
+      "value": "每项功能都先在本机用规则判断。只有模型层已开启、已为决策路由并允许该功能的数据类别时，才会就规则无法判断的少数情况询问决策模型。"
+    },
+    "settings.models.insights.sessionStatus": {
+      "value": "会话状态（“等我处理”）"
+    },
+    "settings.models.insights.workCategory": {
+      "value": "工作类别与按类别的花费"
+    },
+    "settings.models.insights.projectAttribution": {
+      "value": "项目外会话的归属建议"
+    },
+    "settings.models.insights.memory": {
+      "value": "记忆引擎使用决策模型"
+    },
+    "settings.models.insights.sends.sessionStatus": {
+      "value": "可能发送 agent 最后一条消息的结尾（最多 600 字符，密钥与邮箱已遮蔽）——会话摘录。"
+    },
+    "settings.models.insights.sends.workCategory": {
+      "value": "可能发送标题、项目文件夹名、分支名与操作计数——仅元数据。"
+    },
+    "settings.models.insights.sends.skillOverlap": {
+      "value": "可能发送 skill 名称与描述——仅元数据。"
+    },
+    "settings.models.insights.sends.projectAttribution": {
+      "value": "可能发送会话标题、使用过的路径与项目文件夹路径（主目录显示为 ~）——仅元数据。"
+    },
+    "settings.models.insights.sends.memory": {
+      "value": "可能发送记忆笔记文本——记忆笔记。向量检索保持关闭：当前协议均无向量接口。"
+    },
+    "settings.models.insights.notifications": {
+      "value": "会话开始等我处理时发送通知"
+    },
+    "settings.models.insights.notificationsNote": {
+      "value": "每一轮只通知一次；正在查看该会话时不通知。与额度提醒共用 macOS 通知权限。"
+    },
+    "settings.models.insights.dailyCap": {
+      "value": "每项功能每日请求上限"
+    },
+    "settings.models.insights.today": {
+      "value": "今日：{count}"
+    },
+    "settings.models.insights.modelReady": {
+      "value": "决策模型可用"
+    },
+    "settings.models.insights.rulesOnly": {
+      "value": "仅规则"
+    },
+    "session.notification.waitingApproval": {
+      "value": "{harness} 等你批准"
+    },
+    "session.notification.waitingReply": {
+      "value": "{harness} 等你回复"
     }
   }
 }

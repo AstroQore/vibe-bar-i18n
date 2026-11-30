@@ -655,6 +655,71 @@
 			<string>%2$lld weeks</string>
 		</dict>
 	</dict>
+	<key>workbench.memory.status.notes</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld note</string>
+			<key>other</key>
+			<string>%lld notes</string>
+		</dict>
+	</dict>
+	<key>workbench.sessions.convert.doneMessage</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Kept %1$#@messages@ and %2$#@kept@ with their output. Summarized %3$#@summarized@ as text. Left out %4$#@omitted@ (thinking, encrypted content, harness context). The original session is unchanged.</string>
+		<key>messages</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld message</string>
+			<key>other</key>
+			<string>%1$lld messages</string>
+		</dict>
+		<key>kept</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%2$lld tool call</string>
+			<key>other</key>
+			<string>%2$lld tool calls</string>
+		</dict>
+		<key>summarized</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%3$lld tool call</string>
+			<key>other</key>
+			<string>%3$lld tool calls</string>
+		</dict>
+		<key>omitted</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%4$lld item</string>
+			<key>other</key>
+			<string>%4$lld items</string>
+		</dict>
+	</dict>
 	<key>workbench.sessions.count.sessions</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -831,6 +896,22 @@
 			<string>Deleted %lld sessions.</string>
 		</dict>
 	</dict>
+	<key>workbench.sessions.toast.trashed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Moved %lld session to the Trash. Put it back from the Trash if you need it.</string>
+			<key>other</key>
+			<string>Moved %lld sessions to the Trash. Put them back from the Trash if you need them.</string>
+		</dict>
+	</dict>
 	<key>workbench.sessions.transcript.truncatedTitle</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -845,6 +926,38 @@
 			<string>%lld message</string>
 			<key>other</key>
 			<string>%lld messages</string>
+		</dict>
+	</dict>
+	<key>workbench.sessions.trash.confirm</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Move %lld session to the Trash?</string>
+			<key>other</key>
+			<string>Move %lld sessions to the Trash?</string>
+		</dict>
+	</dict>
+	<key>workbench.sessions.trash.unavailableTitle</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld session could not go to the Trash</string>
+			<key>other</key>
+			<string>%lld sessions could not go to the Trash</string>
 		</dict>
 	</dict>
 	<key>workbench.sessions.turn.commands</key>
@@ -1055,6 +1168,65 @@
 			<string>%lld skills</string>
 		</dict>
 	</dict>
+	<key>workbench.skills.diagnostics.finding.neverTriggered</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Never triggered in the last %#@days@.</string>
+		<key>days</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld day</string>
+			<key>other</key>
+			<string>%lld days</string>
+		</dict>
+	</dict>
+	<key>workbench.skills.diagnostics.finding.oftenAbandoned</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Triggered in %1$#@triggered@; %2$lld ended right after it.</string>
+		<key>triggered</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld session</string>
+			<key>other</key>
+			<string>%1$lld sessions</string>
+		</dict>
+	</dict>
+	<key>workbench.skills.diagnostics.scanned</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Usage from %1$#@count@ in the last %2$#@days@.</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld session</string>
+			<key>other</key>
+			<string>%1$lld sessions</string>
+		</dict>
+		<key>days</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%2$lld day</string>
+			<key>other</key>
+			<string>%2$lld days</string>
+		</dict>
+	</dict>
 	<key>workbench.skills.discover.installs</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -1117,6 +1289,65 @@
 			<string>%2$lld skill</string>
 			<key>other</key>
 			<string>%2$lld skills</string>
+		</dict>
+	</dict>
+	<key>workbench.skills.toast.checkIncomplete</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@ — that is unknown, not up to date.</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld skill could not be checked</string>
+			<key>other</key>
+			<string>%lld skills could not be checked</string>
+		</dict>
+	</dict>
+	<key>workbench.skills.toast.checkInconclusive</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@unavailable@ and %2$#@baselineUnknown@ with no known baseline — that is unknown, not up to date.</string>
+		<key>unavailable</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld skill could not be checked</string>
+			<key>other</key>
+			<string>%1$lld skills could not be checked</string>
+		</dict>
+		<key>baselineUnknown</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%2$lld differs from its source</string>
+			<key>other</key>
+			<string>%2$lld differ from their source</string>
+		</dict>
+	</dict>
+	<key>workbench.skills.toast.checkInconclusiveBaseline</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@ and Vibe Bar cannot tell which side changed — that is unknown, not up to date.</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld skill differs from its source</string>
+			<key>other</key>
+			<string>%lld skills differ from their source</string>
 		</dict>
 	</dict>
 	<key>workbench.skills.toast.importConflicts</key>
@@ -1309,6 +1540,22 @@
 			<string>%lld day</string>
 			<key>other</key>
 			<string>%lld days</string>
+		</dict>
+	</dict>
+	<key>workbench.usage.range.customHelp</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld day, local calendar</string>
+			<key>other</key>
+			<string>%lld days, local calendar</string>
 		</dict>
 	</dict>
 	<key>workbench.usage.shape.bin</key>
