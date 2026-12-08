@@ -8810,6 +8810,9 @@
     "settings.deviceSync.remove.detail": {
       "value": "它将停止同步，已传来的用量会保留。"
     },
+    "settings.deviceSync.includeOlderDailyHistory": {
+      "value": "计入早期历史"
+    },
     "settings.deviceSync.folders.title": {
       "value": "排除的文件夹"
     },

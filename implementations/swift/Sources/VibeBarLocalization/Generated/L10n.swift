@@ -5866,6 +5866,12 @@ public enum L10n {
             /// en: "This is not a whole group ID."
             public static var groupIDInvalid: String { L10nSupport.string("settings.deviceSync.groupIDInvalid") }
 
+            /// Settings › Device Sync. Switch on a device row: count that device's daily totals from before per-request sync in all-device totals.
+            ///
+            /// Key: `settings.deviceSync.includeOlderDailyHistory`
+            /// en: "Older history"
+            public static var includeOlderDailyHistory: String { L10nSupport.string("settings.deviceSync.includeOlderDailyHistory") }
+
             /// Settings › Device Sync. First of two sentences before anything is set up.
             ///
             /// Key: `settings.deviceSync.intro`
@@ -22290,6 +22296,7 @@ enum L10nCatalogFacts {
         "settings.deviceSync.fromDevice",
         "settings.deviceSync.groupID",
         "settings.deviceSync.groupIDInvalid",
+        "settings.deviceSync.includeOlderDailyHistory",
         "settings.deviceSync.intro",
         "settings.deviceSync.issue.conflict.detail",
         "settings.deviceSync.issue.conflict.title",
@@ -25615,6 +25622,7 @@ enum L10nCatalogFacts {
         "settings.deviceSync.fromDevice": 1,
         "settings.deviceSync.groupID": 0,
         "settings.deviceSync.groupIDInvalid": 0,
+        "settings.deviceSync.includeOlderDailyHistory": 0,
         "settings.deviceSync.intro": 0,
         "settings.deviceSync.issue.conflict.detail": 0,
         "settings.deviceSync.issue.conflict.title": 0,

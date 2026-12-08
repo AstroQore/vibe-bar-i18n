@@ -13743,6 +13743,10 @@
       "value": "It stops syncing. The usage it already sent stays here.",
       "comment": "Settings › Device Sync. Confirmation detail."
     },
+    "settings.deviceSync.includeOlderDailyHistory": {
+      "value": "Older history",
+      "comment": "Settings › Device Sync. Switch on a device row: count that device's daily totals from before per-request sync in all-device totals."
+    },
     "settings.deviceSync.folders.title": {
       "value": "Excluded Folders",
       "comment": "Settings › Device Sync. Heading of the list of folders whose paths are not sent."

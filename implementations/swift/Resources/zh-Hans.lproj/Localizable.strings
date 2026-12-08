@@ -2598,6 +2598,9 @@
 /* Device Sync: under the group ID field when it is not a UUID. */
 "settings.deviceSync.groupIDInvalid" = "同步组 ID 不完整。";
 
+/* Settings › Device Sync. Switch on a device row: count that device's daily totals from before per-request sync in all-device totals. */
+"settings.deviceSync.includeOlderDailyHistory" = "计入早期历史";
+
 /* Settings › Device Sync. First of two sentences before anything is set up. */
 "settings.deviceSync.intro" = "在任意一台 Mac 上查看所有 Mac 的用量和花费，其他 Mac 休眠时也能看。";
 

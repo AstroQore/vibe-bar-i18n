@@ -901,6 +901,7 @@ export type MessageKey =
   | "settings.deviceSync.fromDevice"
   | "settings.deviceSync.groupID"
   | "settings.deviceSync.groupIDInvalid"
+  | "settings.deviceSync.includeOlderDailyHistory"
   | "settings.deviceSync.intro"
   | "settings.deviceSync.issue.conflict.detail"
   | "settings.deviceSync.issue.conflict.title"
@@ -4104,6 +4105,7 @@ export interface MessageParams {
   "settings.deviceSync.fromDevice": { "device": string };
   "settings.deviceSync.groupID": undefined;
   "settings.deviceSync.groupIDInvalid": undefined;
+  "settings.deviceSync.includeOlderDailyHistory": undefined;
   "settings.deviceSync.intro": undefined;
   "settings.deviceSync.issue.conflict.detail": undefined;
   "settings.deviceSync.issue.conflict.title": undefined;
@@ -7308,6 +7310,7 @@ export const messages: {
     "settings.deviceSync.fromDevice": "From {device}",
     "settings.deviceSync.groupID": "Group ID",
     "settings.deviceSync.groupIDInvalid": "This is not a whole group ID.",
+    "settings.deviceSync.includeOlderDailyHistory": "Older history",
     "settings.deviceSync.intro": "See the usage and cost of all your Macs on any one of them, even while the others are asleep.",
     "settings.deviceSync.issue.conflict.detail": "This Mac stopped syncing to be safe. Find out whether the relay was reset or restored, then leave the group here and join with a new code.",
     "settings.deviceSync.issue.conflict.title": "The group's records don't match",
@@ -10507,6 +10510,7 @@ export const messages: {
     "settings.deviceSync.fromDevice": "来自 {device}",
     "settings.deviceSync.groupID": "同步组 ID",
     "settings.deviceSync.groupIDInvalid": "同步组 ID 不完整。",
+    "settings.deviceSync.includeOlderDailyHistory": "计入早期历史",
     "settings.deviceSync.intro": "在任意一台 Mac 上查看所有 Mac 的用量和花费，其他 Mac 休眠时也能看。",
     "settings.deviceSync.issue.conflict.detail": "为安全起见，本机已停止同步。请先确认中转服务器是否被重置或恢复过，再退出同步组，用新的配对码加入。",
     "settings.deviceSync.issue.conflict.title": "同步组的记录对不上",

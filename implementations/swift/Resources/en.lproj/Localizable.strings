@@ -2598,6 +2598,9 @@
 /* Device Sync: under the group ID field when it is not a UUID. */
 "settings.deviceSync.groupIDInvalid" = "This is not a whole group ID.";
 
+/* Settings › Device Sync. Switch on a device row: count that device's daily totals from before per-request sync in all-device totals. */
+"settings.deviceSync.includeOlderDailyHistory" = "Older history";
+
 /* Settings › Device Sync. First of two sentences before anything is set up. */
 "settings.deviceSync.intro" = "See the usage and cost of all your Macs on any one of them, even while the others are asleep.";
 
