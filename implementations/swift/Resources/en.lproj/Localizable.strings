@@ -18,6 +18,9 @@
 /* Button that empties a search field or resets a filter. */
 "common.clear" = "Clear";
 
+/* Button that closes a window or sheet and keeps what it did. distinct-from: common.dismiss */
+"common.close" = "Close";
+
 /* Confirmation shown in place of the Copy button */
 "common.copied" = "Copied";
 
@@ -1173,6 +1176,12 @@
 /* Row label for the Vibe Bar credential vault in the Keychain checks section. */
 "platform.macos.permissions.vault" = "Saved provider credentials";
 
+/* Tooltip of the Include in totals switch on a device card. */
+"popover.devices.includeHelp" = "Add this device's cost to Overview and the provider pages";
+
+/* Popover Devices tab subtitle. */
+"popover.header.devicesSubtitle" = "Usage on all your devices";
+
 /* Subtitle under the Machines page header */
 "popover.header.machinesSubtitle" = "End-to-end encrypted remote usage";
 
@@ -1247,6 +1256,9 @@
 
 /* Tooltip on a page switcher button; page is the tab's own label */
 "popover.showPage" = "Show %@";
+
+/* Popover tab and Settings heading: the user's Macs and servers. */
+"popover.tab.devices" = "Devices";
 
 /* Popover tab listing remote machines */
 "popover.tab.machines" = "Machines";
@@ -2333,6 +2345,447 @@
 
 /* Destructive button that removes every saved cookie for one provider; {provider} is the provider name */
 "settings.deleteProviderCookies" = "Delete %@ cookies";
+
+/* Device Sync, Add a Device sheet. Button. */
+"settings.deviceSync.add.approve" = "Approve";
+
+/* Device Sync, Add a Device sheet. Footer, while the approval is sent. */
+"settings.deviceSync.add.approving" = "Approving…";
+
+/* Settings › Device Sync. Button that opens the Add a Device sheet. */
+"settings.deviceSync.add.button" = "Add a Device…";
+
+/* Device Sync, Add a Device sheet. Above the large six-digit number. */
+"settings.deviceSync.add.compare" = "Approve only if %@ shows this same number:";
+
+/* Device Sync, Add a Device sheet. Button. */
+"settings.deviceSync.add.copy" = "Copy Code";
+
+/* Device Sync, Add a Device sheet. Result headline after Don't Approve. */
+"settings.deviceSync.add.denied" = "Nothing was added";
+
+/* Device Sync, Add a Device sheet. Under "Nothing was added". */
+"settings.deviceSync.add.deniedDetail" = "If it was your own device, try again with a new code.";
+
+/* Device Sync, Add a Device sheet. Button. */
+"settings.deviceSync.add.deny" = "Don't Approve";
+
+/* Device Sync, Add a Device sheet. Result headline. */
+"settings.deviceSync.add.done" = "%@ was added";
+
+/* Device Sync, Add a Device sheet. Under the result headline. */
+"settings.deviceSync.add.doneDetail" = "Its usage appears in a few minutes.";
+
+/* Device Sync, Add a Device sheet. Headline in place of the code. */
+"settings.deviceSync.add.expired" = "The code has expired";
+
+/* Device Sync, Add a Device sheet. Under "The code has expired". */
+"settings.deviceSync.add.expiredDetail" = "Codes last ten minutes. Make a new one to continue.";
+
+/* Device Sync, Add a Device sheet. Countdown under the code. {time} is minutes and seconds, "9:41". */
+"settings.deviceSync.add.expiresIn" = "Expires in %@";
+
+/* Device Sync, Add a Device sheet. While the code is made. */
+"settings.deviceSync.add.making" = "Making a code…";
+
+/* Device Sync, Add a Device sheet. Button that makes a new pairing code. */
+"settings.deviceSync.add.newCode" = "New Code";
+
+/* Device Sync, Add a Device sheet. Headline when a device has used the code. */
+"settings.deviceSync.add.request" = "%@ wants to join";
+
+/* Device Sync, Add a Device sheet. Under the code. */
+"settings.deviceSync.add.secret" = "Send the code only to your own device.";
+
+/* Device Sync, Add a Device sheet. Above the code. */
+"settings.deviceSync.add.subtitle" = "On the new device, open Settings › Device Sync, choose Join with a Code and paste this.";
+
+/* Device Sync, Add a Device sheet. Title. distinct-from: settings.deviceSync.add.button */
+"settings.deviceSync.add.title" = "Add a Device";
+
+/* Device Sync, Add a Device sheet. Footer, while the code waits to be pasted. */
+"settings.deviceSync.add.waiting" = "Waiting for the new device…";
+
+/* Device Sync, Add a Device sheet. Warning under the six-digit number: approving a wrong number is the one mistake to avoid. */
+"settings.deviceSync.add.warning" = "If the number is different, don't approve. Someone else may have your code, and could then see your usage.";
+
+/* Device Sync: label of a pairing code. */
+"settings.deviceSync.code" = "Code";
+
+/* Second line of a device: operating system and app version. */
+"settings.deviceSync.deviceDetail" = "%1$@ · Vibe Bar %2$@";
+
+/* Device Sync error sentence: what happened and what to do. */
+"settings.deviceSync.error.conflict" = "Another device changed the group at the same moment. Try again.";
+
+/* Device Sync error sentence: what happened and what to do. */
+"settings.deviceSync.error.credentialsUnavailable" = "Vibe Bar can't reach its keys in the Keychain. Unlock the Keychain and try again.";
+
+/* Device Sync error sentence: what happened and what to do. */
+"settings.deviceSync.error.disabled" = "Device sync is paused in privacy mode. Turn off privacy mode in Settings › Cost Data and try again.";
+
+/* Device Sync error sentence: what happened and what to do. */
+"settings.deviceSync.error.identityInUse" = "Another Vibe Bar is using this Mac's identity. Quit it and try again.";
+
+/* Device Sync error sentence: what happened and what to do. */
+"settings.deviceSync.error.invalidCode" = "This code is not right. Copy all of it on the other Mac and paste it again.";
+
+/* Device Sync error sentence: what happened and what to do. */
+"settings.deviceSync.error.invalidCredential" = "The credential does not fit these keys. Run the command again and paste the new file.";
+
+/* Device Sync error sentence: what happened and what to do. */
+"settings.deviceSync.error.invalidInput" = "Something you entered is not right. Check it and try again.";
+
+/* Device Sync error sentence: what happened and what to do. */
+"settings.deviceSync.error.invalidRecovery" = "The recovery key, group ID and relay address don't go together. Check all three.";
+
+/* Device Sync error sentence: what happened and what to do. */
+"settings.deviceSync.error.invitationExpired" = "The code has expired. Make a new one and try again.";
+
+/* Device Sync error sentence: what happened and what to do. */
+"settings.deviceSync.error.permissionDenied" = "The relay refused this Mac. If it was removed from the group, leave and join with a new code.";
+
+/* Device Sync error sentence: what happened and what to do. */
+"settings.deviceSync.error.recoveryNotConfirmed" = "Save the recovery key first, then confirm that you saved it.";
+
+/* Device Sync error sentence: what happened and what to do. */
+"settings.deviceSync.error.refusedCredential" = "The relay refused the credential. It works only once, so ask for a new one.";
+
+/* Device Sync error sentence: what happened and what to do. */
+"settings.deviceSync.error.refusedRecovery" = "The relay refused the recovery key. Check that the key and the group ID belong together.";
+
+/* Device Sync error sentence: what happened and what to do. */
+"settings.deviceSync.error.relayUnavailable" = "The relay did not answer. Check the network and the relay address, then try again.";
+
+/* Device Sync error sentence: what happened and what to do. */
+"settings.deviceSync.error.storage" = "There is no room to save this, on this Mac or on the relay. Free up space and try again.";
+
+/* Device Sync error sentence: what happened and what to do. */
+"settings.deviceSync.error.unexpected" = "Something went wrong. Try again in a moment.";
+
+/* Device Sync error sentence: what happened and what to do. */
+"settings.deviceSync.error.unexpectedCode" = "The relay didn't accept this code. Get a new one on the other Mac and try again.";
+
+/* Device Sync error sentence: what happened and what to do. */
+"settings.deviceSync.error.usedCode" = "Another device has already used this code. Get a new one on the other Mac.";
+
+/* Device Sync error sentence: what happened and what to do. */
+"settings.deviceSync.error.verificationMismatch" = "The numbers don't match, so nothing was approved. Make a new code and try again.";
+
+/* Device Sync, sheet that sets up the first Mac. Above the command the relay's administrator runs. */
+"settings.deviceSync.first.command" = "On the relay, run:";
+
+/* Device Sync, sheet that sets up the first Mac. Button. */
+"settings.deviceSync.first.copyCommand" = "Copy Command";
+
+/* Device Sync, sheet that sets up the first Mac. Button. */
+"settings.deviceSync.first.copyKey" = "Copy Key";
+
+/* Device Sync, sheet that sets up the first Mac. Primary button of the second step. */
+"settings.deviceSync.first.create" = "Create Group";
+
+/* Device Sync, sheet that sets up the first Mac. Footer, while the group is created. */
+"settings.deviceSync.first.creating" = "Creating the group…";
+
+/* Device Sync, sheet that sets up the first Mac. Label of the field for the file the command writes. The file name stays as it is. */
+"settings.deviceSync.first.credential" = "Paste what first-device.json contains";
+
+/* Device Sync, sheet that sets up the first Mac. Under the field when its text cannot be used. */
+"settings.deviceSync.first.credentialInvalid" = "This is not the whole file. Copy all of it.";
+
+/* Device Sync, sheet that sets up the first Mac. Confirmation detail when it is closed midway. */
+"settings.deviceSync.first.discardDetail" = "They exist only in this window. If you close it, the recovery key you saved becomes useless and you start over.";
+
+/* Device Sync, sheet that sets up the first Mac. Confirmation title when it is closed midway. */
+"settings.deviceSync.first.discardTitle" = "Throw these keys away?";
+
+/* Device Sync, sheet that sets up the first Mac. Result headline. */
+"settings.deviceSync.first.done" = "The group is ready";
+
+/* Device Sync, sheet that sets up the first Mac. Above the group ID and the relay address. */
+"settings.deviceSync.first.doneDetail" = "Keep these two with the recovery key. Recovering the group takes all three.";
+
+/* Device Sync, sheet that sets up the first Mac. Under the group ID field. */
+"settings.deviceSync.first.groupIDHint" = "From the relay's administrator, who knows it as the workspace ID.";
+
+/* Device Sync, sheet that sets up the first Mac. Confirmation button that stays in the sheet. */
+"settings.deviceSync.first.keepGoing" = "Keep Going";
+
+/* Device Sync, sheet that sets up the first Mac. Subtitle of the first step. */
+"settings.deviceSync.first.keySubtitle" = "Step 1 of 2: save the recovery key";
+
+/* Device Sync, sheet that sets up the first Mac. Why the recovery key matters. */
+"settings.deviceSync.first.keyWhy" = "If you lose all your devices, only this key brings the group back. Vibe Bar does not keep a copy.";
+
+/* Device Sync, sheet that sets up the first Mac. While the keys are made. */
+"settings.deviceSync.first.making" = "Making the keys…";
+
+/* Device Sync, sheet that sets up the first Mac. Subtitle of the second step. */
+"settings.deviceSync.first.relaySubtitle" = "Step 2 of 2: connect to the relay";
+
+/* Device Sync, sheet that sets up the first Mac. Checkbox that must be on to continue. */
+"settings.deviceSync.first.saved" = "I have saved the recovery key in a safe place";
+
+/* Settings › Device Sync. Secondary button, and the title of the sheet it opens. */
+"settings.deviceSync.firstButton" = "Set Up the First Mac";
+
+/* Settings › Device Sync. Button that opens a folder picker. */
+"settings.deviceSync.folders.add" = "Add Folder…";
+
+/* Settings › Device Sync. Confirm button of the folder picker. */
+"settings.deviceSync.folders.choose" = "Exclude";
+
+/* Settings › Device Sync. Under the heading Excluded Folders. */
+"settings.deviceSync.folders.detail" = "Tokens and cost from these folders still count. Only the folder path stays on this Mac.";
+
+/* Settings › Device Sync. Accessibility label and tooltip of the button that takes a folder off the list. */
+"settings.deviceSync.folders.remove" = "Stop excluding %@";
+
+/* Settings › Device Sync. Heading of the list of folders whose paths are not sent. */
+"settings.deviceSync.folders.title" = "Excluded Folders";
+
+/* Device Sync: label of the group's identifier, a UUID. */
+"settings.deviceSync.groupID" = "Group ID";
+
+/* Device Sync: under the group ID field when it is not a UUID. */
+"settings.deviceSync.groupIDInvalid" = "This is not a whole group ID.";
+
+/* Settings › Device Sync. First of two sentences before anything is set up. */
+"settings.deviceSync.intro" = "See the usage and cost of all your Macs on any one of them, even while the others are asleep.";
+
+/* Settings › Device Sync. State detail: what to do. */
+"settings.deviceSync.issue.conflict.detail" = "This Mac stopped syncing to be safe. Find out whether the relay was reset or restored, then leave the group here and join with a new code.";
+
+/* Settings › Device Sync. State headline: the relay showed two different histories, so this Mac stopped. */
+"settings.deviceSync.issue.conflict.title" = "The group's records don't match";
+
+/* Settings › Device Sync. State detail: what to do. */
+"settings.deviceSync.issue.identity.detail" = "Quit the other Vibe Bar. If this Mac was cloned or restored from a backup, leave the group here and join with a new code.";
+
+/* Settings › Device Sync. State headline: two running copies, or a cloned disk, share one identity. */
+"settings.deviceSync.issue.identity.title" = "Another copy of this Mac is syncing";
+
+/* Settings › Device Sync. State detail. */
+"settings.deviceSync.issue.incomplete.detail" = "Totals may be low until the rest arrives. There is nothing to do.";
+
+/* Settings › Device Sync. State headline: part of the usage has not arrived. Not a problem. */
+"settings.deviceSync.issue.incomplete.title" = "Still catching up";
+
+/* Settings › Device Sync. State detail: what to do. */
+"settings.deviceSync.issue.keys.detail" = "Unlock the Keychain and try again. If that doesn't help, leave the group and join with a new code.";
+
+/* Settings › Device Sync. State headline. */
+"settings.deviceSync.issue.keys.title" = "This Mac's sync keys can't be read";
+
+/* Settings › Device Sync. State detail: what to do. */
+"settings.deviceSync.issue.relay.detail" = "You see the numbers from the last sync. Vibe Bar keeps trying; if this lasts, check the network and the relay.";
+
+/* Settings › Device Sync. State headline. */
+"settings.deviceSync.issue.relay.title" = "The relay can't be reached";
+
+/* Settings › Device Sync. State detail: what to do. */
+"settings.deviceSync.issue.removed.detail" = "It was probably removed on another device. To sync again, leave the group here and join with a new code.";
+
+/* Settings › Device Sync. State headline: it was removed on another device, or the relay refuses it. */
+"settings.deviceSync.issue.removed.title" = "This Mac is no longer in the group";
+
+/* Device Sync, Join sheet. Under the six-digit number. */
+"settings.deviceSync.join.background" = "You can close this window. Joining continues.";
+
+/* Device Sync, Join sheet. Above the large six-digit number. */
+"settings.deviceSync.join.check" = "Check that the other Mac shows the same number, then approve it there.";
+
+/* Device Sync, Join sheet. Footer, while the code is being sent. */
+"settings.deviceSync.join.connecting" = "Connecting…";
+
+/* Device Sync, Join sheet. Result headline. */
+"settings.deviceSync.join.done" = "This Mac has joined";
+
+/* Device Sync, Join sheet. Under the result headline. */
+"settings.deviceSync.join.doneDetail" = "Usage from your other devices appears in a few minutes.";
+
+/* Device Sync, Join sheet. Button that waits for approval again after it ran out of time. */
+"settings.deviceSync.join.keepWaiting" = "Keep Waiting";
+
+/* Device Sync, Join sheet. Label of the name field. */
+"settings.deviceSync.join.name" = "Name of this Mac";
+
+/* Device Sync, Join sheet. Subtitle. */
+"settings.deviceSync.join.subtitle" = "To get a code, open Device Sync on a Mac that already syncs and choose Add a Device.";
+
+/* Device Sync, Join sheet. Title. */
+"settings.deviceSync.join.title" = "Join a Group";
+
+/* Device Sync, Join sheet. Footer, under the six-digit number. */
+"settings.deviceSync.join.waiting" = "Waiting for the other Mac…";
+
+/* Settings › Device Sync. Primary button. distinct-from: settings.remote.joinWithCode — that one is a heading of the previous version. */
+"settings.deviceSync.joinButton" = "Join with a Code";
+
+/* Settings › Device Sync. Button that opens the Join sheet again. */
+"settings.deviceSync.joining.resume" = "Continue Joining";
+
+/* Settings › Device Sync. Button that gives up a join that has not been approved. */
+"settings.deviceSync.joining.stop" = "Stop Joining";
+
+/* Settings › Device Sync. Confirmation detail. */
+"settings.deviceSync.joining.stopDetail" = "To join later, you need a new code.";
+
+/* Settings › Device Sync. Confirmation title. distinct-from: settings.deviceSync.joining.stop */
+"settings.deviceSync.joining.stopTitle" = "Stop joining?";
+
+/* Settings › Device Sync. A join that has not been approved yet. */
+"settings.deviceSync.joining.title" = "Waiting for approval on the other Mac";
+
+/* Fills {when} in "Last seen {when}" for anything under a minute. */
+"settings.deviceSync.justNow" = "just now";
+
+/* Kind of device that is joining. */
+"settings.deviceSync.kind.mac" = "Mac";
+
+/* Kind of device that is joining: it sends its usage and shows nothing. */
+"settings.deviceSync.kind.server" = "Server";
+
+/* Device line. {when} is "3 hours ago" or "just now". */
+"settings.deviceSync.lastSeen" = "Last seen %@";
+
+/* Settings › Device Sync. {when} is "3 hours ago" or "just now". */
+"settings.deviceSync.lastSynced" = "Last synced %@";
+
+/* Settings › Device Sync. Button that asks before leaving the group. */
+"settings.deviceSync.leave.button" = "Leave…";
+
+/* Settings › Device Sync. Destructive confirm button. distinct-from: settings.deviceSync.leave.button */
+"settings.deviceSync.leave.confirm" = "Leave";
+
+/* Settings › Device Sync. Confirmation detail. */
+"settings.deviceSync.leave.confirmDetail" = "Your other devices keep syncing. To rejoin, this Mac needs a new code from one of them.";
+
+/* Settings › Device Sync. Confirmation detail when there is no other device. */
+"settings.deviceSync.leave.confirmLast" = "This is the only device in the group. After it leaves, only the recovery key can bring the group back.";
+
+/* Settings › Device Sync. Confirmation title. */
+"settings.deviceSync.leave.confirmTitle" = "Leave the group on this Mac?";
+
+/* Settings › Device Sync. Under the heading Leave the Group. */
+"settings.deviceSync.leave.detail" = "This Mac stops syncing. Your other devices are not affected.";
+
+/* Settings › Device Sync. Heading. */
+"settings.deviceSync.leave.title" = "Leave the Group";
+
+/* Settings › Device Sync. Notice after leaving while the Keychain was locked. */
+"settings.deviceSync.leftKeysBehind" = "This Mac has left the group. Its old keys are deleted once the Keychain is unlocked.";
+
+/* Settings › Device Sync. This Mac has not finished a sync. */
+"settings.deviceSync.neverSynced" = "Not synced yet";
+
+/* Settings › Device Sync. Under the device list when this Mac is the only device. */
+"settings.deviceSync.onlyThisMac" = "No other devices yet.";
+
+/* Settings › Device Sync. Under "Paused in privacy mode". */
+"settings.deviceSync.paused.detail" = "To sync again, turn off privacy mode in Settings › Cost Data.";
+
+/* Settings › Device Sync. Device sync is off while Privacy mode is on. */
+"settings.deviceSync.paused.title" = "Paused in privacy mode";
+
+/* Settings › Device Sync. Second of two sentences before anything is set up: what is sent and what never is. */
+"settings.deviceSync.privacy" = "Token usage, cost and project folder paths go, encrypted, through a relay that cannot read them. Logins, cookies and conversations are never sent.";
+
+/* Settings › Device Sync. Heading of the older remote feature, folded at the bottom of the page. */
+"settings.deviceSync.probes" = "Linux Probes (Previous Version)";
+
+/* Device Sync, sheet that recovers the group with the recovery key. Footer. */
+"settings.deviceSync.recover.checking" = "Checking the key…";
+
+/* Device Sync, sheet that recovers the group with the recovery key. Confirm button. */
+"settings.deviceSync.recover.confirm" = "Recover";
+
+/* Device Sync, sheet that recovers the group with the recovery key. Headline over the list of devices. */
+"settings.deviceSync.recover.devices" = "Which of these do you still have?";
+
+/* Device Sync, sheet that recovers the group with the recovery key. Warning over the list of devices. */
+"settings.deviceSync.recover.devicesDetail" = "Every device you leave unchecked is removed from the group. If you are not sure, leave it unchecked: it can join again later.";
+
+/* Device Sync, sheet that recovers the group with the recovery key. Result headline. */
+"settings.deviceSync.recover.done" = "The group is back";
+
+/* Device Sync, sheet that recovers the group with the recovery key. Under the result headline. */
+"settings.deviceSync.recover.doneDetail" = "This Mac is in the group again.";
+
+/* Device Sync, sheet that recovers the group with the recovery key. In place of the list of devices. */
+"settings.deviceSync.recover.noDevices" = "There are no other devices in the group.";
+
+/* Device Sync, sheet that recovers the group with the recovery key. Footer. */
+"settings.deviceSync.recover.running" = "Recovering…";
+
+/* Device Sync, sheet that recovers the group with the recovery key. Subtitle. */
+"settings.deviceSync.recover.subtitle" = "For when none of your devices can add this Mac any more.";
+
+/* Device Sync, sheet that recovers the group with the recovery key. Title. */
+"settings.deviceSync.recover.title" = "Recover the Group";
+
+/* Settings › Device Sync. Quiet third button. */
+"settings.deviceSync.recoverButton" = "Recover with a Recovery Key";
+
+/* Settings › Device Sync. Under "A recovery is not finished". */
+"settings.deviceSync.recovering.detail" = "Enter the recovery key again to finish, or give up.";
+
+/* Settings › Device Sync. Button that opens the Recover sheet again. */
+"settings.deviceSync.recovering.resume" = "Finish Recovering";
+
+/* Settings › Device Sync. Button that gives up an unfinished recovery. */
+"settings.deviceSync.recovering.stop" = "Give Up";
+
+/* Settings › Device Sync. A recovery that was started and left. */
+"settings.deviceSync.recovering.title" = "A recovery is not finished";
+
+/* Device Sync: label of the recovery key. */
+"settings.deviceSync.recoveryKey" = "Recovery key";
+
+/* Device Sync: label of the relay's https address. */
+"settings.deviceSync.relayAddress" = "Relay address";
+
+/* Device Sync: under the relay address field when it cannot be used. */
+"settings.deviceSync.relayAddressInvalid" = "Use an address that starts with https://";
+
+/* Settings › Device Sync. Confirmation detail. */
+"settings.deviceSync.remove.detail" = "It stops syncing. The usage it already sent stays here.";
+
+/* Settings › Device Sync. Accessibility label and tooltip of the remove button on a device row. distinct-from: workbench.skills.discover.removeRepo — a device name is quoted in Chinese, a repository is not. */
+"settings.deviceSync.remove.label" = "Remove %@";
+
+/* Settings › Device Sync. Confirmation title. */
+"settings.deviceSync.remove.title" = "Remove %@ from the group?";
+
+/* Device state: the Mac is asleep. Not a problem. */
+"settings.deviceSync.state.asleep" = "Asleep";
+
+/* Device state. distinct-from: workbench.skills.badge.upToDate */
+"settings.deviceSync.state.current" = "Up to date";
+
+/* Device state: part of its usage has not arrived yet. */
+"settings.deviceSync.state.incomplete" = "Catching up";
+
+/* State of this Mac: the relay cannot be reached. distinct-from: settings.miniWindow.offline */
+"settings.deviceSync.state.offline" = "Offline";
+
+/* Device state: it was removed from the group. */
+"settings.deviceSync.state.removed" = "Removed";
+
+/* Device state: nothing heard from it lately. Not a problem. */
+"settings.deviceSync.state.stale" = "Not seen for a while";
+
+/* State of this Mac while a sync runs. */
+"settings.deviceSync.state.syncing" = "Syncing…";
+
+/* State of this Mac: connected, nothing synced since it started. */
+"settings.deviceSync.state.waiting" = "Waiting to sync";
+
+/* The Mac Vibe Bar is running on: heading, tag on its device card, filter entry. */
+"settings.deviceSync.thisMac" = "This Mac";
+
+/* A device that has not sent its name. {id} is the first characters of its identifier. */
+"settings.deviceSync.unnamedDevice" = "Unnamed device %@";
 
 /* Status line on the Cognition settings page when ~/.cache/devin/cli holds no plan status. */
 "settings.devin.noCache" = "No Devin plan status cached yet. Run devin once, then refresh.";
@@ -4311,6 +4764,9 @@
 /* Row label for the probe count */
 "settings.remote.registeredProbes" = "Registered probes";
 
+/* Settings › Remote: heading over the pairing-code field when a connection that already existed has to be set up again. */
+"settings.remote.rejoinWithCode" = "Rejoin with a code";
+
 /* Row label for the relay URL. The term stays as spelled. */
 "settings.remote.relay" = "Relay";
 
@@ -4326,14 +4782,23 @@
 /* Remote sync status title for HTTP 429/503 */
 "settings.remote.sync.busy" = "Relay is temporarily busy";
 
+/* Remote sync status title, Settings › Remote and the Machines page: the saved workspace binding cannot be read. */
+"settings.remote.sync.configurationUnavailable" = "Remote workspace configuration could not be read";
+
 /* Remote sync status title */
 "settings.remote.sync.connectionFailed" = "Relay connection was interrupted";
+
+/* Remote sync status title, Settings › Remote and the Machines page: the saved credentials cannot be read. */
+"settings.remote.sync.credentialsUnavailable" = "Remote sync credentials could not be read";
 
 /* Remote sync status title */
 "settings.remote.sync.hostLookupFailed" = "Relay host could not be resolved";
 
 /* Remote sync status title */
 "settings.remote.sync.invalidResponse" = "Relay returned an unexpected response";
+
+/* Remote sync status title, Settings › Remote and the Machines page: the local ledger of remote usage cannot be opened. */
+"settings.remote.sync.ledgerUnavailable" = "Remote usage data could not be opened";
 
 /* Remote sync status detail for an offline or DNS failure */
 "settings.remote.sync.networkDetail" = "Check this Mac's network or proxy path; existing machine data is still available.";
@@ -4466,6 +4931,9 @@
 
 /* Settings section heading */
 "settings.section.costData" = "Cost Data";
+
+/* Settings section: usage and cost shared between the user's own Macs. */
+"settings.section.deviceSync" = "Device Sync";
 
 /* Settings sidebar row and card title for the section that pushes quota and usage to an e-ink panel. */
 "settings.section.einkDisplays" = "E-ink Displays";
@@ -6879,6 +7347,9 @@
 /* Skills list badge: the update check could not run for this skill. */
 "workbench.skills.badge.checkFailed" = "CAN'T CHECK";
 
+/* Tooltip of the orange tag that counts differing copies of a skill. */
+"workbench.skills.badge.copiesDifferHelp" = "An agent has a copy whose content differs from the shared one. Click to compare.";
+
 /* Tooltip for the copies capsule. */
 "workbench.skills.badge.copiesHelp" = "The same skill name exists elsewhere on this Mac. Click to compare.";
 
@@ -7509,6 +7980,123 @@
 /* Tooltip on the question-mark button that opens the sync explainer popover. */
 "workbench.skills.syncExplainerHelp" = "How skill syncing works — roots, links, and native switches";
 
+/* Skills page, Tidy Up sheet: primary button. distinct-from: workbench.skills.tidy.open — that one opens a sheet and keeps its ellipsis. */
+"workbench.skills.tidy.apply" = "Tidy Up";
+
+/* Skills page, Tidy Up sheet: section of links whose skill is gone; the label of the section checkbox. */
+"workbench.skills.tidy.brokenLinks" = "Broken links";
+
+/* Skills page, Tidy Up sheet: what happens to broken links. */
+"workbench.skills.tidy.brokenLinksDetail" = "These point to skills that no longer exist. The links are removed.";
+
+/* Skills page, Tidy Up sheet: VoiceOver label of the menu that picks what to do with one skill. {skill} may also name the agent. */
+"workbench.skills.tidy.choice" = "Choice for %@";
+
+/* Skills page, Tidy Up sheet: button that opens the copies and differences of one skill. */
+"workbench.skills.tidy.compare" = "Compare";
+
+/* Skills page, Tidy Up sheet: under a skill that several agents hold in different versions and the shared library does not have. */
+"workbench.skills.tidy.contestDetail" = "Not in the shared library yet, and agents have different versions. The one you pick becomes the shared one.";
+
+/* Skills page, Tidy Up sheet: section of same-named copies whose content differs. */
+"workbench.skills.tidy.differs" = "Different content";
+
+/* Skills page, Tidy Up sheet: explains the choices workbench.skills.tidy.useShared and workbench.skills.tidy.useCopy; quote them as they are labelled. */
+"workbench.skills.tidy.differsDetail" = "Use Shared replaces the agent's copy. Use This Copy makes it the shared one for every agent.";
+
+/* Skills page, Tidy Up sheet: under the result headline, above the Undo button. */
+"workbench.skills.tidy.doneDetail" = "The originals are kept. Undo puts everything back.";
+
+/* Skills page, Tidy Up sheet: headline when there is nothing to do. */
+"workbench.skills.tidy.empty" = "Nothing to tidy up";
+
+/* Skills page, Tidy Up sheet: the line under the headline when there is nothing to do. */
+"workbench.skills.tidy.emptyDetail" = "There are no scattered copies or broken links.";
+
+/* Skills Tidy Up error: the tidy-up to undo is gone; only the latest few are kept. */
+"workbench.skills.tidy.error.batchNotFound" = "The originals from this tidy-up are no longer kept.";
+
+/* Skills Tidy Up error: a tidy-up or an undo is already running. */
+"workbench.skills.tidy.error.busy" = "Another tidy-up is still running. Try again when it is done.";
+
+/* Skills Tidy Up error: writing failed, or the name in the copy's SKILL.md is not the shared skill's name. */
+"workbench.skills.tidy.error.filesystem" = "The folder could not be changed. Check its permissions and the name in its SKILL.md.";
+
+/* Skills Tidy Up error: the choice does not fit the item any more. */
+"workbench.skills.tidy.error.invalidSelection" = "This choice no longer applies. Open Tidy Up again and choose once more.";
+
+/* Skills Tidy Up error: the shared copy, a kept original or a saved choice could not be read. */
+"workbench.skills.tidy.error.unavailable" = "A file it needs could not be read.";
+
+/* Skills page, Tidy Up sheet: section of agent copies that match the shared copy; the label of the section checkbox. */
+"workbench.skills.tidy.identical" = "Identical copies";
+
+/* Skills page, Tidy Up sheet: what happens to identical copies. */
+"workbench.skills.tidy.identicalDetail" = "Each copy becomes a link to the shared one. The content stays the same.";
+
+/* Skills page, Tidy Up sheet: line about a tidy-up that was cut short, beside a Restore button. {when} is relative ("3 days ago") or a date. */
+"workbench.skills.tidy.interrupted" = "The tidy-up from %@ did not finish. You can restore the originals.";
+
+/* Skills page, Tidy Up sheet: menu choice: leave both versions and stop reporting the difference. */
+"workbench.skills.tidy.keepBoth" = "Keep Both";
+
+/* Skills page, Tidy Up sheet: menu choice, the default: leave this skill alone for now. */
+"workbench.skills.tidy.later" = "Decide Later";
+
+/* Skills page, Tidy Up sheet: shown with a Retry button when the folders could not be compared. */
+"workbench.skills.tidy.loadFailed" = "The skill folders could not be checked.";
+
+/* Skills page, Tidy Up sheet: shown beside a spinner while the folders are compared. */
+"workbench.skills.tidy.loading" = "Checking skill folders…";
+
+/* Skills page, Tidy Up sheet: result headline when every item was skipped or failed. */
+"workbench.skills.tidy.nothingChanged" = "Nothing was changed";
+
+/* Skills page toolbar button that opens the Tidy Up sheet. */
+"workbench.skills.tidy.open" = "Tidy Up…";
+
+/* Tooltip of the Tidy Up button in the Skills page toolbar. */
+"workbench.skills.tidy.openHelp" = "Merge scattered copies into the shared library and remove broken links";
+
+/* Skills page, Tidy Up sheet: the label of the disclosure that lists a section's items. */
+"workbench.skills.tidy.selectedOf" = "%1$lld of %2$lld selected";
+
+/* Skills page, Tidy Up sheet: names the shared copy next to an agent's name where their dates are compared; fills {place} in workbench.skills.tidy.versionChanged. */
+"workbench.skills.tidy.sharedCopy" = "Shared copy";
+
+/* Skills page, Tidy Up sheet: heading over the items that were left alone because their files changed after the list was made. */
+"workbench.skills.tidy.skipped" = "Skipped: the content changed in the meantime";
+
+/* Skills page, Tidy Up sheet: the line under the title. */
+"workbench.skills.tidy.subtitle" = "Keep one shared copy of each skill. Originals are kept, and you can undo it all.";
+
+/* Skills page, Tidy Up sheet: title. */
+"workbench.skills.tidy.title" = "Tidy Up Skills";
+
+/* Skills page, Tidy Up sheet: button that puts back everything one tidy-up changed. */
+"workbench.skills.tidy.undo" = "Undo";
+
+/* Skills page, Tidy Up sheet: footer, while a tidy-up is undone. */
+"workbench.skills.tidy.undoing" = "Undoing…";
+
+/* Skills page, Tidy Up sheet: what happens to skills that only agents have and the shared library does not. */
+"workbench.skills.tidy.unsharedDetail" = "Each skill moves into the shared library, with a link left in its place.";
+
+/* Skills page, Tidy Up sheet: menu choice: make the version this agent has the shared copy. */
+"workbench.skills.tidy.useApp" = "Use %@'s";
+
+/* Skills page, Tidy Up sheet: menu choice: make the agent's copy the shared copy. */
+"workbench.skills.tidy.useCopy" = "Use This Copy";
+
+/* Skills page, Tidy Up sheet: menu choice: replace the agent's copy with a link to the shared copy. */
+"workbench.skills.tidy.useShared" = "Use Shared";
+
+/* Skills page, Tidy Up sheet: when one version of a skill last changed. {place} is an agent's name or workbench.skills.tidy.sharedCopy; {date} is relative ("3 days ago") or a date. */
+"workbench.skills.tidy.versionChanged" = "%1$@: changed %2$@";
+
+/* Skills page, Tidy Up sheet: footer, while the changes are made. */
+"workbench.skills.tidy.working" = "Tidying up…";
+
 /* Toast after accepting local changes. */
 "workbench.skills.toast.acceptedLocalChanges" = "Recorded the current contents of %@.";
 
@@ -7812,11 +8400,17 @@
 /* Tooltip on the Usage page Clear button. */
 "workbench.usage.filter.clearHelp" = "Clear the harness, model and project filters";
 
+/* Usage page: label of the device filter. */
+"workbench.usage.filter.device" = "Device";
+
 /* Usage page toolbar: label of the project (working directory) picker. */
 "workbench.usage.filter.project" = "Project";
 
 /* Tooltip on the Usage page project picker. */
 "workbench.usage.filter.projectHelp" = "Projects are the directories sessions ran in; worktrees count toward their repository.";
+
+/* Usage page: placeholder of the search field in the device filter. */
+"workbench.usage.filter.searchDevices" = "Search devices";
 
 /* Search field at the top of the Usage page project picker. */
 "workbench.usage.filter.searchProjects" = "Find a project";

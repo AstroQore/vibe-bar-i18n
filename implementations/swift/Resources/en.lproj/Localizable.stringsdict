@@ -324,6 +324,22 @@
 			<string>%3$lld cycles</string>
 		</dict>
 	</dict>
+	<key>settings.deviceSync.recover.removing</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld device will be removed</string>
+			<key>other</key>
+			<string>%lld devices will be removed</string>
+		</dict>
+	</dict>
 	<key>settings.eink.content.capacity</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -1072,6 +1088,22 @@
 			<string>%lld OTHER COPIES</string>
 		</dict>
 	</dict>
+	<key>workbench.skills.badge.copiesDiffer</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld DIFFERENT COPY</string>
+			<key>other</key>
+			<string>%lld DIFFERENT COPIES</string>
+		</dict>
+	</dict>
 	<key>workbench.skills.builtInCount</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -1305,6 +1337,70 @@
 			<string>%lld modified locally</string>
 			<key>other</key>
 			<string>%lld modified locally</string>
+		</dict>
+	</dict>
+	<key>workbench.skills.tidy.done</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld item tidied up</string>
+			<key>other</key>
+			<string>%lld items tidied up</string>
+		</dict>
+	</dict>
+	<key>workbench.skills.tidy.previous</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Last tidied up %1$@: %2$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%2$lld item</string>
+			<key>other</key>
+			<string>%2$lld items</string>
+		</dict>
+	</dict>
+	<key>workbench.skills.tidy.selectedCount</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld item will be tidied up</string>
+			<key>other</key>
+			<string>%lld items will be tidied up</string>
+		</dict>
+	</dict>
+	<key>workbench.skills.tidy.undone</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld item restored</string>
+			<key>other</key>
+			<string>%lld items restored</string>
 		</dict>
 	</dict>
 	<key>workbench.skills.toast.bulkDone</key>

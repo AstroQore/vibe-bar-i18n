@@ -19,6 +19,7 @@ export type MessageKey =
   | "common.auto"
   | "common.cancel"
   | "common.clear"
+  | "common.close"
   | "common.copied"
   | "common.copy"
   | "common.delete"
@@ -412,6 +413,8 @@ export type MessageKey =
   | "platform.macos.permissions.unknown"
   | "platform.macos.permissions.unused"
   | "platform.macos.permissions.vault"
+  | "popover.devices.includeHelp"
+  | "popover.header.devicesSubtitle"
   | "popover.header.machinesSubtitle"
   | "popover.header.mini"
   | "popover.header.miscSubtitle"
@@ -437,6 +440,7 @@ export type MessageKey =
   | "popover.refreshGoogleAI"
   | "popover.refreshSpaceXAI"
   | "popover.showPage"
+  | "popover.tab.devices"
   | "popover.tab.machines"
   | "popover.tab.misc"
   | "popover.tab.miscShort"
@@ -811,6 +815,154 @@ export type MessageKey =
   | "settings.deleteGeminiCookies"
   | "settings.deleteGrokCookies"
   | "settings.deleteProviderCookies"
+  | "settings.deviceSync.add.approve"
+  | "settings.deviceSync.add.approving"
+  | "settings.deviceSync.add.button"
+  | "settings.deviceSync.add.compare"
+  | "settings.deviceSync.add.copy"
+  | "settings.deviceSync.add.denied"
+  | "settings.deviceSync.add.deniedDetail"
+  | "settings.deviceSync.add.deny"
+  | "settings.deviceSync.add.done"
+  | "settings.deviceSync.add.doneDetail"
+  | "settings.deviceSync.add.expired"
+  | "settings.deviceSync.add.expiredDetail"
+  | "settings.deviceSync.add.expiresIn"
+  | "settings.deviceSync.add.making"
+  | "settings.deviceSync.add.newCode"
+  | "settings.deviceSync.add.request"
+  | "settings.deviceSync.add.secret"
+  | "settings.deviceSync.add.subtitle"
+  | "settings.deviceSync.add.title"
+  | "settings.deviceSync.add.waiting"
+  | "settings.deviceSync.add.warning"
+  | "settings.deviceSync.code"
+  | "settings.deviceSync.deviceDetail"
+  | "settings.deviceSync.error.conflict"
+  | "settings.deviceSync.error.credentialsUnavailable"
+  | "settings.deviceSync.error.disabled"
+  | "settings.deviceSync.error.identityInUse"
+  | "settings.deviceSync.error.invalidCode"
+  | "settings.deviceSync.error.invalidCredential"
+  | "settings.deviceSync.error.invalidInput"
+  | "settings.deviceSync.error.invalidRecovery"
+  | "settings.deviceSync.error.invitationExpired"
+  | "settings.deviceSync.error.permissionDenied"
+  | "settings.deviceSync.error.recoveryNotConfirmed"
+  | "settings.deviceSync.error.refusedCredential"
+  | "settings.deviceSync.error.refusedRecovery"
+  | "settings.deviceSync.error.relayUnavailable"
+  | "settings.deviceSync.error.storage"
+  | "settings.deviceSync.error.unexpected"
+  | "settings.deviceSync.error.unexpectedCode"
+  | "settings.deviceSync.error.usedCode"
+  | "settings.deviceSync.error.verificationMismatch"
+  | "settings.deviceSync.first.command"
+  | "settings.deviceSync.first.copyCommand"
+  | "settings.deviceSync.first.copyKey"
+  | "settings.deviceSync.first.create"
+  | "settings.deviceSync.first.creating"
+  | "settings.deviceSync.first.credential"
+  | "settings.deviceSync.first.credentialInvalid"
+  | "settings.deviceSync.first.discardDetail"
+  | "settings.deviceSync.first.discardTitle"
+  | "settings.deviceSync.first.done"
+  | "settings.deviceSync.first.doneDetail"
+  | "settings.deviceSync.first.groupIDHint"
+  | "settings.deviceSync.first.keepGoing"
+  | "settings.deviceSync.first.keySubtitle"
+  | "settings.deviceSync.first.keyWhy"
+  | "settings.deviceSync.first.making"
+  | "settings.deviceSync.first.relaySubtitle"
+  | "settings.deviceSync.first.saved"
+  | "settings.deviceSync.firstButton"
+  | "settings.deviceSync.folders.add"
+  | "settings.deviceSync.folders.choose"
+  | "settings.deviceSync.folders.detail"
+  | "settings.deviceSync.folders.remove"
+  | "settings.deviceSync.folders.title"
+  | "settings.deviceSync.groupID"
+  | "settings.deviceSync.groupIDInvalid"
+  | "settings.deviceSync.intro"
+  | "settings.deviceSync.issue.conflict.detail"
+  | "settings.deviceSync.issue.conflict.title"
+  | "settings.deviceSync.issue.identity.detail"
+  | "settings.deviceSync.issue.identity.title"
+  | "settings.deviceSync.issue.incomplete.detail"
+  | "settings.deviceSync.issue.incomplete.title"
+  | "settings.deviceSync.issue.keys.detail"
+  | "settings.deviceSync.issue.keys.title"
+  | "settings.deviceSync.issue.relay.detail"
+  | "settings.deviceSync.issue.relay.title"
+  | "settings.deviceSync.issue.removed.detail"
+  | "settings.deviceSync.issue.removed.title"
+  | "settings.deviceSync.join.background"
+  | "settings.deviceSync.join.check"
+  | "settings.deviceSync.join.connecting"
+  | "settings.deviceSync.join.done"
+  | "settings.deviceSync.join.doneDetail"
+  | "settings.deviceSync.join.keepWaiting"
+  | "settings.deviceSync.join.name"
+  | "settings.deviceSync.join.subtitle"
+  | "settings.deviceSync.join.title"
+  | "settings.deviceSync.join.waiting"
+  | "settings.deviceSync.joinButton"
+  | "settings.deviceSync.joining.resume"
+  | "settings.deviceSync.joining.stop"
+  | "settings.deviceSync.joining.stopDetail"
+  | "settings.deviceSync.joining.stopTitle"
+  | "settings.deviceSync.joining.title"
+  | "settings.deviceSync.justNow"
+  | "settings.deviceSync.kind.mac"
+  | "settings.deviceSync.kind.server"
+  | "settings.deviceSync.lastSeen"
+  | "settings.deviceSync.lastSynced"
+  | "settings.deviceSync.leave.button"
+  | "settings.deviceSync.leave.confirm"
+  | "settings.deviceSync.leave.confirmDetail"
+  | "settings.deviceSync.leave.confirmLast"
+  | "settings.deviceSync.leave.confirmTitle"
+  | "settings.deviceSync.leave.detail"
+  | "settings.deviceSync.leave.title"
+  | "settings.deviceSync.leftKeysBehind"
+  | "settings.deviceSync.neverSynced"
+  | "settings.deviceSync.onlyThisMac"
+  | "settings.deviceSync.paused.detail"
+  | "settings.deviceSync.paused.title"
+  | "settings.deviceSync.privacy"
+  | "settings.deviceSync.probes"
+  | "settings.deviceSync.recover.checking"
+  | "settings.deviceSync.recover.confirm"
+  | "settings.deviceSync.recover.devices"
+  | "settings.deviceSync.recover.devicesDetail"
+  | "settings.deviceSync.recover.done"
+  | "settings.deviceSync.recover.doneDetail"
+  | "settings.deviceSync.recover.noDevices"
+  | "settings.deviceSync.recover.removing"
+  | "settings.deviceSync.recover.running"
+  | "settings.deviceSync.recover.subtitle"
+  | "settings.deviceSync.recover.title"
+  | "settings.deviceSync.recoverButton"
+  | "settings.deviceSync.recovering.detail"
+  | "settings.deviceSync.recovering.resume"
+  | "settings.deviceSync.recovering.stop"
+  | "settings.deviceSync.recovering.title"
+  | "settings.deviceSync.recoveryKey"
+  | "settings.deviceSync.relayAddress"
+  | "settings.deviceSync.relayAddressInvalid"
+  | "settings.deviceSync.remove.detail"
+  | "settings.deviceSync.remove.label"
+  | "settings.deviceSync.remove.title"
+  | "settings.deviceSync.state.asleep"
+  | "settings.deviceSync.state.current"
+  | "settings.deviceSync.state.incomplete"
+  | "settings.deviceSync.state.offline"
+  | "settings.deviceSync.state.removed"
+  | "settings.deviceSync.state.stale"
+  | "settings.deviceSync.state.syncing"
+  | "settings.deviceSync.state.waiting"
+  | "settings.deviceSync.thisMac"
+  | "settings.deviceSync.unnamedDevice"
   | "settings.devin.noCache"
   | "settings.displayMode.remaining"
   | "settings.displayMode.used"
@@ -1476,14 +1628,18 @@ export type MessageKey =
   | "settings.remote.pendingIntro"
   | "settings.remote.provisioning"
   | "settings.remote.registeredProbes"
+  | "settings.remote.rejoinWithCode"
   | "settings.remote.relay"
   | "settings.remote.resumeSaving"
   | "settings.remote.retrySaving"
   | "settings.remote.statusWithCode"
   | "settings.remote.sync.busy"
+  | "settings.remote.sync.configurationUnavailable"
   | "settings.remote.sync.connectionFailed"
+  | "settings.remote.sync.credentialsUnavailable"
   | "settings.remote.sync.hostLookupFailed"
   | "settings.remote.sync.invalidResponse"
+  | "settings.remote.sync.ledgerUnavailable"
   | "settings.remote.sync.networkDetail"
   | "settings.remote.sync.offline"
   | "settings.remote.sync.rejected"
@@ -1528,6 +1684,7 @@ export type MessageKey =
   | "settings.search"
   | "settings.section.components"
   | "settings.section.costData"
+  | "settings.section.deviceSync"
   | "settings.section.einkDisplays"
   | "settings.section.layout"
   | "settings.section.menuBar"
@@ -2370,6 +2527,8 @@ export type MessageKey =
   | "workbench.skills.backups.title"
   | "workbench.skills.badge.checkFailed"
   | "workbench.skills.badge.copies"
+  | "workbench.skills.badge.copiesDiffer"
+  | "workbench.skills.badge.copiesDifferHelp"
   | "workbench.skills.badge.copiesHelp"
   | "workbench.skills.badge.differsFromUpstream"
   | "workbench.skills.badge.differsFromUpstreamHelp"
@@ -2594,6 +2753,49 @@ export type MessageKey =
   | "workbench.skills.sync.ssotLead"
   | "workbench.skills.sync.title"
   | "workbench.skills.syncExplainerHelp"
+  | "workbench.skills.tidy.apply"
+  | "workbench.skills.tidy.brokenLinks"
+  | "workbench.skills.tidy.brokenLinksDetail"
+  | "workbench.skills.tidy.choice"
+  | "workbench.skills.tidy.compare"
+  | "workbench.skills.tidy.contestDetail"
+  | "workbench.skills.tidy.differs"
+  | "workbench.skills.tidy.differsDetail"
+  | "workbench.skills.tidy.done"
+  | "workbench.skills.tidy.doneDetail"
+  | "workbench.skills.tidy.empty"
+  | "workbench.skills.tidy.emptyDetail"
+  | "workbench.skills.tidy.error.batchNotFound"
+  | "workbench.skills.tidy.error.busy"
+  | "workbench.skills.tidy.error.filesystem"
+  | "workbench.skills.tidy.error.invalidSelection"
+  | "workbench.skills.tidy.error.unavailable"
+  | "workbench.skills.tidy.identical"
+  | "workbench.skills.tidy.identicalDetail"
+  | "workbench.skills.tidy.interrupted"
+  | "workbench.skills.tidy.keepBoth"
+  | "workbench.skills.tidy.later"
+  | "workbench.skills.tidy.loadFailed"
+  | "workbench.skills.tidy.loading"
+  | "workbench.skills.tidy.nothingChanged"
+  | "workbench.skills.tidy.open"
+  | "workbench.skills.tidy.openHelp"
+  | "workbench.skills.tidy.previous"
+  | "workbench.skills.tidy.selectedCount"
+  | "workbench.skills.tidy.selectedOf"
+  | "workbench.skills.tidy.sharedCopy"
+  | "workbench.skills.tidy.skipped"
+  | "workbench.skills.tidy.subtitle"
+  | "workbench.skills.tidy.title"
+  | "workbench.skills.tidy.undo"
+  | "workbench.skills.tidy.undoing"
+  | "workbench.skills.tidy.undone"
+  | "workbench.skills.tidy.unsharedDetail"
+  | "workbench.skills.tidy.useApp"
+  | "workbench.skills.tidy.useCopy"
+  | "workbench.skills.tidy.useShared"
+  | "workbench.skills.tidy.versionChanged"
+  | "workbench.skills.tidy.working"
   | "workbench.skills.toast.acceptedLocalChanges"
   | "workbench.skills.toast.addRepoFirst"
   | "workbench.skills.toast.allUpToDate"
@@ -2709,8 +2911,10 @@ export type MessageKey =
   | "workbench.usage.export.truncated"
   | "workbench.usage.filter.allProjects"
   | "workbench.usage.filter.clearHelp"
+  | "workbench.usage.filter.device"
   | "workbench.usage.filter.project"
   | "workbench.usage.filter.projectHelp"
+  | "workbench.usage.filter.searchDevices"
   | "workbench.usage.filter.searchProjects"
   | "workbench.usage.health.composition"
   | "workbench.usage.health.counts"
@@ -2868,6 +3072,7 @@ export interface MessageParams {
   "common.auto": undefined;
   "common.cancel": undefined;
   "common.clear": undefined;
+  "common.close": undefined;
   "common.copied": undefined;
   "common.copy": undefined;
   "common.delete": undefined;
@@ -3261,6 +3466,8 @@ export interface MessageParams {
   "platform.macos.permissions.unknown": undefined;
   "platform.macos.permissions.unused": undefined;
   "platform.macos.permissions.vault": undefined;
+  "popover.devices.includeHelp": undefined;
+  "popover.header.devicesSubtitle": undefined;
   "popover.header.machinesSubtitle": undefined;
   "popover.header.mini": undefined;
   "popover.header.miscSubtitle": undefined;
@@ -3286,6 +3493,7 @@ export interface MessageParams {
   "popover.refreshGoogleAI": undefined;
   "popover.refreshSpaceXAI": undefined;
   "popover.showPage": { "page": string };
+  "popover.tab.devices": undefined;
   "popover.tab.machines": undefined;
   "popover.tab.misc": undefined;
   "popover.tab.miscShort": undefined;
@@ -3660,6 +3868,154 @@ export interface MessageParams {
   "settings.deleteGeminiCookies": undefined;
   "settings.deleteGrokCookies": undefined;
   "settings.deleteProviderCookies": { "provider": string };
+  "settings.deviceSync.add.approve": undefined;
+  "settings.deviceSync.add.approving": undefined;
+  "settings.deviceSync.add.button": undefined;
+  "settings.deviceSync.add.compare": { "device": string };
+  "settings.deviceSync.add.copy": undefined;
+  "settings.deviceSync.add.denied": undefined;
+  "settings.deviceSync.add.deniedDetail": undefined;
+  "settings.deviceSync.add.deny": undefined;
+  "settings.deviceSync.add.done": { "device": string };
+  "settings.deviceSync.add.doneDetail": undefined;
+  "settings.deviceSync.add.expired": undefined;
+  "settings.deviceSync.add.expiredDetail": undefined;
+  "settings.deviceSync.add.expiresIn": { "time": string };
+  "settings.deviceSync.add.making": undefined;
+  "settings.deviceSync.add.newCode": undefined;
+  "settings.deviceSync.add.request": { "device": string };
+  "settings.deviceSync.add.secret": undefined;
+  "settings.deviceSync.add.subtitle": undefined;
+  "settings.deviceSync.add.title": undefined;
+  "settings.deviceSync.add.waiting": undefined;
+  "settings.deviceSync.add.warning": undefined;
+  "settings.deviceSync.code": undefined;
+  "settings.deviceSync.deviceDetail": { "platform": string; "version": string };
+  "settings.deviceSync.error.conflict": undefined;
+  "settings.deviceSync.error.credentialsUnavailable": undefined;
+  "settings.deviceSync.error.disabled": undefined;
+  "settings.deviceSync.error.identityInUse": undefined;
+  "settings.deviceSync.error.invalidCode": undefined;
+  "settings.deviceSync.error.invalidCredential": undefined;
+  "settings.deviceSync.error.invalidInput": undefined;
+  "settings.deviceSync.error.invalidRecovery": undefined;
+  "settings.deviceSync.error.invitationExpired": undefined;
+  "settings.deviceSync.error.permissionDenied": undefined;
+  "settings.deviceSync.error.recoveryNotConfirmed": undefined;
+  "settings.deviceSync.error.refusedCredential": undefined;
+  "settings.deviceSync.error.refusedRecovery": undefined;
+  "settings.deviceSync.error.relayUnavailable": undefined;
+  "settings.deviceSync.error.storage": undefined;
+  "settings.deviceSync.error.unexpected": undefined;
+  "settings.deviceSync.error.unexpectedCode": undefined;
+  "settings.deviceSync.error.usedCode": undefined;
+  "settings.deviceSync.error.verificationMismatch": undefined;
+  "settings.deviceSync.first.command": undefined;
+  "settings.deviceSync.first.copyCommand": undefined;
+  "settings.deviceSync.first.copyKey": undefined;
+  "settings.deviceSync.first.create": undefined;
+  "settings.deviceSync.first.creating": undefined;
+  "settings.deviceSync.first.credential": undefined;
+  "settings.deviceSync.first.credentialInvalid": undefined;
+  "settings.deviceSync.first.discardDetail": undefined;
+  "settings.deviceSync.first.discardTitle": undefined;
+  "settings.deviceSync.first.done": undefined;
+  "settings.deviceSync.first.doneDetail": undefined;
+  "settings.deviceSync.first.groupIDHint": undefined;
+  "settings.deviceSync.first.keepGoing": undefined;
+  "settings.deviceSync.first.keySubtitle": undefined;
+  "settings.deviceSync.first.keyWhy": undefined;
+  "settings.deviceSync.first.making": undefined;
+  "settings.deviceSync.first.relaySubtitle": undefined;
+  "settings.deviceSync.first.saved": undefined;
+  "settings.deviceSync.firstButton": undefined;
+  "settings.deviceSync.folders.add": undefined;
+  "settings.deviceSync.folders.choose": undefined;
+  "settings.deviceSync.folders.detail": undefined;
+  "settings.deviceSync.folders.remove": { "folder": string };
+  "settings.deviceSync.folders.title": undefined;
+  "settings.deviceSync.groupID": undefined;
+  "settings.deviceSync.groupIDInvalid": undefined;
+  "settings.deviceSync.intro": undefined;
+  "settings.deviceSync.issue.conflict.detail": undefined;
+  "settings.deviceSync.issue.conflict.title": undefined;
+  "settings.deviceSync.issue.identity.detail": undefined;
+  "settings.deviceSync.issue.identity.title": undefined;
+  "settings.deviceSync.issue.incomplete.detail": undefined;
+  "settings.deviceSync.issue.incomplete.title": undefined;
+  "settings.deviceSync.issue.keys.detail": undefined;
+  "settings.deviceSync.issue.keys.title": undefined;
+  "settings.deviceSync.issue.relay.detail": undefined;
+  "settings.deviceSync.issue.relay.title": undefined;
+  "settings.deviceSync.issue.removed.detail": undefined;
+  "settings.deviceSync.issue.removed.title": undefined;
+  "settings.deviceSync.join.background": undefined;
+  "settings.deviceSync.join.check": undefined;
+  "settings.deviceSync.join.connecting": undefined;
+  "settings.deviceSync.join.done": undefined;
+  "settings.deviceSync.join.doneDetail": undefined;
+  "settings.deviceSync.join.keepWaiting": undefined;
+  "settings.deviceSync.join.name": undefined;
+  "settings.deviceSync.join.subtitle": undefined;
+  "settings.deviceSync.join.title": undefined;
+  "settings.deviceSync.join.waiting": undefined;
+  "settings.deviceSync.joinButton": undefined;
+  "settings.deviceSync.joining.resume": undefined;
+  "settings.deviceSync.joining.stop": undefined;
+  "settings.deviceSync.joining.stopDetail": undefined;
+  "settings.deviceSync.joining.stopTitle": undefined;
+  "settings.deviceSync.joining.title": undefined;
+  "settings.deviceSync.justNow": undefined;
+  "settings.deviceSync.kind.mac": undefined;
+  "settings.deviceSync.kind.server": undefined;
+  "settings.deviceSync.lastSeen": { "when": string };
+  "settings.deviceSync.lastSynced": { "when": string };
+  "settings.deviceSync.leave.button": undefined;
+  "settings.deviceSync.leave.confirm": undefined;
+  "settings.deviceSync.leave.confirmDetail": undefined;
+  "settings.deviceSync.leave.confirmLast": undefined;
+  "settings.deviceSync.leave.confirmTitle": undefined;
+  "settings.deviceSync.leave.detail": undefined;
+  "settings.deviceSync.leave.title": undefined;
+  "settings.deviceSync.leftKeysBehind": undefined;
+  "settings.deviceSync.neverSynced": undefined;
+  "settings.deviceSync.onlyThisMac": undefined;
+  "settings.deviceSync.paused.detail": undefined;
+  "settings.deviceSync.paused.title": undefined;
+  "settings.deviceSync.privacy": undefined;
+  "settings.deviceSync.probes": undefined;
+  "settings.deviceSync.recover.checking": undefined;
+  "settings.deviceSync.recover.confirm": undefined;
+  "settings.deviceSync.recover.devices": undefined;
+  "settings.deviceSync.recover.devicesDetail": undefined;
+  "settings.deviceSync.recover.done": undefined;
+  "settings.deviceSync.recover.doneDetail": undefined;
+  "settings.deviceSync.recover.noDevices": undefined;
+  "settings.deviceSync.recover.removing": { "count": number };
+  "settings.deviceSync.recover.running": undefined;
+  "settings.deviceSync.recover.subtitle": undefined;
+  "settings.deviceSync.recover.title": undefined;
+  "settings.deviceSync.recoverButton": undefined;
+  "settings.deviceSync.recovering.detail": undefined;
+  "settings.deviceSync.recovering.resume": undefined;
+  "settings.deviceSync.recovering.stop": undefined;
+  "settings.deviceSync.recovering.title": undefined;
+  "settings.deviceSync.recoveryKey": undefined;
+  "settings.deviceSync.relayAddress": undefined;
+  "settings.deviceSync.relayAddressInvalid": undefined;
+  "settings.deviceSync.remove.detail": undefined;
+  "settings.deviceSync.remove.label": { "device": string };
+  "settings.deviceSync.remove.title": { "device": string };
+  "settings.deviceSync.state.asleep": undefined;
+  "settings.deviceSync.state.current": undefined;
+  "settings.deviceSync.state.incomplete": undefined;
+  "settings.deviceSync.state.offline": undefined;
+  "settings.deviceSync.state.removed": undefined;
+  "settings.deviceSync.state.stale": undefined;
+  "settings.deviceSync.state.syncing": undefined;
+  "settings.deviceSync.state.waiting": undefined;
+  "settings.deviceSync.thisMac": undefined;
+  "settings.deviceSync.unnamedDevice": { "id": string };
   "settings.devin.noCache": undefined;
   "settings.displayMode.remaining": undefined;
   "settings.displayMode.used": undefined;
@@ -4325,14 +4681,18 @@ export interface MessageParams {
   "settings.remote.pendingIntro": undefined;
   "settings.remote.provisioning": undefined;
   "settings.remote.registeredProbes": undefined;
+  "settings.remote.rejoinWithCode": undefined;
   "settings.remote.relay": undefined;
   "settings.remote.resumeSaving": undefined;
   "settings.remote.retrySaving": undefined;
   "settings.remote.statusWithCode": { "title": string; "code": string };
   "settings.remote.sync.busy": undefined;
+  "settings.remote.sync.configurationUnavailable": undefined;
   "settings.remote.sync.connectionFailed": undefined;
+  "settings.remote.sync.credentialsUnavailable": undefined;
   "settings.remote.sync.hostLookupFailed": undefined;
   "settings.remote.sync.invalidResponse": undefined;
+  "settings.remote.sync.ledgerUnavailable": undefined;
   "settings.remote.sync.networkDetail": undefined;
   "settings.remote.sync.offline": undefined;
   "settings.remote.sync.rejected": undefined;
@@ -4377,6 +4737,7 @@ export interface MessageParams {
   "settings.search": undefined;
   "settings.section.components": undefined;
   "settings.section.costData": undefined;
+  "settings.section.deviceSync": undefined;
   "settings.section.einkDisplays": undefined;
   "settings.section.layout": undefined;
   "settings.section.menuBar": undefined;
@@ -5219,6 +5580,8 @@ export interface MessageParams {
   "workbench.skills.backups.title": undefined;
   "workbench.skills.badge.checkFailed": undefined;
   "workbench.skills.badge.copies": { "count": number };
+  "workbench.skills.badge.copiesDiffer": { "count": number };
+  "workbench.skills.badge.copiesDifferHelp": undefined;
   "workbench.skills.badge.copiesHelp": undefined;
   "workbench.skills.badge.differsFromUpstream": undefined;
   "workbench.skills.badge.differsFromUpstreamHelp": undefined;
@@ -5443,6 +5806,49 @@ export interface MessageParams {
   "workbench.skills.sync.ssotLead": undefined;
   "workbench.skills.sync.title": undefined;
   "workbench.skills.syncExplainerHelp": undefined;
+  "workbench.skills.tidy.apply": undefined;
+  "workbench.skills.tidy.brokenLinks": undefined;
+  "workbench.skills.tidy.brokenLinksDetail": undefined;
+  "workbench.skills.tidy.choice": { "skill": string };
+  "workbench.skills.tidy.compare": undefined;
+  "workbench.skills.tidy.contestDetail": undefined;
+  "workbench.skills.tidy.differs": undefined;
+  "workbench.skills.tidy.differsDetail": undefined;
+  "workbench.skills.tidy.done": { "count": number };
+  "workbench.skills.tidy.doneDetail": undefined;
+  "workbench.skills.tidy.empty": undefined;
+  "workbench.skills.tidy.emptyDetail": undefined;
+  "workbench.skills.tidy.error.batchNotFound": undefined;
+  "workbench.skills.tidy.error.busy": undefined;
+  "workbench.skills.tidy.error.filesystem": undefined;
+  "workbench.skills.tidy.error.invalidSelection": undefined;
+  "workbench.skills.tidy.error.unavailable": undefined;
+  "workbench.skills.tidy.identical": undefined;
+  "workbench.skills.tidy.identicalDetail": undefined;
+  "workbench.skills.tidy.interrupted": { "when": string };
+  "workbench.skills.tidy.keepBoth": undefined;
+  "workbench.skills.tidy.later": undefined;
+  "workbench.skills.tidy.loadFailed": undefined;
+  "workbench.skills.tidy.loading": undefined;
+  "workbench.skills.tidy.nothingChanged": undefined;
+  "workbench.skills.tidy.open": undefined;
+  "workbench.skills.tidy.openHelp": undefined;
+  "workbench.skills.tidy.previous": { "when": string; "count": number };
+  "workbench.skills.tidy.selectedCount": { "count": number };
+  "workbench.skills.tidy.selectedOf": { "selected": number; "total": number };
+  "workbench.skills.tidy.sharedCopy": undefined;
+  "workbench.skills.tidy.skipped": undefined;
+  "workbench.skills.tidy.subtitle": undefined;
+  "workbench.skills.tidy.title": undefined;
+  "workbench.skills.tidy.undo": undefined;
+  "workbench.skills.tidy.undoing": undefined;
+  "workbench.skills.tidy.undone": { "count": number };
+  "workbench.skills.tidy.unsharedDetail": undefined;
+  "workbench.skills.tidy.useApp": { "app": string };
+  "workbench.skills.tidy.useCopy": undefined;
+  "workbench.skills.tidy.useShared": undefined;
+  "workbench.skills.tidy.versionChanged": { "place": string; "date": string };
+  "workbench.skills.tidy.working": undefined;
   "workbench.skills.toast.acceptedLocalChanges": { "skill": string };
   "workbench.skills.toast.addRepoFirst": undefined;
   "workbench.skills.toast.allUpToDate": undefined;
@@ -5558,8 +5964,10 @@ export interface MessageParams {
   "workbench.usage.export.truncated": { "count": string; "file": string };
   "workbench.usage.filter.allProjects": undefined;
   "workbench.usage.filter.clearHelp": undefined;
+  "workbench.usage.filter.device": undefined;
   "workbench.usage.filter.project": undefined;
   "workbench.usage.filter.projectHelp": undefined;
+  "workbench.usage.filter.searchDevices": undefined;
   "workbench.usage.filter.searchProjects": undefined;
   "workbench.usage.health.composition": undefined;
   "workbench.usage.health.counts": { "requests": string; "sessions": string };
@@ -5718,6 +6126,7 @@ export const messages: {
     "common.auto": "Auto",
     "common.cancel": "Cancel",
     "common.clear": "Clear",
+    "common.close": "Close",
     "common.copied": "Copied",
     "common.copy": "Copy",
     "common.delete": "Delete",
@@ -6111,6 +6520,8 @@ export const messages: {
     "platform.macos.permissions.unknown": "Status unavailable",
     "platform.macos.permissions.unused": "Camera, microphone, screen recording & accessibility",
     "platform.macos.permissions.vault": "Saved provider credentials",
+    "popover.devices.includeHelp": "Add this device's cost to Overview and the provider pages",
+    "popover.header.devicesSubtitle": "Usage on all your devices",
     "popover.header.machinesSubtitle": "End-to-end encrypted remote usage",
     "popover.header.mini": "Mini",
     "popover.header.miscSubtitle": "Usage-only · sign in or paste a key",
@@ -6136,6 +6547,7 @@ export const messages: {
     "popover.refreshGoogleAI": "Refresh Gemini Web + AntiGravity",
     "popover.refreshSpaceXAI": "Refresh Grok + Cursor",
     "popover.showPage": "Show {page}",
+    "popover.tab.devices": "Devices",
     "popover.tab.machines": "Machines",
     "popover.tab.misc": "Misc Providers",
     "popover.tab.miscShort": "Misc",
@@ -6510,6 +6922,154 @@ export const messages: {
     "settings.deleteGeminiCookies": "Delete Gemini cookies",
     "settings.deleteGrokCookies": "Delete Grok cookies",
     "settings.deleteProviderCookies": "Delete {provider} cookies",
+    "settings.deviceSync.add.approve": "Approve",
+    "settings.deviceSync.add.approving": "Approving…",
+    "settings.deviceSync.add.button": "Add a Device…",
+    "settings.deviceSync.add.compare": "Approve only if {device} shows this same number:",
+    "settings.deviceSync.add.copy": "Copy Code",
+    "settings.deviceSync.add.denied": "Nothing was added",
+    "settings.deviceSync.add.deniedDetail": "If it was your own device, try again with a new code.",
+    "settings.deviceSync.add.deny": "Don't Approve",
+    "settings.deviceSync.add.done": "{device} was added",
+    "settings.deviceSync.add.doneDetail": "Its usage appears in a few minutes.",
+    "settings.deviceSync.add.expired": "The code has expired",
+    "settings.deviceSync.add.expiredDetail": "Codes last ten minutes. Make a new one to continue.",
+    "settings.deviceSync.add.expiresIn": "Expires in {time}",
+    "settings.deviceSync.add.making": "Making a code…",
+    "settings.deviceSync.add.newCode": "New Code",
+    "settings.deviceSync.add.request": "{device} wants to join",
+    "settings.deviceSync.add.secret": "Send the code only to your own device.",
+    "settings.deviceSync.add.subtitle": "On the new device, open Settings › Device Sync, choose Join with a Code and paste this.",
+    "settings.deviceSync.add.title": "Add a Device",
+    "settings.deviceSync.add.waiting": "Waiting for the new device…",
+    "settings.deviceSync.add.warning": "If the number is different, don't approve. Someone else may have your code, and could then see your usage.",
+    "settings.deviceSync.code": "Code",
+    "settings.deviceSync.deviceDetail": "{platform} · Vibe Bar {version}",
+    "settings.deviceSync.error.conflict": "Another device changed the group at the same moment. Try again.",
+    "settings.deviceSync.error.credentialsUnavailable": "Vibe Bar can't reach its keys in the Keychain. Unlock the Keychain and try again.",
+    "settings.deviceSync.error.disabled": "Device sync is paused in privacy mode. Turn off privacy mode in Settings › Cost Data and try again.",
+    "settings.deviceSync.error.identityInUse": "Another Vibe Bar is using this Mac's identity. Quit it and try again.",
+    "settings.deviceSync.error.invalidCode": "This code is not right. Copy all of it on the other Mac and paste it again.",
+    "settings.deviceSync.error.invalidCredential": "The credential does not fit these keys. Run the command again and paste the new file.",
+    "settings.deviceSync.error.invalidInput": "Something you entered is not right. Check it and try again.",
+    "settings.deviceSync.error.invalidRecovery": "The recovery key, group ID and relay address don't go together. Check all three.",
+    "settings.deviceSync.error.invitationExpired": "The code has expired. Make a new one and try again.",
+    "settings.deviceSync.error.permissionDenied": "The relay refused this Mac. If it was removed from the group, leave and join with a new code.",
+    "settings.deviceSync.error.recoveryNotConfirmed": "Save the recovery key first, then confirm that you saved it.",
+    "settings.deviceSync.error.refusedCredential": "The relay refused the credential. It works only once, so ask for a new one.",
+    "settings.deviceSync.error.refusedRecovery": "The relay refused the recovery key. Check that the key and the group ID belong together.",
+    "settings.deviceSync.error.relayUnavailable": "The relay did not answer. Check the network and the relay address, then try again.",
+    "settings.deviceSync.error.storage": "There is no room to save this, on this Mac or on the relay. Free up space and try again.",
+    "settings.deviceSync.error.unexpected": "Something went wrong. Try again in a moment.",
+    "settings.deviceSync.error.unexpectedCode": "The relay didn't accept this code. Get a new one on the other Mac and try again.",
+    "settings.deviceSync.error.usedCode": "Another device has already used this code. Get a new one on the other Mac.",
+    "settings.deviceSync.error.verificationMismatch": "The numbers don't match, so nothing was approved. Make a new code and try again.",
+    "settings.deviceSync.first.command": "On the relay, run:",
+    "settings.deviceSync.first.copyCommand": "Copy Command",
+    "settings.deviceSync.first.copyKey": "Copy Key",
+    "settings.deviceSync.first.create": "Create Group",
+    "settings.deviceSync.first.creating": "Creating the group…",
+    "settings.deviceSync.first.credential": "Paste what first-device.json contains",
+    "settings.deviceSync.first.credentialInvalid": "This is not the whole file. Copy all of it.",
+    "settings.deviceSync.first.discardDetail": "They exist only in this window. If you close it, the recovery key you saved becomes useless and you start over.",
+    "settings.deviceSync.first.discardTitle": "Throw these keys away?",
+    "settings.deviceSync.first.done": "The group is ready",
+    "settings.deviceSync.first.doneDetail": "Keep these two with the recovery key. Recovering the group takes all three.",
+    "settings.deviceSync.first.groupIDHint": "From the relay's administrator, who knows it as the workspace ID.",
+    "settings.deviceSync.first.keepGoing": "Keep Going",
+    "settings.deviceSync.first.keySubtitle": "Step 1 of 2: save the recovery key",
+    "settings.deviceSync.first.keyWhy": "If you lose all your devices, only this key brings the group back. Vibe Bar does not keep a copy.",
+    "settings.deviceSync.first.making": "Making the keys…",
+    "settings.deviceSync.first.relaySubtitle": "Step 2 of 2: connect to the relay",
+    "settings.deviceSync.first.saved": "I have saved the recovery key in a safe place",
+    "settings.deviceSync.firstButton": "Set Up the First Mac",
+    "settings.deviceSync.folders.add": "Add Folder…",
+    "settings.deviceSync.folders.choose": "Exclude",
+    "settings.deviceSync.folders.detail": "Tokens and cost from these folders still count. Only the folder path stays on this Mac.",
+    "settings.deviceSync.folders.remove": "Stop excluding {folder}",
+    "settings.deviceSync.folders.title": "Excluded Folders",
+    "settings.deviceSync.groupID": "Group ID",
+    "settings.deviceSync.groupIDInvalid": "This is not a whole group ID.",
+    "settings.deviceSync.intro": "See the usage and cost of all your Macs on any one of them, even while the others are asleep.",
+    "settings.deviceSync.issue.conflict.detail": "This Mac stopped syncing to be safe. Find out whether the relay was reset or restored, then leave the group here and join with a new code.",
+    "settings.deviceSync.issue.conflict.title": "The group's records don't match",
+    "settings.deviceSync.issue.identity.detail": "Quit the other Vibe Bar. If this Mac was cloned or restored from a backup, leave the group here and join with a new code.",
+    "settings.deviceSync.issue.identity.title": "Another copy of this Mac is syncing",
+    "settings.deviceSync.issue.incomplete.detail": "Totals may be low until the rest arrives. There is nothing to do.",
+    "settings.deviceSync.issue.incomplete.title": "Still catching up",
+    "settings.deviceSync.issue.keys.detail": "Unlock the Keychain and try again. If that doesn't help, leave the group and join with a new code.",
+    "settings.deviceSync.issue.keys.title": "This Mac's sync keys can't be read",
+    "settings.deviceSync.issue.relay.detail": "You see the numbers from the last sync. Vibe Bar keeps trying; if this lasts, check the network and the relay.",
+    "settings.deviceSync.issue.relay.title": "The relay can't be reached",
+    "settings.deviceSync.issue.removed.detail": "It was probably removed on another device. To sync again, leave the group here and join with a new code.",
+    "settings.deviceSync.issue.removed.title": "This Mac is no longer in the group",
+    "settings.deviceSync.join.background": "You can close this window. Joining continues.",
+    "settings.deviceSync.join.check": "Check that the other Mac shows the same number, then approve it there.",
+    "settings.deviceSync.join.connecting": "Connecting…",
+    "settings.deviceSync.join.done": "This Mac has joined",
+    "settings.deviceSync.join.doneDetail": "Usage from your other devices appears in a few minutes.",
+    "settings.deviceSync.join.keepWaiting": "Keep Waiting",
+    "settings.deviceSync.join.name": "Name of this Mac",
+    "settings.deviceSync.join.subtitle": "To get a code, open Device Sync on a Mac that already syncs and choose Add a Device.",
+    "settings.deviceSync.join.title": "Join a Group",
+    "settings.deviceSync.join.waiting": "Waiting for the other Mac…",
+    "settings.deviceSync.joinButton": "Join with a Code",
+    "settings.deviceSync.joining.resume": "Continue Joining",
+    "settings.deviceSync.joining.stop": "Stop Joining",
+    "settings.deviceSync.joining.stopDetail": "To join later, you need a new code.",
+    "settings.deviceSync.joining.stopTitle": "Stop joining?",
+    "settings.deviceSync.joining.title": "Waiting for approval on the other Mac",
+    "settings.deviceSync.justNow": "just now",
+    "settings.deviceSync.kind.mac": "Mac",
+    "settings.deviceSync.kind.server": "Server",
+    "settings.deviceSync.lastSeen": "Last seen {when}",
+    "settings.deviceSync.lastSynced": "Last synced {when}",
+    "settings.deviceSync.leave.button": "Leave…",
+    "settings.deviceSync.leave.confirm": "Leave",
+    "settings.deviceSync.leave.confirmDetail": "Your other devices keep syncing. To rejoin, this Mac needs a new code from one of them.",
+    "settings.deviceSync.leave.confirmLast": "This is the only device in the group. After it leaves, only the recovery key can bring the group back.",
+    "settings.deviceSync.leave.confirmTitle": "Leave the group on this Mac?",
+    "settings.deviceSync.leave.detail": "This Mac stops syncing. Your other devices are not affected.",
+    "settings.deviceSync.leave.title": "Leave the Group",
+    "settings.deviceSync.leftKeysBehind": "This Mac has left the group. Its old keys are deleted once the Keychain is unlocked.",
+    "settings.deviceSync.neverSynced": "Not synced yet",
+    "settings.deviceSync.onlyThisMac": "No other devices yet.",
+    "settings.deviceSync.paused.detail": "To sync again, turn off privacy mode in Settings › Cost Data.",
+    "settings.deviceSync.paused.title": "Paused in privacy mode",
+    "settings.deviceSync.privacy": "Token usage, cost and project folder paths go, encrypted, through a relay that cannot read them. Logins, cookies and conversations are never sent.",
+    "settings.deviceSync.probes": "Linux Probes (Previous Version)",
+    "settings.deviceSync.recover.checking": "Checking the key…",
+    "settings.deviceSync.recover.confirm": "Recover",
+    "settings.deviceSync.recover.devices": "Which of these do you still have?",
+    "settings.deviceSync.recover.devicesDetail": "Every device you leave unchecked is removed from the group. If you are not sure, leave it unchecked: it can join again later.",
+    "settings.deviceSync.recover.done": "The group is back",
+    "settings.deviceSync.recover.doneDetail": "This Mac is in the group again.",
+    "settings.deviceSync.recover.noDevices": "There are no other devices in the group.",
+    "settings.deviceSync.recover.removing": "{count, plural, one {# device will be removed} other {# devices will be removed}}",
+    "settings.deviceSync.recover.running": "Recovering…",
+    "settings.deviceSync.recover.subtitle": "For when none of your devices can add this Mac any more.",
+    "settings.deviceSync.recover.title": "Recover the Group",
+    "settings.deviceSync.recoverButton": "Recover with a Recovery Key",
+    "settings.deviceSync.recovering.detail": "Enter the recovery key again to finish, or give up.",
+    "settings.deviceSync.recovering.resume": "Finish Recovering",
+    "settings.deviceSync.recovering.stop": "Give Up",
+    "settings.deviceSync.recovering.title": "A recovery is not finished",
+    "settings.deviceSync.recoveryKey": "Recovery key",
+    "settings.deviceSync.relayAddress": "Relay address",
+    "settings.deviceSync.relayAddressInvalid": "Use an address that starts with https://",
+    "settings.deviceSync.remove.detail": "It stops syncing. The usage it already sent stays here.",
+    "settings.deviceSync.remove.label": "Remove {device}",
+    "settings.deviceSync.remove.title": "Remove {device} from the group?",
+    "settings.deviceSync.state.asleep": "Asleep",
+    "settings.deviceSync.state.current": "Up to date",
+    "settings.deviceSync.state.incomplete": "Catching up",
+    "settings.deviceSync.state.offline": "Offline",
+    "settings.deviceSync.state.removed": "Removed",
+    "settings.deviceSync.state.stale": "Not seen for a while",
+    "settings.deviceSync.state.syncing": "Syncing…",
+    "settings.deviceSync.state.waiting": "Waiting to sync",
+    "settings.deviceSync.thisMac": "This Mac",
+    "settings.deviceSync.unnamedDevice": "Unnamed device {id}",
     "settings.devin.noCache": "No Devin plan status cached yet. Run devin once, then refresh.",
     "settings.displayMode.remaining": "Remaining",
     "settings.displayMode.used": "Used",
@@ -7175,14 +7735,18 @@ export const messages: {
     "settings.remote.pendingIntro": "A previous join was accepted by the control center but never finished saving on this Mac. Its pairing code is already spent, so resume the save instead of requesting a new code.",
     "settings.remote.provisioning": "Provisioning",
     "settings.remote.registeredProbes": "Registered probes",
+    "settings.remote.rejoinWithCode": "Rejoin with a code",
     "settings.remote.relay": "Relay",
     "settings.remote.resumeSaving": "Resume saving",
     "settings.remote.retrySaving": "Retry saving",
     "settings.remote.statusWithCode": "{title} · {code}",
     "settings.remote.sync.busy": "Relay is temporarily busy",
+    "settings.remote.sync.configurationUnavailable": "Remote workspace configuration could not be read",
     "settings.remote.sync.connectionFailed": "Relay connection was interrupted",
+    "settings.remote.sync.credentialsUnavailable": "Remote sync credentials could not be read",
     "settings.remote.sync.hostLookupFailed": "Relay host could not be resolved",
     "settings.remote.sync.invalidResponse": "Relay returned an unexpected response",
+    "settings.remote.sync.ledgerUnavailable": "Remote usage data could not be opened",
     "settings.remote.sync.networkDetail": "Check this Mac's network or proxy path; existing machine data is still available.",
     "settings.remote.sync.offline": "This Mac is offline",
     "settings.remote.sync.rejected": "Relay access was rejected",
@@ -7227,6 +7791,7 @@ export const messages: {
     "settings.search": "Search settings",
     "settings.section.components": "Components",
     "settings.section.costData": "Cost Data",
+    "settings.section.deviceSync": "Device Sync",
     "settings.section.einkDisplays": "E-ink Displays",
     "settings.section.layout": "Layout",
     "settings.section.menuBar": "Menu Bar",
@@ -8069,6 +8634,8 @@ export const messages: {
     "workbench.skills.backups.title": "Skill Backups",
     "workbench.skills.badge.checkFailed": "CAN'T CHECK",
     "workbench.skills.badge.copies": "{count, plural, one {# OTHER COPY} other {# OTHER COPIES}}",
+    "workbench.skills.badge.copiesDiffer": "{count, plural, one {# DIFFERENT COPY} other {# DIFFERENT COPIES}}",
+    "workbench.skills.badge.copiesDifferHelp": "An agent has a copy whose content differs from the shared one. Click to compare.",
     "workbench.skills.badge.copiesHelp": "The same skill name exists elsewhere on this Mac. Click to compare.",
     "workbench.skills.badge.differsFromUpstream": "DIFFERS FROM UPSTREAM",
     "workbench.skills.badge.differsFromUpstreamHelp": "This copy differs from the repository, and it was installed before Vibe Bar recorded what it installed, so it cannot tell whether the repository changed or the copy was edited. Updating asks first and backs the copy up.",
@@ -8293,6 +8860,49 @@ export const messages: {
     "workbench.skills.sync.ssotLead": "One source of truth.",
     "workbench.skills.sync.title": "How skill syncing works",
     "workbench.skills.syncExplainerHelp": "How skill syncing works — roots, links, and native switches",
+    "workbench.skills.tidy.apply": "Tidy Up",
+    "workbench.skills.tidy.brokenLinks": "Broken links",
+    "workbench.skills.tidy.brokenLinksDetail": "These point to skills that no longer exist. The links are removed.",
+    "workbench.skills.tidy.choice": "Choice for {skill}",
+    "workbench.skills.tidy.compare": "Compare",
+    "workbench.skills.tidy.contestDetail": "Not in the shared library yet, and agents have different versions. The one you pick becomes the shared one.",
+    "workbench.skills.tidy.differs": "Different content",
+    "workbench.skills.tidy.differsDetail": "Use Shared replaces the agent's copy. Use This Copy makes it the shared one for every agent.",
+    "workbench.skills.tidy.done": "{count, plural, one {# item tidied up} other {# items tidied up}}",
+    "workbench.skills.tidy.doneDetail": "The originals are kept. Undo puts everything back.",
+    "workbench.skills.tidy.empty": "Nothing to tidy up",
+    "workbench.skills.tidy.emptyDetail": "There are no scattered copies or broken links.",
+    "workbench.skills.tidy.error.batchNotFound": "The originals from this tidy-up are no longer kept.",
+    "workbench.skills.tidy.error.busy": "Another tidy-up is still running. Try again when it is done.",
+    "workbench.skills.tidy.error.filesystem": "The folder could not be changed. Check its permissions and the name in its SKILL.md.",
+    "workbench.skills.tidy.error.invalidSelection": "This choice no longer applies. Open Tidy Up again and choose once more.",
+    "workbench.skills.tidy.error.unavailable": "A file it needs could not be read.",
+    "workbench.skills.tidy.identical": "Identical copies",
+    "workbench.skills.tidy.identicalDetail": "Each copy becomes a link to the shared one. The content stays the same.",
+    "workbench.skills.tidy.interrupted": "The tidy-up from {when} did not finish. You can restore the originals.",
+    "workbench.skills.tidy.keepBoth": "Keep Both",
+    "workbench.skills.tidy.later": "Decide Later",
+    "workbench.skills.tidy.loadFailed": "The skill folders could not be checked.",
+    "workbench.skills.tidy.loading": "Checking skill folders…",
+    "workbench.skills.tidy.nothingChanged": "Nothing was changed",
+    "workbench.skills.tidy.open": "Tidy Up…",
+    "workbench.skills.tidy.openHelp": "Merge scattered copies into the shared library and remove broken links",
+    "workbench.skills.tidy.previous": "Last tidied up {when}: {count, plural, one {# item} other {# items}}",
+    "workbench.skills.tidy.selectedCount": "{count, plural, one {# item will be tidied up} other {# items will be tidied up}}",
+    "workbench.skills.tidy.selectedOf": "{selected} of {total} selected",
+    "workbench.skills.tidy.sharedCopy": "Shared copy",
+    "workbench.skills.tidy.skipped": "Skipped: the content changed in the meantime",
+    "workbench.skills.tidy.subtitle": "Keep one shared copy of each skill. Originals are kept, and you can undo it all.",
+    "workbench.skills.tidy.title": "Tidy Up Skills",
+    "workbench.skills.tidy.undo": "Undo",
+    "workbench.skills.tidy.undoing": "Undoing…",
+    "workbench.skills.tidy.undone": "{count, plural, one {# item restored} other {# items restored}}",
+    "workbench.skills.tidy.unsharedDetail": "Each skill moves into the shared library, with a link left in its place.",
+    "workbench.skills.tidy.useApp": "Use {app}'s",
+    "workbench.skills.tidy.useCopy": "Use This Copy",
+    "workbench.skills.tidy.useShared": "Use Shared",
+    "workbench.skills.tidy.versionChanged": "{place}: changed {date}",
+    "workbench.skills.tidy.working": "Tidying up…",
     "workbench.skills.toast.acceptedLocalChanges": "Recorded the current contents of {skill}.",
     "workbench.skills.toast.addRepoFirst": "Add a repository first.",
     "workbench.skills.toast.allUpToDate": "Every repository skill is up to date.",
@@ -8408,8 +9018,10 @@ export const messages: {
     "workbench.usage.export.truncated": "Saved the first {count} requests to {file}.",
     "workbench.usage.filter.allProjects": "All projects",
     "workbench.usage.filter.clearHelp": "Clear the harness, model and project filters",
+    "workbench.usage.filter.device": "Device",
     "workbench.usage.filter.project": "Project",
     "workbench.usage.filter.projectHelp": "Projects are the directories sessions ran in; worktrees count toward their repository.",
+    "workbench.usage.filter.searchDevices": "Search devices",
     "workbench.usage.filter.searchProjects": "Find a project",
     "workbench.usage.health.composition": "Prompt composition (system prompt, tools, memory, files) needs gateway data.",
     "workbench.usage.health.counts": "{requests} requests · {sessions} sessions",
@@ -8563,6 +9175,7 @@ export const messages: {
     "common.auto": "自动",
     "common.cancel": "取消",
     "common.clear": "清除",
+    "common.close": "关闭",
     "common.copied": "已复制",
     "common.copy": "复制",
     "common.delete": "删除",
@@ -8956,6 +9569,8 @@ export const messages: {
     "platform.macos.permissions.unknown": "状态不可用",
     "platform.macos.permissions.unused": "摄像头、麦克风、屏幕录制与辅助功能",
     "platform.macos.permissions.vault": "已保存的提供商凭据",
+    "popover.devices.includeHelp": "把这台设备的花费计入总览和各厂商页面",
+    "popover.header.devicesSubtitle": "所有设备的用量",
     "popover.header.machinesSubtitle": "端到端加密的远程用量",
     "popover.header.mini": "迷你窗口",
     "popover.header.miscSubtitle": "仅用量 · 登录或粘贴密钥",
@@ -8981,6 +9596,7 @@ export const messages: {
     "popover.refreshGoogleAI": "刷新 Gemini Web + AntiGravity",
     "popover.refreshSpaceXAI": "刷新 Grok + Cursor",
     "popover.showPage": "显示{page}",
+    "popover.tab.devices": "设备",
     "popover.tab.machines": "机器",
     "popover.tab.misc": "其他厂商",
     "popover.tab.miscShort": "其他",
@@ -9355,6 +9971,154 @@ export const messages: {
     "settings.deleteGeminiCookies": "删除 Gemini 的 cookies",
     "settings.deleteGrokCookies": "删除 Grok 的 cookies",
     "settings.deleteProviderCookies": "删除 {provider} cookies",
+    "settings.deviceSync.add.approve": "批准",
+    "settings.deviceSync.add.approving": "正在批准…",
+    "settings.deviceSync.add.button": "添加设备…",
+    "settings.deviceSync.add.compare": "请先确认“{device}”上显示的也是这个数字：",
+    "settings.deviceSync.add.copy": "复制配对码",
+    "settings.deviceSync.add.denied": "没有添加设备",
+    "settings.deviceSync.add.deniedDetail": "如果那是你自己的设备，请重新生成配对码再试。",
+    "settings.deviceSync.add.deny": "不批准",
+    "settings.deviceSync.add.done": "“{device}”已添加",
+    "settings.deviceSync.add.doneDetail": "它的用量会在几分钟内出现。",
+    "settings.deviceSync.add.expired": "配对码已失效",
+    "settings.deviceSync.add.expiredDetail": "配对码 10 分钟内有效，请重新生成。",
+    "settings.deviceSync.add.expiresIn": "{time} 后失效",
+    "settings.deviceSync.add.making": "正在生成配对码…",
+    "settings.deviceSync.add.newCode": "重新生成",
+    "settings.deviceSync.add.request": "“{device}”请求加入",
+    "settings.deviceSync.add.secret": "配对码只发给自己的设备。",
+    "settings.deviceSync.add.subtitle": "在新设备上打开「设置 › 设备同步」，点「用配对码加入」，粘贴此配对码。",
+    "settings.deviceSync.add.title": "添加设备",
+    "settings.deviceSync.add.waiting": "正在等待新设备…",
+    "settings.deviceSync.add.warning": "数字不一致就不要批准。可能有人拿到了你的配对码，批准后就能看到你的用量。",
+    "settings.deviceSync.code": "配对码",
+    "settings.deviceSync.deviceDetail": "{platform} · Vibe Bar {version}",
+    "settings.deviceSync.error.conflict": "另一台设备同时修改了同步组，请重试。",
+    "settings.deviceSync.error.credentialsUnavailable": "Vibe Bar 无法访问 Keychain 中的密钥，请解锁 Keychain 后重试。",
+    "settings.deviceSync.error.disabled": "隐私模式下设备同步已暂停。请在「设置 › 花费数据」中关闭隐私模式后重试。",
+    "settings.deviceSync.error.identityInUse": "另一份 Vibe Bar 正在使用本机的同步身份，请退出它后重试。",
+    "settings.deviceSync.error.invalidCode": "配对码不对。请在另一台 Mac 上完整复制后重新粘贴。",
+    "settings.deviceSync.error.invalidCredential": "凭据与这组密钥不符。请重新运行命令，粘贴新文件的内容。",
+    "settings.deviceSync.error.invalidInput": "输入的内容有误，请检查后重试。",
+    "settings.deviceSync.error.invalidRecovery": "恢复密钥、同步组 ID 和中转服务器地址对不上，请逐一检查。",
+    "settings.deviceSync.error.invitationExpired": "配对码已失效，请重新生成后再试。",
+    "settings.deviceSync.error.permissionDenied": "中转服务器拒绝了本机。如果本机已被移出同步组，请退出后用新的配对码加入。",
+    "settings.deviceSync.error.recoveryNotConfirmed": "请先保存恢复密钥，再勾选确认。",
+    "settings.deviceSync.error.refusedCredential": "中转服务器拒绝了这份凭据。凭据只能用一次，请重新获取。",
+    "settings.deviceSync.error.refusedRecovery": "中转服务器拒绝了恢复密钥。请确认密钥与同步组 ID 是同一组。",
+    "settings.deviceSync.error.relayUnavailable": "中转服务器没有响应。请检查网络和服务器地址后重试。",
+    "settings.deviceSync.error.storage": "本机或中转服务器的空间不足，无法保存。请清理空间后重试。",
+    "settings.deviceSync.error.unexpected": "出了点问题，请稍后重试。",
+    "settings.deviceSync.error.unexpectedCode": "中转服务器没有接受这个配对码，请在另一台 Mac 上重新生成后再试。",
+    "settings.deviceSync.error.usedCode": "这个配对码已被其他设备使用，请在另一台 Mac 上重新生成。",
+    "settings.deviceSync.error.verificationMismatch": "数字不一致，未批准。请重新生成配对码再试。",
+    "settings.deviceSync.first.command": "在中转服务器上运行：",
+    "settings.deviceSync.first.copyCommand": "复制命令",
+    "settings.deviceSync.first.copyKey": "复制密钥",
+    "settings.deviceSync.first.create": "创建同步组",
+    "settings.deviceSync.first.creating": "正在创建同步组…",
+    "settings.deviceSync.first.credential": "粘贴 first-device.json 的内容",
+    "settings.deviceSync.first.credentialInvalid": "内容不完整，请复制整个文件。",
+    "settings.deviceSync.first.discardDetail": "密钥只存在于这个窗口。关闭后，刚保存的恢复密钥作废，需要从头再来。",
+    "settings.deviceSync.first.discardTitle": "丢弃这组密钥？",
+    "settings.deviceSync.first.done": "同步组已建好",
+    "settings.deviceSync.first.doneDetail": "请把这两项和恢复密钥存在一起，找回同步组时三样都要用到。",
+    "settings.deviceSync.first.groupIDHint": "由中转服务器管理员提供，在服务器上叫 workspace ID。",
+    "settings.deviceSync.first.keepGoing": "继续设置",
+    "settings.deviceSync.first.keySubtitle": "第 1 步（共 2 步）：保存恢复密钥",
+    "settings.deviceSync.first.keyWhy": "如果所有设备都丢了，只有这把密钥能找回同步组。Vibe Bar 不会留存副本。",
+    "settings.deviceSync.first.making": "正在生成密钥…",
+    "settings.deviceSync.first.relaySubtitle": "第 2 步（共 2 步）：连接中转服务器",
+    "settings.deviceSync.first.saved": "我已把恢复密钥保存到安全的地方",
+    "settings.deviceSync.firstButton": "设置第一台 Mac",
+    "settings.deviceSync.folders.add": "添加文件夹…",
+    "settings.deviceSync.folders.choose": "排除",
+    "settings.deviceSync.folders.detail": "这些文件夹里的 token 和花费照常统计，只是文件夹路径不会发出本机。",
+    "settings.deviceSync.folders.remove": "不再排除 {folder}",
+    "settings.deviceSync.folders.title": "排除的文件夹",
+    "settings.deviceSync.groupID": "同步组 ID",
+    "settings.deviceSync.groupIDInvalid": "同步组 ID 不完整。",
+    "settings.deviceSync.intro": "在任意一台 Mac 上查看所有 Mac 的用量和花费，其他 Mac 休眠时也能看。",
+    "settings.deviceSync.issue.conflict.detail": "为安全起见，本机已停止同步。请先确认中转服务器是否被重置或恢复过，再退出同步组，用新的配对码加入。",
+    "settings.deviceSync.issue.conflict.title": "同步组的记录对不上",
+    "settings.deviceSync.issue.identity.detail": "请退出另一份 Vibe Bar。如果本机是克隆或从备份恢复的，请退出同步组，再用新的配对码加入。",
+    "settings.deviceSync.issue.identity.title": "本机的同步身份被另一份 Vibe Bar 占用",
+    "settings.deviceSync.issue.incomplete.detail": "数据到齐前，合计可能偏低。无需操作。",
+    "settings.deviceSync.issue.incomplete.title": "还在补齐数据",
+    "settings.deviceSync.issue.keys.detail": "请解锁 Keychain 后重试。仍然不行的话，请退出同步组，再用新的配对码加入。",
+    "settings.deviceSync.issue.keys.title": "无法读取本机的同步密钥",
+    "settings.deviceSync.issue.relay.detail": "现在显示的是上次同步的数据。Vibe Bar 会自动重试；如果一直连不上，请检查网络和中转服务器。",
+    "settings.deviceSync.issue.relay.title": "连不上中转服务器",
+    "settings.deviceSync.issue.removed.detail": "本机可能已在另一台设备上被移除。要继续同步，请先退出同步组，再用新的配对码加入。",
+    "settings.deviceSync.issue.removed.title": "本机已不在同步组中",
+    "settings.deviceSync.join.background": "可以关闭此窗口，加入会继续进行。",
+    "settings.deviceSync.join.check": "请核对另一台 Mac 上的数字是否一致，然后在那边批准。",
+    "settings.deviceSync.join.connecting": "正在连接…",
+    "settings.deviceSync.join.done": "本机已加入",
+    "settings.deviceSync.join.doneDetail": "其他设备的用量会在几分钟内出现。",
+    "settings.deviceSync.join.keepWaiting": "继续等待",
+    "settings.deviceSync.join.name": "本机名称",
+    "settings.deviceSync.join.subtitle": "在已同步的 Mac 上打开「设备同步」，点「添加设备」即可获得配对码。",
+    "settings.deviceSync.join.title": "加入同步组",
+    "settings.deviceSync.join.waiting": "正在等待另一台 Mac…",
+    "settings.deviceSync.joinButton": "用配对码加入",
+    "settings.deviceSync.joining.resume": "继续加入",
+    "settings.deviceSync.joining.stop": "停止加入",
+    "settings.deviceSync.joining.stopDetail": "以后要加入，需要新的配对码。",
+    "settings.deviceSync.joining.stopTitle": "停止加入？",
+    "settings.deviceSync.joining.title": "等待在另一台 Mac 上批准",
+    "settings.deviceSync.justNow": "刚刚",
+    "settings.deviceSync.kind.mac": "Mac",
+    "settings.deviceSync.kind.server": "服务器",
+    "settings.deviceSync.lastSeen": "上次在线：{when}",
+    "settings.deviceSync.lastSynced": "上次同步：{when}",
+    "settings.deviceSync.leave.button": "退出…",
+    "settings.deviceSync.leave.confirm": "退出",
+    "settings.deviceSync.leave.confirmDetail": "其他设备照常同步。本机要重新加入，需要从其中一台获取新的配对码。",
+    "settings.deviceSync.leave.confirmLast": "同步组里只有本机。退出后，只能用恢复密钥找回。",
+    "settings.deviceSync.leave.confirmTitle": "本机要退出同步组吗？",
+    "settings.deviceSync.leave.detail": "本机将停止同步，其他设备不受影响。",
+    "settings.deviceSync.leave.title": "退出同步组",
+    "settings.deviceSync.leftKeysBehind": "本机已退出同步组。旧密钥会在 Keychain 解锁后自动删除。",
+    "settings.deviceSync.neverSynced": "尚未同步",
+    "settings.deviceSync.onlyThisMac": "还没有其他设备。",
+    "settings.deviceSync.paused.detail": "要恢复同步，请在「设置 › 花费数据」中关闭隐私模式。",
+    "settings.deviceSync.paused.title": "隐私模式下已暂停",
+    "settings.deviceSync.privacy": "token 用量、花费和项目文件夹路径经中转服务器加密传送，服务器看不到内容；登录信息、Cookie 和对话不会发送。",
+    "settings.deviceSync.probes": "Linux 探针（旧版）",
+    "settings.deviceSync.recover.checking": "正在验证密钥…",
+    "settings.deviceSync.recover.confirm": "找回",
+    "settings.deviceSync.recover.devices": "哪些设备还在你手里？",
+    "settings.deviceSync.recover.devicesDetail": "未勾选的设备都会被移出同步组。拿不准就不勾选，以后还能重新加入。",
+    "settings.deviceSync.recover.done": "同步组已找回",
+    "settings.deviceSync.recover.doneDetail": "本机已重新加入同步组。",
+    "settings.deviceSync.recover.noDevices": "同步组里没有其他设备。",
+    "settings.deviceSync.recover.removing": "将移除 {count, plural, other {# 台设备}}",
+    "settings.deviceSync.recover.running": "正在找回…",
+    "settings.deviceSync.recover.subtitle": "适用于已经没有设备能添加本机的情况。",
+    "settings.deviceSync.recover.title": "找回同步组",
+    "settings.deviceSync.recoverButton": "用恢复密钥找回",
+    "settings.deviceSync.recovering.detail": "请重新输入恢复密钥来完成，或放弃。",
+    "settings.deviceSync.recovering.resume": "完成找回",
+    "settings.deviceSync.recovering.stop": "放弃",
+    "settings.deviceSync.recovering.title": "找回还没有完成",
+    "settings.deviceSync.recoveryKey": "恢复密钥",
+    "settings.deviceSync.relayAddress": "中转服务器地址",
+    "settings.deviceSync.relayAddressInvalid": "请填写以 https:// 开头的地址",
+    "settings.deviceSync.remove.detail": "它将停止同步，已传来的用量会保留。",
+    "settings.deviceSync.remove.label": "移除“{device}”",
+    "settings.deviceSync.remove.title": "将“{device}”移出同步组？",
+    "settings.deviceSync.state.asleep": "休眠中",
+    "settings.deviceSync.state.current": "已是最新",
+    "settings.deviceSync.state.incomplete": "补齐数据中",
+    "settings.deviceSync.state.offline": "离线",
+    "settings.deviceSync.state.removed": "已移除",
+    "settings.deviceSync.state.stale": "有段时间没上线",
+    "settings.deviceSync.state.syncing": "正在同步…",
+    "settings.deviceSync.state.waiting": "等待同步",
+    "settings.deviceSync.thisMac": "本机",
+    "settings.deviceSync.unnamedDevice": "未命名设备 {id}",
     "settings.devin.noCache": "尚无 Devin 套餐缓存。请先运行一次 devin，然后刷新。",
     "settings.displayMode.remaining": "剩余",
     "settings.displayMode.used": "已用",
@@ -10020,14 +10784,18 @@ export const messages: {
     "settings.remote.pendingIntro": "上一次加入已被控制台接受，但在本机未完成保存。该配对码已失效，请继续保存，而不是重新申请配对码。",
     "settings.remote.provisioning": "配置接入",
     "settings.remote.registeredProbes": "已注册探针",
+    "settings.remote.rejoinWithCode": "用配对码重新加入",
     "settings.remote.relay": "Relay",
     "settings.remote.resumeSaving": "继续保存",
     "settings.remote.retrySaving": "重试保存",
     "settings.remote.statusWithCode": "{title} · {code}",
     "settings.remote.sync.busy": "Relay 暂时繁忙",
+    "settings.remote.sync.configurationUnavailable": "无法读取远端工作区配置",
     "settings.remote.sync.connectionFailed": "Relay 连接中断",
+    "settings.remote.sync.credentialsUnavailable": "无法读取远端同步凭据",
     "settings.remote.sync.hostLookupFailed": "无法解析 Relay 主机",
     "settings.remote.sync.invalidResponse": "Relay 返回了预期之外的响应",
+    "settings.remote.sync.ledgerUnavailable": "无法打开远端用量数据",
     "settings.remote.sync.networkDetail": "请检查本机的网络或代理设置；已有的机器数据仍然可用。",
     "settings.remote.sync.offline": "本机当前离线",
     "settings.remote.sync.rejected": "Relay 拒绝了访问",
@@ -10072,6 +10840,7 @@ export const messages: {
     "settings.search": "搜索设置",
     "settings.section.components": "组件",
     "settings.section.costData": "花费数据",
+    "settings.section.deviceSync": "设备同步",
     "settings.section.einkDisplays": "墨水屏",
     "settings.section.layout": "布局",
     "settings.section.menuBar": "菜单栏",
@@ -10914,6 +11683,8 @@ export const messages: {
     "workbench.skills.backups.title": "技能备份",
     "workbench.skills.badge.checkFailed": "无法检查",
     "workbench.skills.badge.copies": "{count, plural, other {# 个其他副本}}",
+    "workbench.skills.badge.copiesDiffer": "{count, plural, other {# 个副本内容不同}}",
+    "workbench.skills.badge.copiesDifferHelp": "有 agent 的副本与共享副本内容不同，点击对比。",
     "workbench.skills.badge.copiesHelp": "这台 Mac 上还有同名 skill。点击查看对比。",
     "workbench.skills.badge.differsFromUpstream": "与上游不同",
     "workbench.skills.badge.differsFromUpstreamHelp": "本地副本与仓库不同。它安装于 Vibe Bar 记录安装内容之前，因此无法判断是仓库更新了还是本地被改动了。更新前会先确认并备份。",
@@ -11138,6 +11909,49 @@ export const messages: {
     "workbench.skills.sync.ssotLead": "唯一真相源。",
     "workbench.skills.sync.title": "技能同步的原理",
     "workbench.skills.syncExplainerHelp": "技能同步的原理 — 根目录、链接与原生开关",
+    "workbench.skills.tidy.apply": "整理",
+    "workbench.skills.tidy.brokenLinks": "失效的链接",
+    "workbench.skills.tidy.brokenLinksDetail": "指向的技能已经不在了，链接会被移除。",
+    "workbench.skills.tidy.choice": "{skill} 的处理方式",
+    "workbench.skills.tidy.compare": "对比",
+    "workbench.skills.tidy.contestDetail": "共享库里还没有，各 agent 的版本又不同。选中的会成为共用版本。",
+    "workbench.skills.tidy.differs": "内容不同的副本",
+    "workbench.skills.tidy.differsDetail": "选「用共享的」会替换该 agent 的副本；选「用这份」会让它成为所有 agent 共用的版本。",
+    "workbench.skills.tidy.done": "已整理 {count, plural, other {# 项}}",
+    "workbench.skills.tidy.doneDetail": "原文件都还在，撤销即可全部复原。",
+    "workbench.skills.tidy.empty": "没有需要整理的技能",
+    "workbench.skills.tidy.emptyDetail": "没有散落的副本，也没有失效的链接。",
+    "workbench.skills.tidy.error.batchNotFound": "这次整理的原文件已不再保留。",
+    "workbench.skills.tidy.error.busy": "另一次整理还没结束，请稍后再试。",
+    "workbench.skills.tidy.error.filesystem": "无法更改这个文件夹，请检查它的权限和 SKILL.md 里的名称。",
+    "workbench.skills.tidy.error.invalidSelection": "这个选择已不适用，请重新打开「整理」再选。",
+    "workbench.skills.tidy.error.unavailable": "有需要的文件无法读取。",
+    "workbench.skills.tidy.identical": "内容相同的副本",
+    "workbench.skills.tidy.identicalDetail": "副本会换成指向共享副本的链接，内容不变。",
+    "workbench.skills.tidy.interrupted": "{when}的整理没有完成，可以恢复原文件。",
+    "workbench.skills.tidy.keepBoth": "两份都留",
+    "workbench.skills.tidy.later": "以后再说",
+    "workbench.skills.tidy.loadFailed": "技能目录检查失败。",
+    "workbench.skills.tidy.loading": "正在检查技能目录…",
+    "workbench.skills.tidy.nothingChanged": "没有任何改动",
+    "workbench.skills.tidy.open": "整理…",
+    "workbench.skills.tidy.openHelp": "把散落的副本归到共享库，并清理失效的链接",
+    "workbench.skills.tidy.previous": "上次整理：{when}，{count, plural, other {# 项}}",
+    "workbench.skills.tidy.selectedCount": "将整理 {count, plural, other {# 项}}",
+    "workbench.skills.tidy.selectedOf": "已选 {selected} / {total}",
+    "workbench.skills.tidy.sharedCopy": "共享副本",
+    "workbench.skills.tidy.skipped": "已跳过：内容在此期间有变动",
+    "workbench.skills.tidy.subtitle": "每个技能只留一份，所有 agent 共用。原文件会保留，可以整体撤销。",
+    "workbench.skills.tidy.title": "整理技能",
+    "workbench.skills.tidy.undo": "撤销",
+    "workbench.skills.tidy.undoing": "正在撤销…",
+    "workbench.skills.tidy.undone": "已恢复 {count, plural, other {# 项}}",
+    "workbench.skills.tidy.unsharedDetail": "移到共享库，并在原处留一个链接。",
+    "workbench.skills.tidy.useApp": "用 {app} 的",
+    "workbench.skills.tidy.useCopy": "用这份",
+    "workbench.skills.tidy.useShared": "用共享的",
+    "workbench.skills.tidy.versionChanged": "{place}：修改于 {date}",
+    "workbench.skills.tidy.working": "正在整理…",
     "workbench.skills.toast.acceptedLocalChanges": "已记录 {skill} 的当前内容。",
     "workbench.skills.toast.addRepoFirst": "请先添加一个仓库。",
     "workbench.skills.toast.allUpToDate": "所有来自仓库的技能都是最新的。",
@@ -11253,8 +12067,10 @@ export const messages: {
     "workbench.usage.export.truncated": "已将前 {count} 条请求保存到 {file}。",
     "workbench.usage.filter.allProjects": "全部项目",
     "workbench.usage.filter.clearHelp": "清除 harness、模型与项目筛选",
+    "workbench.usage.filter.device": "设备",
     "workbench.usage.filter.project": "项目",
     "workbench.usage.filter.projectHelp": "项目指会话运行所在的目录；worktree 计入其所属仓库。",
+    "workbench.usage.filter.searchDevices": "搜索设备",
     "workbench.usage.filter.searchProjects": "查找项目",
     "workbench.usage.health.composition": "Prompt 构成（系统提示词、工具、记忆、文件）需要网关数据。",
     "workbench.usage.health.counts": "{requests} 条请求 · {sessions} 个会话",

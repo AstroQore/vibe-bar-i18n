@@ -8530,6 +8530,618 @@
     },
     "workbench.usage.hero.failedHelp": {
       "value": "此范围内 harness 记录为失败的请求。它们不计入请求数、token 与费用。"
+    },
+    "settings.remote.sync.credentialsUnavailable": {
+      "value": "无法读取远端同步凭据"
+    },
+    "settings.remote.sync.configurationUnavailable": {
+      "value": "无法读取远端工作区配置"
+    },
+    "settings.remote.sync.ledgerUnavailable": {
+      "value": "无法打开远端用量数据"
+    },
+    "settings.remote.rejoinWithCode": {
+      "value": "用配对码重新加入"
+    },
+    "workbench.skills.badge.copiesDiffer": {
+      "value": "{count, plural, other {# 个副本内容不同}}"
+    },
+    "workbench.skills.badge.copiesDifferHelp": {
+      "value": "有 agent 的副本与共享副本内容不同，点击对比。"
+    },
+    "workbench.skills.tidy.open": {
+      "value": "整理…"
+    },
+    "workbench.skills.tidy.openHelp": {
+      "value": "把散落的副本归到共享库，并清理失效的链接"
+    },
+    "workbench.skills.tidy.title": {
+      "value": "整理技能"
+    },
+    "workbench.skills.tidy.subtitle": {
+      "value": "每个技能只留一份，所有 agent 共用。原文件会保留，可以整体撤销。"
+    },
+    "workbench.skills.tidy.loading": {
+      "value": "正在检查技能目录…"
+    },
+    "workbench.skills.tidy.loadFailed": {
+      "value": "技能目录检查失败。"
+    },
+    "workbench.skills.tidy.empty": {
+      "value": "没有需要整理的技能"
+    },
+    "workbench.skills.tidy.emptyDetail": {
+      "value": "没有散落的副本，也没有失效的链接。"
+    },
+    "workbench.skills.tidy.identical": {
+      "value": "内容相同的副本"
+    },
+    "workbench.skills.tidy.identicalDetail": {
+      "value": "副本会换成指向共享副本的链接，内容不变。"
+    },
+    "workbench.skills.tidy.differs": {
+      "value": "内容不同的副本"
+    },
+    "workbench.skills.tidy.differsDetail": {
+      "value": "选「用共享的」会替换该 agent 的副本；选「用这份」会让它成为所有 agent 共用的版本。"
+    },
+    "workbench.skills.tidy.contestDetail": {
+      "value": "共享库里还没有，各 agent 的版本又不同。选中的会成为共用版本。"
+    },
+    "workbench.skills.tidy.unsharedDetail": {
+      "value": "移到共享库，并在原处留一个链接。"
+    },
+    "workbench.skills.tidy.brokenLinks": {
+      "value": "失效的链接"
+    },
+    "workbench.skills.tidy.brokenLinksDetail": {
+      "value": "指向的技能已经不在了，链接会被移除。"
+    },
+    "workbench.skills.tidy.selectedOf": {
+      "value": "已选 {selected} / {total}"
+    },
+    "workbench.skills.tidy.sharedCopy": {
+      "value": "共享副本"
+    },
+    "workbench.skills.tidy.versionChanged": {
+      "value": "{place}：修改于 {date}"
+    },
+    "workbench.skills.tidy.compare": {
+      "value": "对比"
+    },
+    "workbench.skills.tidy.choice": {
+      "value": "{skill} 的处理方式"
+    },
+    "workbench.skills.tidy.useShared": {
+      "value": "用共享的"
+    },
+    "workbench.skills.tidy.useCopy": {
+      "value": "用这份"
+    },
+    "workbench.skills.tidy.keepBoth": {
+      "value": "两份都留"
+    },
+    "workbench.skills.tidy.useApp": {
+      "value": "用 {app} 的"
+    },
+    "workbench.skills.tidy.later": {
+      "value": "以后再说"
+    },
+    "workbench.skills.tidy.selectedCount": {
+      "value": "将整理 {count, plural, other {# 项}}"
+    },
+    "workbench.skills.tidy.apply": {
+      "value": "整理"
+    },
+    "workbench.skills.tidy.working": {
+      "value": "正在整理…"
+    },
+    "workbench.skills.tidy.undoing": {
+      "value": "正在撤销…"
+    },
+    "workbench.skills.tidy.done": {
+      "value": "已整理 {count, plural, other {# 项}}"
+    },
+    "workbench.skills.tidy.undone": {
+      "value": "已恢复 {count, plural, other {# 项}}"
+    },
+    "workbench.skills.tidy.nothingChanged": {
+      "value": "没有任何改动"
+    },
+    "workbench.skills.tidy.doneDetail": {
+      "value": "原文件都还在，撤销即可全部复原。"
+    },
+    "workbench.skills.tidy.skipped": {
+      "value": "已跳过：内容在此期间有变动"
+    },
+    "workbench.skills.tidy.undo": {
+      "value": "撤销"
+    },
+    "workbench.skills.tidy.previous": {
+      "value": "上次整理：{when}，{count, plural, other {# 项}}"
+    },
+    "workbench.skills.tidy.interrupted": {
+      "value": "{when}的整理没有完成，可以恢复原文件。"
+    },
+    "workbench.skills.tidy.error.invalidSelection": {
+      "value": "这个选择已不适用，请重新打开「整理」再选。"
+    },
+    "workbench.skills.tidy.error.unavailable": {
+      "value": "有需要的文件无法读取。"
+    },
+    "workbench.skills.tidy.error.batchNotFound": {
+      "value": "这次整理的原文件已不再保留。"
+    },
+    "workbench.skills.tidy.error.busy": {
+      "value": "另一次整理还没结束，请稍后再试。"
+    },
+    "workbench.skills.tidy.error.filesystem": {
+      "value": "无法更改这个文件夹，请检查它的权限和 SKILL.md 里的名称。"
+    },
+    "common.close": {
+      "value": "关闭"
+    },
+    "settings.section.deviceSync": {
+      "value": "设备同步"
+    },
+    "popover.tab.devices": {
+      "value": "设备"
+    },
+    "popover.header.devicesSubtitle": {
+      "value": "所有设备的用量"
+    },
+    "popover.devices.includeHelp": {
+      "value": "把这台设备的花费计入总览和各厂商页面"
+    },
+    "workbench.usage.filter.device": {
+      "value": "设备"
+    },
+    "workbench.usage.filter.searchDevices": {
+      "value": "搜索设备"
+    },
+    "settings.deviceSync.intro": {
+      "value": "在任意一台 Mac 上查看所有 Mac 的用量和花费，其他 Mac 休眠时也能看。"
+    },
+    "settings.deviceSync.privacy": {
+      "value": "token 用量、花费和项目文件夹路径经中转服务器加密传送，服务器看不到内容；登录信息、Cookie 和对话不会发送。"
+    },
+    "settings.deviceSync.joinButton": {
+      "value": "用配对码加入"
+    },
+    "settings.deviceSync.firstButton": {
+      "value": "设置第一台 Mac"
+    },
+    "settings.deviceSync.recoverButton": {
+      "value": "用恢复密钥找回"
+    },
+    "settings.deviceSync.thisMac": {
+      "value": "本机"
+    },
+    "settings.deviceSync.onlyThisMac": {
+      "value": "还没有其他设备。"
+    },
+    "settings.deviceSync.probes": {
+      "value": "Linux 探针（旧版）"
+    },
+    "settings.deviceSync.unnamedDevice": {
+      "value": "未命名设备 {id}"
+    },
+    "settings.deviceSync.deviceDetail": {
+      "value": "{platform} · Vibe Bar {version}"
+    },
+    "settings.deviceSync.kind.mac": {
+      "value": "Mac"
+    },
+    "settings.deviceSync.kind.server": {
+      "value": "服务器"
+    },
+    "settings.deviceSync.state.current": {
+      "value": "已是最新"
+    },
+    "settings.deviceSync.state.asleep": {
+      "value": "休眠中"
+    },
+    "settings.deviceSync.state.stale": {
+      "value": "有段时间没上线"
+    },
+    "settings.deviceSync.state.incomplete": {
+      "value": "补齐数据中"
+    },
+    "settings.deviceSync.state.removed": {
+      "value": "已移除"
+    },
+    "settings.deviceSync.state.waiting": {
+      "value": "等待同步"
+    },
+    "settings.deviceSync.state.offline": {
+      "value": "离线"
+    },
+    "settings.deviceSync.state.syncing": {
+      "value": "正在同步…"
+    },
+    "settings.deviceSync.lastSeen": {
+      "value": "上次在线：{when}"
+    },
+    "settings.deviceSync.lastSynced": {
+      "value": "上次同步：{when}"
+    },
+    "settings.deviceSync.neverSynced": {
+      "value": "尚未同步"
+    },
+    "settings.deviceSync.justNow": {
+      "value": "刚刚"
+    },
+    "settings.deviceSync.leftKeysBehind": {
+      "value": "本机已退出同步组。旧密钥会在 Keychain 解锁后自动删除。"
+    },
+    "settings.deviceSync.joining.title": {
+      "value": "等待在另一台 Mac 上批准"
+    },
+    "settings.deviceSync.joining.resume": {
+      "value": "继续加入"
+    },
+    "settings.deviceSync.joining.stop": {
+      "value": "停止加入"
+    },
+    "settings.deviceSync.joining.stopTitle": {
+      "value": "停止加入？"
+    },
+    "settings.deviceSync.joining.stopDetail": {
+      "value": "以后要加入，需要新的配对码。"
+    },
+    "settings.deviceSync.recovering.title": {
+      "value": "找回还没有完成"
+    },
+    "settings.deviceSync.recovering.detail": {
+      "value": "请重新输入恢复密钥来完成，或放弃。"
+    },
+    "settings.deviceSync.recovering.resume": {
+      "value": "完成找回"
+    },
+    "settings.deviceSync.recovering.stop": {
+      "value": "放弃"
+    },
+    "settings.deviceSync.remove.label": {
+      "value": "移除“{device}”"
+    },
+    "settings.deviceSync.remove.title": {
+      "value": "将“{device}”移出同步组？"
+    },
+    "settings.deviceSync.remove.detail": {
+      "value": "它将停止同步，已传来的用量会保留。"
+    },
+    "settings.deviceSync.folders.title": {
+      "value": "排除的文件夹"
+    },
+    "settings.deviceSync.folders.detail": {
+      "value": "这些文件夹里的 token 和花费照常统计，只是文件夹路径不会发出本机。"
+    },
+    "settings.deviceSync.folders.add": {
+      "value": "添加文件夹…"
+    },
+    "settings.deviceSync.folders.choose": {
+      "value": "排除"
+    },
+    "settings.deviceSync.folders.remove": {
+      "value": "不再排除 {folder}"
+    },
+    "settings.deviceSync.leave.title": {
+      "value": "退出同步组"
+    },
+    "settings.deviceSync.leave.detail": {
+      "value": "本机将停止同步，其他设备不受影响。"
+    },
+    "settings.deviceSync.leave.button": {
+      "value": "退出…"
+    },
+    "settings.deviceSync.leave.confirmTitle": {
+      "value": "本机要退出同步组吗？"
+    },
+    "settings.deviceSync.leave.confirmDetail": {
+      "value": "其他设备照常同步。本机要重新加入，需要从其中一台获取新的配对码。"
+    },
+    "settings.deviceSync.leave.confirmLast": {
+      "value": "同步组里只有本机。退出后，只能用恢复密钥找回。"
+    },
+    "settings.deviceSync.leave.confirm": {
+      "value": "退出"
+    },
+    "settings.deviceSync.paused.title": {
+      "value": "隐私模式下已暂停"
+    },
+    "settings.deviceSync.paused.detail": {
+      "value": "要恢复同步，请在「设置 › 花费数据」中关闭隐私模式。"
+    },
+    "settings.deviceSync.issue.keys.title": {
+      "value": "无法读取本机的同步密钥"
+    },
+    "settings.deviceSync.issue.keys.detail": {
+      "value": "请解锁 Keychain 后重试。仍然不行的话，请退出同步组，再用新的配对码加入。"
+    },
+    "settings.deviceSync.issue.removed.title": {
+      "value": "本机已不在同步组中"
+    },
+    "settings.deviceSync.issue.removed.detail": {
+      "value": "本机可能已在另一台设备上被移除。要继续同步，请先退出同步组，再用新的配对码加入。"
+    },
+    "settings.deviceSync.issue.relay.title": {
+      "value": "连不上中转服务器"
+    },
+    "settings.deviceSync.issue.relay.detail": {
+      "value": "现在显示的是上次同步的数据。Vibe Bar 会自动重试；如果一直连不上，请检查网络和中转服务器。"
+    },
+    "settings.deviceSync.issue.identity.title": {
+      "value": "本机的同步身份被另一份 Vibe Bar 占用"
+    },
+    "settings.deviceSync.issue.identity.detail": {
+      "value": "请退出另一份 Vibe Bar。如果本机是克隆或从备份恢复的，请退出同步组，再用新的配对码加入。"
+    },
+    "settings.deviceSync.issue.conflict.title": {
+      "value": "同步组的记录对不上"
+    },
+    "settings.deviceSync.issue.conflict.detail": {
+      "value": "为安全起见，本机已停止同步。请先确认中转服务器是否被重置或恢复过，再退出同步组，用新的配对码加入。"
+    },
+    "settings.deviceSync.issue.incomplete.title": {
+      "value": "还在补齐数据"
+    },
+    "settings.deviceSync.issue.incomplete.detail": {
+      "value": "数据到齐前，合计可能偏低。无需操作。"
+    },
+    "settings.deviceSync.error.disabled": {
+      "value": "隐私模式下设备同步已暂停。请在「设置 › 花费数据」中关闭隐私模式后重试。"
+    },
+    "settings.deviceSync.error.invalidInput": {
+      "value": "输入的内容有误，请检查后重试。"
+    },
+    "settings.deviceSync.error.invalidCode": {
+      "value": "配对码不对。请在另一台 Mac 上完整复制后重新粘贴。"
+    },
+    "settings.deviceSync.error.usedCode": {
+      "value": "这个配对码已被其他设备使用，请在另一台 Mac 上重新生成。"
+    },
+    "settings.deviceSync.error.invalidCredential": {
+      "value": "凭据与这组密钥不符。请重新运行命令，粘贴新文件的内容。"
+    },
+    "settings.deviceSync.error.invalidRecovery": {
+      "value": "恢复密钥、同步组 ID 和中转服务器地址对不上，请逐一检查。"
+    },
+    "settings.deviceSync.error.verificationMismatch": {
+      "value": "数字不一致，未批准。请重新生成配对码再试。"
+    },
+    "settings.deviceSync.error.recoveryNotConfirmed": {
+      "value": "请先保存恢复密钥，再勾选确认。"
+    },
+    "settings.deviceSync.error.invitationExpired": {
+      "value": "配对码已失效，请重新生成后再试。"
+    },
+    "settings.deviceSync.error.credentialsUnavailable": {
+      "value": "Vibe Bar 无法访问 Keychain 中的密钥，请解锁 Keychain 后重试。"
+    },
+    "settings.deviceSync.error.permissionDenied": {
+      "value": "中转服务器拒绝了本机。如果本机已被移出同步组，请退出后用新的配对码加入。"
+    },
+    "settings.deviceSync.error.refusedCredential": {
+      "value": "中转服务器拒绝了这份凭据。凭据只能用一次，请重新获取。"
+    },
+    "settings.deviceSync.error.refusedRecovery": {
+      "value": "中转服务器拒绝了恢复密钥。请确认密钥与同步组 ID 是同一组。"
+    },
+    "settings.deviceSync.error.identityInUse": {
+      "value": "另一份 Vibe Bar 正在使用本机的同步身份，请退出它后重试。"
+    },
+    "settings.deviceSync.error.conflict": {
+      "value": "另一台设备同时修改了同步组，请重试。"
+    },
+    "settings.deviceSync.error.relayUnavailable": {
+      "value": "中转服务器没有响应。请检查网络和服务器地址后重试。"
+    },
+    "settings.deviceSync.error.storage": {
+      "value": "本机或中转服务器的空间不足，无法保存。请清理空间后重试。"
+    },
+    "settings.deviceSync.error.unexpected": {
+      "value": "出了点问题，请稍后重试。"
+    },
+    "settings.deviceSync.error.unexpectedCode": {
+      "value": "中转服务器没有接受这个配对码，请在另一台 Mac 上重新生成后再试。"
+    },
+    "settings.deviceSync.code": {
+      "value": "配对码"
+    },
+    "settings.deviceSync.groupID": {
+      "value": "同步组 ID"
+    },
+    "settings.deviceSync.relayAddress": {
+      "value": "中转服务器地址"
+    },
+    "settings.deviceSync.relayAddressInvalid": {
+      "value": "请填写以 https:// 开头的地址"
+    },
+    "settings.deviceSync.groupIDInvalid": {
+      "value": "同步组 ID 不完整。"
+    },
+    "settings.deviceSync.recoveryKey": {
+      "value": "恢复密钥"
+    },
+    "settings.deviceSync.join.title": {
+      "value": "加入同步组"
+    },
+    "settings.deviceSync.join.subtitle": {
+      "value": "在已同步的 Mac 上打开「设备同步」，点「添加设备」即可获得配对码。"
+    },
+    "settings.deviceSync.join.name": {
+      "value": "本机名称"
+    },
+    "settings.deviceSync.join.connecting": {
+      "value": "正在连接…"
+    },
+    "settings.deviceSync.join.check": {
+      "value": "请核对另一台 Mac 上的数字是否一致，然后在那边批准。"
+    },
+    "settings.deviceSync.join.waiting": {
+      "value": "正在等待另一台 Mac…"
+    },
+    "settings.deviceSync.join.background": {
+      "value": "可以关闭此窗口，加入会继续进行。"
+    },
+    "settings.deviceSync.join.keepWaiting": {
+      "value": "继续等待"
+    },
+    "settings.deviceSync.join.done": {
+      "value": "本机已加入"
+    },
+    "settings.deviceSync.join.doneDetail": {
+      "value": "其他设备的用量会在几分钟内出现。"
+    },
+    "settings.deviceSync.add.button": {
+      "value": "添加设备…"
+    },
+    "settings.deviceSync.add.title": {
+      "value": "添加设备"
+    },
+    "settings.deviceSync.add.subtitle": {
+      "value": "在新设备上打开「设置 › 设备同步」，点「用配对码加入」，粘贴此配对码。"
+    },
+    "settings.deviceSync.add.secret": {
+      "value": "配对码只发给自己的设备。"
+    },
+    "settings.deviceSync.add.copy": {
+      "value": "复制配对码"
+    },
+    "settings.deviceSync.add.expiresIn": {
+      "value": "{time} 后失效"
+    },
+    "settings.deviceSync.add.expired": {
+      "value": "配对码已失效"
+    },
+    "settings.deviceSync.add.expiredDetail": {
+      "value": "配对码 10 分钟内有效，请重新生成。"
+    },
+    "settings.deviceSync.add.newCode": {
+      "value": "重新生成"
+    },
+    "settings.deviceSync.add.making": {
+      "value": "正在生成配对码…"
+    },
+    "settings.deviceSync.add.waiting": {
+      "value": "正在等待新设备…"
+    },
+    "settings.deviceSync.add.request": {
+      "value": "“{device}”请求加入"
+    },
+    "settings.deviceSync.add.compare": {
+      "value": "请先确认“{device}”上显示的也是这个数字："
+    },
+    "settings.deviceSync.add.warning": {
+      "value": "数字不一致就不要批准。可能有人拿到了你的配对码，批准后就能看到你的用量。"
+    },
+    "settings.deviceSync.add.approve": {
+      "value": "批准"
+    },
+    "settings.deviceSync.add.deny": {
+      "value": "不批准"
+    },
+    "settings.deviceSync.add.approving": {
+      "value": "正在批准…"
+    },
+    "settings.deviceSync.add.done": {
+      "value": "“{device}”已添加"
+    },
+    "settings.deviceSync.add.doneDetail": {
+      "value": "它的用量会在几分钟内出现。"
+    },
+    "settings.deviceSync.add.denied": {
+      "value": "没有添加设备"
+    },
+    "settings.deviceSync.add.deniedDetail": {
+      "value": "如果那是你自己的设备，请重新生成配对码再试。"
+    },
+    "settings.deviceSync.first.keySubtitle": {
+      "value": "第 1 步（共 2 步）：保存恢复密钥"
+    },
+    "settings.deviceSync.first.keyWhy": {
+      "value": "如果所有设备都丢了，只有这把密钥能找回同步组。Vibe Bar 不会留存副本。"
+    },
+    "settings.deviceSync.first.copyKey": {
+      "value": "复制密钥"
+    },
+    "settings.deviceSync.first.saved": {
+      "value": "我已把恢复密钥保存到安全的地方"
+    },
+    "settings.deviceSync.first.making": {
+      "value": "正在生成密钥…"
+    },
+    "settings.deviceSync.first.relaySubtitle": {
+      "value": "第 2 步（共 2 步）：连接中转服务器"
+    },
+    "settings.deviceSync.first.groupIDHint": {
+      "value": "由中转服务器管理员提供，在服务器上叫 workspace ID。"
+    },
+    "settings.deviceSync.first.command": {
+      "value": "在中转服务器上运行："
+    },
+    "settings.deviceSync.first.copyCommand": {
+      "value": "复制命令"
+    },
+    "settings.deviceSync.first.credential": {
+      "value": "粘贴 first-device.json 的内容"
+    },
+    "settings.deviceSync.first.credentialInvalid": {
+      "value": "内容不完整，请复制整个文件。"
+    },
+    "settings.deviceSync.first.create": {
+      "value": "创建同步组"
+    },
+    "settings.deviceSync.first.creating": {
+      "value": "正在创建同步组…"
+    },
+    "settings.deviceSync.first.done": {
+      "value": "同步组已建好"
+    },
+    "settings.deviceSync.first.doneDetail": {
+      "value": "请把这两项和恢复密钥存在一起，找回同步组时三样都要用到。"
+    },
+    "settings.deviceSync.first.discardTitle": {
+      "value": "丢弃这组密钥？"
+    },
+    "settings.deviceSync.first.discardDetail": {
+      "value": "密钥只存在于这个窗口。关闭后，刚保存的恢复密钥作废，需要从头再来。"
+    },
+    "settings.deviceSync.first.keepGoing": {
+      "value": "继续设置"
+    },
+    "settings.deviceSync.recover.title": {
+      "value": "找回同步组"
+    },
+    "settings.deviceSync.recover.subtitle": {
+      "value": "适用于已经没有设备能添加本机的情况。"
+    },
+    "settings.deviceSync.recover.checking": {
+      "value": "正在验证密钥…"
+    },
+    "settings.deviceSync.recover.devices": {
+      "value": "哪些设备还在你手里？"
+    },
+    "settings.deviceSync.recover.devicesDetail": {
+      "value": "未勾选的设备都会被移出同步组。拿不准就不勾选，以后还能重新加入。"
+    },
+    "settings.deviceSync.recover.noDevices": {
+      "value": "同步组里没有其他设备。"
+    },
+    "settings.deviceSync.recover.removing": {
+      "value": "将移除 {count, plural, other {# 台设备}}"
+    },
+    "settings.deviceSync.recover.confirm": {
+      "value": "找回"
+    },
+    "settings.deviceSync.recover.running": {
+      "value": "正在找回…"
+    },
+    "settings.deviceSync.recover.done": {
+      "value": "同步组已找回"
+    },
+    "settings.deviceSync.recover.doneDetail": {
+      "value": "本机已重新加入同步组。"
     }
   }
 }

@@ -284,6 +284,20 @@
 			<string>%3$lld 个周期</string>
 		</dict>
 	</dict>
+	<key>settings.deviceSync.recover.removing</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>将移除 %#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld 台设备</string>
+		</dict>
+	</dict>
 	<key>settings.eink.content.capacity</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -936,6 +950,20 @@
 			<string>%lld 个其他副本</string>
 		</dict>
 	</dict>
+	<key>workbench.skills.badge.copiesDiffer</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld 个副本内容不同</string>
+		</dict>
+	</dict>
 	<key>workbench.skills.builtInCount</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -1139,6 +1167,62 @@
 			<string>lld</string>
 			<key>other</key>
 			<string>%lld 个本地已修改</string>
+		</dict>
+	</dict>
+	<key>workbench.skills.tidy.done</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>已整理 %#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld 项</string>
+		</dict>
+	</dict>
+	<key>workbench.skills.tidy.previous</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>上次整理：%1$@，%2$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%2$lld 项</string>
+		</dict>
+	</dict>
+	<key>workbench.skills.tidy.selectedCount</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>将整理 %#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld 项</string>
+		</dict>
+	</dict>
+	<key>workbench.skills.tidy.undone</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>已恢复 %#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld 项</string>
 		</dict>
 	</dict>
 	<key>workbench.skills.toast.bulkDone</key>

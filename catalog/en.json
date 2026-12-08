@@ -13318,6 +13318,892 @@
     "workbench.usage.hero.failedHelp": {
       "value": "Requests the harness logged as failed in this range. They are not in the request, token or cost figures.",
       "comment": "Tooltip on the failed-request caption."
+    },
+    "settings.remote.sync.credentialsUnavailable": {
+      "value": "Remote sync credentials could not be read",
+      "comment": "Remote sync status title, Settings › Remote and the Machines page: the saved credentials cannot be read."
+    },
+    "settings.remote.sync.configurationUnavailable": {
+      "value": "Remote workspace configuration could not be read",
+      "comment": "Remote sync status title, Settings › Remote and the Machines page: the saved workspace binding cannot be read."
+    },
+    "settings.remote.sync.ledgerUnavailable": {
+      "value": "Remote usage data could not be opened",
+      "comment": "Remote sync status title, Settings › Remote and the Machines page: the local ledger of remote usage cannot be opened."
+    },
+    "settings.remote.rejoinWithCode": {
+      "value": "Rejoin with a code",
+      "comment": "Settings › Remote: heading over the pairing-code field when a connection that already existed has to be set up again."
+    },
+    "workbench.skills.badge.copiesDiffer": {
+      "value": "{count, plural, one {# DIFFERENT COPY} other {# DIFFERENT COPIES}}",
+      "comment": "Orange tag on a skill row: how many agents hold a copy of this skill whose content differs from the shared copy.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "workbench.skills.badge.copiesDifferHelp": {
+      "value": "An agent has a copy whose content differs from the shared one. Click to compare.",
+      "comment": "Tooltip of the orange tag that counts differing copies of a skill."
+    },
+    "workbench.skills.tidy.open": {
+      "value": "Tidy Up…",
+      "comment": "Skills page toolbar button that opens the Tidy Up sheet."
+    },
+    "workbench.skills.tidy.openHelp": {
+      "value": "Merge scattered copies into the shared library and remove broken links",
+      "comment": "Tooltip of the Tidy Up button in the Skills page toolbar."
+    },
+    "workbench.skills.tidy.title": {
+      "value": "Tidy Up Skills",
+      "comment": "Skills page, Tidy Up sheet: title."
+    },
+    "workbench.skills.tidy.subtitle": {
+      "value": "Keep one shared copy of each skill. Originals are kept, and you can undo it all.",
+      "comment": "Skills page, Tidy Up sheet: the line under the title."
+    },
+    "workbench.skills.tidy.loading": {
+      "value": "Checking skill folders…",
+      "comment": "Skills page, Tidy Up sheet: shown beside a spinner while the folders are compared."
+    },
+    "workbench.skills.tidy.loadFailed": {
+      "value": "The skill folders could not be checked.",
+      "comment": "Skills page, Tidy Up sheet: shown with a Retry button when the folders could not be compared."
+    },
+    "workbench.skills.tidy.empty": {
+      "value": "Nothing to tidy up",
+      "comment": "Skills page, Tidy Up sheet: headline when there is nothing to do."
+    },
+    "workbench.skills.tidy.emptyDetail": {
+      "value": "There are no scattered copies or broken links.",
+      "comment": "Skills page, Tidy Up sheet: the line under the headline when there is nothing to do."
+    },
+    "workbench.skills.tidy.identical": {
+      "value": "Identical copies",
+      "comment": "Skills page, Tidy Up sheet: section of agent copies that match the shared copy; the label of the section checkbox."
+    },
+    "workbench.skills.tidy.identicalDetail": {
+      "value": "Each copy becomes a link to the shared one. The content stays the same.",
+      "comment": "Skills page, Tidy Up sheet: what happens to identical copies."
+    },
+    "workbench.skills.tidy.differs": {
+      "value": "Different content",
+      "comment": "Skills page, Tidy Up sheet: section of same-named copies whose content differs."
+    },
+    "workbench.skills.tidy.differsDetail": {
+      "value": "Use Shared replaces the agent's copy. Use This Copy makes it the shared one for every agent.",
+      "comment": "Skills page, Tidy Up sheet: explains the choices workbench.skills.tidy.useShared and workbench.skills.tidy.useCopy; quote them as they are labelled."
+    },
+    "workbench.skills.tidy.contestDetail": {
+      "value": "Not in the shared library yet, and agents have different versions. The one you pick becomes the shared one.",
+      "comment": "Skills page, Tidy Up sheet: under a skill that several agents hold in different versions and the shared library does not have."
+    },
+    "workbench.skills.tidy.unsharedDetail": {
+      "value": "Each skill moves into the shared library, with a link left in its place.",
+      "comment": "Skills page, Tidy Up sheet: what happens to skills that only agents have and the shared library does not."
+    },
+    "workbench.skills.tidy.brokenLinks": {
+      "value": "Broken links",
+      "comment": "Skills page, Tidy Up sheet: section of links whose skill is gone; the label of the section checkbox."
+    },
+    "workbench.skills.tidy.brokenLinksDetail": {
+      "value": "These point to skills that no longer exist. The links are removed.",
+      "comment": "Skills page, Tidy Up sheet: what happens to broken links."
+    },
+    "workbench.skills.tidy.selectedOf": {
+      "value": "{selected} of {total} selected",
+      "comment": "Skills page, Tidy Up sheet: the label of the disclosure that lists a section's items.",
+      "placeholders": {
+        "selected": "int",
+        "total": "int"
+      }
+    },
+    "workbench.skills.tidy.sharedCopy": {
+      "value": "Shared copy",
+      "comment": "Skills page, Tidy Up sheet: names the shared copy next to an agent's name where their dates are compared; fills {place} in workbench.skills.tidy.versionChanged."
+    },
+    "workbench.skills.tidy.versionChanged": {
+      "value": "{place}: changed {date}",
+      "comment": "Skills page, Tidy Up sheet: when one version of a skill last changed. {place} is an agent's name or workbench.skills.tidy.sharedCopy; {date} is relative (\"3 days ago\") or a date.",
+      "placeholders": {
+        "place": "string",
+        "date": "string"
+      }
+    },
+    "workbench.skills.tidy.compare": {
+      "value": "Compare",
+      "comment": "Skills page, Tidy Up sheet: button that opens the copies and differences of one skill."
+    },
+    "workbench.skills.tidy.choice": {
+      "value": "Choice for {skill}",
+      "comment": "Skills page, Tidy Up sheet: VoiceOver label of the menu that picks what to do with one skill. {skill} may also name the agent.",
+      "placeholders": {
+        "skill": "string"
+      }
+    },
+    "workbench.skills.tidy.useShared": {
+      "value": "Use Shared",
+      "comment": "Skills page, Tidy Up sheet: menu choice: replace the agent's copy with a link to the shared copy."
+    },
+    "workbench.skills.tidy.useCopy": {
+      "value": "Use This Copy",
+      "comment": "Skills page, Tidy Up sheet: menu choice: make the agent's copy the shared copy."
+    },
+    "workbench.skills.tidy.keepBoth": {
+      "value": "Keep Both",
+      "comment": "Skills page, Tidy Up sheet: menu choice: leave both versions and stop reporting the difference."
+    },
+    "workbench.skills.tidy.useApp": {
+      "value": "Use {app}'s",
+      "comment": "Skills page, Tidy Up sheet: menu choice: make the version this agent has the shared copy.",
+      "placeholders": {
+        "app": "string"
+      }
+    },
+    "workbench.skills.tidy.later": {
+      "value": "Decide Later",
+      "comment": "Skills page, Tidy Up sheet: menu choice, the default: leave this skill alone for now."
+    },
+    "workbench.skills.tidy.selectedCount": {
+      "value": "{count, plural, one {# item will be tidied up} other {# items will be tidied up}}",
+      "comment": "Skills page, Tidy Up sheet: footer, how many items the primary button acts on.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "workbench.skills.tidy.apply": {
+      "value": "Tidy Up",
+      "comment": "Skills page, Tidy Up sheet: primary button. distinct-from: workbench.skills.tidy.open — that one opens a sheet and keeps its ellipsis."
+    },
+    "workbench.skills.tidy.working": {
+      "value": "Tidying up…",
+      "comment": "Skills page, Tidy Up sheet: footer, while the changes are made."
+    },
+    "workbench.skills.tidy.undoing": {
+      "value": "Undoing…",
+      "comment": "Skills page, Tidy Up sheet: footer, while a tidy-up is undone."
+    },
+    "workbench.skills.tidy.done": {
+      "value": "{count, plural, one {# item tidied up} other {# items tidied up}}",
+      "comment": "Skills page, Tidy Up sheet: result headline.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "workbench.skills.tidy.undone": {
+      "value": "{count, plural, one {# item restored} other {# items restored}}",
+      "comment": "Skills page, Tidy Up sheet: result headline after an undo.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "workbench.skills.tidy.nothingChanged": {
+      "value": "Nothing was changed",
+      "comment": "Skills page, Tidy Up sheet: result headline when every item was skipped or failed."
+    },
+    "workbench.skills.tidy.doneDetail": {
+      "value": "The originals are kept. Undo puts everything back.",
+      "comment": "Skills page, Tidy Up sheet: under the result headline, above the Undo button."
+    },
+    "workbench.skills.tidy.skipped": {
+      "value": "Skipped: the content changed in the meantime",
+      "comment": "Skills page, Tidy Up sheet: heading over the items that were left alone because their files changed after the list was made."
+    },
+    "workbench.skills.tidy.undo": {
+      "value": "Undo",
+      "comment": "Skills page, Tidy Up sheet: button that puts back everything one tidy-up changed."
+    },
+    "workbench.skills.tidy.previous": {
+      "value": "Last tidied up {when}: {count, plural, one {# item} other {# items}}",
+      "comment": "Skills page, Tidy Up sheet: quiet line about the previous tidy-up, beside an Undo button. {when} is relative (\"3 days ago\") or a date.",
+      "placeholders": {
+        "when": "string",
+        "count": "int"
+      }
+    },
+    "workbench.skills.tidy.interrupted": {
+      "value": "The tidy-up from {when} did not finish. You can restore the originals.",
+      "comment": "Skills page, Tidy Up sheet: line about a tidy-up that was cut short, beside a Restore button. {when} is relative (\"3 days ago\") or a date.",
+      "placeholders": {
+        "when": "string"
+      }
+    },
+    "workbench.skills.tidy.error.invalidSelection": {
+      "value": "This choice no longer applies. Open Tidy Up again and choose once more.",
+      "comment": "Skills Tidy Up error: the choice does not fit the item any more."
+    },
+    "workbench.skills.tidy.error.unavailable": {
+      "value": "A file it needs could not be read.",
+      "comment": "Skills Tidy Up error: the shared copy, a kept original or a saved choice could not be read."
+    },
+    "workbench.skills.tidy.error.batchNotFound": {
+      "value": "The originals from this tidy-up are no longer kept.",
+      "comment": "Skills Tidy Up error: the tidy-up to undo is gone; only the latest few are kept."
+    },
+    "workbench.skills.tidy.error.busy": {
+      "value": "Another tidy-up is still running. Try again when it is done.",
+      "comment": "Skills Tidy Up error: a tidy-up or an undo is already running."
+    },
+    "workbench.skills.tidy.error.filesystem": {
+      "value": "The folder could not be changed. Check its permissions and the name in its SKILL.md.",
+      "comment": "Skills Tidy Up error: writing failed, or the name in the copy's SKILL.md is not the shared skill's name."
+    },
+    "common.close": {
+      "value": "Close",
+      "comment": "Button that closes a window or sheet and keeps what it did. distinct-from: common.dismiss"
+    },
+    "settings.section.deviceSync": {
+      "value": "Device Sync",
+      "comment": "Settings section: usage and cost shared between the user's own Macs."
+    },
+    "popover.tab.devices": {
+      "value": "Devices",
+      "comment": "Popover tab and Settings heading: the user's Macs and servers."
+    },
+    "popover.header.devicesSubtitle": {
+      "value": "Usage on all your devices",
+      "comment": "Popover Devices tab subtitle."
+    },
+    "popover.devices.includeHelp": {
+      "value": "Add this device's cost to Overview and the provider pages",
+      "comment": "Tooltip of the Include in totals switch on a device card."
+    },
+    "workbench.usage.filter.device": {
+      "value": "Device",
+      "comment": "Usage page: label of the device filter."
+    },
+    "workbench.usage.filter.searchDevices": {
+      "value": "Search devices",
+      "comment": "Usage page: placeholder of the search field in the device filter."
+    },
+    "settings.deviceSync.intro": {
+      "value": "See the usage and cost of all your Macs on any one of them, even while the others are asleep.",
+      "comment": "Settings › Device Sync. First of two sentences before anything is set up."
+    },
+    "settings.deviceSync.privacy": {
+      "value": "Token usage, cost and project folder paths go, encrypted, through a relay that cannot read them. Logins, cookies and conversations are never sent.",
+      "comment": "Settings › Device Sync. Second of two sentences before anything is set up: what is sent and what never is."
+    },
+    "settings.deviceSync.joinButton": {
+      "value": "Join with a Code",
+      "comment": "Settings › Device Sync. Primary button. distinct-from: settings.remote.joinWithCode — that one is a heading of the previous version."
+    },
+    "settings.deviceSync.firstButton": {
+      "value": "Set Up the First Mac",
+      "comment": "Settings › Device Sync. Secondary button, and the title of the sheet it opens."
+    },
+    "settings.deviceSync.recoverButton": {
+      "value": "Recover with a Recovery Key",
+      "comment": "Settings › Device Sync. Quiet third button."
+    },
+    "settings.deviceSync.thisMac": {
+      "value": "This Mac",
+      "comment": "The Mac Vibe Bar is running on: heading, tag on its device card, filter entry."
+    },
+    "settings.deviceSync.onlyThisMac": {
+      "value": "No other devices yet.",
+      "comment": "Settings › Device Sync. Under the device list when this Mac is the only device."
+    },
+    "settings.deviceSync.probes": {
+      "value": "Linux Probes (Previous Version)",
+      "comment": "Settings › Device Sync. Heading of the older remote feature, folded at the bottom of the page."
+    },
+    "settings.deviceSync.unnamedDevice": {
+      "value": "Unnamed device {id}",
+      "comment": "A device that has not sent its name. {id} is the first characters of its identifier.",
+      "placeholders": {
+        "id": "string"
+      }
+    },
+    "settings.deviceSync.deviceDetail": {
+      "value": "{platform} · Vibe Bar {version}",
+      "comment": "Second line of a device: operating system and app version.",
+      "placeholders": {
+        "platform": "string",
+        "version": "string"
+      }
+    },
+    "settings.deviceSync.kind.mac": {
+      "value": "Mac",
+      "comment": "Kind of device that is joining."
+    },
+    "settings.deviceSync.kind.server": {
+      "value": "Server",
+      "comment": "Kind of device that is joining: it sends its usage and shows nothing."
+    },
+    "settings.deviceSync.state.current": {
+      "value": "Up to date",
+      "comment": "Device state. distinct-from: workbench.skills.badge.upToDate"
+    },
+    "settings.deviceSync.state.asleep": {
+      "value": "Asleep",
+      "comment": "Device state: the Mac is asleep. Not a problem."
+    },
+    "settings.deviceSync.state.stale": {
+      "value": "Not seen for a while",
+      "comment": "Device state: nothing heard from it lately. Not a problem."
+    },
+    "settings.deviceSync.state.incomplete": {
+      "value": "Catching up",
+      "comment": "Device state: part of its usage has not arrived yet."
+    },
+    "settings.deviceSync.state.removed": {
+      "value": "Removed",
+      "comment": "Device state: it was removed from the group."
+    },
+    "settings.deviceSync.state.waiting": {
+      "value": "Waiting to sync",
+      "comment": "State of this Mac: connected, nothing synced since it started."
+    },
+    "settings.deviceSync.state.offline": {
+      "value": "Offline",
+      "comment": "State of this Mac: the relay cannot be reached. distinct-from: settings.miniWindow.offline"
+    },
+    "settings.deviceSync.state.syncing": {
+      "value": "Syncing…",
+      "comment": "State of this Mac while a sync runs."
+    },
+    "settings.deviceSync.lastSeen": {
+      "value": "Last seen {when}",
+      "comment": "Device line. {when} is \"3 hours ago\" or \"just now\".",
+      "placeholders": {
+        "when": "string"
+      }
+    },
+    "settings.deviceSync.lastSynced": {
+      "value": "Last synced {when}",
+      "comment": "Settings › Device Sync. {when} is \"3 hours ago\" or \"just now\".",
+      "placeholders": {
+        "when": "string"
+      }
+    },
+    "settings.deviceSync.neverSynced": {
+      "value": "Not synced yet",
+      "comment": "Settings › Device Sync. This Mac has not finished a sync."
+    },
+    "settings.deviceSync.justNow": {
+      "value": "just now",
+      "comment": "Fills {when} in \"Last seen {when}\" for anything under a minute."
+    },
+    "settings.deviceSync.leftKeysBehind": {
+      "value": "This Mac has left the group. Its old keys are deleted once the Keychain is unlocked.",
+      "comment": "Settings › Device Sync. Notice after leaving while the Keychain was locked."
+    },
+    "settings.deviceSync.joining.title": {
+      "value": "Waiting for approval on the other Mac",
+      "comment": "Settings › Device Sync. A join that has not been approved yet."
+    },
+    "settings.deviceSync.joining.resume": {
+      "value": "Continue Joining",
+      "comment": "Settings › Device Sync. Button that opens the Join sheet again."
+    },
+    "settings.deviceSync.joining.stop": {
+      "value": "Stop Joining",
+      "comment": "Settings › Device Sync. Button that gives up a join that has not been approved."
+    },
+    "settings.deviceSync.joining.stopTitle": {
+      "value": "Stop joining?",
+      "comment": "Settings › Device Sync. Confirmation title. distinct-from: settings.deviceSync.joining.stop"
+    },
+    "settings.deviceSync.joining.stopDetail": {
+      "value": "To join later, you need a new code.",
+      "comment": "Settings › Device Sync. Confirmation detail."
+    },
+    "settings.deviceSync.recovering.title": {
+      "value": "A recovery is not finished",
+      "comment": "Settings › Device Sync. A recovery that was started and left."
+    },
+    "settings.deviceSync.recovering.detail": {
+      "value": "Enter the recovery key again to finish, or give up.",
+      "comment": "Settings › Device Sync. Under \"A recovery is not finished\"."
+    },
+    "settings.deviceSync.recovering.resume": {
+      "value": "Finish Recovering",
+      "comment": "Settings › Device Sync. Button that opens the Recover sheet again."
+    },
+    "settings.deviceSync.recovering.stop": {
+      "value": "Give Up",
+      "comment": "Settings › Device Sync. Button that gives up an unfinished recovery."
+    },
+    "settings.deviceSync.remove.label": {
+      "value": "Remove {device}",
+      "comment": "Settings › Device Sync. Accessibility label and tooltip of the remove button on a device row. distinct-from: workbench.skills.discover.removeRepo — a device name is quoted in Chinese, a repository is not.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "settings.deviceSync.remove.title": {
+      "value": "Remove {device} from the group?",
+      "comment": "Settings › Device Sync. Confirmation title.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "settings.deviceSync.remove.detail": {
+      "value": "It stops syncing. The usage it already sent stays here.",
+      "comment": "Settings › Device Sync. Confirmation detail."
+    },
+    "settings.deviceSync.folders.title": {
+      "value": "Excluded Folders",
+      "comment": "Settings › Device Sync. Heading of the list of folders whose paths are not sent."
+    },
+    "settings.deviceSync.folders.detail": {
+      "value": "Tokens and cost from these folders still count. Only the folder path stays on this Mac.",
+      "comment": "Settings › Device Sync. Under the heading Excluded Folders."
+    },
+    "settings.deviceSync.folders.add": {
+      "value": "Add Folder…",
+      "comment": "Settings › Device Sync. Button that opens a folder picker."
+    },
+    "settings.deviceSync.folders.choose": {
+      "value": "Exclude",
+      "comment": "Settings › Device Sync. Confirm button of the folder picker."
+    },
+    "settings.deviceSync.folders.remove": {
+      "value": "Stop excluding {folder}",
+      "comment": "Settings › Device Sync. Accessibility label and tooltip of the button that takes a folder off the list.",
+      "placeholders": {
+        "folder": "string"
+      }
+    },
+    "settings.deviceSync.leave.title": {
+      "value": "Leave the Group",
+      "comment": "Settings › Device Sync. Heading."
+    },
+    "settings.deviceSync.leave.detail": {
+      "value": "This Mac stops syncing. Your other devices are not affected.",
+      "comment": "Settings › Device Sync. Under the heading Leave the Group."
+    },
+    "settings.deviceSync.leave.button": {
+      "value": "Leave…",
+      "comment": "Settings › Device Sync. Button that asks before leaving the group."
+    },
+    "settings.deviceSync.leave.confirmTitle": {
+      "value": "Leave the group on this Mac?",
+      "comment": "Settings › Device Sync. Confirmation title."
+    },
+    "settings.deviceSync.leave.confirmDetail": {
+      "value": "Your other devices keep syncing. To rejoin, this Mac needs a new code from one of them.",
+      "comment": "Settings › Device Sync. Confirmation detail."
+    },
+    "settings.deviceSync.leave.confirmLast": {
+      "value": "This is the only device in the group. After it leaves, only the recovery key can bring the group back.",
+      "comment": "Settings › Device Sync. Confirmation detail when there is no other device."
+    },
+    "settings.deviceSync.leave.confirm": {
+      "value": "Leave",
+      "comment": "Settings › Device Sync. Destructive confirm button. distinct-from: settings.deviceSync.leave.button"
+    },
+    "settings.deviceSync.paused.title": {
+      "value": "Paused in privacy mode",
+      "comment": "Settings › Device Sync. Device sync is off while Privacy mode is on."
+    },
+    "settings.deviceSync.paused.detail": {
+      "value": "To sync again, turn off privacy mode in Settings › Cost Data.",
+      "comment": "Settings › Device Sync. Under \"Paused in privacy mode\"."
+    },
+    "settings.deviceSync.issue.keys.title": {
+      "value": "This Mac's sync keys can't be read",
+      "comment": "Settings › Device Sync. State headline."
+    },
+    "settings.deviceSync.issue.keys.detail": {
+      "value": "Unlock the Keychain and try again. If that doesn't help, leave the group and join with a new code.",
+      "comment": "Settings › Device Sync. State detail: what to do."
+    },
+    "settings.deviceSync.issue.removed.title": {
+      "value": "This Mac is no longer in the group",
+      "comment": "Settings › Device Sync. State headline: it was removed on another device, or the relay refuses it."
+    },
+    "settings.deviceSync.issue.removed.detail": {
+      "value": "It was probably removed on another device. To sync again, leave the group here and join with a new code.",
+      "comment": "Settings › Device Sync. State detail: what to do."
+    },
+    "settings.deviceSync.issue.relay.title": {
+      "value": "The relay can't be reached",
+      "comment": "Settings › Device Sync. State headline."
+    },
+    "settings.deviceSync.issue.relay.detail": {
+      "value": "You see the numbers from the last sync. Vibe Bar keeps trying; if this lasts, check the network and the relay.",
+      "comment": "Settings › Device Sync. State detail: what to do."
+    },
+    "settings.deviceSync.issue.identity.title": {
+      "value": "Another copy of this Mac is syncing",
+      "comment": "Settings › Device Sync. State headline: two running copies, or a cloned disk, share one identity."
+    },
+    "settings.deviceSync.issue.identity.detail": {
+      "value": "Quit the other Vibe Bar. If this Mac was cloned or restored from a backup, leave the group here and join with a new code.",
+      "comment": "Settings › Device Sync. State detail: what to do."
+    },
+    "settings.deviceSync.issue.conflict.title": {
+      "value": "The group's records don't match",
+      "comment": "Settings › Device Sync. State headline: the relay showed two different histories, so this Mac stopped."
+    },
+    "settings.deviceSync.issue.conflict.detail": {
+      "value": "This Mac stopped syncing to be safe. Find out whether the relay was reset or restored, then leave the group here and join with a new code.",
+      "comment": "Settings › Device Sync. State detail: what to do."
+    },
+    "settings.deviceSync.issue.incomplete.title": {
+      "value": "Still catching up",
+      "comment": "Settings › Device Sync. State headline: part of the usage has not arrived. Not a problem."
+    },
+    "settings.deviceSync.issue.incomplete.detail": {
+      "value": "Totals may be low until the rest arrives. There is nothing to do.",
+      "comment": "Settings › Device Sync. State detail."
+    },
+    "settings.deviceSync.error.disabled": {
+      "value": "Device sync is paused in privacy mode. Turn off privacy mode in Settings › Cost Data and try again.",
+      "comment": "Device Sync error sentence: what happened and what to do."
+    },
+    "settings.deviceSync.error.invalidInput": {
+      "value": "Something you entered is not right. Check it and try again.",
+      "comment": "Device Sync error sentence: what happened and what to do."
+    },
+    "settings.deviceSync.error.invalidCode": {
+      "value": "This code is not right. Copy all of it on the other Mac and paste it again.",
+      "comment": "Device Sync error sentence: what happened and what to do."
+    },
+    "settings.deviceSync.error.usedCode": {
+      "value": "Another device has already used this code. Get a new one on the other Mac.",
+      "comment": "Device Sync error sentence: what happened and what to do."
+    },
+    "settings.deviceSync.error.invalidCredential": {
+      "value": "The credential does not fit these keys. Run the command again and paste the new file.",
+      "comment": "Device Sync error sentence: what happened and what to do."
+    },
+    "settings.deviceSync.error.invalidRecovery": {
+      "value": "The recovery key, group ID and relay address don't go together. Check all three.",
+      "comment": "Device Sync error sentence: what happened and what to do."
+    },
+    "settings.deviceSync.error.verificationMismatch": {
+      "value": "The numbers don't match, so nothing was approved. Make a new code and try again.",
+      "comment": "Device Sync error sentence: what happened and what to do."
+    },
+    "settings.deviceSync.error.recoveryNotConfirmed": {
+      "value": "Save the recovery key first, then confirm that you saved it.",
+      "comment": "Device Sync error sentence: what happened and what to do."
+    },
+    "settings.deviceSync.error.invitationExpired": {
+      "value": "The code has expired. Make a new one and try again.",
+      "comment": "Device Sync error sentence: what happened and what to do."
+    },
+    "settings.deviceSync.error.credentialsUnavailable": {
+      "value": "Vibe Bar can't reach its keys in the Keychain. Unlock the Keychain and try again.",
+      "comment": "Device Sync error sentence: what happened and what to do."
+    },
+    "settings.deviceSync.error.permissionDenied": {
+      "value": "The relay refused this Mac. If it was removed from the group, leave and join with a new code.",
+      "comment": "Device Sync error sentence: what happened and what to do."
+    },
+    "settings.deviceSync.error.refusedCredential": {
+      "value": "The relay refused the credential. It works only once, so ask for a new one.",
+      "comment": "Device Sync error sentence: what happened and what to do."
+    },
+    "settings.deviceSync.error.refusedRecovery": {
+      "value": "The relay refused the recovery key. Check that the key and the group ID belong together.",
+      "comment": "Device Sync error sentence: what happened and what to do."
+    },
+    "settings.deviceSync.error.identityInUse": {
+      "value": "Another Vibe Bar is using this Mac's identity. Quit it and try again.",
+      "comment": "Device Sync error sentence: what happened and what to do."
+    },
+    "settings.deviceSync.error.conflict": {
+      "value": "Another device changed the group at the same moment. Try again.",
+      "comment": "Device Sync error sentence: what happened and what to do."
+    },
+    "settings.deviceSync.error.relayUnavailable": {
+      "value": "The relay did not answer. Check the network and the relay address, then try again.",
+      "comment": "Device Sync error sentence: what happened and what to do."
+    },
+    "settings.deviceSync.error.storage": {
+      "value": "There is no room to save this, on this Mac or on the relay. Free up space and try again.",
+      "comment": "Device Sync error sentence: what happened and what to do."
+    },
+    "settings.deviceSync.error.unexpected": {
+      "value": "Something went wrong. Try again in a moment.",
+      "comment": "Device Sync error sentence: what happened and what to do."
+    },
+    "settings.deviceSync.error.unexpectedCode": {
+      "value": "The relay didn't accept this code. Get a new one on the other Mac and try again.",
+      "comment": "Device Sync error sentence: what happened and what to do."
+    },
+    "settings.deviceSync.code": {
+      "value": "Code",
+      "comment": "Device Sync: label of a pairing code."
+    },
+    "settings.deviceSync.groupID": {
+      "value": "Group ID",
+      "comment": "Device Sync: label of the group's identifier, a UUID."
+    },
+    "settings.deviceSync.relayAddress": {
+      "value": "Relay address",
+      "comment": "Device Sync: label of the relay's https address."
+    },
+    "settings.deviceSync.relayAddressInvalid": {
+      "value": "Use an address that starts with https://",
+      "comment": "Device Sync: under the relay address field when it cannot be used."
+    },
+    "settings.deviceSync.groupIDInvalid": {
+      "value": "This is not a whole group ID.",
+      "comment": "Device Sync: under the group ID field when it is not a UUID."
+    },
+    "settings.deviceSync.recoveryKey": {
+      "value": "Recovery key",
+      "comment": "Device Sync: label of the recovery key."
+    },
+    "settings.deviceSync.join.title": {
+      "value": "Join a Group",
+      "comment": "Device Sync, Join sheet. Title."
+    },
+    "settings.deviceSync.join.subtitle": {
+      "value": "To get a code, open Device Sync on a Mac that already syncs and choose Add a Device.",
+      "comment": "Device Sync, Join sheet. Subtitle."
+    },
+    "settings.deviceSync.join.name": {
+      "value": "Name of this Mac",
+      "comment": "Device Sync, Join sheet. Label of the name field."
+    },
+    "settings.deviceSync.join.connecting": {
+      "value": "Connecting…",
+      "comment": "Device Sync, Join sheet. Footer, while the code is being sent."
+    },
+    "settings.deviceSync.join.check": {
+      "value": "Check that the other Mac shows the same number, then approve it there.",
+      "comment": "Device Sync, Join sheet. Above the large six-digit number."
+    },
+    "settings.deviceSync.join.waiting": {
+      "value": "Waiting for the other Mac…",
+      "comment": "Device Sync, Join sheet. Footer, under the six-digit number."
+    },
+    "settings.deviceSync.join.background": {
+      "value": "You can close this window. Joining continues.",
+      "comment": "Device Sync, Join sheet. Under the six-digit number."
+    },
+    "settings.deviceSync.join.keepWaiting": {
+      "value": "Keep Waiting",
+      "comment": "Device Sync, Join sheet. Button that waits for approval again after it ran out of time."
+    },
+    "settings.deviceSync.join.done": {
+      "value": "This Mac has joined",
+      "comment": "Device Sync, Join sheet. Result headline."
+    },
+    "settings.deviceSync.join.doneDetail": {
+      "value": "Usage from your other devices appears in a few minutes.",
+      "comment": "Device Sync, Join sheet. Under the result headline."
+    },
+    "settings.deviceSync.add.button": {
+      "value": "Add a Device…",
+      "comment": "Settings › Device Sync. Button that opens the Add a Device sheet."
+    },
+    "settings.deviceSync.add.title": {
+      "value": "Add a Device",
+      "comment": "Device Sync, Add a Device sheet. Title. distinct-from: settings.deviceSync.add.button"
+    },
+    "settings.deviceSync.add.subtitle": {
+      "value": "On the new device, open Settings › Device Sync, choose Join with a Code and paste this.",
+      "comment": "Device Sync, Add a Device sheet. Above the code."
+    },
+    "settings.deviceSync.add.secret": {
+      "value": "Send the code only to your own device.",
+      "comment": "Device Sync, Add a Device sheet. Under the code."
+    },
+    "settings.deviceSync.add.copy": {
+      "value": "Copy Code",
+      "comment": "Device Sync, Add a Device sheet. Button."
+    },
+    "settings.deviceSync.add.expiresIn": {
+      "value": "Expires in {time}",
+      "comment": "Device Sync, Add a Device sheet. Countdown under the code. {time} is minutes and seconds, \"9:41\".",
+      "placeholders": {
+        "time": "string"
+      }
+    },
+    "settings.deviceSync.add.expired": {
+      "value": "The code has expired",
+      "comment": "Device Sync, Add a Device sheet. Headline in place of the code."
+    },
+    "settings.deviceSync.add.expiredDetail": {
+      "value": "Codes last ten minutes. Make a new one to continue.",
+      "comment": "Device Sync, Add a Device sheet. Under \"The code has expired\"."
+    },
+    "settings.deviceSync.add.newCode": {
+      "value": "New Code",
+      "comment": "Device Sync, Add a Device sheet. Button that makes a new pairing code."
+    },
+    "settings.deviceSync.add.making": {
+      "value": "Making a code…",
+      "comment": "Device Sync, Add a Device sheet. While the code is made."
+    },
+    "settings.deviceSync.add.waiting": {
+      "value": "Waiting for the new device…",
+      "comment": "Device Sync, Add a Device sheet. Footer, while the code waits to be pasted."
+    },
+    "settings.deviceSync.add.request": {
+      "value": "{device} wants to join",
+      "comment": "Device Sync, Add a Device sheet. Headline when a device has used the code.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "settings.deviceSync.add.compare": {
+      "value": "Approve only if {device} shows this same number:",
+      "comment": "Device Sync, Add a Device sheet. Above the large six-digit number.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "settings.deviceSync.add.warning": {
+      "value": "If the number is different, don't approve. Someone else may have your code, and could then see your usage.",
+      "comment": "Device Sync, Add a Device sheet. Warning under the six-digit number: approving a wrong number is the one mistake to avoid."
+    },
+    "settings.deviceSync.add.approve": {
+      "value": "Approve",
+      "comment": "Device Sync, Add a Device sheet. Button."
+    },
+    "settings.deviceSync.add.deny": {
+      "value": "Don't Approve",
+      "comment": "Device Sync, Add a Device sheet. Button."
+    },
+    "settings.deviceSync.add.approving": {
+      "value": "Approving…",
+      "comment": "Device Sync, Add a Device sheet. Footer, while the approval is sent."
+    },
+    "settings.deviceSync.add.done": {
+      "value": "{device} was added",
+      "comment": "Device Sync, Add a Device sheet. Result headline.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "settings.deviceSync.add.doneDetail": {
+      "value": "Its usage appears in a few minutes.",
+      "comment": "Device Sync, Add a Device sheet. Under the result headline."
+    },
+    "settings.deviceSync.add.denied": {
+      "value": "Nothing was added",
+      "comment": "Device Sync, Add a Device sheet. Result headline after Don't Approve."
+    },
+    "settings.deviceSync.add.deniedDetail": {
+      "value": "If it was your own device, try again with a new code.",
+      "comment": "Device Sync, Add a Device sheet. Under \"Nothing was added\"."
+    },
+    "settings.deviceSync.first.keySubtitle": {
+      "value": "Step 1 of 2: save the recovery key",
+      "comment": "Device Sync, sheet that sets up the first Mac. Subtitle of the first step."
+    },
+    "settings.deviceSync.first.keyWhy": {
+      "value": "If you lose all your devices, only this key brings the group back. Vibe Bar does not keep a copy.",
+      "comment": "Device Sync, sheet that sets up the first Mac. Why the recovery key matters."
+    },
+    "settings.deviceSync.first.copyKey": {
+      "value": "Copy Key",
+      "comment": "Device Sync, sheet that sets up the first Mac. Button."
+    },
+    "settings.deviceSync.first.saved": {
+      "value": "I have saved the recovery key in a safe place",
+      "comment": "Device Sync, sheet that sets up the first Mac. Checkbox that must be on to continue."
+    },
+    "settings.deviceSync.first.making": {
+      "value": "Making the keys…",
+      "comment": "Device Sync, sheet that sets up the first Mac. While the keys are made."
+    },
+    "settings.deviceSync.first.relaySubtitle": {
+      "value": "Step 2 of 2: connect to the relay",
+      "comment": "Device Sync, sheet that sets up the first Mac. Subtitle of the second step."
+    },
+    "settings.deviceSync.first.groupIDHint": {
+      "value": "From the relay's administrator, who knows it as the workspace ID.",
+      "comment": "Device Sync, sheet that sets up the first Mac. Under the group ID field."
+    },
+    "settings.deviceSync.first.command": {
+      "value": "On the relay, run:",
+      "comment": "Device Sync, sheet that sets up the first Mac. Above the command the relay's administrator runs."
+    },
+    "settings.deviceSync.first.copyCommand": {
+      "value": "Copy Command",
+      "comment": "Device Sync, sheet that sets up the first Mac. Button."
+    },
+    "settings.deviceSync.first.credential": {
+      "value": "Paste what first-device.json contains",
+      "comment": "Device Sync, sheet that sets up the first Mac. Label of the field for the file the command writes. The file name stays as it is."
+    },
+    "settings.deviceSync.first.credentialInvalid": {
+      "value": "This is not the whole file. Copy all of it.",
+      "comment": "Device Sync, sheet that sets up the first Mac. Under the field when its text cannot be used."
+    },
+    "settings.deviceSync.first.create": {
+      "value": "Create Group",
+      "comment": "Device Sync, sheet that sets up the first Mac. Primary button of the second step."
+    },
+    "settings.deviceSync.first.creating": {
+      "value": "Creating the group…",
+      "comment": "Device Sync, sheet that sets up the first Mac. Footer, while the group is created."
+    },
+    "settings.deviceSync.first.done": {
+      "value": "The group is ready",
+      "comment": "Device Sync, sheet that sets up the first Mac. Result headline."
+    },
+    "settings.deviceSync.first.doneDetail": {
+      "value": "Keep these two with the recovery key. Recovering the group takes all three.",
+      "comment": "Device Sync, sheet that sets up the first Mac. Above the group ID and the relay address."
+    },
+    "settings.deviceSync.first.discardTitle": {
+      "value": "Throw these keys away?",
+      "comment": "Device Sync, sheet that sets up the first Mac. Confirmation title when it is closed midway."
+    },
+    "settings.deviceSync.first.discardDetail": {
+      "value": "They exist only in this window. If you close it, the recovery key you saved becomes useless and you start over.",
+      "comment": "Device Sync, sheet that sets up the first Mac. Confirmation detail when it is closed midway."
+    },
+    "settings.deviceSync.first.keepGoing": {
+      "value": "Keep Going",
+      "comment": "Device Sync, sheet that sets up the first Mac. Confirmation button that stays in the sheet."
+    },
+    "settings.deviceSync.recover.title": {
+      "value": "Recover the Group",
+      "comment": "Device Sync, sheet that recovers the group with the recovery key. Title."
+    },
+    "settings.deviceSync.recover.subtitle": {
+      "value": "For when none of your devices can add this Mac any more.",
+      "comment": "Device Sync, sheet that recovers the group with the recovery key. Subtitle."
+    },
+    "settings.deviceSync.recover.checking": {
+      "value": "Checking the key…",
+      "comment": "Device Sync, sheet that recovers the group with the recovery key. Footer."
+    },
+    "settings.deviceSync.recover.devices": {
+      "value": "Which of these do you still have?",
+      "comment": "Device Sync, sheet that recovers the group with the recovery key. Headline over the list of devices."
+    },
+    "settings.deviceSync.recover.devicesDetail": {
+      "value": "Every device you leave unchecked is removed from the group. If you are not sure, leave it unchecked: it can join again later.",
+      "comment": "Device Sync, sheet that recovers the group with the recovery key. Warning over the list of devices."
+    },
+    "settings.deviceSync.recover.noDevices": {
+      "value": "There are no other devices in the group.",
+      "comment": "Device Sync, sheet that recovers the group with the recovery key. In place of the list of devices."
+    },
+    "settings.deviceSync.recover.removing": {
+      "value": "{count, plural, one {# device will be removed} other {# devices will be removed}}",
+      "comment": "Device Sync, sheet that recovers the group with the recovery key. Footer, beside the confirm button.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "settings.deviceSync.recover.confirm": {
+      "value": "Recover",
+      "comment": "Device Sync, sheet that recovers the group with the recovery key. Confirm button."
+    },
+    "settings.deviceSync.recover.running": {
+      "value": "Recovering…",
+      "comment": "Device Sync, sheet that recovers the group with the recovery key. Footer."
+    },
+    "settings.deviceSync.recover.done": {
+      "value": "The group is back",
+      "comment": "Device Sync, sheet that recovers the group with the recovery key. Result headline."
+    },
+    "settings.deviceSync.recover.doneDetail": {
+      "value": "This Mac is in the group again.",
+      "comment": "Device Sync, sheet that recovers the group with the recovery key. Under the result headline."
     }
   }
 }
