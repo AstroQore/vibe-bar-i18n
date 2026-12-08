@@ -9,6 +9,9 @@
 /* Filter chip or menu entry that selects every item. */
 "common.all" = "All";
 
+/* Choice and total label covering every device in the sync group. */
+"common.allDevices" = "All devices";
+
 /* Picker option and field placeholder meaning 'let Vibe Bar decide' */
 "common.auto" = "Auto";
 
@@ -1248,6 +1251,18 @@
 /* Fallback name for a duplicated misc-provider card when the user has not named it. {ordinal} is the copy's number. */
 "popover.misc.copyFallback" = "Copy %lld";
 
+/* VoiceOver label of the Overview devices chip. */
+"popover.overview.devices.accessibility" = "Cost covers %@";
+
+/* Tooltip of the Overview devices chip. */
+"popover.overview.devices.help" = "These totals cover all your devices. Click to see each device or to count this Mac only.";
+
+/* Footnote of the Overview devices breakdown. */
+"popover.overview.devices.note" = "Each request counts once, on the device that made it. Devices you leave out of totals on the Devices page are not included.";
+
+/* Accessibility label of the device scope picker. */
+"popover.overview.devices.scope" = "Which devices to count";
+
 /* Tooltip on the Google AI page's refresh button; the SubProvider names are never translated */
 "popover.refreshGoogleAI" = "Refresh Gemini Web + AntiGravity";
 
@@ -2346,6 +2361,36 @@
 /* Destructive button that removes every saved cookie for one provider; {provider} is the provider name */
 "settings.deleteProviderCookies" = "Delete %@ cookies";
 
+/* Activity line: the person chose the other device's version. */
+"settings.deviceSync.activity.adopted" = "Replaced with the version from %@";
+
+/* Activity line under an item's name. */
+"settings.deviceSync.activity.installed" = "Installed from %@";
+
+/* Activity line: both versions were kept. */
+"settings.deviceSync.activity.keptBoth" = "Kept both; the copy from %@ was added under a new name";
+
+/* Activity line: AGENTS.md changes were merged. */
+"settings.deviceSync.activity.merged" = "Merged changes from %@";
+
+/* Link under the activity list. */
+"settings.deviceSync.activity.showAll" = "Show all %lld";
+
+/* Link under the expanded activity list. */
+"settings.deviceSync.activity.showFewer" = "Show fewer";
+
+/* Settings › Device Sync card listing what other devices changed here. */
+"settings.deviceSync.activity.title" = "Recent changes from other devices";
+
+/* Tag on an activity line whose change was undone. */
+"settings.deviceSync.activity.undone" = "Undone";
+
+/* Activity line: the person took an update. */
+"settings.deviceSync.activity.updated" = "Updated from %@";
+
+/* Activity line: an update applied by itself. */
+"settings.deviceSync.activity.updatedAutomatically" = "Updated from %@ automatically";
+
 /* Device Sync, Add a Device sheet. Button. */
 "settings.deviceSync.add.approve" = "Approve";
 
@@ -2544,6 +2589,9 @@
 /* Settings › Device Sync. Heading of the list of folders whose paths are not sent. */
 "settings.deviceSync.folders.title" = "Excluded Folders";
 
+/* Where a session, skill or reading came from: another device's name. */
+"settings.deviceSync.fromDevice" = "From %@";
+
 /* Device Sync: label of the group's identifier, a UUID. */
 "settings.deviceSync.groupID" = "Group ID";
 
@@ -2676,6 +2724,159 @@
 /* Settings › Device Sync. Notice after leaving while the Keychain was locked. */
 "settings.deviceSync.leftKeysBehind" = "This Mac has left the group. Its old keys are deleted once the Keychain is unlocked.";
 
+/* Sync state chip: this Mac and another device both changed it. */
+"settings.deviceSync.library.chip.conflict" = "Both changed";
+
+/* Sync state chip: the same on all devices. */
+"settings.deviceSync.library.chip.inSync" = "In sync";
+
+/* Sync state chip: the person chose this Mac's version. */
+"settings.deviceSync.library.chip.kept" = "Kept this Mac's";
+
+/* Sync state chip: this Mac has the newer version. */
+"settings.deviceSync.library.chip.newerHere" = "Newer here";
+
+/* Sync state chip: this stays on this Mac. */
+"settings.deviceSync.library.chip.notSynced" = "Not synced";
+
+/* Sync state chip: another device has it and this Mac does not. */
+"settings.deviceSync.library.chip.onlyOn" = "Only on %@";
+
+/* Sync state chip: it cannot be synced as it is. */
+"settings.deviceSync.library.chip.problem" = "Can't sync";
+
+/* Sync state chip: another device removed it. */
+"settings.deviceSync.library.chip.removedOn" = "Removed on %@";
+
+/* Sync state chip: only here so far, and sent to the other devices. */
+"settings.deviceSync.library.chip.shared" = "Shared";
+
+/* Sync state chip: another device has a newer version. */
+"settings.deviceSync.library.chip.update" = "Update from %@";
+
+/* VoiceOver label of a skill row's sync chip. */
+"settings.deviceSync.library.chipAccessibility" = "Sync: %@";
+
+/* Tooltip of a skill row's sync chip. */
+"settings.deviceSync.library.chipHelp" = "Device sync state. Click for details and choices.";
+
+/* Button: keep this Mac's version. */
+"settings.deviceSync.library.choice.keepMine" = "Keep mine";
+
+/* Button: do not install an offered skill; it asks again if it changes. */
+"settings.deviceSync.library.choice.notNow" = "Not now";
+
+/* Button: sync a skill that was kept on this Mac only. */
+"settings.deviceSync.library.choice.startSyncing" = "Sync it";
+
+/* Button: keep this skill on this Mac only. */
+"settings.deviceSync.library.choice.stopSyncing" = "Don't sync";
+
+/* Button: take the other device's version. */
+"settings.deviceSync.library.choice.useTheirs" = "Use theirs";
+
+/* A sync decision failed because another one runs. */
+"settings.deviceSync.library.error.busy" = "Another change is still being applied. Try again in a moment.";
+
+/* A sync decision failed because the item changed. */
+"settings.deviceSync.library.error.changed" = "It changed while you were deciding. Look again and choose.";
+
+/* A sync decision needs the first install confirmed. */
+"settings.deviceSync.library.error.confirm" = "Install it by name first; nothing from another device is installed without your confirmation.";
+
+/* AGENTS.md cannot be taken whole; sections conflict. */
+"settings.deviceSync.library.error.conflict" = "Both versions changed the same part. Resolve it section by section.";
+
+/* An item has content sync refuses. */
+"settings.deviceSync.library.error.invalid" = "It holds files that can't be synced, such as links or special files. Remove them, or keep it on this Mac only.";
+
+/* An item is over the sync size limit. */
+"settings.deviceSync.library.error.tooLarge" = "It's too large to sync: skills up to 8 MB, AGENTS.md up to 256 KB. Make it smaller or keep it on this Mac only.";
+
+/* A sync decision failed because sync is not running. */
+"settings.deviceSync.library.error.unavailable" = "Device sync isn't running right now. Check Settings › Device Sync, then try again.";
+
+/* Sync details: both changed. */
+"settings.deviceSync.library.explain.conflict" = "This Mac and %@ both changed this since they last matched. Choose one, or keep both under different names.";
+
+/* Sync details: in sync. */
+"settings.deviceSync.library.explain.inSync" = "This is the same on all your devices.";
+
+/* Sync details: kept this Mac's. */
+"settings.deviceSync.library.explain.kept" = "You chose to keep this Mac's version. A newer change from another device asks again.";
+
+/* Sync details: newer here. */
+"settings.deviceSync.library.explain.newerHere" = "This Mac has a newer version; your other devices get it on their next check.";
+
+/* Sync details: not synced. */
+"settings.deviceSync.library.explain.notSynced" = "This stays on this Mac. Linked, built-in and companion skills never sync.";
+
+/* Sync details: only on another device. */
+"settings.deviceSync.library.explain.onlyOn" = "%@ has this and this Mac doesn't. Install it if you want it here.";
+
+/* Sync details: a problem; a sentence below says what to do. */
+"settings.deviceSync.library.explain.problem" = "This can't be synced as it is.";
+
+/* Sync details: removed on another device. */
+"settings.deviceSync.library.explain.removedOn" = "%@ removed this. Your copy here stays until you remove it yourself.";
+
+/* Sync details: shared. */
+"settings.deviceSync.library.explain.shared" = "This exists only on this Mac so far and has been sent to your other devices.";
+
+/* Sync details: update available. */
+"settings.deviceSync.library.explain.update" = "%@ has a newer version. Use it, or keep this Mac's.";
+
+/* Joins the parts of a file difference summary. */
+"settings.deviceSync.library.files.separator" = ", ";
+
+/* Button that writes the resolved AGENTS.md. */
+"settings.deviceSync.library.instructions.apply" = "Save merged file";
+
+/* Explanation on the Instructions page's sync card. */
+"settings.deviceSync.library.instructions.detail" = "Edits to ~/.agents/AGENTS.md reach your other devices within a minute. Blocks marked local-only stay on this Mac.";
+
+/* How to mark a local-only block in AGENTS.md. */
+"settings.deviceSync.library.instructions.markerHow" = "Put the text between these two lines. Vibe Bar leaves it out of what it sends and puts it back in the same place when a change arrives.";
+
+/* Disclosure on the Instructions page's sync card. */
+"settings.deviceSync.library.instructions.markerTitle" = "Keep a block on this Mac only";
+
+/* Footer of the conflict sheet when complete. */
+"settings.deviceSync.library.instructions.ready" = "Every section has a choice.";
+
+/* Stands for a section the version deleted. */
+"settings.deviceSync.library.instructions.removed" = "(section removed)";
+
+/* Button opening AGENTS.md conflict resolution. */
+"settings.deviceSync.library.instructions.resolve" = "Resolve…";
+
+/* Explanation in the conflict resolution sheet. */
+"settings.deviceSync.library.instructions.resolveDetail" = "This Mac and %@ changed the same sections. Choose a version for each; the rest of the file merges by itself.";
+
+/* Title of the conflict resolution sheet. */
+"settings.deviceSync.library.instructions.resolveTitle" = "Resolve AGENTS.md";
+
+/* Label over the chosen section text. */
+"settings.deviceSync.library.instructions.result" = "The file will read";
+
+/* Card title on the Instructions page. */
+"settings.deviceSync.library.instructions.title" = "AGENTS.md on your devices";
+
+/* Name of the part of AGENTS.md before the first heading. */
+"settings.deviceSync.library.instructions.untitled" = "Opening text";
+
+/* Second line of the offered skills banner. */
+"settings.deviceSync.library.offered.detail" = "Nothing is installed until you choose it.";
+
+/* Empty offered skills sheet. */
+"settings.deviceSync.library.offered.none" = "No skills are waiting.";
+
+/* Button on the offered skills banner. */
+"settings.deviceSync.library.offered.review" = "Review";
+
+/* Explanation in the offered skills sheet. */
+"settings.deviceSync.library.offered.sheetDetail" = "A skill is installed only when you click Install for it. Not now hides it until it changes on the other device.";
+
 /* Settings › Device Sync. This Mac has not finished a sync. */
 "settings.deviceSync.neverSynced" = "Not synced yet";
 
@@ -2693,6 +2894,111 @@
 
 /* Settings › Device Sync. Heading of the older remote feature, folded at the bottom of the page. */
 "settings.deviceSync.probes" = "Linux Probes (Previous Version)";
+
+/* Note on a quota card whose figures another device read more recently. when is relative. */
+"settings.deviceSync.quota.from" = "From %1$@, %2$@";
+
+/* Tooltip of the quota source note. */
+"settings.deviceSync.quota.help" = "Another device read this quota more recently than this Mac, so these figures are its reading.";
+
+/* Under the Instructions row when it needs attention. */
+"settings.deviceSync.range.attention.instructions" = "AGENTS.md changed here and on another device. Choose what to keep on the AGENTS.md page.";
+
+/* Under the Settings row when it needs attention. */
+"settings.deviceSync.range.attention.settings" = "A setting changed here and on another device. Choose in Settings that sync, below.";
+
+/* Under the Skills row when it needs attention. */
+"settings.deviceSync.range.attention.skills" = "Skills from your other devices wait for your choice on the Skills page.";
+
+/* Under a row that needs attention. */
+"settings.deviceSync.range.attentionDetail" = "Some things from your other devices wait for your choice. Review them where they appear: Skills, Instructions or the settings list below.";
+
+/* How often a kind of data syncs, under its row. */
+"settings.deviceSync.range.cadence" = "Checks every minute and sends only what changed";
+
+/* A background sync failed for another reason. */
+"settings.deviceSync.range.error.other" = "This didn't sync. Vibe Bar tries again every minute; if it keeps failing, click Sync now.";
+
+/* A background sync failed because the relay did not answer. */
+"settings.deviceSync.range.error.relay" = "Couldn't reach the relay. Vibe Bar tries again every minute; if this lasts, check the network.";
+
+/* A background sync failed for lack of space. */
+"settings.deviceSync.range.error.storage" = "There is no room to save synced data. Free up space and syncing picks up again by itself.";
+
+/* What the Instructions row sends. */
+"settings.deviceSync.range.instructions.detail" = "The shared ~/.agents/AGENTS.md. Blocks you mark as local-only stay on this Mac.";
+
+/* Row title in What syncs for the shared AGENTS.md file. */
+"settings.deviceSync.range.instructions.title" = "Instructions (AGENTS.md)";
+
+/* Destructive button of the switch-off confirmation. */
+"settings.deviceSync.range.off.confirm" = "Stop syncing";
+
+/* Message of the switch-off confirmation. */
+"settings.deviceSync.range.off.detail" = "What this Mac already sent for it is removed from your other devices. Their own data stays where it is.";
+
+/* Confirmation when switching off one kind of data. scope is its row title. */
+"settings.deviceSync.range.off.title" = "Stop syncing %@?";
+
+/* What the Quotas row sends. */
+"settings.deviceSync.range.quota.detail" = "How much of each plan is used and when it resets, so every device shows the newest reading.";
+
+/* When this kind of data last arrived from another device. */
+"settings.deviceSync.range.received" = "Received %@";
+
+/* Settings › Device Sync card listing each kind of data that syncs, with a switch each. */
+"settings.deviceSync.range.sectionTitle" = "What syncs";
+
+/* When this Mac last sent this kind of data. when is relative, e.g. 3 minutes ago. */
+"settings.deviceSync.range.sent" = "Sent %@";
+
+/* What the Sessions row sends. */
+"settings.deviceSync.range.sessions.detail" = "Session titles, projects, models and times. Not what was said.";
+
+/* What the Settings row sends. */
+"settings.deviceSync.range.settings.detail" = "A few display preferences, such as language and density.";
+
+/* What the Skills row sends. */
+"settings.deviceSync.range.skills.detail" = "Your shared skills. A skill from another device is installed only after you confirm it.";
+
+/* State chip: count items from other devices wait for a decision. */
+"settings.deviceSync.range.state.attention" = "Needs your attention (%lld)";
+
+/* State chip: the last attempt failed; a sentence below says why. */
+"settings.deviceSync.range.state.failed" = "Couldn't sync";
+
+/* State chip: switched on, nothing has gone either way yet. */
+"settings.deviceSync.range.state.notYet" = "Nothing sent yet";
+
+/* State chip: changes are being sent now. */
+"settings.deviceSync.range.state.sending" = "Sending…";
+
+/* State chip: changes not sent yet; they go on the next check. */
+"settings.deviceSync.range.state.waiting" = "Waiting to send";
+
+/* The size limit under the pre-send option. size is a formatted byte count such as 64 MB. */
+"settings.deviceSync.range.transcripts.budget" = "This Mac keeps at most %@ of conversation text for your other devices; the oldest goes first.";
+
+/* How conversation text is sent, without sending ahead. */
+"settings.deviceSync.range.transcripts.cadence" = "Sends a conversation only when another device asks for it";
+
+/* How conversation text is sent, with sending ahead on. */
+"settings.deviceSync.range.transcripts.cadencePrepush" = "Sends recent conversations ahead of time, others when asked";
+
+/* What the Conversation text row sends. Must say plainly that conversation content leaves this Mac. */
+"settings.deviceSync.range.transcripts.detail" = "Sends the text of your conversations to your other devices when they ask to read one. Off until you turn it on.";
+
+/* Checkbox under the Conversation text row. */
+"settings.deviceSync.range.transcripts.prepush" = "Also send recent conversations ahead of time, so they can be read while this Mac sleeps";
+
+/* Row title in What syncs for sharing the text of conversations. */
+"settings.deviceSync.range.transcripts.title" = "Conversation text";
+
+/* What the Usage row sends, in plain words. */
+"settings.deviceSync.range.usage.detail" = "Tokens and cost of each request, and the project folder it came from.";
+
+/* Row title in What syncs. */
+"settings.deviceSync.range.usage.title" = "Usage and cost";
 
 /* Device Sync, sheet that recovers the group with the recovery key. Footer. */
 "settings.deviceSync.recover.checking" = "Checking the key…";
@@ -2757,6 +3063,24 @@
 /* Settings › Device Sync. Confirmation title. */
 "settings.deviceSync.remove.title" = "Remove %@ from the group?";
 
+/* Name of the popover density setting. */
+"settings.deviceSync.setting.density" = "Popover density";
+
+/* Explanation at the top of Settings that sync. */
+"settings.deviceSync.setting.detail" = "Only these travel between your devices. Accounts, folders, privacy and everything else about this Mac stay here.";
+
+/* Name of the setting that shows quota as used or remaining. */
+"settings.deviceSync.setting.displayMode" = "Quota display";
+
+/* Label over the newest received settings change, in Settings that sync. */
+"settings.deviceSync.setting.lastChange" = "Last change from another device";
+
+/* Name of the setting that shows text in the menu bar. */
+"settings.deviceSync.setting.menuBarText" = "Text in the menu bar";
+
+/* Settings › Device Sync card listing the settings that travel. */
+"settings.deviceSync.setting.sectionTitle" = "Settings that sync";
+
 /* Device state: the Mac is asleep. Not a problem. */
 "settings.deviceSync.state.asleep" = "Asleep";
 
@@ -2780,6 +3104,30 @@
 
 /* State of this Mac: connected, nothing synced since it started. */
 "settings.deviceSync.state.waiting" = "Waiting to sync";
+
+/* VoiceOver label of the compact sync indicator. */
+"settings.deviceSync.summary.accessibility" = "Device sync: %@";
+
+/* Overall state: count things wait for the person. */
+"settings.deviceSync.summary.attention" = "Needs attention (%lld)";
+
+/* Second line of the overall state when something needs attention. */
+"settings.deviceSync.summary.attentionDetail" = "Some things from your other devices wait for you. See below.";
+
+/* Tooltip of the compact sync indicator. */
+"settings.deviceSync.summary.openHelp" = "Open Device Sync settings";
+
+/* Overall state while privacy mode pauses sync. */
+"settings.deviceSync.summary.paused" = "Paused";
+
+/* Overall sync state, short. when is relative, e.g. 1 minute ago. */
+"settings.deviceSync.summary.synced" = "Synced %@";
+
+/* Second line of the overall state when all is in sync. */
+"settings.deviceSync.summary.upToDateDetail" = "Everything that syncs is up to date on all your devices.";
+
+/* Second line of the overall state when changes wait to be sent. */
+"settings.deviceSync.summary.waitingDetail" = "Changes go out on the next check, within a minute.";
 
 /* The Mac Vibe Bar is running on: heading, tag on its device card, filter entry. */
 "settings.deviceSync.thisMac" = "This Mac";
@@ -6273,6 +6621,9 @@
 /* Subtitle under the Sessions page title */
 "workbench.page.sessions.subtitle" = "Search and resume local agent sessions";
 
+/* Sessions page subtitle while sessions sync between devices. */
+"workbench.page.sessions.subtitleDevices" = "Search and resume agent sessions from this Mac and your other devices";
+
 /* Workbench sidebar entry and page title for the session manager */
 "workbench.page.sessions.title" = "Sessions";
 
@@ -6284,6 +6635,9 @@
 
 /* Workbench sidebar entry and page title for the skills manager */
 "workbench.page.skills.title" = "Skills";
+
+/* Usage Stats subtitle with one other device selected. */
+"workbench.page.usageStats.oneDevice" = "Per-request ledger of %@ · all providers";
 
 /* Subtitle under the Usage Stats page title */
 "workbench.page.usageStats.subtitle" = "Local per-request ledger · all providers";
@@ -6509,6 +6863,12 @@
 
 /* Accessibility value of the Details button while the facts are shown */
 "workbench.sessions.details.expanded" = "Expanded";
+
+/* Tooltip of the Sessions page device menu. */
+"workbench.sessions.device.help" = "Show sessions from all your devices or from one";
+
+/* Line in the device menu while remote rows load. */
+"workbench.sessions.device.loading" = "Loading sessions from your other devices…";
 
 /* How long a step took, when it was under a second. */
 "workbench.sessions.duration.lessThanSecond" = "<1s";
@@ -6950,6 +7310,60 @@
 
 /* Tooltip on the Sessions refresh button */
 "workbench.sessions.refreshHelp" = "Rescan the session logs on disk";
+
+/* Remote conversation pane with no messages. */
+"workbench.sessions.remote.empty" = "This conversation has no text to show.";
+
+/* Note above an excerpted remote conversation. */
+"workbench.sessions.remote.excerpt" = "Shows part of the conversation; the middle was left out to keep it small.";
+
+/* Note above a remote conversation cut at its start. */
+"workbench.sessions.remote.excerptHead" = "Shows the first %lld messages.";
+
+/* Note above an excerpted remote conversation. */
+"workbench.sessions.remote.excerptHeadTail" = "Shows the first %1$lld and last %2$lld messages; the middle was left out.";
+
+/* Remote conversation pane while fetching. */
+"workbench.sessions.remote.fetching" = "Getting this conversation from %@…";
+
+/* Divider where an excerpt leaves out an unknown number of messages. */
+"workbench.sessions.remote.gapUnknown" = "Some messages left out";
+
+/* Note in the remote conversation pane. */
+"workbench.sessions.remote.localOnly" = "This session ran on %@. Resume, Show in Finder, convert and Move to Trash work on that device.";
+
+/* Context menu of a remote session row. */
+"workbench.sessions.remote.menuNote" = "From another device: resume or delete it there";
+
+/* Remote conversation pane: why it is gone. */
+"workbench.sessions.remote.notFound.detail" = "%@ no longer has this session, or it's older than 90 days.";
+
+/* Remote conversation pane: the device no longer has it. */
+"workbench.sessions.remote.notFound.title" = "This conversation is gone";
+
+/* Remote conversation pane: what to do when sharing is off. */
+"workbench.sessions.remote.notShared.detail" = "%@ doesn't send conversation text. To read it here, turn on Conversation text in Settings › Device Sync on that device.";
+
+/* Remote conversation pane: the device does not share text. */
+"workbench.sessions.remote.notShared.title" = "This conversation isn't shared";
+
+/* Remote conversation pane: what to do when the device sleeps. */
+"workbench.sessions.remote.offline.detail" = "The conversation arrives once %@ is awake and online. To read conversations while it sleeps, turn on sending recent conversations ahead of time in that device's Device Sync settings.";
+
+/* Remote conversation pane: the device is not reachable. */
+"workbench.sessions.remote.offline.title" = "%@ is asleep or offline";
+
+/* Remote conversation pane: what to do. */
+"workbench.sessions.remote.unavailable.detail" = "Device sync isn't reachable right now. Check Settings › Device Sync, then try again.";
+
+/* Remote conversation pane: sync is not available. */
+"workbench.sessions.remote.unavailable.title" = "Couldn't get this conversation";
+
+/* Remote conversation pane: waiting for the answer. */
+"workbench.sessions.remote.waiting.detail" = "It appears here as soon as %@ answers, usually within seconds. Vibe Bar keeps asking while this is open.";
+
+/* Remote conversation pane: the request is out. */
+"workbench.sessions.remote.waiting.title" = "Asked %@ for this conversation";
 
 /* Heading above the shell line that reopens a session, in the transcript Details */
 "workbench.sessions.resume.heading" = "RESUME";

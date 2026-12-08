@@ -9,6 +9,9 @@
 /* Filter chip or menu entry that selects every item. */
 "common.all" = "全部";
 
+/* Choice and total label covering every device in the sync group. */
+"common.allDevices" = "所有设备";
+
 /* Picker option and field placeholder meaning 'let Vibe Bar decide' */
 "common.auto" = "自动";
 
@@ -1248,6 +1251,18 @@
 /* Fallback name for a duplicated misc-provider card when the user has not named it. {ordinal} is the copy's number. */
 "popover.misc.copyFallback" = "副本 %lld";
 
+/* VoiceOver label of the Overview devices chip. */
+"popover.overview.devices.accessibility" = "花费统计范围：%@";
+
+/* Tooltip of the Overview devices chip. */
+"popover.overview.devices.help" = "这些总计包含你的所有设备。点按可查看各设备，或只统计本机。";
+
+/* Footnote of the Overview devices breakdown. */
+"popover.overview.devices.note" = "每次请求只在发起它的设备上计一次。在「设备」页中设为不计入总计的设备不包含在内。";
+
+/* Accessibility label of the device scope picker. */
+"popover.overview.devices.scope" = "统计哪些设备";
+
 /* Tooltip on the Google AI page's refresh button; the SubProvider names are never translated */
 "popover.refreshGoogleAI" = "刷新 Gemini Web + AntiGravity";
 
@@ -2346,6 +2361,36 @@
 /* Destructive button that removes every saved cookie for one provider; {provider} is the provider name */
 "settings.deleteProviderCookies" = "删除 %@ cookies";
 
+/* Activity line: the person chose the other device's version. */
+"settings.deviceSync.activity.adopted" = "已换成 %@ 上的版本";
+
+/* Activity line under an item's name. */
+"settings.deviceSync.activity.installed" = "从 %@ 安装";
+
+/* Activity line: both versions were kept. */
+"settings.deviceSync.activity.keptBoth" = "两份都保留，%@ 的副本以新名称添加";
+
+/* Activity line: AGENTS.md changes were merged. */
+"settings.deviceSync.activity.merged" = "已合并 %@ 的更改";
+
+/* Link under the activity list. */
+"settings.deviceSync.activity.showAll" = "显示全部 %lld 条";
+
+/* Link under the expanded activity list. */
+"settings.deviceSync.activity.showFewer" = "收起";
+
+/* Settings › Device Sync card listing what other devices changed here. */
+"settings.deviceSync.activity.title" = "来自其他设备的近期更改";
+
+/* Tag on an activity line whose change was undone. */
+"settings.deviceSync.activity.undone" = "已撤销";
+
+/* Activity line: the person took an update. */
+"settings.deviceSync.activity.updated" = "已按 %@ 更新";
+
+/* Activity line: an update applied by itself. */
+"settings.deviceSync.activity.updatedAutomatically" = "已自动按 %@ 更新";
+
 /* Device Sync, Add a Device sheet. Button. */
 "settings.deviceSync.add.approve" = "批准";
 
@@ -2544,6 +2589,9 @@
 /* Settings › Device Sync. Heading of the list of folders whose paths are not sent. */
 "settings.deviceSync.folders.title" = "排除的文件夹";
 
+/* Where a session, skill or reading came from: another device's name. */
+"settings.deviceSync.fromDevice" = "来自 %@";
+
 /* Device Sync: label of the group's identifier, a UUID. */
 "settings.deviceSync.groupID" = "同步组 ID";
 
@@ -2676,6 +2724,159 @@
 /* Settings › Device Sync. Notice after leaving while the Keychain was locked. */
 "settings.deviceSync.leftKeysBehind" = "本机已退出同步组。旧密钥会在 Keychain 解锁后自动删除。";
 
+/* Sync state chip: this Mac and another device both changed it. */
+"settings.deviceSync.library.chip.conflict" = "两边都改了";
+
+/* Sync state chip: the same on all devices. */
+"settings.deviceSync.library.chip.inSync" = "已同步";
+
+/* Sync state chip: the person chose this Mac's version. */
+"settings.deviceSync.library.chip.kept" = "保留本机版本";
+
+/* Sync state chip: this Mac has the newer version. */
+"settings.deviceSync.library.chip.newerHere" = "本机较新";
+
+/* Sync state chip: this stays on this Mac. */
+"settings.deviceSync.library.chip.notSynced" = "未同步";
+
+/* Sync state chip: another device has it and this Mac does not. */
+"settings.deviceSync.library.chip.onlyOn" = "仅在 %@ 上";
+
+/* Sync state chip: it cannot be synced as it is. */
+"settings.deviceSync.library.chip.problem" = "无法同步";
+
+/* Sync state chip: another device removed it. */
+"settings.deviceSync.library.chip.removedOn" = "%@ 已删除";
+
+/* Sync state chip: only here so far, and sent to the other devices. */
+"settings.deviceSync.library.chip.shared" = "已共享";
+
+/* Sync state chip: another device has a newer version. */
+"settings.deviceSync.library.chip.update" = "%@ 有更新";
+
+/* VoiceOver label of a skill row's sync chip. */
+"settings.deviceSync.library.chipAccessibility" = "同步状态：%@";
+
+/* Tooltip of a skill row's sync chip. */
+"settings.deviceSync.library.chipHelp" = "设备同步状态。点按查看详情和选项。";
+
+/* Button: keep this Mac's version. */
+"settings.deviceSync.library.choice.keepMine" = "保留我的";
+
+/* Button: do not install an offered skill; it asks again if it changes. */
+"settings.deviceSync.library.choice.notNow" = "暂不";
+
+/* Button: sync a skill that was kept on this Mac only. */
+"settings.deviceSync.library.choice.startSyncing" = "开始同步";
+
+/* Button: keep this skill on this Mac only. */
+"settings.deviceSync.library.choice.stopSyncing" = "不再同步";
+
+/* Button: take the other device's version. */
+"settings.deviceSync.library.choice.useTheirs" = "用对方的";
+
+/* A sync decision failed because another one runs. */
+"settings.deviceSync.library.error.busy" = "还有一项更改正在进行，请稍后再试。";
+
+/* A sync decision failed because the item changed. */
+"settings.deviceSync.library.error.changed" = "在你决定时它又变了，请重新查看后再选。";
+
+/* A sync decision needs the first install confirmed. */
+"settings.deviceSync.library.error.confirm" = "请先按名称确认安装；其他设备的内容未经你确认不会安装。";
+
+/* AGENTS.md cannot be taken whole; sections conflict. */
+"settings.deviceSync.library.error.conflict" = "两个版本改了同一部分，请逐段处理。";
+
+/* An item has content sync refuses. */
+"settings.deviceSync.library.error.invalid" = "其中有无法同步的文件，比如链接或特殊文件。请移除它们，或只留在本机。";
+
+/* An item is over the sync size limit. */
+"settings.deviceSync.library.error.tooLarge" = "内容太大无法同步：技能最多 8 MB，AGENTS.md 最多 256 KB。请精简，或只留在本机。";
+
+/* A sync decision failed because sync is not running. */
+"settings.deviceSync.library.error.unavailable" = "设备同步目前没有运行。请检查「设置 › 设备同步」后再试。";
+
+/* Sync details: both changed. */
+"settings.deviceSync.library.explain.conflict" = "本机和 %@ 在上次一致之后都改过它。请选一个，或以不同名称两份都保留。";
+
+/* Sync details: in sync. */
+"settings.deviceSync.library.explain.inSync" = "所有设备上的这一项都相同。";
+
+/* Sync details: kept this Mac's. */
+"settings.deviceSync.library.explain.kept" = "你选择了保留本机版本。其他设备再有更新时会再次询问。";
+
+/* Sync details: newer here. */
+"settings.deviceSync.library.explain.newerHere" = "本机的版本较新，其他设备下次检查时会收到。";
+
+/* Sync details: not synced. */
+"settings.deviceSync.library.explain.notSynced" = "这一项只留在本机。链接的、内置的和配套的技能不会同步。";
+
+/* Sync details: only on another device. */
+"settings.deviceSync.library.explain.onlyOn" = "%@ 上有这一项，本机没有。需要的话可以安装。";
+
+/* Sync details: a problem; a sentence below says what to do. */
+"settings.deviceSync.library.explain.problem" = "这一项按现在的样子无法同步。";
+
+/* Sync details: removed on another device. */
+"settings.deviceSync.library.explain.removedOn" = "%@ 删除了这一项。本机的副本会保留，除非你自己删除。";
+
+/* Sync details: shared. */
+"settings.deviceSync.library.explain.shared" = "这一项目前只在本机，已发送给你的其他设备。";
+
+/* Sync details: update available. */
+"settings.deviceSync.library.explain.update" = "%@ 上有较新的版本。可以换成它，也可以保留本机的。";
+
+/* Joins the parts of a file difference summary. */
+"settings.deviceSync.library.files.separator" = "，";
+
+/* Button that writes the resolved AGENTS.md. */
+"settings.deviceSync.library.instructions.apply" = "保存合并结果";
+
+/* Explanation on the Instructions page's sync card. */
+"settings.deviceSync.library.instructions.detail" = "对 ~/.agents/AGENTS.md 的修改会在一分钟内同步到其他设备。标记为仅本机的段落不会发出。";
+
+/* How to mark a local-only block in AGENTS.md. */
+"settings.deviceSync.library.instructions.markerHow" = "把内容放在这两行之间。Vibe Bar 发送时会略过它，收到更改时会把它放回原处。";
+
+/* Disclosure on the Instructions page's sync card. */
+"settings.deviceSync.library.instructions.markerTitle" = "让某段内容只留在本机";
+
+/* Footer of the conflict sheet when complete. */
+"settings.deviceSync.library.instructions.ready" = "每一段都已选择。";
+
+/* Stands for a section the version deleted. */
+"settings.deviceSync.library.instructions.removed" = "（此段已删除）";
+
+/* Button opening AGENTS.md conflict resolution. */
+"settings.deviceSync.library.instructions.resolve" = "处理冲突…";
+
+/* Explanation in the conflict resolution sheet. */
+"settings.deviceSync.library.instructions.resolveDetail" = "本机和 %@ 改了相同的段落。请为每一段选一个版本，文件其余部分会自动合并。";
+
+/* Title of the conflict resolution sheet. */
+"settings.deviceSync.library.instructions.resolveTitle" = "处理 AGENTS.md 冲突";
+
+/* Label over the chosen section text. */
+"settings.deviceSync.library.instructions.result" = "合并后的内容";
+
+/* Card title on the Instructions page. */
+"settings.deviceSync.library.instructions.title" = "各设备上的 AGENTS.md";
+
+/* Name of the part of AGENTS.md before the first heading. */
+"settings.deviceSync.library.instructions.untitled" = "开头部分";
+
+/* Second line of the offered skills banner. */
+"settings.deviceSync.library.offered.detail" = "你选择之前，不会安装任何技能。";
+
+/* Empty offered skills sheet. */
+"settings.deviceSync.library.offered.none" = "没有待安装的技能。";
+
+/* Button on the offered skills banner. */
+"settings.deviceSync.library.offered.review" = "查看";
+
+/* Explanation in the offered skills sheet. */
+"settings.deviceSync.library.offered.sheetDetail" = "只有点「安装」的技能才会安装。选「暂不」后会隐藏，直到它在其他设备上有变化。";
+
 /* Settings › Device Sync. This Mac has not finished a sync. */
 "settings.deviceSync.neverSynced" = "尚未同步";
 
@@ -2693,6 +2894,111 @@
 
 /* Settings › Device Sync. Heading of the older remote feature, folded at the bottom of the page. */
 "settings.deviceSync.probes" = "Linux 探针（旧版）";
+
+/* Note on a quota card whose figures another device read more recently. when is relative. */
+"settings.deviceSync.quota.from" = "来自 %1$@，%2$@";
+
+/* Tooltip of the quota source note. */
+"settings.deviceSync.quota.help" = "另一台设备的读数比本机更新，这里显示的是它的读数。";
+
+/* Under the Instructions row when it needs attention. */
+"settings.deviceSync.range.attention.instructions" = "AGENTS.md 在本机和其他设备上都改过，请到 AGENTS.md 页面选择保留哪些内容。";
+
+/* Under the Settings row when it needs attention. */
+"settings.deviceSync.range.attention.settings" = "有设置在本机和其他设备上都改过，请在下方「同步的设置」中选择。";
+
+/* Under the Skills row when it needs attention. */
+"settings.deviceSync.range.attention.skills" = "其他设备的技能在等你决定，请到「技能」页处理。";
+
+/* Under a row that needs attention. */
+"settings.deviceSync.range.attentionDetail" = "其他设备发来的部分内容需要你决定，请在对应位置处理：技能、全局指令或下方的设置列表。";
+
+/* How often a kind of data syncs, under its row. */
+"settings.deviceSync.range.cadence" = "每分钟检查一次，只发送有变化的部分";
+
+/* A background sync failed for another reason. */
+"settings.deviceSync.range.error.other" = "这一项没有同步成功。Vibe Bar 每分钟重试一次；如果一直失败，请点「立即同步」。";
+
+/* A background sync failed because the relay did not answer. */
+"settings.deviceSync.range.error.relay" = "连不上中转服务器。Vibe Bar 每分钟重试一次；如果一直连不上，请检查网络。";
+
+/* A background sync failed for lack of space. */
+"settings.deviceSync.range.error.storage" = "没有空间保存同步数据。腾出空间后会自动继续同步。";
+
+/* What the Instructions row sends. */
+"settings.deviceSync.range.instructions.detail" = "共享的 ~/.agents/AGENTS.md。标记为仅本机的段落不会发出。";
+
+/* Row title in What syncs for the shared AGENTS.md file. */
+"settings.deviceSync.range.instructions.title" = "全局指令（AGENTS.md）";
+
+/* Destructive button of the switch-off confirmation. */
+"settings.deviceSync.range.off.confirm" = "停止同步";
+
+/* Message of the switch-off confirmation. */
+"settings.deviceSync.range.off.detail" = "本机已发出的这部分内容会从其他设备上移除，它们自己的数据不受影响。";
+
+/* Confirmation when switching off one kind of data. scope is its row title. */
+"settings.deviceSync.range.off.title" = "停止同步「%@」？";
+
+/* What the Quotas row sends. */
+"settings.deviceSync.range.quota.detail" = "各套餐的已用额度和重置时间，让每台设备都显示最新读数。";
+
+/* When this kind of data last arrived from another device. */
+"settings.deviceSync.range.received" = "上次接收：%@";
+
+/* Settings › Device Sync card listing each kind of data that syncs, with a switch each. */
+"settings.deviceSync.range.sectionTitle" = "同步内容";
+
+/* When this Mac last sent this kind of data. when is relative, e.g. 3 minutes ago. */
+"settings.deviceSync.range.sent" = "上次发送：%@";
+
+/* What the Sessions row sends. */
+"settings.deviceSync.range.sessions.detail" = "会话标题、项目、模型和时间，不含对话内容。";
+
+/* What the Settings row sends. */
+"settings.deviceSync.range.settings.detail" = "几项显示偏好，比如语言和信息密度。";
+
+/* What the Skills row sends. */
+"settings.deviceSync.range.skills.detail" = "共享技能库里的技能。其他设备的新技能要你确认后才会安装。";
+
+/* State chip: count items from other devices wait for a decision. */
+"settings.deviceSync.range.state.attention" = "需要你处理（%lld）";
+
+/* State chip: the last attempt failed; a sentence below says why. */
+"settings.deviceSync.range.state.failed" = "同步失败";
+
+/* State chip: switched on, nothing has gone either way yet. */
+"settings.deviceSync.range.state.notYet" = "尚未发送";
+
+/* State chip: changes are being sent now. */
+"settings.deviceSync.range.state.sending" = "正在发送…";
+
+/* State chip: changes not sent yet; they go on the next check. */
+"settings.deviceSync.range.state.waiting" = "等待发送";
+
+/* The size limit under the pre-send option. size is a formatted byte count such as 64 MB. */
+"settings.deviceSync.range.transcripts.budget" = "本机最多为其他设备保留 %@ 的对话内容，超出时先移除最早的。";
+
+/* How conversation text is sent, without sending ahead. */
+"settings.deviceSync.range.transcripts.cadence" = "只在其他设备请求时发送对应的对话";
+
+/* How conversation text is sent, with sending ahead on. */
+"settings.deviceSync.range.transcripts.cadencePrepush" = "提前发送最近的对话，其余在请求时发送";
+
+/* What the Conversation text row sends. Must say plainly that conversation content leaves this Mac. */
+"settings.deviceSync.range.transcripts.detail" = "其他设备要查看某段对话时，把对话的文字内容发给它们。默认关闭，需要你手动开启。";
+
+/* Checkbox under the Conversation text row. */
+"settings.deviceSync.range.transcripts.prepush" = "提前发送最近的对话，本机休眠时也能在其他设备上查看";
+
+/* Row title in What syncs for sharing the text of conversations. */
+"settings.deviceSync.range.transcripts.title" = "对话内容";
+
+/* What the Usage row sends, in plain words. */
+"settings.deviceSync.range.usage.detail" = "每次请求的 token 用量、花费和所属项目文件夹。";
+
+/* Row title in What syncs. */
+"settings.deviceSync.range.usage.title" = "用量和花费";
 
 /* Device Sync, sheet that recovers the group with the recovery key. Footer. */
 "settings.deviceSync.recover.checking" = "正在验证密钥…";
@@ -2757,6 +3063,24 @@
 /* Settings › Device Sync. Confirmation title. */
 "settings.deviceSync.remove.title" = "将“%@”移出同步组？";
 
+/* Name of the popover density setting. */
+"settings.deviceSync.setting.density" = "弹窗信息密度";
+
+/* Explanation at the top of Settings that sync. */
+"settings.deviceSync.setting.detail" = "只有这些设置会在设备间同步。账号、文件夹、隐私等与本机有关的设置不会发出。";
+
+/* Name of the setting that shows quota as used or remaining. */
+"settings.deviceSync.setting.displayMode" = "额度显示方式";
+
+/* Label over the newest received settings change, in Settings that sync. */
+"settings.deviceSync.setting.lastChange" = "最近一次来自其他设备的更改";
+
+/* Name of the setting that shows text in the menu bar. */
+"settings.deviceSync.setting.menuBarText" = "菜单栏文字";
+
+/* Settings › Device Sync card listing the settings that travel. */
+"settings.deviceSync.setting.sectionTitle" = "同步的设置";
+
 /* Device state: the Mac is asleep. Not a problem. */
 "settings.deviceSync.state.asleep" = "休眠中";
 
@@ -2780,6 +3104,30 @@
 
 /* State of this Mac: connected, nothing synced since it started. */
 "settings.deviceSync.state.waiting" = "等待同步";
+
+/* VoiceOver label of the compact sync indicator. */
+"settings.deviceSync.summary.accessibility" = "设备同步：%@";
+
+/* Overall state: count things wait for the person. */
+"settings.deviceSync.summary.attention" = "需要处理（%lld）";
+
+/* Second line of the overall state when something needs attention. */
+"settings.deviceSync.summary.attentionDetail" = "有来自其他设备的内容在等你处理，详见下方。";
+
+/* Tooltip of the compact sync indicator. */
+"settings.deviceSync.summary.openHelp" = "打开设备同步设置";
+
+/* Overall state while privacy mode pauses sync. */
+"settings.deviceSync.summary.paused" = "已暂停";
+
+/* Overall sync state, short. when is relative, e.g. 1 minute ago. */
+"settings.deviceSync.summary.synced" = "%@已同步";
+
+/* Second line of the overall state when all is in sync. */
+"settings.deviceSync.summary.upToDateDetail" = "所有同步内容在各设备上都已是最新。";
+
+/* Second line of the overall state when changes wait to be sent. */
+"settings.deviceSync.summary.waitingDetail" = "有变化的内容会在下次检查时发出，一分钟内完成。";
 
 /* The Mac Vibe Bar is running on: heading, tag on its device card, filter entry. */
 "settings.deviceSync.thisMac" = "本机";
@@ -6273,6 +6621,9 @@
 /* Subtitle under the Sessions page title */
 "workbench.page.sessions.subtitle" = "搜索并恢复本机 agent 会话";
 
+/* Sessions page subtitle while sessions sync between devices. */
+"workbench.page.sessions.subtitleDevices" = "搜索并恢复本机和其他设备上的 agent 会话";
+
 /* Workbench sidebar entry and page title for the session manager */
 "workbench.page.sessions.title" = "会话";
 
@@ -6284,6 +6635,9 @@
 
 /* Workbench sidebar entry and page title for the skills manager */
 "workbench.page.skills.title" = "技能";
+
+/* Usage Stats subtitle with one other device selected. */
+"workbench.page.usageStats.oneDevice" = "%@ 的逐请求账本 · 全部厂商";
 
 /* Subtitle under the Usage Stats page title */
 "workbench.page.usageStats.subtitle" = "本地逐请求账本 · 全部厂商";
@@ -6509,6 +6863,12 @@
 
 /* Accessibility value of the Details button while the facts are shown */
 "workbench.sessions.details.expanded" = "已展开";
+
+/* Tooltip of the Sessions page device menu. */
+"workbench.sessions.device.help" = "显示所有设备或某一台设备的会话";
+
+/* Line in the device menu while remote rows load. */
+"workbench.sessions.device.loading" = "正在载入其他设备的会话…";
 
 /* How long a step took, when it was under a second. */
 "workbench.sessions.duration.lessThanSecond" = "<1 秒";
@@ -6950,6 +7310,60 @@
 
 /* Tooltip on the Sessions refresh button */
 "workbench.sessions.refreshHelp" = "重新扫描磁盘上的会话日志";
+
+/* Remote conversation pane with no messages. */
+"workbench.sessions.remote.empty" = "这段对话没有可显示的文字。";
+
+/* Note above an excerpted remote conversation. */
+"workbench.sessions.remote.excerpt" = "只显示对话的一部分，中间内容为节省空间已略去。";
+
+/* Note above a remote conversation cut at its start. */
+"workbench.sessions.remote.excerptHead" = "显示前 %lld 条消息。";
+
+/* Note above an excerpted remote conversation. */
+"workbench.sessions.remote.excerptHeadTail" = "显示前 %1$lld 条和最后 %2$lld 条消息，中间已略去。";
+
+/* Remote conversation pane while fetching. */
+"workbench.sessions.remote.fetching" = "正在从 %@ 获取这段对话…";
+
+/* Divider where an excerpt leaves out an unknown number of messages. */
+"workbench.sessions.remote.gapUnknown" = "略去部分消息";
+
+/* Note in the remote conversation pane. */
+"workbench.sessions.remote.localOnly" = "这个会话运行在 %@ 上。恢复、在访达中显示、转换和移到废纸篓都需要在那台设备上操作。";
+
+/* Context menu of a remote session row. */
+"workbench.sessions.remote.menuNote" = "来自其他设备：请在那台设备上继续或删除";
+
+/* Remote conversation pane: why it is gone. */
+"workbench.sessions.remote.notFound.detail" = "%@ 上已没有这个会话，或它已超过 90 天。";
+
+/* Remote conversation pane: the device no longer has it. */
+"workbench.sessions.remote.notFound.title" = "这段对话已不存在";
+
+/* Remote conversation pane: what to do when sharing is off. */
+"workbench.sessions.remote.notShared.detail" = "%@ 没有开启发送对话内容。要在这里查看，请在那台设备的「设置 › 设备同步」中开启「对话内容」。";
+
+/* Remote conversation pane: the device does not share text. */
+"workbench.sessions.remote.notShared.title" = "这段对话未共享";
+
+/* Remote conversation pane: what to do when the device sleeps. */
+"workbench.sessions.remote.offline.detail" = "%@ 唤醒并联网后，这段对话就会送达。如果想在它休眠时也能查看，请在那台设备的设备同步设置中开启「提前发送最近的对话」。";
+
+/* Remote conversation pane: the device is not reachable. */
+"workbench.sessions.remote.offline.title" = "%@ 正在休眠或离线";
+
+/* Remote conversation pane: what to do. */
+"workbench.sessions.remote.unavailable.detail" = "设备同步目前无法使用。请检查「设置 › 设备同步」后重试。";
+
+/* Remote conversation pane: sync is not available. */
+"workbench.sessions.remote.unavailable.title" = "无法获取这段对话";
+
+/* Remote conversation pane: waiting for the answer. */
+"workbench.sessions.remote.waiting.detail" = "%@ 一回应就会显示在这里，通常只需几秒。这里打开期间 Vibe Bar 会继续请求。";
+
+/* Remote conversation pane: the request is out. */
+"workbench.sessions.remote.waiting.title" = "已向 %@ 请求这段对话";
 
 /* Heading above the shell line that reopens a session, in the transcript Details */
 "workbench.sessions.resume.heading" = "恢复命令";

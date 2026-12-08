@@ -9142,6 +9142,456 @@
     },
     "settings.deviceSync.recover.doneDetail": {
       "value": "本机已重新加入同步组。"
+    },
+    "common.allDevices": {
+      "value": "所有设备"
+    },
+    "settings.deviceSync.fromDevice": {
+      "value": "来自 {device}"
+    },
+    "settings.deviceSync.range.sectionTitle": {
+      "value": "同步内容"
+    },
+    "settings.deviceSync.range.usage.title": {
+      "value": "用量和花费"
+    },
+    "settings.deviceSync.range.usage.detail": {
+      "value": "每次请求的 token 用量、花费和所属项目文件夹。"
+    },
+    "settings.deviceSync.range.quota.detail": {
+      "value": "各套餐的已用额度和重置时间，让每台设备都显示最新读数。"
+    },
+    "settings.deviceSync.range.sessions.detail": {
+      "value": "会话标题、项目、模型和时间，不含对话内容。"
+    },
+    "settings.deviceSync.range.transcripts.title": {
+      "value": "对话内容"
+    },
+    "settings.deviceSync.range.transcripts.detail": {
+      "value": "其他设备要查看某段对话时，把对话的文字内容发给它们。默认关闭，需要你手动开启。"
+    },
+    "settings.deviceSync.range.skills.detail": {
+      "value": "共享技能库里的技能。其他设备的新技能要你确认后才会安装。"
+    },
+    "settings.deviceSync.range.instructions.title": {
+      "value": "全局指令（AGENTS.md）"
+    },
+    "settings.deviceSync.range.instructions.detail": {
+      "value": "共享的 ~/.agents/AGENTS.md。标记为仅本机的段落不会发出。"
+    },
+    "settings.deviceSync.range.settings.detail": {
+      "value": "几项显示偏好，比如语言和信息密度。"
+    },
+    "settings.deviceSync.range.cadence": {
+      "value": "每分钟检查一次，只发送有变化的部分"
+    },
+    "settings.deviceSync.range.transcripts.cadence": {
+      "value": "只在其他设备请求时发送对应的对话"
+    },
+    "settings.deviceSync.range.transcripts.cadencePrepush": {
+      "value": "提前发送最近的对话，其余在请求时发送"
+    },
+    "settings.deviceSync.range.transcripts.prepush": {
+      "value": "提前发送最近的对话，本机休眠时也能在其他设备上查看"
+    },
+    "settings.deviceSync.range.transcripts.budget": {
+      "value": "本机最多为其他设备保留 {size} 的对话内容，超出时先移除最早的。"
+    },
+    "settings.deviceSync.range.sent": {
+      "value": "上次发送：{when}"
+    },
+    "settings.deviceSync.range.received": {
+      "value": "上次接收：{when}"
+    },
+    "settings.deviceSync.range.items": {
+      "value": "{count, plural, other {# 项}}"
+    },
+    "settings.deviceSync.range.state.notYet": {
+      "value": "尚未发送"
+    },
+    "settings.deviceSync.range.state.sending": {
+      "value": "正在发送…"
+    },
+    "settings.deviceSync.range.state.waiting": {
+      "value": "等待发送"
+    },
+    "settings.deviceSync.range.state.attention": {
+      "value": "需要你处理（{count}）"
+    },
+    "settings.deviceSync.range.state.failed": {
+      "value": "同步失败"
+    },
+    "settings.deviceSync.range.attentionDetail": {
+      "value": "其他设备发来的部分内容需要你决定，请在对应位置处理：技能、全局指令或下方的设置列表。"
+    },
+    "settings.deviceSync.range.error.relay": {
+      "value": "连不上中转服务器。Vibe Bar 每分钟重试一次；如果一直连不上，请检查网络。"
+    },
+    "settings.deviceSync.range.error.storage": {
+      "value": "没有空间保存同步数据。腾出空间后会自动继续同步。"
+    },
+    "settings.deviceSync.range.error.other": {
+      "value": "这一项没有同步成功。Vibe Bar 每分钟重试一次；如果一直失败，请点「立即同步」。"
+    },
+    "settings.deviceSync.range.off.title": {
+      "value": "停止同步「{scope}」？"
+    },
+    "settings.deviceSync.range.off.detail": {
+      "value": "本机已发出的这部分内容会从其他设备上移除，它们自己的数据不受影响。"
+    },
+    "settings.deviceSync.range.off.confirm": {
+      "value": "停止同步"
+    },
+    "settings.deviceSync.summary.synced": {
+      "value": "{when}已同步"
+    },
+    "settings.deviceSync.summary.waiting": {
+      "value": "{count, plural, other {# 项待发送}}"
+    },
+    "settings.deviceSync.summary.attention": {
+      "value": "需要处理（{count}）"
+    },
+    "settings.deviceSync.summary.attentionDetail": {
+      "value": "有来自其他设备的内容在等你处理，详见下方。"
+    },
+    "settings.deviceSync.summary.paused": {
+      "value": "已暂停"
+    },
+    "settings.deviceSync.summary.openHelp": {
+      "value": "打开设备同步设置"
+    },
+    "settings.deviceSync.summary.accessibility": {
+      "value": "设备同步：{state}"
+    },
+    "settings.deviceSync.setting.sectionTitle": {
+      "value": "同步的设置"
+    },
+    "settings.deviceSync.setting.detail": {
+      "value": "只有这些设置会在设备间同步。账号、文件夹、隐私等与本机有关的设置不会发出。"
+    },
+    "settings.deviceSync.setting.displayMode": {
+      "value": "额度显示方式"
+    },
+    "settings.deviceSync.setting.density": {
+      "value": "弹窗信息密度"
+    },
+    "settings.deviceSync.setting.menuBarText": {
+      "value": "菜单栏文字"
+    },
+    "settings.deviceSync.activity.title": {
+      "value": "来自其他设备的近期更改"
+    },
+    "settings.deviceSync.activity.installed": {
+      "value": "从 {device} 安装"
+    },
+    "settings.deviceSync.activity.updated": {
+      "value": "已按 {device} 更新"
+    },
+    "settings.deviceSync.activity.updatedAutomatically": {
+      "value": "已自动按 {device} 更新"
+    },
+    "settings.deviceSync.activity.adopted": {
+      "value": "已换成 {device} 上的版本"
+    },
+    "settings.deviceSync.activity.keptBoth": {
+      "value": "两份都保留，{device} 的副本以新名称添加"
+    },
+    "settings.deviceSync.activity.merged": {
+      "value": "已合并 {device} 的更改"
+    },
+    "settings.deviceSync.activity.undone": {
+      "value": "已撤销"
+    },
+    "settings.deviceSync.activity.showAll": {
+      "value": "显示全部 {count} 条"
+    },
+    "settings.deviceSync.activity.showFewer": {
+      "value": "收起"
+    },
+    "settings.deviceSync.library.chip.inSync": {
+      "value": "已同步"
+    },
+    "settings.deviceSync.library.chip.shared": {
+      "value": "已共享"
+    },
+    "settings.deviceSync.library.chip.newerHere": {
+      "value": "本机较新"
+    },
+    "settings.deviceSync.library.chip.update": {
+      "value": "{device} 有更新"
+    },
+    "settings.deviceSync.library.chip.conflict": {
+      "value": "两边都改了"
+    },
+    "settings.deviceSync.library.chip.onlyOn": {
+      "value": "仅在 {device} 上"
+    },
+    "settings.deviceSync.library.chip.removedOn": {
+      "value": "{device} 已删除"
+    },
+    "settings.deviceSync.library.chip.kept": {
+      "value": "保留本机版本"
+    },
+    "settings.deviceSync.library.chip.notSynced": {
+      "value": "未同步"
+    },
+    "settings.deviceSync.library.chip.problem": {
+      "value": "无法同步"
+    },
+    "settings.deviceSync.library.choice.useTheirs": {
+      "value": "用对方的"
+    },
+    "settings.deviceSync.library.choice.keepMine": {
+      "value": "保留我的"
+    },
+    "settings.deviceSync.library.choice.notNow": {
+      "value": "暂不"
+    },
+    "settings.deviceSync.library.choice.stopSyncing": {
+      "value": "不再同步"
+    },
+    "settings.deviceSync.library.choice.startSyncing": {
+      "value": "开始同步"
+    },
+    "settings.deviceSync.library.error.changed": {
+      "value": "在你决定时它又变了，请重新查看后再选。"
+    },
+    "settings.deviceSync.library.error.busy": {
+      "value": "还有一项更改正在进行，请稍后再试。"
+    },
+    "settings.deviceSync.library.error.tooLarge": {
+      "value": "内容太大无法同步：技能最多 8 MB，AGENTS.md 最多 256 KB。请精简，或只留在本机。"
+    },
+    "settings.deviceSync.library.error.invalid": {
+      "value": "其中有无法同步的文件，比如链接或特殊文件。请移除它们，或只留在本机。"
+    },
+    "settings.deviceSync.library.error.confirm": {
+      "value": "请先按名称确认安装；其他设备的内容未经你确认不会安装。"
+    },
+    "settings.deviceSync.library.error.conflict": {
+      "value": "两个版本改了同一部分，请逐段处理。"
+    },
+    "settings.deviceSync.library.error.unavailable": {
+      "value": "设备同步目前没有运行。请检查「设置 › 设备同步」后再试。"
+    },
+    "settings.deviceSync.library.explain.inSync": {
+      "value": "所有设备上的这一项都相同。"
+    },
+    "settings.deviceSync.library.explain.shared": {
+      "value": "这一项目前只在本机，已发送给你的其他设备。"
+    },
+    "settings.deviceSync.library.explain.newerHere": {
+      "value": "本机的版本较新，其他设备下次检查时会收到。"
+    },
+    "settings.deviceSync.library.explain.update": {
+      "value": "{device} 上有较新的版本。可以换成它，也可以保留本机的。"
+    },
+    "settings.deviceSync.library.explain.conflict": {
+      "value": "本机和 {device} 在上次一致之后都改过它。请选一个，或以不同名称两份都保留。"
+    },
+    "settings.deviceSync.library.explain.onlyOn": {
+      "value": "{device} 上有这一项，本机没有。需要的话可以安装。"
+    },
+    "settings.deviceSync.library.explain.removedOn": {
+      "value": "{device} 删除了这一项。本机的副本会保留，除非你自己删除。"
+    },
+    "settings.deviceSync.library.explain.kept": {
+      "value": "你选择了保留本机版本。其他设备再有更新时会再次询问。"
+    },
+    "settings.deviceSync.library.explain.notSynced": {
+      "value": "这一项只留在本机。链接的、内置的和配套的技能不会同步。"
+    },
+    "settings.deviceSync.library.explain.problem": {
+      "value": "这一项按现在的样子无法同步。"
+    },
+    "settings.deviceSync.library.files.added": {
+      "value": "{count, plural, other {新增 # 个文件}}"
+    },
+    "settings.deviceSync.library.files.changed": {
+      "value": "{count, plural, other {修改 # 个文件}}"
+    },
+    "settings.deviceSync.library.files.removed": {
+      "value": "{count, plural, other {删除 # 个文件}}"
+    },
+    "settings.deviceSync.library.files.separator": {
+      "value": "，"
+    },
+    "settings.deviceSync.library.files.more": {
+      "value": "{count, plural, other {还有 # 个}}"
+    },
+    "settings.deviceSync.library.chipHelp": {
+      "value": "设备同步状态。点按查看详情和选项。"
+    },
+    "settings.deviceSync.library.chipAccessibility": {
+      "value": "同步状态：{state}"
+    },
+    "settings.deviceSync.library.offered.title": {
+      "value": "{count, plural, other {其他设备上有 # 个新技能}}"
+    },
+    "settings.deviceSync.library.offered.detail": {
+      "value": "你选择之前，不会安装任何技能。"
+    },
+    "settings.deviceSync.library.offered.review": {
+      "value": "查看"
+    },
+    "settings.deviceSync.library.offered.sheetDetail": {
+      "value": "只有点「安装」的技能才会安装。选「暂不」后会隐藏，直到它在其他设备上有变化。"
+    },
+    "settings.deviceSync.library.offered.none": {
+      "value": "没有待安装的技能。"
+    },
+    "settings.deviceSync.library.instructions.title": {
+      "value": "各设备上的 AGENTS.md"
+    },
+    "settings.deviceSync.library.instructions.detail": {
+      "value": "对 ~/.agents/AGENTS.md 的修改会在一分钟内同步到其他设备。标记为仅本机的段落不会发出。"
+    },
+    "settings.deviceSync.library.instructions.markerTitle": {
+      "value": "让某段内容只留在本机"
+    },
+    "settings.deviceSync.library.instructions.markerHow": {
+      "value": "把内容放在这两行之间。Vibe Bar 发送时会略过它，收到更改时会把它放回原处。"
+    },
+    "settings.deviceSync.library.instructions.resolve": {
+      "value": "处理冲突…"
+    },
+    "settings.deviceSync.library.instructions.resolveTitle": {
+      "value": "处理 AGENTS.md 冲突"
+    },
+    "settings.deviceSync.library.instructions.resolveDetail": {
+      "value": "本机和 {device} 改了相同的段落。请为每一段选一个版本，文件其余部分会自动合并。"
+    },
+    "settings.deviceSync.library.instructions.result": {
+      "value": "合并后的内容"
+    },
+    "settings.deviceSync.library.instructions.removed": {
+      "value": "（此段已删除）"
+    },
+    "settings.deviceSync.library.instructions.untitled": {
+      "value": "开头部分"
+    },
+    "settings.deviceSync.library.instructions.ready": {
+      "value": "每一段都已选择。"
+    },
+    "settings.deviceSync.library.instructions.remaining": {
+      "value": "{count, plural, other {还有 # 段未选择}}"
+    },
+    "settings.deviceSync.library.instructions.apply": {
+      "value": "保存合并结果"
+    },
+    "settings.deviceSync.quota.from": {
+      "value": "来自 {device}，{when}"
+    },
+    "settings.deviceSync.quota.help": {
+      "value": "另一台设备的读数比本机更新，这里显示的是它的读数。"
+    },
+    "popover.overview.devices.count": {
+      "value": "{count, plural, other {# 台设备}}"
+    },
+    "popover.overview.devices.all": {
+      "value": "{count, plural, other {全部 # 台}}"
+    },
+    "popover.overview.devices.help": {
+      "value": "这些总计包含你的所有设备。点按可查看各设备，或只统计本机。"
+    },
+    "popover.overview.devices.accessibility": {
+      "value": "花费统计范围：{scope}"
+    },
+    "popover.overview.devices.scope": {
+      "value": "统计哪些设备"
+    },
+    "popover.overview.devices.note": {
+      "value": "每次请求只在发起它的设备上计一次。在「设备」页中设为不计入总计的设备不包含在内。"
+    },
+    "workbench.page.usageStats.allDevices": {
+      "value": "{count, plural, other {# 台设备的逐请求账本 · 全部厂商}}"
+    },
+    "workbench.page.usageStats.oneDevice": {
+      "value": "{device} 的逐请求账本 · 全部厂商"
+    },
+    "workbench.sessions.device.help": {
+      "value": "显示所有设备或某一台设备的会话"
+    },
+    "workbench.sessions.device.loading": {
+      "value": "正在载入其他设备的会话…"
+    },
+    "workbench.sessions.remote.fetching": {
+      "value": "正在从 {device} 获取这段对话…"
+    },
+    "workbench.sessions.remote.waiting.title": {
+      "value": "已向 {device} 请求这段对话"
+    },
+    "workbench.sessions.remote.waiting.detail": {
+      "value": "{device} 一回应就会显示在这里，通常只需几秒。这里打开期间 Vibe Bar 会继续请求。"
+    },
+    "workbench.sessions.remote.offline.title": {
+      "value": "{device} 正在休眠或离线"
+    },
+    "workbench.sessions.remote.offline.detail": {
+      "value": "{device} 唤醒并联网后，这段对话就会送达。如果想在它休眠时也能查看，请在那台设备的设备同步设置中开启「提前发送最近的对话」。"
+    },
+    "workbench.sessions.remote.notShared.title": {
+      "value": "这段对话未共享"
+    },
+    "workbench.sessions.remote.notShared.detail": {
+      "value": "{device} 没有开启发送对话内容。要在这里查看，请在那台设备的「设置 › 设备同步」中开启「对话内容」。"
+    },
+    "workbench.sessions.remote.notFound.title": {
+      "value": "这段对话已不存在"
+    },
+    "workbench.sessions.remote.notFound.detail": {
+      "value": "{device} 上已没有这个会话，或它已超过 90 天。"
+    },
+    "workbench.sessions.remote.unavailable.title": {
+      "value": "无法获取这段对话"
+    },
+    "workbench.sessions.remote.unavailable.detail": {
+      "value": "设备同步目前无法使用。请检查「设置 › 设备同步」后重试。"
+    },
+    "workbench.sessions.remote.empty": {
+      "value": "这段对话没有可显示的文字。"
+    },
+    "workbench.sessions.remote.excerpt": {
+      "value": "只显示对话的一部分，中间内容为节省空间已略去。"
+    },
+    "workbench.sessions.remote.excerptHeadTail": {
+      "value": "显示前 {head} 条和最后 {tail} 条消息，中间已略去。"
+    },
+    "workbench.sessions.remote.excerptHead": {
+      "value": "显示前 {head} 条消息。"
+    },
+    "workbench.sessions.remote.localOnly": {
+      "value": "这个会话运行在 {device} 上。恢复、在访达中显示、转换和移到废纸篓都需要在那台设备上操作。"
+    },
+    "workbench.sessions.remote.menuNote": {
+      "value": "来自其他设备：请在那台设备上继续或删除"
+    },
+    "settings.deviceSync.summary.upToDateDetail": {
+      "value": "所有同步内容在各设备上都已是最新。"
+    },
+    "settings.deviceSync.summary.waitingDetail": {
+      "value": "有变化的内容会在下次检查时发出，一分钟内完成。"
+    },
+    "settings.deviceSync.range.attention.skills": {
+      "value": "其他设备的技能在等你决定，请到「技能」页处理。"
+    },
+    "settings.deviceSync.range.attention.instructions": {
+      "value": "AGENTS.md 在本机和其他设备上都改过，请到 AGENTS.md 页面选择保留哪些内容。"
+    },
+    "settings.deviceSync.range.attention.settings": {
+      "value": "有设置在本机和其他设备上都改过，请在下方「同步的设置」中选择。"
+    },
+    "settings.deviceSync.setting.lastChange": {
+      "value": "最近一次来自其他设备的更改"
+    },
+    "workbench.page.sessions.subtitleDevices": {
+      "value": "搜索并恢复本机和其他设备上的 agent 会话"
+    },
+    "workbench.sessions.remote.gap": {
+      "value": "{count, plural, other {略去 # 条消息}}"
+    },
+    "workbench.sessions.remote.gapUnknown": {
+      "value": "略去部分消息"
     }
   }
 }

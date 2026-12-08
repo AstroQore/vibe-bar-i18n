@@ -23,6 +23,12 @@ public enum L10n {
         /// en: "All"
         public static var all: String { L10nSupport.string("common.all") }
 
+        /// Choice and total label covering every device in the sync group.
+        ///
+        /// Key: `common.allDevices`
+        /// en: "All devices"
+        public static var allDevices: String { L10nSupport.string("common.allDevices") }
+
         /// Picker option and field placeholder meaning 'let Vibe Bar decide'
         ///
         /// Key: `common.auto`
@@ -2860,6 +2866,52 @@ public enum L10n {
             /// en: "Copy {ordinal}"
             public static func copyFallback(ordinal: Int) -> String {
                 L10nSupport.format("popover.misc.copyFallback", ordinal)
+            }
+        }
+
+        public enum Overview {
+            public enum Devices {
+                /// VoiceOver label of the Overview devices chip.
+                ///
+                /// Key: `popover.overview.devices.accessibility`
+                /// en: "Cost covers {scope}"
+                public static func accessibility(scope: String) -> String {
+                    L10nSupport.format("popover.overview.devices.accessibility", scope)
+                }
+
+                /// Segment: count all devices in the Overview cost card.
+                ///
+                /// Key: `popover.overview.devices.all`
+                /// en: "{count, plural, one {All # device} other {All # devices}}"
+                public static func all(count: Int) -> String {
+                    L10nSupport.localizedFormat("popover.overview.devices.all", count)
+                }
+
+                /// Chip beside the Overview cost title: how many devices the figures cover.
+                ///
+                /// Key: `popover.overview.devices.count`
+                /// en: "{count, plural, one {# device} other {# devices}}"
+                public static func count(count: Int) -> String {
+                    L10nSupport.localizedFormat("popover.overview.devices.count", count)
+                }
+
+                /// Tooltip of the Overview devices chip.
+                ///
+                /// Key: `popover.overview.devices.help`
+                /// en: "These totals cover all your devices. Click to see each device or to count this Mac only."
+                public static var help: String { L10nSupport.string("popover.overview.devices.help") }
+
+                /// Footnote of the Overview devices breakdown.
+                ///
+                /// Key: `popover.overview.devices.note`
+                /// en: "Each request counts once, on the device that made it. Devices you leave out of totals on the Devices page are not included."
+                public static var note: String { L10nSupport.string("popover.overview.devices.note") }
+
+                /// Accessibility label of the device scope picker.
+                ///
+                /// Key: `popover.overview.devices.scope`
+                /// en: "Which devices to count"
+                public static var scope: String { L10nSupport.string("popover.overview.devices.scope") }
             }
         }
 
@@ -5794,6 +5846,14 @@ public enum L10n {
             /// en: "Set Up the First Mac"
             public static var firstButton: String { L10nSupport.string("settings.deviceSync.firstButton") }
 
+            /// Where a session, skill or reading came from: another device's name.
+            ///
+            /// Key: `settings.deviceSync.fromDevice`
+            /// en: "From {device}"
+            public static func fromDevice(device: String) -> String {
+                L10nSupport.format("settings.deviceSync.fromDevice", device)
+            }
+
             /// Device Sync: label of the group's identifier, a UUID.
             ///
             /// Key: `settings.deviceSync.groupID`
@@ -5906,6 +5966,82 @@ public enum L10n {
             /// en: "Unnamed device {id}"
             public static func unnamedDevice(id: String) -> String {
                 L10nSupport.format("settings.deviceSync.unnamedDevice", id)
+            }
+
+            public enum Activity {
+                /// Activity line: the person chose the other device's version.
+                ///
+                /// Key: `settings.deviceSync.activity.adopted`
+                /// en: "Replaced with the version from {device}"
+                public static func adopted(device: String) -> String {
+                    L10nSupport.format("settings.deviceSync.activity.adopted", device)
+                }
+
+                /// Activity line under an item's name.
+                ///
+                /// Key: `settings.deviceSync.activity.installed`
+                /// en: "Installed from {device}"
+                public static func installed(device: String) -> String {
+                    L10nSupport.format("settings.deviceSync.activity.installed", device)
+                }
+
+                /// Activity line: both versions were kept.
+                ///
+                /// Key: `settings.deviceSync.activity.keptBoth`
+                /// en: "Kept both; the copy from {device} was added under a new name"
+                public static func keptBoth(device: String) -> String {
+                    L10nSupport.format("settings.deviceSync.activity.keptBoth", device)
+                }
+
+                /// Activity line: AGENTS.md changes were merged.
+                ///
+                /// Key: `settings.deviceSync.activity.merged`
+                /// en: "Merged changes from {device}"
+                public static func merged(device: String) -> String {
+                    L10nSupport.format("settings.deviceSync.activity.merged", device)
+                }
+
+                /// Link under the activity list.
+                ///
+                /// Key: `settings.deviceSync.activity.showAll`
+                /// en: "Show all {count}"
+                public static func showAll(count: Int) -> String {
+                    L10nSupport.format("settings.deviceSync.activity.showAll", count)
+                }
+
+                /// Link under the expanded activity list.
+                ///
+                /// Key: `settings.deviceSync.activity.showFewer`
+                /// en: "Show fewer"
+                public static var showFewer: String { L10nSupport.string("settings.deviceSync.activity.showFewer") }
+
+                /// Settings › Device Sync card listing what other devices changed here.
+                ///
+                /// Key: `settings.deviceSync.activity.title`
+                /// en: "Recent changes from other devices"
+                public static var title: String { L10nSupport.string("settings.deviceSync.activity.title") }
+
+                /// Tag on an activity line whose change was undone.
+                ///
+                /// Key: `settings.deviceSync.activity.undone`
+                /// en: "Undone"
+                public static var undone: String { L10nSupport.string("settings.deviceSync.activity.undone") }
+
+                /// Activity line: the person took an update.
+                ///
+                /// Key: `settings.deviceSync.activity.updated`
+                /// en: "Updated from {device}"
+                public static func updated(device: String) -> String {
+                    L10nSupport.format("settings.deviceSync.activity.updated", device)
+                }
+
+                /// Activity line: an update applied by itself.
+                ///
+                /// Key: `settings.deviceSync.activity.updatedAutomatically`
+                /// en: "Updated from {device} automatically"
+                public static func updatedAutomatically(device: String) -> String {
+                    L10nSupport.format("settings.deviceSync.activity.updatedAutomatically", device)
+                }
             }
 
             public enum Add {
@@ -6542,6 +6678,394 @@ public enum L10n {
                 public static var title: String { L10nSupport.string("settings.deviceSync.leave.title") }
             }
 
+            public enum Library {
+                /// VoiceOver label of a skill row's sync chip.
+                ///
+                /// Key: `settings.deviceSync.library.chipAccessibility`
+                /// en: "Sync: {state}"
+                public static func chipAccessibility(state: String) -> String {
+                    L10nSupport.format("settings.deviceSync.library.chipAccessibility", state)
+                }
+
+                /// Tooltip of a skill row's sync chip.
+                ///
+                /// Key: `settings.deviceSync.library.chipHelp`
+                /// en: "Device sync state. Click for details and choices."
+                public static var chipHelp: String { L10nSupport.string("settings.deviceSync.library.chipHelp") }
+
+                public enum Chip {
+                    /// Sync state chip: this Mac and another device both changed it.
+                    ///
+                    /// Key: `settings.deviceSync.library.chip.conflict`
+                    /// en: "Both changed"
+                    public static var conflict: String { L10nSupport.string("settings.deviceSync.library.chip.conflict") }
+
+                    /// Sync state chip: the same on all devices.
+                    ///
+                    /// Key: `settings.deviceSync.library.chip.inSync`
+                    /// en: "In sync"
+                    public static var inSync: String { L10nSupport.string("settings.deviceSync.library.chip.inSync") }
+
+                    /// Sync state chip: the person chose this Mac's version.
+                    ///
+                    /// Key: `settings.deviceSync.library.chip.kept`
+                    /// en: "Kept this Mac's"
+                    public static var kept: String { L10nSupport.string("settings.deviceSync.library.chip.kept") }
+
+                    /// Sync state chip: this Mac has the newer version.
+                    ///
+                    /// Key: `settings.deviceSync.library.chip.newerHere`
+                    /// en: "Newer here"
+                    public static var newerHere: String { L10nSupport.string("settings.deviceSync.library.chip.newerHere") }
+
+                    /// Sync state chip: this stays on this Mac.
+                    ///
+                    /// Key: `settings.deviceSync.library.chip.notSynced`
+                    /// en: "Not synced"
+                    public static var notSynced: String { L10nSupport.string("settings.deviceSync.library.chip.notSynced") }
+
+                    /// Sync state chip: another device has it and this Mac does not.
+                    ///
+                    /// Key: `settings.deviceSync.library.chip.onlyOn`
+                    /// en: "Only on {device}"
+                    public static func onlyOn(device: String) -> String {
+                        L10nSupport.format("settings.deviceSync.library.chip.onlyOn", device)
+                    }
+
+                    /// Sync state chip: it cannot be synced as it is.
+                    ///
+                    /// Key: `settings.deviceSync.library.chip.problem`
+                    /// en: "Can't sync"
+                    public static var problem: String { L10nSupport.string("settings.deviceSync.library.chip.problem") }
+
+                    /// Sync state chip: another device removed it.
+                    ///
+                    /// Key: `settings.deviceSync.library.chip.removedOn`
+                    /// en: "Removed on {device}"
+                    public static func removedOn(device: String) -> String {
+                        L10nSupport.format("settings.deviceSync.library.chip.removedOn", device)
+                    }
+
+                    /// Sync state chip: only here so far, and sent to the other devices.
+                    ///
+                    /// Key: `settings.deviceSync.library.chip.shared`
+                    /// en: "Shared"
+                    public static var shared: String { L10nSupport.string("settings.deviceSync.library.chip.shared") }
+
+                    /// Sync state chip: another device has a newer version.
+                    ///
+                    /// Key: `settings.deviceSync.library.chip.update`
+                    /// en: "Update from {device}"
+                    public static func update(device: String) -> String {
+                        L10nSupport.format("settings.deviceSync.library.chip.update", device)
+                    }
+                }
+
+                public enum Choice {
+                    /// Button: keep this Mac's version.
+                    ///
+                    /// Key: `settings.deviceSync.library.choice.keepMine`
+                    /// en: "Keep mine"
+                    public static var keepMine: String { L10nSupport.string("settings.deviceSync.library.choice.keepMine") }
+
+                    /// Button: do not install an offered skill; it asks again if it changes.
+                    ///
+                    /// Key: `settings.deviceSync.library.choice.notNow`
+                    /// en: "Not now"
+                    public static var notNow: String { L10nSupport.string("settings.deviceSync.library.choice.notNow") }
+
+                    /// Button: sync a skill that was kept on this Mac only.
+                    ///
+                    /// Key: `settings.deviceSync.library.choice.startSyncing`
+                    /// en: "Sync it"
+                    public static var startSyncing: String { L10nSupport.string("settings.deviceSync.library.choice.startSyncing") }
+
+                    /// Button: keep this skill on this Mac only.
+                    ///
+                    /// Key: `settings.deviceSync.library.choice.stopSyncing`
+                    /// en: "Don't sync"
+                    public static var stopSyncing: String { L10nSupport.string("settings.deviceSync.library.choice.stopSyncing") }
+
+                    /// Button: take the other device's version.
+                    ///
+                    /// Key: `settings.deviceSync.library.choice.useTheirs`
+                    /// en: "Use theirs"
+                    public static var useTheirs: String { L10nSupport.string("settings.deviceSync.library.choice.useTheirs") }
+                }
+
+                public enum Error {
+                    /// A sync decision failed because another one runs.
+                    ///
+                    /// Key: `settings.deviceSync.library.error.busy`
+                    /// en: "Another change is still being applied. Try again in a moment."
+                    public static var busy: String { L10nSupport.string("settings.deviceSync.library.error.busy") }
+
+                    /// A sync decision failed because the item changed.
+                    ///
+                    /// Key: `settings.deviceSync.library.error.changed`
+                    /// en: "It changed while you were deciding. Look again and choose."
+                    public static var changed: String { L10nSupport.string("settings.deviceSync.library.error.changed") }
+
+                    /// A sync decision needs the first install confirmed.
+                    ///
+                    /// Key: `settings.deviceSync.library.error.confirm`
+                    /// en: "Install it by name first; nothing from another device is installed without your confirmation."
+                    public static var confirm: String { L10nSupport.string("settings.deviceSync.library.error.confirm") }
+
+                    /// AGENTS.md cannot be taken whole; sections conflict.
+                    ///
+                    /// Key: `settings.deviceSync.library.error.conflict`
+                    /// en: "Both versions changed the same part. Resolve it section by section."
+                    public static var conflict: String { L10nSupport.string("settings.deviceSync.library.error.conflict") }
+
+                    /// An item has content sync refuses.
+                    ///
+                    /// Key: `settings.deviceSync.library.error.invalid`
+                    /// en: "It holds files that can't be synced, such as links or special files. Remove them, or keep it on this Mac only."
+                    public static var invalid: String { L10nSupport.string("settings.deviceSync.library.error.invalid") }
+
+                    /// An item is over the sync size limit.
+                    ///
+                    /// Key: `settings.deviceSync.library.error.tooLarge`
+                    /// en: "It's too large to sync: skills up to 8 MB, AGENTS.md up to 256 KB. Make it smaller or keep it on this Mac only."
+                    public static var tooLarge: String { L10nSupport.string("settings.deviceSync.library.error.tooLarge") }
+
+                    /// A sync decision failed because sync is not running.
+                    ///
+                    /// Key: `settings.deviceSync.library.error.unavailable`
+                    /// en: "Device sync isn't running right now. Check Settings › Device Sync, then try again."
+                    public static var unavailable: String { L10nSupport.string("settings.deviceSync.library.error.unavailable") }
+                }
+
+                public enum Explain {
+                    /// Sync details: both changed.
+                    ///
+                    /// Key: `settings.deviceSync.library.explain.conflict`
+                    /// en: "This Mac and {device} both changed this since they last matched. Choose one, or keep both under different names."
+                    public static func conflict(device: String) -> String {
+                        L10nSupport.format("settings.deviceSync.library.explain.conflict", device)
+                    }
+
+                    /// Sync details: in sync.
+                    ///
+                    /// Key: `settings.deviceSync.library.explain.inSync`
+                    /// en: "This is the same on all your devices."
+                    public static var inSync: String { L10nSupport.string("settings.deviceSync.library.explain.inSync") }
+
+                    /// Sync details: kept this Mac's.
+                    ///
+                    /// Key: `settings.deviceSync.library.explain.kept`
+                    /// en: "You chose to keep this Mac's version. A newer change from another device asks again."
+                    public static var kept: String { L10nSupport.string("settings.deviceSync.library.explain.kept") }
+
+                    /// Sync details: newer here.
+                    ///
+                    /// Key: `settings.deviceSync.library.explain.newerHere`
+                    /// en: "This Mac has a newer version; your other devices get it on their next check."
+                    public static var newerHere: String { L10nSupport.string("settings.deviceSync.library.explain.newerHere") }
+
+                    /// Sync details: not synced.
+                    ///
+                    /// Key: `settings.deviceSync.library.explain.notSynced`
+                    /// en: "This stays on this Mac. Linked, built-in and companion skills never sync."
+                    public static var notSynced: String { L10nSupport.string("settings.deviceSync.library.explain.notSynced") }
+
+                    /// Sync details: only on another device.
+                    ///
+                    /// Key: `settings.deviceSync.library.explain.onlyOn`
+                    /// en: "{device} has this and this Mac doesn't. Install it if you want it here."
+                    public static func onlyOn(device: String) -> String {
+                        L10nSupport.format("settings.deviceSync.library.explain.onlyOn", device)
+                    }
+
+                    /// Sync details: a problem; a sentence below says what to do.
+                    ///
+                    /// Key: `settings.deviceSync.library.explain.problem`
+                    /// en: "This can't be synced as it is."
+                    public static var problem: String { L10nSupport.string("settings.deviceSync.library.explain.problem") }
+
+                    /// Sync details: removed on another device.
+                    ///
+                    /// Key: `settings.deviceSync.library.explain.removedOn`
+                    /// en: "{device} removed this. Your copy here stays until you remove it yourself."
+                    public static func removedOn(device: String) -> String {
+                        L10nSupport.format("settings.deviceSync.library.explain.removedOn", device)
+                    }
+
+                    /// Sync details: shared.
+                    ///
+                    /// Key: `settings.deviceSync.library.explain.shared`
+                    /// en: "This exists only on this Mac so far and has been sent to your other devices."
+                    public static var shared: String { L10nSupport.string("settings.deviceSync.library.explain.shared") }
+
+                    /// Sync details: update available.
+                    ///
+                    /// Key: `settings.deviceSync.library.explain.update`
+                    /// en: "{device} has a newer version. Use it, or keep this Mac's."
+                    public static func update(device: String) -> String {
+                        L10nSupport.format("settings.deviceSync.library.explain.update", device)
+                    }
+                }
+
+                public enum Files {
+                    /// File difference summary for a skill version.
+                    ///
+                    /// Key: `settings.deviceSync.library.files.added`
+                    /// en: "{count, plural, one {# file added} other {# files added}}"
+                    public static func added(count: Int) -> String {
+                        L10nSupport.localizedFormat("settings.deviceSync.library.files.added", count)
+                    }
+
+                    /// File difference summary for a skill version.
+                    ///
+                    /// Key: `settings.deviceSync.library.files.changed`
+                    /// en: "{count, plural, one {# file changed} other {# files changed}}"
+                    public static func changed(count: Int) -> String {
+                        L10nSupport.localizedFormat("settings.deviceSync.library.files.changed", count)
+                    }
+
+                    /// Under a shortened list of differing files.
+                    ///
+                    /// Key: `settings.deviceSync.library.files.more`
+                    /// en: "{count, plural, one {and # more} other {and # more}}"
+                    public static func more(count: Int) -> String {
+                        L10nSupport.localizedFormat("settings.deviceSync.library.files.more", count)
+                    }
+
+                    /// File difference summary for a skill version.
+                    ///
+                    /// Key: `settings.deviceSync.library.files.removed`
+                    /// en: "{count, plural, one {# file removed} other {# files removed}}"
+                    public static func removed(count: Int) -> String {
+                        L10nSupport.localizedFormat("settings.deviceSync.library.files.removed", count)
+                    }
+
+                    /// Joins the parts of a file difference summary.
+                    ///
+                    /// Key: `settings.deviceSync.library.files.separator`
+                    /// en: ", "
+                    public static var separator: String { L10nSupport.string("settings.deviceSync.library.files.separator") }
+                }
+
+                public enum Instructions {
+                    /// Button that writes the resolved AGENTS.md.
+                    ///
+                    /// Key: `settings.deviceSync.library.instructions.apply`
+                    /// en: "Save merged file"
+                    public static var apply: String { L10nSupport.string("settings.deviceSync.library.instructions.apply") }
+
+                    /// Explanation on the Instructions page's sync card.
+                    ///
+                    /// Key: `settings.deviceSync.library.instructions.detail`
+                    /// en: "Edits to ~/.agents/AGENTS.md reach your other devices within a minute. Blocks marked local-only stay on this Mac."
+                    public static var detail: String { L10nSupport.string("settings.deviceSync.library.instructions.detail") }
+
+                    /// How to mark a local-only block in AGENTS.md.
+                    ///
+                    /// Key: `settings.deviceSync.library.instructions.markerHow`
+                    /// en: "Put the text between these two lines. Vibe Bar leaves it out of what it sends and puts it back in the same place when a change arrives."
+                    public static var markerHow: String { L10nSupport.string("settings.deviceSync.library.instructions.markerHow") }
+
+                    /// Disclosure on the Instructions page's sync card.
+                    ///
+                    /// Key: `settings.deviceSync.library.instructions.markerTitle`
+                    /// en: "Keep a block on this Mac only"
+                    public static var markerTitle: String { L10nSupport.string("settings.deviceSync.library.instructions.markerTitle") }
+
+                    /// Footer of the conflict sheet when complete.
+                    ///
+                    /// Key: `settings.deviceSync.library.instructions.ready`
+                    /// en: "Every section has a choice."
+                    public static var ready: String { L10nSupport.string("settings.deviceSync.library.instructions.ready") }
+
+                    /// Footer of the conflict sheet.
+                    ///
+                    /// Key: `settings.deviceSync.library.instructions.remaining`
+                    /// en: "{count, plural, one {# section left to choose} other {# sections left to choose}}"
+                    public static func remaining(count: Int) -> String {
+                        L10nSupport.localizedFormat("settings.deviceSync.library.instructions.remaining", count)
+                    }
+
+                    /// Stands for a section the version deleted.
+                    ///
+                    /// Key: `settings.deviceSync.library.instructions.removed`
+                    /// en: "(section removed)"
+                    public static var removed: String { L10nSupport.string("settings.deviceSync.library.instructions.removed") }
+
+                    /// Button opening AGENTS.md conflict resolution.
+                    ///
+                    /// Key: `settings.deviceSync.library.instructions.resolve`
+                    /// en: "Resolve…"
+                    public static var resolve: String { L10nSupport.string("settings.deviceSync.library.instructions.resolve") }
+
+                    /// Explanation in the conflict resolution sheet.
+                    ///
+                    /// Key: `settings.deviceSync.library.instructions.resolveDetail`
+                    /// en: "This Mac and {device} changed the same sections. Choose a version for each; the rest of the file merges by itself."
+                    public static func resolveDetail(device: String) -> String {
+                        L10nSupport.format("settings.deviceSync.library.instructions.resolveDetail", device)
+                    }
+
+                    /// Title of the conflict resolution sheet.
+                    ///
+                    /// Key: `settings.deviceSync.library.instructions.resolveTitle`
+                    /// en: "Resolve AGENTS.md"
+                    public static var resolveTitle: String { L10nSupport.string("settings.deviceSync.library.instructions.resolveTitle") }
+
+                    /// Label over the chosen section text.
+                    ///
+                    /// Key: `settings.deviceSync.library.instructions.result`
+                    /// en: "The file will read"
+                    public static var result: String { L10nSupport.string("settings.deviceSync.library.instructions.result") }
+
+                    /// Card title on the Instructions page.
+                    ///
+                    /// Key: `settings.deviceSync.library.instructions.title`
+                    /// en: "AGENTS.md on your devices"
+                    public static var title: String { L10nSupport.string("settings.deviceSync.library.instructions.title") }
+
+                    /// Name of the part of AGENTS.md before the first heading.
+                    ///
+                    /// Key: `settings.deviceSync.library.instructions.untitled`
+                    /// en: "Opening text"
+                    public static var untitled: String { L10nSupport.string("settings.deviceSync.library.instructions.untitled") }
+                }
+
+                public enum Offered {
+                    /// Second line of the offered skills banner.
+                    ///
+                    /// Key: `settings.deviceSync.library.offered.detail`
+                    /// en: "Nothing is installed until you choose it."
+                    public static var detail: String { L10nSupport.string("settings.deviceSync.library.offered.detail") }
+
+                    /// Empty offered skills sheet.
+                    ///
+                    /// Key: `settings.deviceSync.library.offered.none`
+                    /// en: "No skills are waiting."
+                    public static var `none`: String { L10nSupport.string("settings.deviceSync.library.offered.none") }
+
+                    /// Button on the offered skills banner.
+                    ///
+                    /// Key: `settings.deviceSync.library.offered.review`
+                    /// en: "Review"
+                    public static var review: String { L10nSupport.string("settings.deviceSync.library.offered.review") }
+
+                    /// Explanation in the offered skills sheet.
+                    ///
+                    /// Key: `settings.deviceSync.library.offered.sheetDetail`
+                    /// en: "A skill is installed only when you click Install for it. Not now hides it until it changes on the other device."
+                    public static var sheetDetail: String { L10nSupport.string("settings.deviceSync.library.offered.sheetDetail") }
+
+                    /// Banner above the Skills list.
+                    ///
+                    /// Key: `settings.deviceSync.library.offered.title`
+                    /// en: "{count, plural, one {# skill available from your other devices} other {# skills available from your other devices}}"
+                    public static func title(count: Int) -> String {
+                        L10nSupport.localizedFormat("settings.deviceSync.library.offered.title", count)
+                    }
+                }
+            }
+
             public enum Paused {
                 /// Settings › Device Sync. Under "Paused in privacy mode".
                 ///
@@ -6554,6 +7078,262 @@ public enum L10n {
                 /// Key: `settings.deviceSync.paused.title`
                 /// en: "Paused in privacy mode"
                 public static var title: String { L10nSupport.string("settings.deviceSync.paused.title") }
+            }
+
+            public enum Quota {
+                /// Note on a quota card whose figures another device read more recently. when is relative.
+                ///
+                /// Key: `settings.deviceSync.quota.from`
+                /// en: "From {device}, {when}"
+                public static func from(device: String, when: String) -> String {
+                    L10nSupport.format("settings.deviceSync.quota.from", device, when)
+                }
+
+                /// Tooltip of the quota source note.
+                ///
+                /// Key: `settings.deviceSync.quota.help`
+                /// en: "Another device read this quota more recently than this Mac, so these figures are its reading."
+                public static var help: String { L10nSupport.string("settings.deviceSync.quota.help") }
+            }
+
+            public enum Range {
+                /// Under a row that needs attention.
+                ///
+                /// Key: `settings.deviceSync.range.attentionDetail`
+                /// en: "Some things from your other devices wait for your choice. Review them where they appear: Skills, Instructions or the settings list below."
+                public static var attentionDetail: String { L10nSupport.string("settings.deviceSync.range.attentionDetail") }
+
+                /// How often a kind of data syncs, under its row.
+                ///
+                /// Key: `settings.deviceSync.range.cadence`
+                /// en: "Checks every minute and sends only what changed"
+                public static var cadence: String { L10nSupport.string("settings.deviceSync.range.cadence") }
+
+                /// How many skills, instructions or settings a row covers.
+                ///
+                /// Key: `settings.deviceSync.range.items`
+                /// en: "{count, plural, one {# item} other {# items}}"
+                public static func items(count: Int) -> String {
+                    L10nSupport.localizedFormat("settings.deviceSync.range.items", count)
+                }
+
+                /// When this kind of data last arrived from another device.
+                ///
+                /// Key: `settings.deviceSync.range.received`
+                /// en: "Received {when}"
+                public static func received(when: String) -> String {
+                    L10nSupport.format("settings.deviceSync.range.received", when)
+                }
+
+                /// Settings › Device Sync card listing each kind of data that syncs, with a switch each.
+                ///
+                /// Key: `settings.deviceSync.range.sectionTitle`
+                /// en: "What syncs"
+                public static var sectionTitle: String { L10nSupport.string("settings.deviceSync.range.sectionTitle") }
+
+                /// When this Mac last sent this kind of data. when is relative, e.g. 3 minutes ago.
+                ///
+                /// Key: `settings.deviceSync.range.sent`
+                /// en: "Sent {when}"
+                public static func sent(when: String) -> String {
+                    L10nSupport.format("settings.deviceSync.range.sent", when)
+                }
+
+                public enum Attention {
+                    /// Under the Instructions row when it needs attention.
+                    ///
+                    /// Key: `settings.deviceSync.range.attention.instructions`
+                    /// en: "AGENTS.md changed here and on another device. Choose what to keep on the AGENTS.md page."
+                    public static var instructions: String { L10nSupport.string("settings.deviceSync.range.attention.instructions") }
+
+                    /// Under the Settings row when it needs attention.
+                    ///
+                    /// Key: `settings.deviceSync.range.attention.settings`
+                    /// en: "A setting changed here and on another device. Choose in Settings that sync, below."
+                    public static var settings: String { L10nSupport.string("settings.deviceSync.range.attention.settings") }
+
+                    /// Under the Skills row when it needs attention.
+                    ///
+                    /// Key: `settings.deviceSync.range.attention.skills`
+                    /// en: "Skills from your other devices wait for your choice on the Skills page."
+                    public static var skills: String { L10nSupport.string("settings.deviceSync.range.attention.skills") }
+                }
+
+                public enum Error {
+                    /// A background sync failed for another reason.
+                    ///
+                    /// Key: `settings.deviceSync.range.error.other`
+                    /// en: "This didn't sync. Vibe Bar tries again every minute; if it keeps failing, click Sync now."
+                    public static var other: String { L10nSupport.string("settings.deviceSync.range.error.other") }
+
+                    /// A background sync failed because the relay did not answer.
+                    ///
+                    /// Key: `settings.deviceSync.range.error.relay`
+                    /// en: "Couldn't reach the relay. Vibe Bar tries again every minute; if this lasts, check the network."
+                    public static var relay: String { L10nSupport.string("settings.deviceSync.range.error.relay") }
+
+                    /// A background sync failed for lack of space.
+                    ///
+                    /// Key: `settings.deviceSync.range.error.storage`
+                    /// en: "There is no room to save synced data. Free up space and syncing picks up again by itself."
+                    public static var storage: String { L10nSupport.string("settings.deviceSync.range.error.storage") }
+                }
+
+                public enum Instructions {
+                    /// What the Instructions row sends.
+                    ///
+                    /// Key: `settings.deviceSync.range.instructions.detail`
+                    /// en: "The shared ~/.agents/AGENTS.md. Blocks you mark as local-only stay on this Mac."
+                    public static var detail: String { L10nSupport.string("settings.deviceSync.range.instructions.detail") }
+
+                    /// Row title in What syncs for the shared AGENTS.md file.
+                    ///
+                    /// Key: `settings.deviceSync.range.instructions.title`
+                    /// en: "Instructions (AGENTS.md)"
+                    public static var title: String { L10nSupport.string("settings.deviceSync.range.instructions.title") }
+                }
+
+                public enum Off {
+                    /// Destructive button of the switch-off confirmation.
+                    ///
+                    /// Key: `settings.deviceSync.range.off.confirm`
+                    /// en: "Stop syncing"
+                    public static var confirm: String { L10nSupport.string("settings.deviceSync.range.off.confirm") }
+
+                    /// Message of the switch-off confirmation.
+                    ///
+                    /// Key: `settings.deviceSync.range.off.detail`
+                    /// en: "What this Mac already sent for it is removed from your other devices. Their own data stays where it is."
+                    public static var detail: String { L10nSupport.string("settings.deviceSync.range.off.detail") }
+
+                    /// Confirmation when switching off one kind of data. scope is its row title.
+                    ///
+                    /// Key: `settings.deviceSync.range.off.title`
+                    /// en: "Stop syncing {scope}?"
+                    public static func title(scope: String) -> String {
+                        L10nSupport.format("settings.deviceSync.range.off.title", scope)
+                    }
+                }
+
+                public enum Quota {
+                    /// What the Quotas row sends.
+                    ///
+                    /// Key: `settings.deviceSync.range.quota.detail`
+                    /// en: "How much of each plan is used and when it resets, so every device shows the newest reading."
+                    public static var detail: String { L10nSupport.string("settings.deviceSync.range.quota.detail") }
+                }
+
+                public enum Sessions {
+                    /// What the Sessions row sends.
+                    ///
+                    /// Key: `settings.deviceSync.range.sessions.detail`
+                    /// en: "Session titles, projects, models and times. Not what was said."
+                    public static var detail: String { L10nSupport.string("settings.deviceSync.range.sessions.detail") }
+                }
+
+                public enum Settings {
+                    /// What the Settings row sends.
+                    ///
+                    /// Key: `settings.deviceSync.range.settings.detail`
+                    /// en: "A few display preferences, such as language and density."
+                    public static var detail: String { L10nSupport.string("settings.deviceSync.range.settings.detail") }
+                }
+
+                public enum Skills {
+                    /// What the Skills row sends.
+                    ///
+                    /// Key: `settings.deviceSync.range.skills.detail`
+                    /// en: "Your shared skills. A skill from another device is installed only after you confirm it."
+                    public static var detail: String { L10nSupport.string("settings.deviceSync.range.skills.detail") }
+                }
+
+                public enum State {
+                    /// State chip: count items from other devices wait for a decision.
+                    ///
+                    /// Key: `settings.deviceSync.range.state.attention`
+                    /// en: "Needs your attention ({count})"
+                    public static func attention(count: Int) -> String {
+                        L10nSupport.format("settings.deviceSync.range.state.attention", count)
+                    }
+
+                    /// State chip: the last attempt failed; a sentence below says why.
+                    ///
+                    /// Key: `settings.deviceSync.range.state.failed`
+                    /// en: "Couldn't sync"
+                    public static var failed: String { L10nSupport.string("settings.deviceSync.range.state.failed") }
+
+                    /// State chip: switched on, nothing has gone either way yet.
+                    ///
+                    /// Key: `settings.deviceSync.range.state.notYet`
+                    /// en: "Nothing sent yet"
+                    public static var notYet: String { L10nSupport.string("settings.deviceSync.range.state.notYet") }
+
+                    /// State chip: changes are being sent now.
+                    ///
+                    /// Key: `settings.deviceSync.range.state.sending`
+                    /// en: "Sending…"
+                    public static var sending: String { L10nSupport.string("settings.deviceSync.range.state.sending") }
+
+                    /// State chip: changes not sent yet; they go on the next check.
+                    ///
+                    /// Key: `settings.deviceSync.range.state.waiting`
+                    /// en: "Waiting to send"
+                    public static var waiting: String { L10nSupport.string("settings.deviceSync.range.state.waiting") }
+                }
+
+                public enum Transcripts {
+                    /// The size limit under the pre-send option. size is a formatted byte count such as 64 MB.
+                    ///
+                    /// Key: `settings.deviceSync.range.transcripts.budget`
+                    /// en: "This Mac keeps at most {size} of conversation text for your other devices; the oldest goes first."
+                    public static func budget(size: String) -> String {
+                        L10nSupport.format("settings.deviceSync.range.transcripts.budget", size)
+                    }
+
+                    /// How conversation text is sent, without sending ahead.
+                    ///
+                    /// Key: `settings.deviceSync.range.transcripts.cadence`
+                    /// en: "Sends a conversation only when another device asks for it"
+                    public static var cadence: String { L10nSupport.string("settings.deviceSync.range.transcripts.cadence") }
+
+                    /// How conversation text is sent, with sending ahead on.
+                    ///
+                    /// Key: `settings.deviceSync.range.transcripts.cadencePrepush`
+                    /// en: "Sends recent conversations ahead of time, others when asked"
+                    public static var cadencePrepush: String { L10nSupport.string("settings.deviceSync.range.transcripts.cadencePrepush") }
+
+                    /// What the Conversation text row sends. Must say plainly that conversation content leaves this Mac.
+                    ///
+                    /// Key: `settings.deviceSync.range.transcripts.detail`
+                    /// en: "Sends the text of your conversations to your other devices when they ask to read one. Off until you turn it on."
+                    public static var detail: String { L10nSupport.string("settings.deviceSync.range.transcripts.detail") }
+
+                    /// Checkbox under the Conversation text row.
+                    ///
+                    /// Key: `settings.deviceSync.range.transcripts.prepush`
+                    /// en: "Also send recent conversations ahead of time, so they can be read while this Mac sleeps"
+                    public static var prepush: String { L10nSupport.string("settings.deviceSync.range.transcripts.prepush") }
+
+                    /// Row title in What syncs for sharing the text of conversations.
+                    ///
+                    /// Key: `settings.deviceSync.range.transcripts.title`
+                    /// en: "Conversation text"
+                    public static var title: String { L10nSupport.string("settings.deviceSync.range.transcripts.title") }
+                }
+
+                public enum Usage {
+                    /// What the Usage row sends, in plain words.
+                    ///
+                    /// Key: `settings.deviceSync.range.usage.detail`
+                    /// en: "Tokens and cost of each request, and the project folder it came from."
+                    public static var detail: String { L10nSupport.string("settings.deviceSync.range.usage.detail") }
+
+                    /// Row title in What syncs.
+                    ///
+                    /// Key: `settings.deviceSync.range.usage.title`
+                    /// en: "Usage and cost"
+                    public static var title: String { L10nSupport.string("settings.deviceSync.range.usage.title") }
+                }
             }
 
             public enum Recover {
@@ -6676,6 +7456,44 @@ public enum L10n {
                 }
             }
 
+            public enum Setting {
+                /// Name of the popover density setting.
+                ///
+                /// Key: `settings.deviceSync.setting.density`
+                /// en: "Popover density"
+                public static var density: String { L10nSupport.string("settings.deviceSync.setting.density") }
+
+                /// Explanation at the top of Settings that sync.
+                ///
+                /// Key: `settings.deviceSync.setting.detail`
+                /// en: "Only these travel between your devices. Accounts, folders, privacy and everything else about this Mac stay here."
+                public static var detail: String { L10nSupport.string("settings.deviceSync.setting.detail") }
+
+                /// Name of the setting that shows quota as used or remaining.
+                ///
+                /// Key: `settings.deviceSync.setting.displayMode`
+                /// en: "Quota display"
+                public static var displayMode: String { L10nSupport.string("settings.deviceSync.setting.displayMode") }
+
+                /// Label over the newest received settings change, in Settings that sync.
+                ///
+                /// Key: `settings.deviceSync.setting.lastChange`
+                /// en: "Last change from another device"
+                public static var lastChange: String { L10nSupport.string("settings.deviceSync.setting.lastChange") }
+
+                /// Name of the setting that shows text in the menu bar.
+                ///
+                /// Key: `settings.deviceSync.setting.menuBarText`
+                /// en: "Text in the menu bar"
+                public static var menuBarText: String { L10nSupport.string("settings.deviceSync.setting.menuBarText") }
+
+                /// Settings › Device Sync card listing the settings that travel.
+                ///
+                /// Key: `settings.deviceSync.setting.sectionTitle`
+                /// en: "Settings that sync"
+                public static var sectionTitle: String { L10nSupport.string("settings.deviceSync.setting.sectionTitle") }
+            }
+
             public enum State {
                 /// Device state: the Mac is asleep. Not a problem.
                 ///
@@ -6724,6 +7542,70 @@ public enum L10n {
                 /// Key: `settings.deviceSync.state.waiting`
                 /// en: "Waiting to sync"
                 public static var waiting: String { L10nSupport.string("settings.deviceSync.state.waiting") }
+            }
+
+            public enum Summary {
+                /// VoiceOver label of the compact sync indicator.
+                ///
+                /// Key: `settings.deviceSync.summary.accessibility`
+                /// en: "Device sync: {state}"
+                public static func accessibility(state: String) -> String {
+                    L10nSupport.format("settings.deviceSync.summary.accessibility", state)
+                }
+
+                /// Overall state: count things wait for the person.
+                ///
+                /// Key: `settings.deviceSync.summary.attention`
+                /// en: "Needs attention ({count})"
+                public static func attention(count: Int) -> String {
+                    L10nSupport.format("settings.deviceSync.summary.attention", count)
+                }
+
+                /// Second line of the overall state when something needs attention.
+                ///
+                /// Key: `settings.deviceSync.summary.attentionDetail`
+                /// en: "Some things from your other devices wait for you. See below."
+                public static var attentionDetail: String { L10nSupport.string("settings.deviceSync.summary.attentionDetail") }
+
+                /// Tooltip of the compact sync indicator.
+                ///
+                /// Key: `settings.deviceSync.summary.openHelp`
+                /// en: "Open Device Sync settings"
+                public static var openHelp: String { L10nSupport.string("settings.deviceSync.summary.openHelp") }
+
+                /// Overall state while privacy mode pauses sync.
+                ///
+                /// Key: `settings.deviceSync.summary.paused`
+                /// en: "Paused"
+                public static var paused: String { L10nSupport.string("settings.deviceSync.summary.paused") }
+
+                /// Overall sync state, short. when is relative, e.g. 1 minute ago.
+                ///
+                /// Key: `settings.deviceSync.summary.synced`
+                /// en: "Synced {when}"
+                public static func synced(when: String) -> String {
+                    L10nSupport.format("settings.deviceSync.summary.synced", when)
+                }
+
+                /// Second line of the overall state when all is in sync.
+                ///
+                /// Key: `settings.deviceSync.summary.upToDateDetail`
+                /// en: "Everything that syncs is up to date on all your devices."
+                public static var upToDateDetail: String { L10nSupport.string("settings.deviceSync.summary.upToDateDetail") }
+
+                /// Overall state: this many kinds of data have changes not sent yet.
+                ///
+                /// Key: `settings.deviceSync.summary.waiting`
+                /// en: "{count, plural, one {# waiting to send} other {# waiting to send}}"
+                public static func waiting(count: Int) -> String {
+                    L10nSupport.localizedFormat("settings.deviceSync.summary.waiting", count)
+                }
+
+                /// Second line of the overall state when changes wait to be sent.
+                ///
+                /// Key: `settings.deviceSync.summary.waitingDetail`
+                /// en: "Changes go out on the next check, within a minute."
+                public static var waitingDetail: String { L10nSupport.string("settings.deviceSync.summary.waitingDetail") }
             }
         }
 
@@ -14056,6 +14938,12 @@ public enum L10n {
                 /// en: "Search and resume local agent sessions"
                 public static var subtitle: String { L10nSupport.string("workbench.page.sessions.subtitle") }
 
+                /// Sessions page subtitle while sessions sync between devices.
+                ///
+                /// Key: `workbench.page.sessions.subtitleDevices`
+                /// en: "Search and resume agent sessions from this Mac and your other devices"
+                public static var subtitleDevices: String { L10nSupport.string("workbench.page.sessions.subtitleDevices") }
+
                 /// Workbench sidebar entry and page title for the session manager
                 ///
                 /// Key: `workbench.page.sessions.title`
@@ -14086,6 +14974,22 @@ public enum L10n {
             }
 
             public enum UsageStats {
+                /// Usage Stats subtitle when every device is included.
+                ///
+                /// Key: `workbench.page.usageStats.allDevices`
+                /// en: "{count, plural, one {Per-request ledger of # device · all providers} other {Per-request ledger of # devices · all providers}}"
+                public static func allDevices(count: Int) -> String {
+                    L10nSupport.localizedFormat("workbench.page.usageStats.allDevices", count)
+                }
+
+                /// Usage Stats subtitle with one other device selected.
+                ///
+                /// Key: `workbench.page.usageStats.oneDevice`
+                /// en: "Per-request ledger of {device} · all providers"
+                public static func oneDevice(device: String) -> String {
+                    L10nSupport.format("workbench.page.usageStats.oneDevice", device)
+                }
+
                 /// Subtitle under the Usage Stats page title
                 ///
                 /// Key: `workbench.page.usageStats.subtitle`
@@ -14679,6 +15583,20 @@ public enum L10n {
                 /// Key: `workbench.sessions.details.expanded`
                 /// en: "Expanded"
                 public static var expanded: String { L10nSupport.string("workbench.sessions.details.expanded") }
+            }
+
+            public enum Device {
+                /// Tooltip of the Sessions page device menu.
+                ///
+                /// Key: `workbench.sessions.device.help`
+                /// en: "Show sessions from all your devices or from one"
+                public static var help: String { L10nSupport.string("workbench.sessions.device.help") }
+
+                /// Line in the device menu while remote rows load.
+                ///
+                /// Key: `workbench.sessions.device.loading`
+                /// en: "Loading sessions from your other devices…"
+                public static var loading: String { L10nSupport.string("workbench.sessions.device.loading") }
             }
 
             public enum Duration {
@@ -15687,6 +16605,154 @@ public enum L10n {
                 /// Key: `workbench.sessions.range.all`
                 /// en: "Any time"
                 public static var all: String { L10nSupport.string("workbench.sessions.range.all") }
+            }
+
+            public enum Remote {
+                /// Remote conversation pane with no messages.
+                ///
+                /// Key: `workbench.sessions.remote.empty`
+                /// en: "This conversation has no text to show."
+                public static var empty: String { L10nSupport.string("workbench.sessions.remote.empty") }
+
+                /// Note above an excerpted remote conversation.
+                ///
+                /// Key: `workbench.sessions.remote.excerpt`
+                /// en: "Shows part of the conversation; the middle was left out to keep it small."
+                public static var excerpt: String { L10nSupport.string("workbench.sessions.remote.excerpt") }
+
+                /// Note above a remote conversation cut at its start.
+                ///
+                /// Key: `workbench.sessions.remote.excerptHead`
+                /// en: "Shows the first {head} messages."
+                public static func excerptHead(head: Int) -> String {
+                    L10nSupport.format("workbench.sessions.remote.excerptHead", head)
+                }
+
+                /// Note above an excerpted remote conversation.
+                ///
+                /// Key: `workbench.sessions.remote.excerptHeadTail`
+                /// en: "Shows the first {head} and last {tail} messages; the middle was left out."
+                public static func excerptHeadTail(head: Int, tail: Int) -> String {
+                    L10nSupport.format("workbench.sessions.remote.excerptHeadTail", head, tail)
+                }
+
+                /// Remote conversation pane while fetching.
+                ///
+                /// Key: `workbench.sessions.remote.fetching`
+                /// en: "Getting this conversation from {device}…"
+                public static func fetching(device: String) -> String {
+                    L10nSupport.format("workbench.sessions.remote.fetching", device)
+                }
+
+                /// Divider where an excerpted remote conversation leaves out its middle.
+                ///
+                /// Key: `workbench.sessions.remote.gap`
+                /// en: "{count, plural, one {# message left out} other {# messages left out}}"
+                public static func gap(count: Int) -> String {
+                    L10nSupport.localizedFormat("workbench.sessions.remote.gap", count)
+                }
+
+                /// Divider where an excerpt leaves out an unknown number of messages.
+                ///
+                /// Key: `workbench.sessions.remote.gapUnknown`
+                /// en: "Some messages left out"
+                public static var gapUnknown: String { L10nSupport.string("workbench.sessions.remote.gapUnknown") }
+
+                /// Note in the remote conversation pane.
+                ///
+                /// Key: `workbench.sessions.remote.localOnly`
+                /// en: "This session ran on {device}. Resume, Show in Finder, convert and Move to Trash work on that device."
+                public static func localOnly(device: String) -> String {
+                    L10nSupport.format("workbench.sessions.remote.localOnly", device)
+                }
+
+                /// Context menu of a remote session row.
+                ///
+                /// Key: `workbench.sessions.remote.menuNote`
+                /// en: "From another device: resume or delete it there"
+                public static var menuNote: String { L10nSupport.string("workbench.sessions.remote.menuNote") }
+
+                public enum NotFound {
+                    /// Remote conversation pane: why it is gone.
+                    ///
+                    /// Key: `workbench.sessions.remote.notFound.detail`
+                    /// en: "{device} no longer has this session, or it's older than 90 days."
+                    public static func detail(device: String) -> String {
+                        L10nSupport.format("workbench.sessions.remote.notFound.detail", device)
+                    }
+
+                    /// Remote conversation pane: the device no longer has it.
+                    ///
+                    /// Key: `workbench.sessions.remote.notFound.title`
+                    /// en: "This conversation is gone"
+                    public static var title: String { L10nSupport.string("workbench.sessions.remote.notFound.title") }
+                }
+
+                public enum NotShared {
+                    /// Remote conversation pane: what to do when sharing is off.
+                    ///
+                    /// Key: `workbench.sessions.remote.notShared.detail`
+                    /// en: "{device} doesn't send conversation text. To read it here, turn on Conversation text in Settings › Device Sync on that device."
+                    public static func detail(device: String) -> String {
+                        L10nSupport.format("workbench.sessions.remote.notShared.detail", device)
+                    }
+
+                    /// Remote conversation pane: the device does not share text.
+                    ///
+                    /// Key: `workbench.sessions.remote.notShared.title`
+                    /// en: "This conversation isn't shared"
+                    public static var title: String { L10nSupport.string("workbench.sessions.remote.notShared.title") }
+                }
+
+                public enum Offline {
+                    /// Remote conversation pane: what to do when the device sleeps.
+                    ///
+                    /// Key: `workbench.sessions.remote.offline.detail`
+                    /// en: "The conversation arrives once {device} is awake and online. To read conversations while it sleeps, turn on sending recent conversations ahead of time in that device's Device Sync settings."
+                    public static func detail(device: String) -> String {
+                        L10nSupport.format("workbench.sessions.remote.offline.detail", device)
+                    }
+
+                    /// Remote conversation pane: the device is not reachable.
+                    ///
+                    /// Key: `workbench.sessions.remote.offline.title`
+                    /// en: "{device} is asleep or offline"
+                    public static func title(device: String) -> String {
+                        L10nSupport.format("workbench.sessions.remote.offline.title", device)
+                    }
+                }
+
+                public enum Unavailable {
+                    /// Remote conversation pane: what to do.
+                    ///
+                    /// Key: `workbench.sessions.remote.unavailable.detail`
+                    /// en: "Device sync isn't reachable right now. Check Settings › Device Sync, then try again."
+                    public static var detail: String { L10nSupport.string("workbench.sessions.remote.unavailable.detail") }
+
+                    /// Remote conversation pane: sync is not available.
+                    ///
+                    /// Key: `workbench.sessions.remote.unavailable.title`
+                    /// en: "Couldn't get this conversation"
+                    public static var title: String { L10nSupport.string("workbench.sessions.remote.unavailable.title") }
+                }
+
+                public enum Waiting {
+                    /// Remote conversation pane: waiting for the answer.
+                    ///
+                    /// Key: `workbench.sessions.remote.waiting.detail`
+                    /// en: "It appears here as soon as {device} answers, usually within seconds. Vibe Bar keeps asking while this is open."
+                    public static func detail(device: String) -> String {
+                        L10nSupport.format("workbench.sessions.remote.waiting.detail", device)
+                    }
+
+                    /// Remote conversation pane: the request is out.
+                    ///
+                    /// Key: `workbench.sessions.remote.waiting.title`
+                    /// en: "Asked {device} for this conversation"
+                    public static func title(device: String) -> String {
+                        L10nSupport.format("workbench.sessions.remote.waiting.title", device)
+                    }
+                }
             }
 
             public enum Resume {
@@ -20339,6 +21405,7 @@ enum L10nCatalogFacts {
     static let keys: [String] = [
         "common.add",
         "common.all",
+        "common.allDevices",
         "common.auto",
         "common.cancel",
         "common.clear",
@@ -20760,6 +21827,12 @@ enum L10nCatalogFacts {
         "popover.machines.sequence",
         "popover.machines.thirtyDayCost",
         "popover.misc.copyFallback",
+        "popover.overview.devices.accessibility",
+        "popover.overview.devices.all",
+        "popover.overview.devices.count",
+        "popover.overview.devices.help",
+        "popover.overview.devices.note",
+        "popover.overview.devices.scope",
         "popover.refreshGoogleAI",
         "popover.refreshSpaceXAI",
         "popover.showPage",
@@ -21138,6 +22211,16 @@ enum L10nCatalogFacts {
         "settings.deleteGeminiCookies",
         "settings.deleteGrokCookies",
         "settings.deleteProviderCookies",
+        "settings.deviceSync.activity.adopted",
+        "settings.deviceSync.activity.installed",
+        "settings.deviceSync.activity.keptBoth",
+        "settings.deviceSync.activity.merged",
+        "settings.deviceSync.activity.showAll",
+        "settings.deviceSync.activity.showFewer",
+        "settings.deviceSync.activity.title",
+        "settings.deviceSync.activity.undone",
+        "settings.deviceSync.activity.updated",
+        "settings.deviceSync.activity.updatedAutomatically",
         "settings.deviceSync.add.approve",
         "settings.deviceSync.add.approving",
         "settings.deviceSync.add.button",
@@ -21204,6 +22287,7 @@ enum L10nCatalogFacts {
         "settings.deviceSync.folders.detail",
         "settings.deviceSync.folders.remove",
         "settings.deviceSync.folders.title",
+        "settings.deviceSync.fromDevice",
         "settings.deviceSync.groupID",
         "settings.deviceSync.groupIDInvalid",
         "settings.deviceSync.intro",
@@ -21248,12 +22332,105 @@ enum L10nCatalogFacts {
         "settings.deviceSync.leave.detail",
         "settings.deviceSync.leave.title",
         "settings.deviceSync.leftKeysBehind",
+        "settings.deviceSync.library.chip.conflict",
+        "settings.deviceSync.library.chip.inSync",
+        "settings.deviceSync.library.chip.kept",
+        "settings.deviceSync.library.chip.newerHere",
+        "settings.deviceSync.library.chip.notSynced",
+        "settings.deviceSync.library.chip.onlyOn",
+        "settings.deviceSync.library.chip.problem",
+        "settings.deviceSync.library.chip.removedOn",
+        "settings.deviceSync.library.chip.shared",
+        "settings.deviceSync.library.chip.update",
+        "settings.deviceSync.library.chipAccessibility",
+        "settings.deviceSync.library.chipHelp",
+        "settings.deviceSync.library.choice.keepMine",
+        "settings.deviceSync.library.choice.notNow",
+        "settings.deviceSync.library.choice.startSyncing",
+        "settings.deviceSync.library.choice.stopSyncing",
+        "settings.deviceSync.library.choice.useTheirs",
+        "settings.deviceSync.library.error.busy",
+        "settings.deviceSync.library.error.changed",
+        "settings.deviceSync.library.error.confirm",
+        "settings.deviceSync.library.error.conflict",
+        "settings.deviceSync.library.error.invalid",
+        "settings.deviceSync.library.error.tooLarge",
+        "settings.deviceSync.library.error.unavailable",
+        "settings.deviceSync.library.explain.conflict",
+        "settings.deviceSync.library.explain.inSync",
+        "settings.deviceSync.library.explain.kept",
+        "settings.deviceSync.library.explain.newerHere",
+        "settings.deviceSync.library.explain.notSynced",
+        "settings.deviceSync.library.explain.onlyOn",
+        "settings.deviceSync.library.explain.problem",
+        "settings.deviceSync.library.explain.removedOn",
+        "settings.deviceSync.library.explain.shared",
+        "settings.deviceSync.library.explain.update",
+        "settings.deviceSync.library.files.added",
+        "settings.deviceSync.library.files.changed",
+        "settings.deviceSync.library.files.more",
+        "settings.deviceSync.library.files.removed",
+        "settings.deviceSync.library.files.separator",
+        "settings.deviceSync.library.instructions.apply",
+        "settings.deviceSync.library.instructions.detail",
+        "settings.deviceSync.library.instructions.markerHow",
+        "settings.deviceSync.library.instructions.markerTitle",
+        "settings.deviceSync.library.instructions.ready",
+        "settings.deviceSync.library.instructions.remaining",
+        "settings.deviceSync.library.instructions.removed",
+        "settings.deviceSync.library.instructions.resolve",
+        "settings.deviceSync.library.instructions.resolveDetail",
+        "settings.deviceSync.library.instructions.resolveTitle",
+        "settings.deviceSync.library.instructions.result",
+        "settings.deviceSync.library.instructions.title",
+        "settings.deviceSync.library.instructions.untitled",
+        "settings.deviceSync.library.offered.detail",
+        "settings.deviceSync.library.offered.none",
+        "settings.deviceSync.library.offered.review",
+        "settings.deviceSync.library.offered.sheetDetail",
+        "settings.deviceSync.library.offered.title",
         "settings.deviceSync.neverSynced",
         "settings.deviceSync.onlyThisMac",
         "settings.deviceSync.paused.detail",
         "settings.deviceSync.paused.title",
         "settings.deviceSync.privacy",
         "settings.deviceSync.probes",
+        "settings.deviceSync.quota.from",
+        "settings.deviceSync.quota.help",
+        "settings.deviceSync.range.attention.instructions",
+        "settings.deviceSync.range.attention.settings",
+        "settings.deviceSync.range.attention.skills",
+        "settings.deviceSync.range.attentionDetail",
+        "settings.deviceSync.range.cadence",
+        "settings.deviceSync.range.error.other",
+        "settings.deviceSync.range.error.relay",
+        "settings.deviceSync.range.error.storage",
+        "settings.deviceSync.range.instructions.detail",
+        "settings.deviceSync.range.instructions.title",
+        "settings.deviceSync.range.items",
+        "settings.deviceSync.range.off.confirm",
+        "settings.deviceSync.range.off.detail",
+        "settings.deviceSync.range.off.title",
+        "settings.deviceSync.range.quota.detail",
+        "settings.deviceSync.range.received",
+        "settings.deviceSync.range.sectionTitle",
+        "settings.deviceSync.range.sent",
+        "settings.deviceSync.range.sessions.detail",
+        "settings.deviceSync.range.settings.detail",
+        "settings.deviceSync.range.skills.detail",
+        "settings.deviceSync.range.state.attention",
+        "settings.deviceSync.range.state.failed",
+        "settings.deviceSync.range.state.notYet",
+        "settings.deviceSync.range.state.sending",
+        "settings.deviceSync.range.state.waiting",
+        "settings.deviceSync.range.transcripts.budget",
+        "settings.deviceSync.range.transcripts.cadence",
+        "settings.deviceSync.range.transcripts.cadencePrepush",
+        "settings.deviceSync.range.transcripts.detail",
+        "settings.deviceSync.range.transcripts.prepush",
+        "settings.deviceSync.range.transcripts.title",
+        "settings.deviceSync.range.usage.detail",
+        "settings.deviceSync.range.usage.title",
         "settings.deviceSync.recover.checking",
         "settings.deviceSync.recover.confirm",
         "settings.deviceSync.recover.devices",
@@ -21276,6 +22453,12 @@ enum L10nCatalogFacts {
         "settings.deviceSync.remove.detail",
         "settings.deviceSync.remove.label",
         "settings.deviceSync.remove.title",
+        "settings.deviceSync.setting.density",
+        "settings.deviceSync.setting.detail",
+        "settings.deviceSync.setting.displayMode",
+        "settings.deviceSync.setting.lastChange",
+        "settings.deviceSync.setting.menuBarText",
+        "settings.deviceSync.setting.sectionTitle",
         "settings.deviceSync.state.asleep",
         "settings.deviceSync.state.current",
         "settings.deviceSync.state.incomplete",
@@ -21284,6 +22467,15 @@ enum L10nCatalogFacts {
         "settings.deviceSync.state.stale",
         "settings.deviceSync.state.syncing",
         "settings.deviceSync.state.waiting",
+        "settings.deviceSync.summary.accessibility",
+        "settings.deviceSync.summary.attention",
+        "settings.deviceSync.summary.attentionDetail",
+        "settings.deviceSync.summary.openHelp",
+        "settings.deviceSync.summary.paused",
+        "settings.deviceSync.summary.synced",
+        "settings.deviceSync.summary.upToDateDetail",
+        "settings.deviceSync.summary.waiting",
+        "settings.deviceSync.summary.waitingDetail",
         "settings.deviceSync.thisMac",
         "settings.deviceSync.unnamedDevice",
         "settings.devin.noCache",
@@ -22469,10 +23661,13 @@ enum L10nCatalogFacts {
         "workbench.page.resets.subtitle",
         "workbench.page.resets.title",
         "workbench.page.sessions.subtitle",
+        "workbench.page.sessions.subtitleDevices",
         "workbench.page.sessions.title",
         "workbench.page.settings.subtitle",
         "workbench.page.skills.subtitle",
         "workbench.page.skills.title",
+        "workbench.page.usageStats.allDevices",
+        "workbench.page.usageStats.oneDevice",
         "workbench.page.usageStats.subtitle",
         "workbench.page.usageStats.title",
         "workbench.placeholder.resets",
@@ -22551,6 +23746,8 @@ enum L10nCatalogFacts {
         "workbench.sessions.details",
         "workbench.sessions.details.collapsed",
         "workbench.sessions.details.expanded",
+        "workbench.sessions.device.help",
+        "workbench.sessions.device.loading",
         "workbench.sessions.duration.lessThanSecond",
         "workbench.sessions.duration.seconds",
         "workbench.sessions.empty.filtersNoMatchDetail",
@@ -22704,6 +23901,25 @@ enum L10nCatalogFacts {
         "workbench.sessions.rail.threadsIncluded",
         "workbench.sessions.range.all",
         "workbench.sessions.refreshHelp",
+        "workbench.sessions.remote.empty",
+        "workbench.sessions.remote.excerpt",
+        "workbench.sessions.remote.excerptHead",
+        "workbench.sessions.remote.excerptHeadTail",
+        "workbench.sessions.remote.fetching",
+        "workbench.sessions.remote.gap",
+        "workbench.sessions.remote.gapUnknown",
+        "workbench.sessions.remote.localOnly",
+        "workbench.sessions.remote.menuNote",
+        "workbench.sessions.remote.notFound.detail",
+        "workbench.sessions.remote.notFound.title",
+        "workbench.sessions.remote.notShared.detail",
+        "workbench.sessions.remote.notShared.title",
+        "workbench.sessions.remote.offline.detail",
+        "workbench.sessions.remote.offline.title",
+        "workbench.sessions.remote.unavailable.detail",
+        "workbench.sessions.remote.unavailable.title",
+        "workbench.sessions.remote.waiting.detail",
+        "workbench.sessions.remote.waiting.title",
         "workbench.sessions.resume.heading",
         "workbench.sessions.resume.inTerminal",
         "workbench.sessions.resume.none",
@@ -23395,6 +24611,8 @@ enum L10nCatalogFacts {
         "common.updated.minutesAgo",
         "menuBar.composer.group.selected",
         "menuBar.composer.space.widthValue",
+        "popover.overview.devices.all",
+        "popover.overview.devices.count",
         "quota.forecast.metric.comparableCycles",
         "quota.forecast.metric.recentIntervals",
         "quota.history.curveCount",
@@ -23407,7 +24625,15 @@ enum L10nCatalogFacts {
         "resetHistory.verdict.leaky",
         "resetHistory.verdict.wasteful",
         "resetHistory.wastedSummary",
+        "settings.deviceSync.library.files.added",
+        "settings.deviceSync.library.files.changed",
+        "settings.deviceSync.library.files.more",
+        "settings.deviceSync.library.files.removed",
+        "settings.deviceSync.library.instructions.remaining",
+        "settings.deviceSync.library.offered.title",
+        "settings.deviceSync.range.items",
         "settings.deviceSync.recover.removing",
+        "settings.deviceSync.summary.waiting",
         "settings.eink.content.capacity",
         "settings.eink.devicesFound",
         "settings.eink.loopTasks",
@@ -23429,6 +24655,7 @@ enum L10nCatalogFacts {
         "usage.trend.accessibilitySummary",
         "usage.yearHeatmap.a11y",
         "workbench.memory.status.notes",
+        "workbench.page.usageStats.allDevices",
         "workbench.sessions.convert.doneMessage",
         "workbench.sessions.count.sessions",
         "workbench.sessions.delete.confirm",
@@ -23438,6 +24665,7 @@ enum L10nCatalogFacts {
         "workbench.sessions.meta.subagents",
         "workbench.sessions.meta.toolCalls",
         "workbench.sessions.rail.threadsIncluded",
+        "workbench.sessions.remote.gap",
         "workbench.sessions.row.autoReviewsMerged",
         "workbench.sessions.row.messageCount",
         "workbench.sessions.toast.deleted",
@@ -23502,6 +24730,7 @@ enum L10nCatalogFacts {
     static let placeholderCounts: [String: Int] = [
         "common.add": 0,
         "common.all": 0,
+        "common.allDevices": 0,
         "common.auto": 0,
         "common.cancel": 0,
         "common.clear": 0,
@@ -23923,6 +25152,12 @@ enum L10nCatalogFacts {
         "popover.machines.sequence": 1,
         "popover.machines.thirtyDayCost": 0,
         "popover.misc.copyFallback": 1,
+        "popover.overview.devices.accessibility": 1,
+        "popover.overview.devices.all": 1,
+        "popover.overview.devices.count": 1,
+        "popover.overview.devices.help": 0,
+        "popover.overview.devices.note": 0,
+        "popover.overview.devices.scope": 0,
         "popover.refreshGoogleAI": 0,
         "popover.refreshSpaceXAI": 0,
         "popover.showPage": 1,
@@ -24301,6 +25536,16 @@ enum L10nCatalogFacts {
         "settings.deleteGeminiCookies": 0,
         "settings.deleteGrokCookies": 0,
         "settings.deleteProviderCookies": 1,
+        "settings.deviceSync.activity.adopted": 1,
+        "settings.deviceSync.activity.installed": 1,
+        "settings.deviceSync.activity.keptBoth": 1,
+        "settings.deviceSync.activity.merged": 1,
+        "settings.deviceSync.activity.showAll": 1,
+        "settings.deviceSync.activity.showFewer": 0,
+        "settings.deviceSync.activity.title": 0,
+        "settings.deviceSync.activity.undone": 0,
+        "settings.deviceSync.activity.updated": 1,
+        "settings.deviceSync.activity.updatedAutomatically": 1,
         "settings.deviceSync.add.approve": 0,
         "settings.deviceSync.add.approving": 0,
         "settings.deviceSync.add.button": 0,
@@ -24367,6 +25612,7 @@ enum L10nCatalogFacts {
         "settings.deviceSync.folders.detail": 0,
         "settings.deviceSync.folders.remove": 1,
         "settings.deviceSync.folders.title": 0,
+        "settings.deviceSync.fromDevice": 1,
         "settings.deviceSync.groupID": 0,
         "settings.deviceSync.groupIDInvalid": 0,
         "settings.deviceSync.intro": 0,
@@ -24411,12 +25657,105 @@ enum L10nCatalogFacts {
         "settings.deviceSync.leave.detail": 0,
         "settings.deviceSync.leave.title": 0,
         "settings.deviceSync.leftKeysBehind": 0,
+        "settings.deviceSync.library.chip.conflict": 0,
+        "settings.deviceSync.library.chip.inSync": 0,
+        "settings.deviceSync.library.chip.kept": 0,
+        "settings.deviceSync.library.chip.newerHere": 0,
+        "settings.deviceSync.library.chip.notSynced": 0,
+        "settings.deviceSync.library.chip.onlyOn": 1,
+        "settings.deviceSync.library.chip.problem": 0,
+        "settings.deviceSync.library.chip.removedOn": 1,
+        "settings.deviceSync.library.chip.shared": 0,
+        "settings.deviceSync.library.chip.update": 1,
+        "settings.deviceSync.library.chipAccessibility": 1,
+        "settings.deviceSync.library.chipHelp": 0,
+        "settings.deviceSync.library.choice.keepMine": 0,
+        "settings.deviceSync.library.choice.notNow": 0,
+        "settings.deviceSync.library.choice.startSyncing": 0,
+        "settings.deviceSync.library.choice.stopSyncing": 0,
+        "settings.deviceSync.library.choice.useTheirs": 0,
+        "settings.deviceSync.library.error.busy": 0,
+        "settings.deviceSync.library.error.changed": 0,
+        "settings.deviceSync.library.error.confirm": 0,
+        "settings.deviceSync.library.error.conflict": 0,
+        "settings.deviceSync.library.error.invalid": 0,
+        "settings.deviceSync.library.error.tooLarge": 0,
+        "settings.deviceSync.library.error.unavailable": 0,
+        "settings.deviceSync.library.explain.conflict": 1,
+        "settings.deviceSync.library.explain.inSync": 0,
+        "settings.deviceSync.library.explain.kept": 0,
+        "settings.deviceSync.library.explain.newerHere": 0,
+        "settings.deviceSync.library.explain.notSynced": 0,
+        "settings.deviceSync.library.explain.onlyOn": 1,
+        "settings.deviceSync.library.explain.problem": 0,
+        "settings.deviceSync.library.explain.removedOn": 1,
+        "settings.deviceSync.library.explain.shared": 0,
+        "settings.deviceSync.library.explain.update": 1,
+        "settings.deviceSync.library.files.added": 1,
+        "settings.deviceSync.library.files.changed": 1,
+        "settings.deviceSync.library.files.more": 1,
+        "settings.deviceSync.library.files.removed": 1,
+        "settings.deviceSync.library.files.separator": 0,
+        "settings.deviceSync.library.instructions.apply": 0,
+        "settings.deviceSync.library.instructions.detail": 0,
+        "settings.deviceSync.library.instructions.markerHow": 0,
+        "settings.deviceSync.library.instructions.markerTitle": 0,
+        "settings.deviceSync.library.instructions.ready": 0,
+        "settings.deviceSync.library.instructions.remaining": 1,
+        "settings.deviceSync.library.instructions.removed": 0,
+        "settings.deviceSync.library.instructions.resolve": 0,
+        "settings.deviceSync.library.instructions.resolveDetail": 1,
+        "settings.deviceSync.library.instructions.resolveTitle": 0,
+        "settings.deviceSync.library.instructions.result": 0,
+        "settings.deviceSync.library.instructions.title": 0,
+        "settings.deviceSync.library.instructions.untitled": 0,
+        "settings.deviceSync.library.offered.detail": 0,
+        "settings.deviceSync.library.offered.none": 0,
+        "settings.deviceSync.library.offered.review": 0,
+        "settings.deviceSync.library.offered.sheetDetail": 0,
+        "settings.deviceSync.library.offered.title": 1,
         "settings.deviceSync.neverSynced": 0,
         "settings.deviceSync.onlyThisMac": 0,
         "settings.deviceSync.paused.detail": 0,
         "settings.deviceSync.paused.title": 0,
         "settings.deviceSync.privacy": 0,
         "settings.deviceSync.probes": 0,
+        "settings.deviceSync.quota.from": 2,
+        "settings.deviceSync.quota.help": 0,
+        "settings.deviceSync.range.attention.instructions": 0,
+        "settings.deviceSync.range.attention.settings": 0,
+        "settings.deviceSync.range.attention.skills": 0,
+        "settings.deviceSync.range.attentionDetail": 0,
+        "settings.deviceSync.range.cadence": 0,
+        "settings.deviceSync.range.error.other": 0,
+        "settings.deviceSync.range.error.relay": 0,
+        "settings.deviceSync.range.error.storage": 0,
+        "settings.deviceSync.range.instructions.detail": 0,
+        "settings.deviceSync.range.instructions.title": 0,
+        "settings.deviceSync.range.items": 1,
+        "settings.deviceSync.range.off.confirm": 0,
+        "settings.deviceSync.range.off.detail": 0,
+        "settings.deviceSync.range.off.title": 1,
+        "settings.deviceSync.range.quota.detail": 0,
+        "settings.deviceSync.range.received": 1,
+        "settings.deviceSync.range.sectionTitle": 0,
+        "settings.deviceSync.range.sent": 1,
+        "settings.deviceSync.range.sessions.detail": 0,
+        "settings.deviceSync.range.settings.detail": 0,
+        "settings.deviceSync.range.skills.detail": 0,
+        "settings.deviceSync.range.state.attention": 1,
+        "settings.deviceSync.range.state.failed": 0,
+        "settings.deviceSync.range.state.notYet": 0,
+        "settings.deviceSync.range.state.sending": 0,
+        "settings.deviceSync.range.state.waiting": 0,
+        "settings.deviceSync.range.transcripts.budget": 1,
+        "settings.deviceSync.range.transcripts.cadence": 0,
+        "settings.deviceSync.range.transcripts.cadencePrepush": 0,
+        "settings.deviceSync.range.transcripts.detail": 0,
+        "settings.deviceSync.range.transcripts.prepush": 0,
+        "settings.deviceSync.range.transcripts.title": 0,
+        "settings.deviceSync.range.usage.detail": 0,
+        "settings.deviceSync.range.usage.title": 0,
         "settings.deviceSync.recover.checking": 0,
         "settings.deviceSync.recover.confirm": 0,
         "settings.deviceSync.recover.devices": 0,
@@ -24439,6 +25778,12 @@ enum L10nCatalogFacts {
         "settings.deviceSync.remove.detail": 0,
         "settings.deviceSync.remove.label": 1,
         "settings.deviceSync.remove.title": 1,
+        "settings.deviceSync.setting.density": 0,
+        "settings.deviceSync.setting.detail": 0,
+        "settings.deviceSync.setting.displayMode": 0,
+        "settings.deviceSync.setting.lastChange": 0,
+        "settings.deviceSync.setting.menuBarText": 0,
+        "settings.deviceSync.setting.sectionTitle": 0,
         "settings.deviceSync.state.asleep": 0,
         "settings.deviceSync.state.current": 0,
         "settings.deviceSync.state.incomplete": 0,
@@ -24447,6 +25792,15 @@ enum L10nCatalogFacts {
         "settings.deviceSync.state.stale": 0,
         "settings.deviceSync.state.syncing": 0,
         "settings.deviceSync.state.waiting": 0,
+        "settings.deviceSync.summary.accessibility": 1,
+        "settings.deviceSync.summary.attention": 1,
+        "settings.deviceSync.summary.attentionDetail": 0,
+        "settings.deviceSync.summary.openHelp": 0,
+        "settings.deviceSync.summary.paused": 0,
+        "settings.deviceSync.summary.synced": 1,
+        "settings.deviceSync.summary.upToDateDetail": 0,
+        "settings.deviceSync.summary.waiting": 1,
+        "settings.deviceSync.summary.waitingDetail": 0,
         "settings.deviceSync.thisMac": 0,
         "settings.deviceSync.unnamedDevice": 1,
         "settings.devin.noCache": 0,
@@ -25632,10 +26986,13 @@ enum L10nCatalogFacts {
         "workbench.page.resets.subtitle": 0,
         "workbench.page.resets.title": 0,
         "workbench.page.sessions.subtitle": 0,
+        "workbench.page.sessions.subtitleDevices": 0,
         "workbench.page.sessions.title": 0,
         "workbench.page.settings.subtitle": 0,
         "workbench.page.skills.subtitle": 0,
         "workbench.page.skills.title": 0,
+        "workbench.page.usageStats.allDevices": 1,
+        "workbench.page.usageStats.oneDevice": 1,
         "workbench.page.usageStats.subtitle": 0,
         "workbench.page.usageStats.title": 0,
         "workbench.placeholder.resets": 0,
@@ -25714,6 +27071,8 @@ enum L10nCatalogFacts {
         "workbench.sessions.details": 0,
         "workbench.sessions.details.collapsed": 0,
         "workbench.sessions.details.expanded": 0,
+        "workbench.sessions.device.help": 0,
+        "workbench.sessions.device.loading": 0,
         "workbench.sessions.duration.lessThanSecond": 0,
         "workbench.sessions.duration.seconds": 1,
         "workbench.sessions.empty.filtersNoMatchDetail": 0,
@@ -25867,6 +27226,25 @@ enum L10nCatalogFacts {
         "workbench.sessions.rail.threadsIncluded": 1,
         "workbench.sessions.range.all": 0,
         "workbench.sessions.refreshHelp": 0,
+        "workbench.sessions.remote.empty": 0,
+        "workbench.sessions.remote.excerpt": 0,
+        "workbench.sessions.remote.excerptHead": 1,
+        "workbench.sessions.remote.excerptHeadTail": 2,
+        "workbench.sessions.remote.fetching": 1,
+        "workbench.sessions.remote.gap": 1,
+        "workbench.sessions.remote.gapUnknown": 0,
+        "workbench.sessions.remote.localOnly": 1,
+        "workbench.sessions.remote.menuNote": 0,
+        "workbench.sessions.remote.notFound.detail": 1,
+        "workbench.sessions.remote.notFound.title": 0,
+        "workbench.sessions.remote.notShared.detail": 1,
+        "workbench.sessions.remote.notShared.title": 0,
+        "workbench.sessions.remote.offline.detail": 1,
+        "workbench.sessions.remote.offline.title": 1,
+        "workbench.sessions.remote.unavailable.detail": 0,
+        "workbench.sessions.remote.unavailable.title": 0,
+        "workbench.sessions.remote.waiting.detail": 1,
+        "workbench.sessions.remote.waiting.title": 1,
         "workbench.sessions.resume.heading": 0,
         "workbench.sessions.resume.inTerminal": 1,
         "workbench.sessions.resume.none": 0,

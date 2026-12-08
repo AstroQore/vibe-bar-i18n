@@ -16,6 +16,7 @@ export type Locale = (typeof locales)[number];
 export type MessageKey =
   | "common.add"
   | "common.all"
+  | "common.allDevices"
   | "common.auto"
   | "common.cancel"
   | "common.clear"
@@ -437,6 +438,12 @@ export type MessageKey =
   | "popover.machines.sequence"
   | "popover.machines.thirtyDayCost"
   | "popover.misc.copyFallback"
+  | "popover.overview.devices.accessibility"
+  | "popover.overview.devices.all"
+  | "popover.overview.devices.count"
+  | "popover.overview.devices.help"
+  | "popover.overview.devices.note"
+  | "popover.overview.devices.scope"
   | "popover.refreshGoogleAI"
   | "popover.refreshSpaceXAI"
   | "popover.showPage"
@@ -815,6 +822,16 @@ export type MessageKey =
   | "settings.deleteGeminiCookies"
   | "settings.deleteGrokCookies"
   | "settings.deleteProviderCookies"
+  | "settings.deviceSync.activity.adopted"
+  | "settings.deviceSync.activity.installed"
+  | "settings.deviceSync.activity.keptBoth"
+  | "settings.deviceSync.activity.merged"
+  | "settings.deviceSync.activity.showAll"
+  | "settings.deviceSync.activity.showFewer"
+  | "settings.deviceSync.activity.title"
+  | "settings.deviceSync.activity.undone"
+  | "settings.deviceSync.activity.updated"
+  | "settings.deviceSync.activity.updatedAutomatically"
   | "settings.deviceSync.add.approve"
   | "settings.deviceSync.add.approving"
   | "settings.deviceSync.add.button"
@@ -881,6 +898,7 @@ export type MessageKey =
   | "settings.deviceSync.folders.detail"
   | "settings.deviceSync.folders.remove"
   | "settings.deviceSync.folders.title"
+  | "settings.deviceSync.fromDevice"
   | "settings.deviceSync.groupID"
   | "settings.deviceSync.groupIDInvalid"
   | "settings.deviceSync.intro"
@@ -925,12 +943,105 @@ export type MessageKey =
   | "settings.deviceSync.leave.detail"
   | "settings.deviceSync.leave.title"
   | "settings.deviceSync.leftKeysBehind"
+  | "settings.deviceSync.library.chip.conflict"
+  | "settings.deviceSync.library.chip.inSync"
+  | "settings.deviceSync.library.chip.kept"
+  | "settings.deviceSync.library.chip.newerHere"
+  | "settings.deviceSync.library.chip.notSynced"
+  | "settings.deviceSync.library.chip.onlyOn"
+  | "settings.deviceSync.library.chip.problem"
+  | "settings.deviceSync.library.chip.removedOn"
+  | "settings.deviceSync.library.chip.shared"
+  | "settings.deviceSync.library.chip.update"
+  | "settings.deviceSync.library.chipAccessibility"
+  | "settings.deviceSync.library.chipHelp"
+  | "settings.deviceSync.library.choice.keepMine"
+  | "settings.deviceSync.library.choice.notNow"
+  | "settings.deviceSync.library.choice.startSyncing"
+  | "settings.deviceSync.library.choice.stopSyncing"
+  | "settings.deviceSync.library.choice.useTheirs"
+  | "settings.deviceSync.library.error.busy"
+  | "settings.deviceSync.library.error.changed"
+  | "settings.deviceSync.library.error.confirm"
+  | "settings.deviceSync.library.error.conflict"
+  | "settings.deviceSync.library.error.invalid"
+  | "settings.deviceSync.library.error.tooLarge"
+  | "settings.deviceSync.library.error.unavailable"
+  | "settings.deviceSync.library.explain.conflict"
+  | "settings.deviceSync.library.explain.inSync"
+  | "settings.deviceSync.library.explain.kept"
+  | "settings.deviceSync.library.explain.newerHere"
+  | "settings.deviceSync.library.explain.notSynced"
+  | "settings.deviceSync.library.explain.onlyOn"
+  | "settings.deviceSync.library.explain.problem"
+  | "settings.deviceSync.library.explain.removedOn"
+  | "settings.deviceSync.library.explain.shared"
+  | "settings.deviceSync.library.explain.update"
+  | "settings.deviceSync.library.files.added"
+  | "settings.deviceSync.library.files.changed"
+  | "settings.deviceSync.library.files.more"
+  | "settings.deviceSync.library.files.removed"
+  | "settings.deviceSync.library.files.separator"
+  | "settings.deviceSync.library.instructions.apply"
+  | "settings.deviceSync.library.instructions.detail"
+  | "settings.deviceSync.library.instructions.markerHow"
+  | "settings.deviceSync.library.instructions.markerTitle"
+  | "settings.deviceSync.library.instructions.ready"
+  | "settings.deviceSync.library.instructions.remaining"
+  | "settings.deviceSync.library.instructions.removed"
+  | "settings.deviceSync.library.instructions.resolve"
+  | "settings.deviceSync.library.instructions.resolveDetail"
+  | "settings.deviceSync.library.instructions.resolveTitle"
+  | "settings.deviceSync.library.instructions.result"
+  | "settings.deviceSync.library.instructions.title"
+  | "settings.deviceSync.library.instructions.untitled"
+  | "settings.deviceSync.library.offered.detail"
+  | "settings.deviceSync.library.offered.none"
+  | "settings.deviceSync.library.offered.review"
+  | "settings.deviceSync.library.offered.sheetDetail"
+  | "settings.deviceSync.library.offered.title"
   | "settings.deviceSync.neverSynced"
   | "settings.deviceSync.onlyThisMac"
   | "settings.deviceSync.paused.detail"
   | "settings.deviceSync.paused.title"
   | "settings.deviceSync.privacy"
   | "settings.deviceSync.probes"
+  | "settings.deviceSync.quota.from"
+  | "settings.deviceSync.quota.help"
+  | "settings.deviceSync.range.attention.instructions"
+  | "settings.deviceSync.range.attention.settings"
+  | "settings.deviceSync.range.attention.skills"
+  | "settings.deviceSync.range.attentionDetail"
+  | "settings.deviceSync.range.cadence"
+  | "settings.deviceSync.range.error.other"
+  | "settings.deviceSync.range.error.relay"
+  | "settings.deviceSync.range.error.storage"
+  | "settings.deviceSync.range.instructions.detail"
+  | "settings.deviceSync.range.instructions.title"
+  | "settings.deviceSync.range.items"
+  | "settings.deviceSync.range.off.confirm"
+  | "settings.deviceSync.range.off.detail"
+  | "settings.deviceSync.range.off.title"
+  | "settings.deviceSync.range.quota.detail"
+  | "settings.deviceSync.range.received"
+  | "settings.deviceSync.range.sectionTitle"
+  | "settings.deviceSync.range.sent"
+  | "settings.deviceSync.range.sessions.detail"
+  | "settings.deviceSync.range.settings.detail"
+  | "settings.deviceSync.range.skills.detail"
+  | "settings.deviceSync.range.state.attention"
+  | "settings.deviceSync.range.state.failed"
+  | "settings.deviceSync.range.state.notYet"
+  | "settings.deviceSync.range.state.sending"
+  | "settings.deviceSync.range.state.waiting"
+  | "settings.deviceSync.range.transcripts.budget"
+  | "settings.deviceSync.range.transcripts.cadence"
+  | "settings.deviceSync.range.transcripts.cadencePrepush"
+  | "settings.deviceSync.range.transcripts.detail"
+  | "settings.deviceSync.range.transcripts.prepush"
+  | "settings.deviceSync.range.transcripts.title"
+  | "settings.deviceSync.range.usage.detail"
+  | "settings.deviceSync.range.usage.title"
   | "settings.deviceSync.recover.checking"
   | "settings.deviceSync.recover.confirm"
   | "settings.deviceSync.recover.devices"
@@ -953,6 +1064,12 @@ export type MessageKey =
   | "settings.deviceSync.remove.detail"
   | "settings.deviceSync.remove.label"
   | "settings.deviceSync.remove.title"
+  | "settings.deviceSync.setting.density"
+  | "settings.deviceSync.setting.detail"
+  | "settings.deviceSync.setting.displayMode"
+  | "settings.deviceSync.setting.lastChange"
+  | "settings.deviceSync.setting.menuBarText"
+  | "settings.deviceSync.setting.sectionTitle"
   | "settings.deviceSync.state.asleep"
   | "settings.deviceSync.state.current"
   | "settings.deviceSync.state.incomplete"
@@ -961,6 +1078,15 @@ export type MessageKey =
   | "settings.deviceSync.state.stale"
   | "settings.deviceSync.state.syncing"
   | "settings.deviceSync.state.waiting"
+  | "settings.deviceSync.summary.accessibility"
+  | "settings.deviceSync.summary.attention"
+  | "settings.deviceSync.summary.attentionDetail"
+  | "settings.deviceSync.summary.openHelp"
+  | "settings.deviceSync.summary.paused"
+  | "settings.deviceSync.summary.synced"
+  | "settings.deviceSync.summary.upToDateDetail"
+  | "settings.deviceSync.summary.waiting"
+  | "settings.deviceSync.summary.waitingDetail"
   | "settings.deviceSync.thisMac"
   | "settings.deviceSync.unnamedDevice"
   | "settings.devin.noCache"
@@ -2146,10 +2272,13 @@ export type MessageKey =
   | "workbench.page.resets.subtitle"
   | "workbench.page.resets.title"
   | "workbench.page.sessions.subtitle"
+  | "workbench.page.sessions.subtitleDevices"
   | "workbench.page.sessions.title"
   | "workbench.page.settings.subtitle"
   | "workbench.page.skills.subtitle"
   | "workbench.page.skills.title"
+  | "workbench.page.usageStats.allDevices"
+  | "workbench.page.usageStats.oneDevice"
   | "workbench.page.usageStats.subtitle"
   | "workbench.page.usageStats.title"
   | "workbench.placeholder.resets"
@@ -2228,6 +2357,8 @@ export type MessageKey =
   | "workbench.sessions.details"
   | "workbench.sessions.details.collapsed"
   | "workbench.sessions.details.expanded"
+  | "workbench.sessions.device.help"
+  | "workbench.sessions.device.loading"
   | "workbench.sessions.duration.lessThanSecond"
   | "workbench.sessions.duration.seconds"
   | "workbench.sessions.empty.filtersNoMatchDetail"
@@ -2381,6 +2512,25 @@ export type MessageKey =
   | "workbench.sessions.rail.threadsIncluded"
   | "workbench.sessions.range.all"
   | "workbench.sessions.refreshHelp"
+  | "workbench.sessions.remote.empty"
+  | "workbench.sessions.remote.excerpt"
+  | "workbench.sessions.remote.excerptHead"
+  | "workbench.sessions.remote.excerptHeadTail"
+  | "workbench.sessions.remote.fetching"
+  | "workbench.sessions.remote.gap"
+  | "workbench.sessions.remote.gapUnknown"
+  | "workbench.sessions.remote.localOnly"
+  | "workbench.sessions.remote.menuNote"
+  | "workbench.sessions.remote.notFound.detail"
+  | "workbench.sessions.remote.notFound.title"
+  | "workbench.sessions.remote.notShared.detail"
+  | "workbench.sessions.remote.notShared.title"
+  | "workbench.sessions.remote.offline.detail"
+  | "workbench.sessions.remote.offline.title"
+  | "workbench.sessions.remote.unavailable.detail"
+  | "workbench.sessions.remote.unavailable.title"
+  | "workbench.sessions.remote.waiting.detail"
+  | "workbench.sessions.remote.waiting.title"
   | "workbench.sessions.resume.heading"
   | "workbench.sessions.resume.inTerminal"
   | "workbench.sessions.resume.none"
@@ -3069,6 +3219,7 @@ export type MessageKey =
 export interface MessageParams {
   "common.add": undefined;
   "common.all": undefined;
+  "common.allDevices": undefined;
   "common.auto": undefined;
   "common.cancel": undefined;
   "common.clear": undefined;
@@ -3490,6 +3641,12 @@ export interface MessageParams {
   "popover.machines.sequence": { "value": string };
   "popover.machines.thirtyDayCost": undefined;
   "popover.misc.copyFallback": { "ordinal": number };
+  "popover.overview.devices.accessibility": { "scope": string };
+  "popover.overview.devices.all": { "count": number };
+  "popover.overview.devices.count": { "count": number };
+  "popover.overview.devices.help": undefined;
+  "popover.overview.devices.note": undefined;
+  "popover.overview.devices.scope": undefined;
   "popover.refreshGoogleAI": undefined;
   "popover.refreshSpaceXAI": undefined;
   "popover.showPage": { "page": string };
@@ -3868,6 +4025,16 @@ export interface MessageParams {
   "settings.deleteGeminiCookies": undefined;
   "settings.deleteGrokCookies": undefined;
   "settings.deleteProviderCookies": { "provider": string };
+  "settings.deviceSync.activity.adopted": { "device": string };
+  "settings.deviceSync.activity.installed": { "device": string };
+  "settings.deviceSync.activity.keptBoth": { "device": string };
+  "settings.deviceSync.activity.merged": { "device": string };
+  "settings.deviceSync.activity.showAll": { "count": number };
+  "settings.deviceSync.activity.showFewer": undefined;
+  "settings.deviceSync.activity.title": undefined;
+  "settings.deviceSync.activity.undone": undefined;
+  "settings.deviceSync.activity.updated": { "device": string };
+  "settings.deviceSync.activity.updatedAutomatically": { "device": string };
   "settings.deviceSync.add.approve": undefined;
   "settings.deviceSync.add.approving": undefined;
   "settings.deviceSync.add.button": undefined;
@@ -3934,6 +4101,7 @@ export interface MessageParams {
   "settings.deviceSync.folders.detail": undefined;
   "settings.deviceSync.folders.remove": { "folder": string };
   "settings.deviceSync.folders.title": undefined;
+  "settings.deviceSync.fromDevice": { "device": string };
   "settings.deviceSync.groupID": undefined;
   "settings.deviceSync.groupIDInvalid": undefined;
   "settings.deviceSync.intro": undefined;
@@ -3978,12 +4146,105 @@ export interface MessageParams {
   "settings.deviceSync.leave.detail": undefined;
   "settings.deviceSync.leave.title": undefined;
   "settings.deviceSync.leftKeysBehind": undefined;
+  "settings.deviceSync.library.chip.conflict": undefined;
+  "settings.deviceSync.library.chip.inSync": undefined;
+  "settings.deviceSync.library.chip.kept": undefined;
+  "settings.deviceSync.library.chip.newerHere": undefined;
+  "settings.deviceSync.library.chip.notSynced": undefined;
+  "settings.deviceSync.library.chip.onlyOn": { "device": string };
+  "settings.deviceSync.library.chip.problem": undefined;
+  "settings.deviceSync.library.chip.removedOn": { "device": string };
+  "settings.deviceSync.library.chip.shared": undefined;
+  "settings.deviceSync.library.chip.update": { "device": string };
+  "settings.deviceSync.library.chipAccessibility": { "state": string };
+  "settings.deviceSync.library.chipHelp": undefined;
+  "settings.deviceSync.library.choice.keepMine": undefined;
+  "settings.deviceSync.library.choice.notNow": undefined;
+  "settings.deviceSync.library.choice.startSyncing": undefined;
+  "settings.deviceSync.library.choice.stopSyncing": undefined;
+  "settings.deviceSync.library.choice.useTheirs": undefined;
+  "settings.deviceSync.library.error.busy": undefined;
+  "settings.deviceSync.library.error.changed": undefined;
+  "settings.deviceSync.library.error.confirm": undefined;
+  "settings.deviceSync.library.error.conflict": undefined;
+  "settings.deviceSync.library.error.invalid": undefined;
+  "settings.deviceSync.library.error.tooLarge": undefined;
+  "settings.deviceSync.library.error.unavailable": undefined;
+  "settings.deviceSync.library.explain.conflict": { "device": string };
+  "settings.deviceSync.library.explain.inSync": undefined;
+  "settings.deviceSync.library.explain.kept": undefined;
+  "settings.deviceSync.library.explain.newerHere": undefined;
+  "settings.deviceSync.library.explain.notSynced": undefined;
+  "settings.deviceSync.library.explain.onlyOn": { "device": string };
+  "settings.deviceSync.library.explain.problem": undefined;
+  "settings.deviceSync.library.explain.removedOn": { "device": string };
+  "settings.deviceSync.library.explain.shared": undefined;
+  "settings.deviceSync.library.explain.update": { "device": string };
+  "settings.deviceSync.library.files.added": { "count": number };
+  "settings.deviceSync.library.files.changed": { "count": number };
+  "settings.deviceSync.library.files.more": { "count": number };
+  "settings.deviceSync.library.files.removed": { "count": number };
+  "settings.deviceSync.library.files.separator": undefined;
+  "settings.deviceSync.library.instructions.apply": undefined;
+  "settings.deviceSync.library.instructions.detail": undefined;
+  "settings.deviceSync.library.instructions.markerHow": undefined;
+  "settings.deviceSync.library.instructions.markerTitle": undefined;
+  "settings.deviceSync.library.instructions.ready": undefined;
+  "settings.deviceSync.library.instructions.remaining": { "count": number };
+  "settings.deviceSync.library.instructions.removed": undefined;
+  "settings.deviceSync.library.instructions.resolve": undefined;
+  "settings.deviceSync.library.instructions.resolveDetail": { "device": string };
+  "settings.deviceSync.library.instructions.resolveTitle": undefined;
+  "settings.deviceSync.library.instructions.result": undefined;
+  "settings.deviceSync.library.instructions.title": undefined;
+  "settings.deviceSync.library.instructions.untitled": undefined;
+  "settings.deviceSync.library.offered.detail": undefined;
+  "settings.deviceSync.library.offered.none": undefined;
+  "settings.deviceSync.library.offered.review": undefined;
+  "settings.deviceSync.library.offered.sheetDetail": undefined;
+  "settings.deviceSync.library.offered.title": { "count": number };
   "settings.deviceSync.neverSynced": undefined;
   "settings.deviceSync.onlyThisMac": undefined;
   "settings.deviceSync.paused.detail": undefined;
   "settings.deviceSync.paused.title": undefined;
   "settings.deviceSync.privacy": undefined;
   "settings.deviceSync.probes": undefined;
+  "settings.deviceSync.quota.from": { "device": string; "when": string };
+  "settings.deviceSync.quota.help": undefined;
+  "settings.deviceSync.range.attention.instructions": undefined;
+  "settings.deviceSync.range.attention.settings": undefined;
+  "settings.deviceSync.range.attention.skills": undefined;
+  "settings.deviceSync.range.attentionDetail": undefined;
+  "settings.deviceSync.range.cadence": undefined;
+  "settings.deviceSync.range.error.other": undefined;
+  "settings.deviceSync.range.error.relay": undefined;
+  "settings.deviceSync.range.error.storage": undefined;
+  "settings.deviceSync.range.instructions.detail": undefined;
+  "settings.deviceSync.range.instructions.title": undefined;
+  "settings.deviceSync.range.items": { "count": number };
+  "settings.deviceSync.range.off.confirm": undefined;
+  "settings.deviceSync.range.off.detail": undefined;
+  "settings.deviceSync.range.off.title": { "scope": string };
+  "settings.deviceSync.range.quota.detail": undefined;
+  "settings.deviceSync.range.received": { "when": string };
+  "settings.deviceSync.range.sectionTitle": undefined;
+  "settings.deviceSync.range.sent": { "when": string };
+  "settings.deviceSync.range.sessions.detail": undefined;
+  "settings.deviceSync.range.settings.detail": undefined;
+  "settings.deviceSync.range.skills.detail": undefined;
+  "settings.deviceSync.range.state.attention": { "count": number };
+  "settings.deviceSync.range.state.failed": undefined;
+  "settings.deviceSync.range.state.notYet": undefined;
+  "settings.deviceSync.range.state.sending": undefined;
+  "settings.deviceSync.range.state.waiting": undefined;
+  "settings.deviceSync.range.transcripts.budget": { "size": string };
+  "settings.deviceSync.range.transcripts.cadence": undefined;
+  "settings.deviceSync.range.transcripts.cadencePrepush": undefined;
+  "settings.deviceSync.range.transcripts.detail": undefined;
+  "settings.deviceSync.range.transcripts.prepush": undefined;
+  "settings.deviceSync.range.transcripts.title": undefined;
+  "settings.deviceSync.range.usage.detail": undefined;
+  "settings.deviceSync.range.usage.title": undefined;
   "settings.deviceSync.recover.checking": undefined;
   "settings.deviceSync.recover.confirm": undefined;
   "settings.deviceSync.recover.devices": undefined;
@@ -4006,6 +4267,12 @@ export interface MessageParams {
   "settings.deviceSync.remove.detail": undefined;
   "settings.deviceSync.remove.label": { "device": string };
   "settings.deviceSync.remove.title": { "device": string };
+  "settings.deviceSync.setting.density": undefined;
+  "settings.deviceSync.setting.detail": undefined;
+  "settings.deviceSync.setting.displayMode": undefined;
+  "settings.deviceSync.setting.lastChange": undefined;
+  "settings.deviceSync.setting.menuBarText": undefined;
+  "settings.deviceSync.setting.sectionTitle": undefined;
   "settings.deviceSync.state.asleep": undefined;
   "settings.deviceSync.state.current": undefined;
   "settings.deviceSync.state.incomplete": undefined;
@@ -4014,6 +4281,15 @@ export interface MessageParams {
   "settings.deviceSync.state.stale": undefined;
   "settings.deviceSync.state.syncing": undefined;
   "settings.deviceSync.state.waiting": undefined;
+  "settings.deviceSync.summary.accessibility": { "state": string };
+  "settings.deviceSync.summary.attention": { "count": number };
+  "settings.deviceSync.summary.attentionDetail": undefined;
+  "settings.deviceSync.summary.openHelp": undefined;
+  "settings.deviceSync.summary.paused": undefined;
+  "settings.deviceSync.summary.synced": { "when": string };
+  "settings.deviceSync.summary.upToDateDetail": undefined;
+  "settings.deviceSync.summary.waiting": { "count": number };
+  "settings.deviceSync.summary.waitingDetail": undefined;
   "settings.deviceSync.thisMac": undefined;
   "settings.deviceSync.unnamedDevice": { "id": string };
   "settings.devin.noCache": undefined;
@@ -5199,10 +5475,13 @@ export interface MessageParams {
   "workbench.page.resets.subtitle": undefined;
   "workbench.page.resets.title": undefined;
   "workbench.page.sessions.subtitle": undefined;
+  "workbench.page.sessions.subtitleDevices": undefined;
   "workbench.page.sessions.title": undefined;
   "workbench.page.settings.subtitle": undefined;
   "workbench.page.skills.subtitle": undefined;
   "workbench.page.skills.title": undefined;
+  "workbench.page.usageStats.allDevices": { "count": number };
+  "workbench.page.usageStats.oneDevice": { "device": string };
   "workbench.page.usageStats.subtitle": undefined;
   "workbench.page.usageStats.title": undefined;
   "workbench.placeholder.resets": undefined;
@@ -5281,6 +5560,8 @@ export interface MessageParams {
   "workbench.sessions.details": undefined;
   "workbench.sessions.details.collapsed": undefined;
   "workbench.sessions.details.expanded": undefined;
+  "workbench.sessions.device.help": undefined;
+  "workbench.sessions.device.loading": undefined;
   "workbench.sessions.duration.lessThanSecond": undefined;
   "workbench.sessions.duration.seconds": { "seconds": string };
   "workbench.sessions.empty.filtersNoMatchDetail": undefined;
@@ -5434,6 +5715,25 @@ export interface MessageParams {
   "workbench.sessions.rail.threadsIncluded": { "count": number };
   "workbench.sessions.range.all": undefined;
   "workbench.sessions.refreshHelp": undefined;
+  "workbench.sessions.remote.empty": undefined;
+  "workbench.sessions.remote.excerpt": undefined;
+  "workbench.sessions.remote.excerptHead": { "head": number };
+  "workbench.sessions.remote.excerptHeadTail": { "head": number; "tail": number };
+  "workbench.sessions.remote.fetching": { "device": string };
+  "workbench.sessions.remote.gap": { "count": number };
+  "workbench.sessions.remote.gapUnknown": undefined;
+  "workbench.sessions.remote.localOnly": { "device": string };
+  "workbench.sessions.remote.menuNote": undefined;
+  "workbench.sessions.remote.notFound.detail": { "device": string };
+  "workbench.sessions.remote.notFound.title": undefined;
+  "workbench.sessions.remote.notShared.detail": { "device": string };
+  "workbench.sessions.remote.notShared.title": undefined;
+  "workbench.sessions.remote.offline.detail": { "device": string };
+  "workbench.sessions.remote.offline.title": { "device": string };
+  "workbench.sessions.remote.unavailable.detail": undefined;
+  "workbench.sessions.remote.unavailable.title": undefined;
+  "workbench.sessions.remote.waiting.detail": { "device": string };
+  "workbench.sessions.remote.waiting.title": { "device": string };
   "workbench.sessions.resume.heading": undefined;
   "workbench.sessions.resume.inTerminal": { "terminal": string };
   "workbench.sessions.resume.none": undefined;
@@ -6123,6 +6423,7 @@ export const messages: {
   "en": {
     "common.add": "Add",
     "common.all": "All",
+    "common.allDevices": "All devices",
     "common.auto": "Auto",
     "common.cancel": "Cancel",
     "common.clear": "Clear",
@@ -6544,6 +6845,12 @@ export const messages: {
     "popover.machines.sequence": "seq {value}",
     "popover.machines.thirtyDayCost": "30-day cost",
     "popover.misc.copyFallback": "Copy {ordinal}",
+    "popover.overview.devices.accessibility": "Cost covers {scope}",
+    "popover.overview.devices.all": "{count, plural, one {All # device} other {All # devices}}",
+    "popover.overview.devices.count": "{count, plural, one {# device} other {# devices}}",
+    "popover.overview.devices.help": "These totals cover all your devices. Click to see each device or to count this Mac only.",
+    "popover.overview.devices.note": "Each request counts once, on the device that made it. Devices you leave out of totals on the Devices page are not included.",
+    "popover.overview.devices.scope": "Which devices to count",
     "popover.refreshGoogleAI": "Refresh Gemini Web + AntiGravity",
     "popover.refreshSpaceXAI": "Refresh Grok + Cursor",
     "popover.showPage": "Show {page}",
@@ -6922,6 +7229,16 @@ export const messages: {
     "settings.deleteGeminiCookies": "Delete Gemini cookies",
     "settings.deleteGrokCookies": "Delete Grok cookies",
     "settings.deleteProviderCookies": "Delete {provider} cookies",
+    "settings.deviceSync.activity.adopted": "Replaced with the version from {device}",
+    "settings.deviceSync.activity.installed": "Installed from {device}",
+    "settings.deviceSync.activity.keptBoth": "Kept both; the copy from {device} was added under a new name",
+    "settings.deviceSync.activity.merged": "Merged changes from {device}",
+    "settings.deviceSync.activity.showAll": "Show all {count}",
+    "settings.deviceSync.activity.showFewer": "Show fewer",
+    "settings.deviceSync.activity.title": "Recent changes from other devices",
+    "settings.deviceSync.activity.undone": "Undone",
+    "settings.deviceSync.activity.updated": "Updated from {device}",
+    "settings.deviceSync.activity.updatedAutomatically": "Updated from {device} automatically",
     "settings.deviceSync.add.approve": "Approve",
     "settings.deviceSync.add.approving": "Approving…",
     "settings.deviceSync.add.button": "Add a Device…",
@@ -6988,6 +7305,7 @@ export const messages: {
     "settings.deviceSync.folders.detail": "Tokens and cost from these folders still count. Only the folder path stays on this Mac.",
     "settings.deviceSync.folders.remove": "Stop excluding {folder}",
     "settings.deviceSync.folders.title": "Excluded Folders",
+    "settings.deviceSync.fromDevice": "From {device}",
     "settings.deviceSync.groupID": "Group ID",
     "settings.deviceSync.groupIDInvalid": "This is not a whole group ID.",
     "settings.deviceSync.intro": "See the usage and cost of all your Macs on any one of them, even while the others are asleep.",
@@ -7032,12 +7350,105 @@ export const messages: {
     "settings.deviceSync.leave.detail": "This Mac stops syncing. Your other devices are not affected.",
     "settings.deviceSync.leave.title": "Leave the Group",
     "settings.deviceSync.leftKeysBehind": "This Mac has left the group. Its old keys are deleted once the Keychain is unlocked.",
+    "settings.deviceSync.library.chip.conflict": "Both changed",
+    "settings.deviceSync.library.chip.inSync": "In sync",
+    "settings.deviceSync.library.chip.kept": "Kept this Mac's",
+    "settings.deviceSync.library.chip.newerHere": "Newer here",
+    "settings.deviceSync.library.chip.notSynced": "Not synced",
+    "settings.deviceSync.library.chip.onlyOn": "Only on {device}",
+    "settings.deviceSync.library.chip.problem": "Can't sync",
+    "settings.deviceSync.library.chip.removedOn": "Removed on {device}",
+    "settings.deviceSync.library.chip.shared": "Shared",
+    "settings.deviceSync.library.chip.update": "Update from {device}",
+    "settings.deviceSync.library.chipAccessibility": "Sync: {state}",
+    "settings.deviceSync.library.chipHelp": "Device sync state. Click for details and choices.",
+    "settings.deviceSync.library.choice.keepMine": "Keep mine",
+    "settings.deviceSync.library.choice.notNow": "Not now",
+    "settings.deviceSync.library.choice.startSyncing": "Sync it",
+    "settings.deviceSync.library.choice.stopSyncing": "Don't sync",
+    "settings.deviceSync.library.choice.useTheirs": "Use theirs",
+    "settings.deviceSync.library.error.busy": "Another change is still being applied. Try again in a moment.",
+    "settings.deviceSync.library.error.changed": "It changed while you were deciding. Look again and choose.",
+    "settings.deviceSync.library.error.confirm": "Install it by name first; nothing from another device is installed without your confirmation.",
+    "settings.deviceSync.library.error.conflict": "Both versions changed the same part. Resolve it section by section.",
+    "settings.deviceSync.library.error.invalid": "It holds files that can't be synced, such as links or special files. Remove them, or keep it on this Mac only.",
+    "settings.deviceSync.library.error.tooLarge": "It's too large to sync: skills up to 8 MB, AGENTS.md up to 256 KB. Make it smaller or keep it on this Mac only.",
+    "settings.deviceSync.library.error.unavailable": "Device sync isn't running right now. Check Settings › Device Sync, then try again.",
+    "settings.deviceSync.library.explain.conflict": "This Mac and {device} both changed this since they last matched. Choose one, or keep both under different names.",
+    "settings.deviceSync.library.explain.inSync": "This is the same on all your devices.",
+    "settings.deviceSync.library.explain.kept": "You chose to keep this Mac's version. A newer change from another device asks again.",
+    "settings.deviceSync.library.explain.newerHere": "This Mac has a newer version; your other devices get it on their next check.",
+    "settings.deviceSync.library.explain.notSynced": "This stays on this Mac. Linked, built-in and companion skills never sync.",
+    "settings.deviceSync.library.explain.onlyOn": "{device} has this and this Mac doesn't. Install it if you want it here.",
+    "settings.deviceSync.library.explain.problem": "This can't be synced as it is.",
+    "settings.deviceSync.library.explain.removedOn": "{device} removed this. Your copy here stays until you remove it yourself.",
+    "settings.deviceSync.library.explain.shared": "This exists only on this Mac so far and has been sent to your other devices.",
+    "settings.deviceSync.library.explain.update": "{device} has a newer version. Use it, or keep this Mac's.",
+    "settings.deviceSync.library.files.added": "{count, plural, one {# file added} other {# files added}}",
+    "settings.deviceSync.library.files.changed": "{count, plural, one {# file changed} other {# files changed}}",
+    "settings.deviceSync.library.files.more": "{count, plural, one {and # more} other {and # more}}",
+    "settings.deviceSync.library.files.removed": "{count, plural, one {# file removed} other {# files removed}}",
+    "settings.deviceSync.library.files.separator": ", ",
+    "settings.deviceSync.library.instructions.apply": "Save merged file",
+    "settings.deviceSync.library.instructions.detail": "Edits to ~/.agents/AGENTS.md reach your other devices within a minute. Blocks marked local-only stay on this Mac.",
+    "settings.deviceSync.library.instructions.markerHow": "Put the text between these two lines. Vibe Bar leaves it out of what it sends and puts it back in the same place when a change arrives.",
+    "settings.deviceSync.library.instructions.markerTitle": "Keep a block on this Mac only",
+    "settings.deviceSync.library.instructions.ready": "Every section has a choice.",
+    "settings.deviceSync.library.instructions.remaining": "{count, plural, one {# section left to choose} other {# sections left to choose}}",
+    "settings.deviceSync.library.instructions.removed": "(section removed)",
+    "settings.deviceSync.library.instructions.resolve": "Resolve…",
+    "settings.deviceSync.library.instructions.resolveDetail": "This Mac and {device} changed the same sections. Choose a version for each; the rest of the file merges by itself.",
+    "settings.deviceSync.library.instructions.resolveTitle": "Resolve AGENTS.md",
+    "settings.deviceSync.library.instructions.result": "The file will read",
+    "settings.deviceSync.library.instructions.title": "AGENTS.md on your devices",
+    "settings.deviceSync.library.instructions.untitled": "Opening text",
+    "settings.deviceSync.library.offered.detail": "Nothing is installed until you choose it.",
+    "settings.deviceSync.library.offered.none": "No skills are waiting.",
+    "settings.deviceSync.library.offered.review": "Review",
+    "settings.deviceSync.library.offered.sheetDetail": "A skill is installed only when you click Install for it. Not now hides it until it changes on the other device.",
+    "settings.deviceSync.library.offered.title": "{count, plural, one {# skill available from your other devices} other {# skills available from your other devices}}",
     "settings.deviceSync.neverSynced": "Not synced yet",
     "settings.deviceSync.onlyThisMac": "No other devices yet.",
     "settings.deviceSync.paused.detail": "To sync again, turn off privacy mode in Settings › Cost Data.",
     "settings.deviceSync.paused.title": "Paused in privacy mode",
     "settings.deviceSync.privacy": "Token usage, cost and project folder paths go, encrypted, through a relay that cannot read them. Logins, cookies and conversations are never sent.",
     "settings.deviceSync.probes": "Linux Probes (Previous Version)",
+    "settings.deviceSync.quota.from": "From {device}, {when}",
+    "settings.deviceSync.quota.help": "Another device read this quota more recently than this Mac, so these figures are its reading.",
+    "settings.deviceSync.range.attention.instructions": "AGENTS.md changed here and on another device. Choose what to keep on the AGENTS.md page.",
+    "settings.deviceSync.range.attention.settings": "A setting changed here and on another device. Choose in Settings that sync, below.",
+    "settings.deviceSync.range.attention.skills": "Skills from your other devices wait for your choice on the Skills page.",
+    "settings.deviceSync.range.attentionDetail": "Some things from your other devices wait for your choice. Review them where they appear: Skills, Instructions or the settings list below.",
+    "settings.deviceSync.range.cadence": "Checks every minute and sends only what changed",
+    "settings.deviceSync.range.error.other": "This didn't sync. Vibe Bar tries again every minute; if it keeps failing, click Sync now.",
+    "settings.deviceSync.range.error.relay": "Couldn't reach the relay. Vibe Bar tries again every minute; if this lasts, check the network.",
+    "settings.deviceSync.range.error.storage": "There is no room to save synced data. Free up space and syncing picks up again by itself.",
+    "settings.deviceSync.range.instructions.detail": "The shared ~/.agents/AGENTS.md. Blocks you mark as local-only stay on this Mac.",
+    "settings.deviceSync.range.instructions.title": "Instructions (AGENTS.md)",
+    "settings.deviceSync.range.items": "{count, plural, one {# item} other {# items}}",
+    "settings.deviceSync.range.off.confirm": "Stop syncing",
+    "settings.deviceSync.range.off.detail": "What this Mac already sent for it is removed from your other devices. Their own data stays where it is.",
+    "settings.deviceSync.range.off.title": "Stop syncing {scope}?",
+    "settings.deviceSync.range.quota.detail": "How much of each plan is used and when it resets, so every device shows the newest reading.",
+    "settings.deviceSync.range.received": "Received {when}",
+    "settings.deviceSync.range.sectionTitle": "What syncs",
+    "settings.deviceSync.range.sent": "Sent {when}",
+    "settings.deviceSync.range.sessions.detail": "Session titles, projects, models and times. Not what was said.",
+    "settings.deviceSync.range.settings.detail": "A few display preferences, such as language and density.",
+    "settings.deviceSync.range.skills.detail": "Your shared skills. A skill from another device is installed only after you confirm it.",
+    "settings.deviceSync.range.state.attention": "Needs your attention ({count})",
+    "settings.deviceSync.range.state.failed": "Couldn't sync",
+    "settings.deviceSync.range.state.notYet": "Nothing sent yet",
+    "settings.deviceSync.range.state.sending": "Sending…",
+    "settings.deviceSync.range.state.waiting": "Waiting to send",
+    "settings.deviceSync.range.transcripts.budget": "This Mac keeps at most {size} of conversation text for your other devices; the oldest goes first.",
+    "settings.deviceSync.range.transcripts.cadence": "Sends a conversation only when another device asks for it",
+    "settings.deviceSync.range.transcripts.cadencePrepush": "Sends recent conversations ahead of time, others when asked",
+    "settings.deviceSync.range.transcripts.detail": "Sends the text of your conversations to your other devices when they ask to read one. Off until you turn it on.",
+    "settings.deviceSync.range.transcripts.prepush": "Also send recent conversations ahead of time, so they can be read while this Mac sleeps",
+    "settings.deviceSync.range.transcripts.title": "Conversation text",
+    "settings.deviceSync.range.usage.detail": "Tokens and cost of each request, and the project folder it came from.",
+    "settings.deviceSync.range.usage.title": "Usage and cost",
     "settings.deviceSync.recover.checking": "Checking the key…",
     "settings.deviceSync.recover.confirm": "Recover",
     "settings.deviceSync.recover.devices": "Which of these do you still have?",
@@ -7060,6 +7471,12 @@ export const messages: {
     "settings.deviceSync.remove.detail": "It stops syncing. The usage it already sent stays here.",
     "settings.deviceSync.remove.label": "Remove {device}",
     "settings.deviceSync.remove.title": "Remove {device} from the group?",
+    "settings.deviceSync.setting.density": "Popover density",
+    "settings.deviceSync.setting.detail": "Only these travel between your devices. Accounts, folders, privacy and everything else about this Mac stay here.",
+    "settings.deviceSync.setting.displayMode": "Quota display",
+    "settings.deviceSync.setting.lastChange": "Last change from another device",
+    "settings.deviceSync.setting.menuBarText": "Text in the menu bar",
+    "settings.deviceSync.setting.sectionTitle": "Settings that sync",
     "settings.deviceSync.state.asleep": "Asleep",
     "settings.deviceSync.state.current": "Up to date",
     "settings.deviceSync.state.incomplete": "Catching up",
@@ -7068,6 +7485,15 @@ export const messages: {
     "settings.deviceSync.state.stale": "Not seen for a while",
     "settings.deviceSync.state.syncing": "Syncing…",
     "settings.deviceSync.state.waiting": "Waiting to sync",
+    "settings.deviceSync.summary.accessibility": "Device sync: {state}",
+    "settings.deviceSync.summary.attention": "Needs attention ({count})",
+    "settings.deviceSync.summary.attentionDetail": "Some things from your other devices wait for you. See below.",
+    "settings.deviceSync.summary.openHelp": "Open Device Sync settings",
+    "settings.deviceSync.summary.paused": "Paused",
+    "settings.deviceSync.summary.synced": "Synced {when}",
+    "settings.deviceSync.summary.upToDateDetail": "Everything that syncs is up to date on all your devices.",
+    "settings.deviceSync.summary.waiting": "{count, plural, one {# waiting to send} other {# waiting to send}}",
+    "settings.deviceSync.summary.waitingDetail": "Changes go out on the next check, within a minute.",
     "settings.deviceSync.thisMac": "This Mac",
     "settings.deviceSync.unnamedDevice": "Unnamed device {id}",
     "settings.devin.noCache": "No Devin plan status cached yet. Run devin once, then refresh.",
@@ -8253,10 +8679,13 @@ export const messages: {
     "workbench.page.resets.subtitle": "Cycles, refills, and run-out forecasts",
     "workbench.page.resets.title": "Resets",
     "workbench.page.sessions.subtitle": "Search and resume local agent sessions",
+    "workbench.page.sessions.subtitleDevices": "Search and resume agent sessions from this Mac and your other devices",
     "workbench.page.sessions.title": "Sessions",
     "workbench.page.settings.subtitle": "Appearance, providers, data, privacy, and sync",
     "workbench.page.skills.subtitle": "One shared skill library · every agent CLI",
     "workbench.page.skills.title": "Skills",
+    "workbench.page.usageStats.allDevices": "{count, plural, one {Per-request ledger of # device · all providers} other {Per-request ledger of # devices · all providers}}",
+    "workbench.page.usageStats.oneDevice": "Per-request ledger of {device} · all providers",
     "workbench.page.usageStats.subtitle": "Local per-request ledger · all providers",
     "workbench.page.usageStats.title": "Usage Stats",
     "workbench.placeholder.resets": "Cycle, refill and forecast views are on their way.",
@@ -8335,6 +8764,8 @@ export const messages: {
     "workbench.sessions.details": "Details",
     "workbench.sessions.details.collapsed": "Collapsed",
     "workbench.sessions.details.expanded": "Expanded",
+    "workbench.sessions.device.help": "Show sessions from all your devices or from one",
+    "workbench.sessions.device.loading": "Loading sessions from your other devices…",
     "workbench.sessions.duration.lessThanSecond": "<1s",
     "workbench.sessions.duration.seconds": "{seconds}s",
     "workbench.sessions.empty.filtersNoMatchDetail": "No indexed session matches the current harness, date and folder filters. Widen them to see more.",
@@ -8488,6 +8919,25 @@ export const messages: {
     "workbench.sessions.rail.threadsIncluded": "{count, plural, one {Includes 1 thread} other {Includes # threads}}",
     "workbench.sessions.range.all": "Any time",
     "workbench.sessions.refreshHelp": "Rescan the session logs on disk",
+    "workbench.sessions.remote.empty": "This conversation has no text to show.",
+    "workbench.sessions.remote.excerpt": "Shows part of the conversation; the middle was left out to keep it small.",
+    "workbench.sessions.remote.excerptHead": "Shows the first {head} messages.",
+    "workbench.sessions.remote.excerptHeadTail": "Shows the first {head} and last {tail} messages; the middle was left out.",
+    "workbench.sessions.remote.fetching": "Getting this conversation from {device}…",
+    "workbench.sessions.remote.gap": "{count, plural, one {# message left out} other {# messages left out}}",
+    "workbench.sessions.remote.gapUnknown": "Some messages left out",
+    "workbench.sessions.remote.localOnly": "This session ran on {device}. Resume, Show in Finder, convert and Move to Trash work on that device.",
+    "workbench.sessions.remote.menuNote": "From another device: resume or delete it there",
+    "workbench.sessions.remote.notFound.detail": "{device} no longer has this session, or it's older than 90 days.",
+    "workbench.sessions.remote.notFound.title": "This conversation is gone",
+    "workbench.sessions.remote.notShared.detail": "{device} doesn't send conversation text. To read it here, turn on Conversation text in Settings › Device Sync on that device.",
+    "workbench.sessions.remote.notShared.title": "This conversation isn't shared",
+    "workbench.sessions.remote.offline.detail": "The conversation arrives once {device} is awake and online. To read conversations while it sleeps, turn on sending recent conversations ahead of time in that device's Device Sync settings.",
+    "workbench.sessions.remote.offline.title": "{device} is asleep or offline",
+    "workbench.sessions.remote.unavailable.detail": "Device sync isn't reachable right now. Check Settings › Device Sync, then try again.",
+    "workbench.sessions.remote.unavailable.title": "Couldn't get this conversation",
+    "workbench.sessions.remote.waiting.detail": "It appears here as soon as {device} answers, usually within seconds. Vibe Bar keeps asking while this is open.",
+    "workbench.sessions.remote.waiting.title": "Asked {device} for this conversation",
     "workbench.sessions.resume.heading": "RESUME",
     "workbench.sessions.resume.inTerminal": "Resume in {terminal}",
     "workbench.sessions.resume.none": "This session has no command-line entry point.",
@@ -9172,6 +9622,7 @@ export const messages: {
   "zh-Hans": {
     "common.add": "添加",
     "common.all": "全部",
+    "common.allDevices": "所有设备",
     "common.auto": "自动",
     "common.cancel": "取消",
     "common.clear": "清除",
@@ -9593,6 +10044,12 @@ export const messages: {
     "popover.machines.sequence": "序号 {value}",
     "popover.machines.thirtyDayCost": "近 30 天花费",
     "popover.misc.copyFallback": "副本 {ordinal}",
+    "popover.overview.devices.accessibility": "花费统计范围：{scope}",
+    "popover.overview.devices.all": "{count, plural, other {全部 # 台}}",
+    "popover.overview.devices.count": "{count, plural, other {# 台设备}}",
+    "popover.overview.devices.help": "这些总计包含你的所有设备。点按可查看各设备，或只统计本机。",
+    "popover.overview.devices.note": "每次请求只在发起它的设备上计一次。在「设备」页中设为不计入总计的设备不包含在内。",
+    "popover.overview.devices.scope": "统计哪些设备",
     "popover.refreshGoogleAI": "刷新 Gemini Web + AntiGravity",
     "popover.refreshSpaceXAI": "刷新 Grok + Cursor",
     "popover.showPage": "显示{page}",
@@ -9971,6 +10428,16 @@ export const messages: {
     "settings.deleteGeminiCookies": "删除 Gemini 的 cookies",
     "settings.deleteGrokCookies": "删除 Grok 的 cookies",
     "settings.deleteProviderCookies": "删除 {provider} cookies",
+    "settings.deviceSync.activity.adopted": "已换成 {device} 上的版本",
+    "settings.deviceSync.activity.installed": "从 {device} 安装",
+    "settings.deviceSync.activity.keptBoth": "两份都保留，{device} 的副本以新名称添加",
+    "settings.deviceSync.activity.merged": "已合并 {device} 的更改",
+    "settings.deviceSync.activity.showAll": "显示全部 {count} 条",
+    "settings.deviceSync.activity.showFewer": "收起",
+    "settings.deviceSync.activity.title": "来自其他设备的近期更改",
+    "settings.deviceSync.activity.undone": "已撤销",
+    "settings.deviceSync.activity.updated": "已按 {device} 更新",
+    "settings.deviceSync.activity.updatedAutomatically": "已自动按 {device} 更新",
     "settings.deviceSync.add.approve": "批准",
     "settings.deviceSync.add.approving": "正在批准…",
     "settings.deviceSync.add.button": "添加设备…",
@@ -10037,6 +10504,7 @@ export const messages: {
     "settings.deviceSync.folders.detail": "这些文件夹里的 token 和花费照常统计，只是文件夹路径不会发出本机。",
     "settings.deviceSync.folders.remove": "不再排除 {folder}",
     "settings.deviceSync.folders.title": "排除的文件夹",
+    "settings.deviceSync.fromDevice": "来自 {device}",
     "settings.deviceSync.groupID": "同步组 ID",
     "settings.deviceSync.groupIDInvalid": "同步组 ID 不完整。",
     "settings.deviceSync.intro": "在任意一台 Mac 上查看所有 Mac 的用量和花费，其他 Mac 休眠时也能看。",
@@ -10081,12 +10549,105 @@ export const messages: {
     "settings.deviceSync.leave.detail": "本机将停止同步，其他设备不受影响。",
     "settings.deviceSync.leave.title": "退出同步组",
     "settings.deviceSync.leftKeysBehind": "本机已退出同步组。旧密钥会在 Keychain 解锁后自动删除。",
+    "settings.deviceSync.library.chip.conflict": "两边都改了",
+    "settings.deviceSync.library.chip.inSync": "已同步",
+    "settings.deviceSync.library.chip.kept": "保留本机版本",
+    "settings.deviceSync.library.chip.newerHere": "本机较新",
+    "settings.deviceSync.library.chip.notSynced": "未同步",
+    "settings.deviceSync.library.chip.onlyOn": "仅在 {device} 上",
+    "settings.deviceSync.library.chip.problem": "无法同步",
+    "settings.deviceSync.library.chip.removedOn": "{device} 已删除",
+    "settings.deviceSync.library.chip.shared": "已共享",
+    "settings.deviceSync.library.chip.update": "{device} 有更新",
+    "settings.deviceSync.library.chipAccessibility": "同步状态：{state}",
+    "settings.deviceSync.library.chipHelp": "设备同步状态。点按查看详情和选项。",
+    "settings.deviceSync.library.choice.keepMine": "保留我的",
+    "settings.deviceSync.library.choice.notNow": "暂不",
+    "settings.deviceSync.library.choice.startSyncing": "开始同步",
+    "settings.deviceSync.library.choice.stopSyncing": "不再同步",
+    "settings.deviceSync.library.choice.useTheirs": "用对方的",
+    "settings.deviceSync.library.error.busy": "还有一项更改正在进行，请稍后再试。",
+    "settings.deviceSync.library.error.changed": "在你决定时它又变了，请重新查看后再选。",
+    "settings.deviceSync.library.error.confirm": "请先按名称确认安装；其他设备的内容未经你确认不会安装。",
+    "settings.deviceSync.library.error.conflict": "两个版本改了同一部分，请逐段处理。",
+    "settings.deviceSync.library.error.invalid": "其中有无法同步的文件，比如链接或特殊文件。请移除它们，或只留在本机。",
+    "settings.deviceSync.library.error.tooLarge": "内容太大无法同步：技能最多 8 MB，AGENTS.md 最多 256 KB。请精简，或只留在本机。",
+    "settings.deviceSync.library.error.unavailable": "设备同步目前没有运行。请检查「设置 › 设备同步」后再试。",
+    "settings.deviceSync.library.explain.conflict": "本机和 {device} 在上次一致之后都改过它。请选一个，或以不同名称两份都保留。",
+    "settings.deviceSync.library.explain.inSync": "所有设备上的这一项都相同。",
+    "settings.deviceSync.library.explain.kept": "你选择了保留本机版本。其他设备再有更新时会再次询问。",
+    "settings.deviceSync.library.explain.newerHere": "本机的版本较新，其他设备下次检查时会收到。",
+    "settings.deviceSync.library.explain.notSynced": "这一项只留在本机。链接的、内置的和配套的技能不会同步。",
+    "settings.deviceSync.library.explain.onlyOn": "{device} 上有这一项，本机没有。需要的话可以安装。",
+    "settings.deviceSync.library.explain.problem": "这一项按现在的样子无法同步。",
+    "settings.deviceSync.library.explain.removedOn": "{device} 删除了这一项。本机的副本会保留，除非你自己删除。",
+    "settings.deviceSync.library.explain.shared": "这一项目前只在本机，已发送给你的其他设备。",
+    "settings.deviceSync.library.explain.update": "{device} 上有较新的版本。可以换成它，也可以保留本机的。",
+    "settings.deviceSync.library.files.added": "{count, plural, other {新增 # 个文件}}",
+    "settings.deviceSync.library.files.changed": "{count, plural, other {修改 # 个文件}}",
+    "settings.deviceSync.library.files.more": "{count, plural, other {还有 # 个}}",
+    "settings.deviceSync.library.files.removed": "{count, plural, other {删除 # 个文件}}",
+    "settings.deviceSync.library.files.separator": "，",
+    "settings.deviceSync.library.instructions.apply": "保存合并结果",
+    "settings.deviceSync.library.instructions.detail": "对 ~/.agents/AGENTS.md 的修改会在一分钟内同步到其他设备。标记为仅本机的段落不会发出。",
+    "settings.deviceSync.library.instructions.markerHow": "把内容放在这两行之间。Vibe Bar 发送时会略过它，收到更改时会把它放回原处。",
+    "settings.deviceSync.library.instructions.markerTitle": "让某段内容只留在本机",
+    "settings.deviceSync.library.instructions.ready": "每一段都已选择。",
+    "settings.deviceSync.library.instructions.remaining": "{count, plural, other {还有 # 段未选择}}",
+    "settings.deviceSync.library.instructions.removed": "（此段已删除）",
+    "settings.deviceSync.library.instructions.resolve": "处理冲突…",
+    "settings.deviceSync.library.instructions.resolveDetail": "本机和 {device} 改了相同的段落。请为每一段选一个版本，文件其余部分会自动合并。",
+    "settings.deviceSync.library.instructions.resolveTitle": "处理 AGENTS.md 冲突",
+    "settings.deviceSync.library.instructions.result": "合并后的内容",
+    "settings.deviceSync.library.instructions.title": "各设备上的 AGENTS.md",
+    "settings.deviceSync.library.instructions.untitled": "开头部分",
+    "settings.deviceSync.library.offered.detail": "你选择之前，不会安装任何技能。",
+    "settings.deviceSync.library.offered.none": "没有待安装的技能。",
+    "settings.deviceSync.library.offered.review": "查看",
+    "settings.deviceSync.library.offered.sheetDetail": "只有点「安装」的技能才会安装。选「暂不」后会隐藏，直到它在其他设备上有变化。",
+    "settings.deviceSync.library.offered.title": "{count, plural, other {其他设备上有 # 个新技能}}",
     "settings.deviceSync.neverSynced": "尚未同步",
     "settings.deviceSync.onlyThisMac": "还没有其他设备。",
     "settings.deviceSync.paused.detail": "要恢复同步，请在「设置 › 花费数据」中关闭隐私模式。",
     "settings.deviceSync.paused.title": "隐私模式下已暂停",
     "settings.deviceSync.privacy": "token 用量、花费和项目文件夹路径经中转服务器加密传送，服务器看不到内容；登录信息、Cookie 和对话不会发送。",
     "settings.deviceSync.probes": "Linux 探针（旧版）",
+    "settings.deviceSync.quota.from": "来自 {device}，{when}",
+    "settings.deviceSync.quota.help": "另一台设备的读数比本机更新，这里显示的是它的读数。",
+    "settings.deviceSync.range.attention.instructions": "AGENTS.md 在本机和其他设备上都改过，请到 AGENTS.md 页面选择保留哪些内容。",
+    "settings.deviceSync.range.attention.settings": "有设置在本机和其他设备上都改过，请在下方「同步的设置」中选择。",
+    "settings.deviceSync.range.attention.skills": "其他设备的技能在等你决定，请到「技能」页处理。",
+    "settings.deviceSync.range.attentionDetail": "其他设备发来的部分内容需要你决定，请在对应位置处理：技能、全局指令或下方的设置列表。",
+    "settings.deviceSync.range.cadence": "每分钟检查一次，只发送有变化的部分",
+    "settings.deviceSync.range.error.other": "这一项没有同步成功。Vibe Bar 每分钟重试一次；如果一直失败，请点「立即同步」。",
+    "settings.deviceSync.range.error.relay": "连不上中转服务器。Vibe Bar 每分钟重试一次；如果一直连不上，请检查网络。",
+    "settings.deviceSync.range.error.storage": "没有空间保存同步数据。腾出空间后会自动继续同步。",
+    "settings.deviceSync.range.instructions.detail": "共享的 ~/.agents/AGENTS.md。标记为仅本机的段落不会发出。",
+    "settings.deviceSync.range.instructions.title": "全局指令（AGENTS.md）",
+    "settings.deviceSync.range.items": "{count, plural, other {# 项}}",
+    "settings.deviceSync.range.off.confirm": "停止同步",
+    "settings.deviceSync.range.off.detail": "本机已发出的这部分内容会从其他设备上移除，它们自己的数据不受影响。",
+    "settings.deviceSync.range.off.title": "停止同步「{scope}」？",
+    "settings.deviceSync.range.quota.detail": "各套餐的已用额度和重置时间，让每台设备都显示最新读数。",
+    "settings.deviceSync.range.received": "上次接收：{when}",
+    "settings.deviceSync.range.sectionTitle": "同步内容",
+    "settings.deviceSync.range.sent": "上次发送：{when}",
+    "settings.deviceSync.range.sessions.detail": "会话标题、项目、模型和时间，不含对话内容。",
+    "settings.deviceSync.range.settings.detail": "几项显示偏好，比如语言和信息密度。",
+    "settings.deviceSync.range.skills.detail": "共享技能库里的技能。其他设备的新技能要你确认后才会安装。",
+    "settings.deviceSync.range.state.attention": "需要你处理（{count}）",
+    "settings.deviceSync.range.state.failed": "同步失败",
+    "settings.deviceSync.range.state.notYet": "尚未发送",
+    "settings.deviceSync.range.state.sending": "正在发送…",
+    "settings.deviceSync.range.state.waiting": "等待发送",
+    "settings.deviceSync.range.transcripts.budget": "本机最多为其他设备保留 {size} 的对话内容，超出时先移除最早的。",
+    "settings.deviceSync.range.transcripts.cadence": "只在其他设备请求时发送对应的对话",
+    "settings.deviceSync.range.transcripts.cadencePrepush": "提前发送最近的对话，其余在请求时发送",
+    "settings.deviceSync.range.transcripts.detail": "其他设备要查看某段对话时，把对话的文字内容发给它们。默认关闭，需要你手动开启。",
+    "settings.deviceSync.range.transcripts.prepush": "提前发送最近的对话，本机休眠时也能在其他设备上查看",
+    "settings.deviceSync.range.transcripts.title": "对话内容",
+    "settings.deviceSync.range.usage.detail": "每次请求的 token 用量、花费和所属项目文件夹。",
+    "settings.deviceSync.range.usage.title": "用量和花费",
     "settings.deviceSync.recover.checking": "正在验证密钥…",
     "settings.deviceSync.recover.confirm": "找回",
     "settings.deviceSync.recover.devices": "哪些设备还在你手里？",
@@ -10109,6 +10670,12 @@ export const messages: {
     "settings.deviceSync.remove.detail": "它将停止同步，已传来的用量会保留。",
     "settings.deviceSync.remove.label": "移除“{device}”",
     "settings.deviceSync.remove.title": "将“{device}”移出同步组？",
+    "settings.deviceSync.setting.density": "弹窗信息密度",
+    "settings.deviceSync.setting.detail": "只有这些设置会在设备间同步。账号、文件夹、隐私等与本机有关的设置不会发出。",
+    "settings.deviceSync.setting.displayMode": "额度显示方式",
+    "settings.deviceSync.setting.lastChange": "最近一次来自其他设备的更改",
+    "settings.deviceSync.setting.menuBarText": "菜单栏文字",
+    "settings.deviceSync.setting.sectionTitle": "同步的设置",
     "settings.deviceSync.state.asleep": "休眠中",
     "settings.deviceSync.state.current": "已是最新",
     "settings.deviceSync.state.incomplete": "补齐数据中",
@@ -10117,6 +10684,15 @@ export const messages: {
     "settings.deviceSync.state.stale": "有段时间没上线",
     "settings.deviceSync.state.syncing": "正在同步…",
     "settings.deviceSync.state.waiting": "等待同步",
+    "settings.deviceSync.summary.accessibility": "设备同步：{state}",
+    "settings.deviceSync.summary.attention": "需要处理（{count}）",
+    "settings.deviceSync.summary.attentionDetail": "有来自其他设备的内容在等你处理，详见下方。",
+    "settings.deviceSync.summary.openHelp": "打开设备同步设置",
+    "settings.deviceSync.summary.paused": "已暂停",
+    "settings.deviceSync.summary.synced": "{when}已同步",
+    "settings.deviceSync.summary.upToDateDetail": "所有同步内容在各设备上都已是最新。",
+    "settings.deviceSync.summary.waiting": "{count, plural, other {# 项待发送}}",
+    "settings.deviceSync.summary.waitingDetail": "有变化的内容会在下次检查时发出，一分钟内完成。",
     "settings.deviceSync.thisMac": "本机",
     "settings.deviceSync.unnamedDevice": "未命名设备 {id}",
     "settings.devin.noCache": "尚无 Devin 套餐缓存。请先运行一次 devin，然后刷新。",
@@ -11302,10 +11878,13 @@ export const messages: {
     "workbench.page.resets.subtitle": "周期、补额与耗尽预测",
     "workbench.page.resets.title": "重置",
     "workbench.page.sessions.subtitle": "搜索并恢复本机 agent 会话",
+    "workbench.page.sessions.subtitleDevices": "搜索并恢复本机和其他设备上的 agent 会话",
     "workbench.page.sessions.title": "会话",
     "workbench.page.settings.subtitle": "外观、厂商、数据、隐私与同步",
     "workbench.page.skills.subtitle": "一个共享技能库 · 覆盖全部 agent CLI",
     "workbench.page.skills.title": "技能",
+    "workbench.page.usageStats.allDevices": "{count, plural, other {# 台设备的逐请求账本 · 全部厂商}}",
+    "workbench.page.usageStats.oneDevice": "{device} 的逐请求账本 · 全部厂商",
     "workbench.page.usageStats.subtitle": "本地逐请求账本 · 全部厂商",
     "workbench.page.usageStats.title": "用量统计",
     "workbench.placeholder.resets": "周期、补额与预测视图即将上线。",
@@ -11384,6 +11963,8 @@ export const messages: {
     "workbench.sessions.details": "详情",
     "workbench.sessions.details.collapsed": "已收起",
     "workbench.sessions.details.expanded": "已展开",
+    "workbench.sessions.device.help": "显示所有设备或某一台设备的会话",
+    "workbench.sessions.device.loading": "正在载入其他设备的会话…",
     "workbench.sessions.duration.lessThanSecond": "<1 秒",
     "workbench.sessions.duration.seconds": "{seconds} 秒",
     "workbench.sessions.empty.filtersNoMatchDetail": "已索引的会话中没有符合当前 harness、时间与目录筛选的会话。放宽筛选即可看到更多。",
@@ -11537,6 +12118,25 @@ export const messages: {
     "workbench.sessions.rail.threadsIncluded": "含 {count, plural, other {# 个}}子线程",
     "workbench.sessions.range.all": "全部时间",
     "workbench.sessions.refreshHelp": "重新扫描磁盘上的会话日志",
+    "workbench.sessions.remote.empty": "这段对话没有可显示的文字。",
+    "workbench.sessions.remote.excerpt": "只显示对话的一部分，中间内容为节省空间已略去。",
+    "workbench.sessions.remote.excerptHead": "显示前 {head} 条消息。",
+    "workbench.sessions.remote.excerptHeadTail": "显示前 {head} 条和最后 {tail} 条消息，中间已略去。",
+    "workbench.sessions.remote.fetching": "正在从 {device} 获取这段对话…",
+    "workbench.sessions.remote.gap": "{count, plural, other {略去 # 条消息}}",
+    "workbench.sessions.remote.gapUnknown": "略去部分消息",
+    "workbench.sessions.remote.localOnly": "这个会话运行在 {device} 上。恢复、在访达中显示、转换和移到废纸篓都需要在那台设备上操作。",
+    "workbench.sessions.remote.menuNote": "来自其他设备：请在那台设备上继续或删除",
+    "workbench.sessions.remote.notFound.detail": "{device} 上已没有这个会话，或它已超过 90 天。",
+    "workbench.sessions.remote.notFound.title": "这段对话已不存在",
+    "workbench.sessions.remote.notShared.detail": "{device} 没有开启发送对话内容。要在这里查看，请在那台设备的「设置 › 设备同步」中开启「对话内容」。",
+    "workbench.sessions.remote.notShared.title": "这段对话未共享",
+    "workbench.sessions.remote.offline.detail": "{device} 唤醒并联网后，这段对话就会送达。如果想在它休眠时也能查看，请在那台设备的设备同步设置中开启「提前发送最近的对话」。",
+    "workbench.sessions.remote.offline.title": "{device} 正在休眠或离线",
+    "workbench.sessions.remote.unavailable.detail": "设备同步目前无法使用。请检查「设置 › 设备同步」后重试。",
+    "workbench.sessions.remote.unavailable.title": "无法获取这段对话",
+    "workbench.sessions.remote.waiting.detail": "{device} 一回应就会显示在这里，通常只需几秒。这里打开期间 Vibe Bar 会继续请求。",
+    "workbench.sessions.remote.waiting.title": "已向 {device} 请求这段对话",
     "workbench.sessions.resume.heading": "恢复命令",
     "workbench.sessions.resume.inTerminal": "在 {terminal} 中恢复",
     "workbench.sessions.resume.none": "该会话没有命令行入口。",

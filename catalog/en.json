@@ -14204,6 +14204,758 @@
     "settings.deviceSync.recover.doneDetail": {
       "value": "This Mac is in the group again.",
       "comment": "Device Sync, sheet that recovers the group with the recovery key. Under the result headline."
+    },
+    "common.allDevices": {
+      "value": "All devices",
+      "comment": "Choice and total label covering every device in the sync group."
+    },
+    "settings.deviceSync.fromDevice": {
+      "value": "From {device}",
+      "comment": "Where a session, skill or reading came from: another device's name.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "settings.deviceSync.range.sectionTitle": {
+      "value": "What syncs",
+      "comment": "Settings › Device Sync card listing each kind of data that syncs, with a switch each."
+    },
+    "settings.deviceSync.range.usage.title": {
+      "value": "Usage and cost",
+      "comment": "Row title in What syncs."
+    },
+    "settings.deviceSync.range.usage.detail": {
+      "value": "Tokens and cost of each request, and the project folder it came from.",
+      "comment": "What the Usage row sends, in plain words."
+    },
+    "settings.deviceSync.range.quota.detail": {
+      "value": "How much of each plan is used and when it resets, so every device shows the newest reading.",
+      "comment": "What the Quotas row sends."
+    },
+    "settings.deviceSync.range.sessions.detail": {
+      "value": "Session titles, projects, models and times. Not what was said.",
+      "comment": "What the Sessions row sends."
+    },
+    "settings.deviceSync.range.transcripts.title": {
+      "value": "Conversation text",
+      "comment": "Row title in What syncs for sharing the text of conversations."
+    },
+    "settings.deviceSync.range.transcripts.detail": {
+      "value": "Sends the text of your conversations to your other devices when they ask to read one. Off until you turn it on.",
+      "comment": "What the Conversation text row sends. Must say plainly that conversation content leaves this Mac."
+    },
+    "settings.deviceSync.range.skills.detail": {
+      "value": "Your shared skills. A skill from another device is installed only after you confirm it.",
+      "comment": "What the Skills row sends."
+    },
+    "settings.deviceSync.range.instructions.title": {
+      "value": "Instructions (AGENTS.md)",
+      "comment": "Row title in What syncs for the shared AGENTS.md file."
+    },
+    "settings.deviceSync.range.instructions.detail": {
+      "value": "The shared ~/.agents/AGENTS.md. Blocks you mark as local-only stay on this Mac.",
+      "comment": "What the Instructions row sends."
+    },
+    "settings.deviceSync.range.settings.detail": {
+      "value": "A few display preferences, such as language and density.",
+      "comment": "What the Settings row sends."
+    },
+    "settings.deviceSync.range.cadence": {
+      "value": "Checks every minute and sends only what changed",
+      "comment": "How often a kind of data syncs, under its row."
+    },
+    "settings.deviceSync.range.transcripts.cadence": {
+      "value": "Sends a conversation only when another device asks for it",
+      "comment": "How conversation text is sent, without sending ahead."
+    },
+    "settings.deviceSync.range.transcripts.cadencePrepush": {
+      "value": "Sends recent conversations ahead of time, others when asked",
+      "comment": "How conversation text is sent, with sending ahead on."
+    },
+    "settings.deviceSync.range.transcripts.prepush": {
+      "value": "Also send recent conversations ahead of time, so they can be read while this Mac sleeps",
+      "comment": "Checkbox under the Conversation text row."
+    },
+    "settings.deviceSync.range.transcripts.budget": {
+      "value": "This Mac keeps at most {size} of conversation text for your other devices; the oldest goes first.",
+      "comment": "The size limit under the pre-send option. size is a formatted byte count such as 64 MB.",
+      "placeholders": {
+        "size": "string"
+      }
+    },
+    "settings.deviceSync.range.sent": {
+      "value": "Sent {when}",
+      "comment": "When this Mac last sent this kind of data. when is relative, e.g. 3 minutes ago.",
+      "placeholders": {
+        "when": "string"
+      }
+    },
+    "settings.deviceSync.range.received": {
+      "value": "Received {when}",
+      "comment": "When this kind of data last arrived from another device.",
+      "placeholders": {
+        "when": "string"
+      }
+    },
+    "settings.deviceSync.range.items": {
+      "value": "{count, plural, one {# item} other {# items}}",
+      "comment": "How many skills, instructions or settings a row covers.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "settings.deviceSync.range.state.notYet": {
+      "value": "Nothing sent yet",
+      "comment": "State chip: switched on, nothing has gone either way yet."
+    },
+    "settings.deviceSync.range.state.sending": {
+      "value": "Sending…",
+      "comment": "State chip: changes are being sent now."
+    },
+    "settings.deviceSync.range.state.waiting": {
+      "value": "Waiting to send",
+      "comment": "State chip: changes not sent yet; they go on the next check."
+    },
+    "settings.deviceSync.range.state.attention": {
+      "value": "Needs your attention ({count})",
+      "comment": "State chip: count items from other devices wait for a decision.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "settings.deviceSync.range.state.failed": {
+      "value": "Couldn't sync",
+      "comment": "State chip: the last attempt failed; a sentence below says why."
+    },
+    "settings.deviceSync.range.attentionDetail": {
+      "value": "Some things from your other devices wait for your choice. Review them where they appear: Skills, Instructions or the settings list below.",
+      "comment": "Under a row that needs attention."
+    },
+    "settings.deviceSync.range.error.relay": {
+      "value": "Couldn't reach the relay. Vibe Bar tries again every minute; if this lasts, check the network.",
+      "comment": "A background sync failed because the relay did not answer."
+    },
+    "settings.deviceSync.range.error.storage": {
+      "value": "There is no room to save synced data. Free up space and syncing picks up again by itself.",
+      "comment": "A background sync failed for lack of space."
+    },
+    "settings.deviceSync.range.error.other": {
+      "value": "This didn't sync. Vibe Bar tries again every minute; if it keeps failing, click Sync now.",
+      "comment": "A background sync failed for another reason."
+    },
+    "settings.deviceSync.range.off.title": {
+      "value": "Stop syncing {scope}?",
+      "comment": "Confirmation when switching off one kind of data. scope is its row title.",
+      "placeholders": {
+        "scope": "string"
+      }
+    },
+    "settings.deviceSync.range.off.detail": {
+      "value": "What this Mac already sent for it is removed from your other devices. Their own data stays where it is.",
+      "comment": "Message of the switch-off confirmation."
+    },
+    "settings.deviceSync.range.off.confirm": {
+      "value": "Stop syncing",
+      "comment": "Destructive button of the switch-off confirmation."
+    },
+    "settings.deviceSync.summary.synced": {
+      "value": "Synced {when}",
+      "comment": "Overall sync state, short. when is relative, e.g. 1 minute ago.",
+      "placeholders": {
+        "when": "string"
+      }
+    },
+    "settings.deviceSync.summary.waiting": {
+      "value": "{count, plural, one {# waiting to send} other {# waiting to send}}",
+      "comment": "Overall state: this many kinds of data have changes not sent yet.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "settings.deviceSync.summary.attention": {
+      "value": "Needs attention ({count})",
+      "comment": "Overall state: count things wait for the person.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "settings.deviceSync.summary.attentionDetail": {
+      "value": "Some things from your other devices wait for you. See below.",
+      "comment": "Second line of the overall state when something needs attention."
+    },
+    "settings.deviceSync.summary.paused": {
+      "value": "Paused",
+      "comment": "Overall state while privacy mode pauses sync."
+    },
+    "settings.deviceSync.summary.openHelp": {
+      "value": "Open Device Sync settings",
+      "comment": "Tooltip of the compact sync indicator."
+    },
+    "settings.deviceSync.summary.accessibility": {
+      "value": "Device sync: {state}",
+      "comment": "VoiceOver label of the compact sync indicator.",
+      "placeholders": {
+        "state": "string"
+      }
+    },
+    "settings.deviceSync.setting.sectionTitle": {
+      "value": "Settings that sync",
+      "comment": "Settings › Device Sync card listing the settings that travel."
+    },
+    "settings.deviceSync.setting.detail": {
+      "value": "Only these travel between your devices. Accounts, folders, privacy and everything else about this Mac stay here.",
+      "comment": "Explanation at the top of Settings that sync."
+    },
+    "settings.deviceSync.setting.displayMode": {
+      "value": "Quota display",
+      "comment": "Name of the setting that shows quota as used or remaining."
+    },
+    "settings.deviceSync.setting.density": {
+      "value": "Popover density",
+      "comment": "Name of the popover density setting."
+    },
+    "settings.deviceSync.setting.menuBarText": {
+      "value": "Text in the menu bar",
+      "comment": "Name of the setting that shows text in the menu bar."
+    },
+    "settings.deviceSync.activity.title": {
+      "value": "Recent changes from other devices",
+      "comment": "Settings › Device Sync card listing what other devices changed here."
+    },
+    "settings.deviceSync.activity.installed": {
+      "value": "Installed from {device}",
+      "comment": "Activity line under an item's name.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "settings.deviceSync.activity.updated": {
+      "value": "Updated from {device}",
+      "comment": "Activity line: the person took an update.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "settings.deviceSync.activity.updatedAutomatically": {
+      "value": "Updated from {device} automatically",
+      "comment": "Activity line: an update applied by itself.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "settings.deviceSync.activity.adopted": {
+      "value": "Replaced with the version from {device}",
+      "comment": "Activity line: the person chose the other device's version.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "settings.deviceSync.activity.keptBoth": {
+      "value": "Kept both; the copy from {device} was added under a new name",
+      "comment": "Activity line: both versions were kept.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "settings.deviceSync.activity.merged": {
+      "value": "Merged changes from {device}",
+      "comment": "Activity line: AGENTS.md changes were merged.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "settings.deviceSync.activity.undone": {
+      "value": "Undone",
+      "comment": "Tag on an activity line whose change was undone."
+    },
+    "settings.deviceSync.activity.showAll": {
+      "value": "Show all {count}",
+      "comment": "Link under the activity list.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "settings.deviceSync.activity.showFewer": {
+      "value": "Show fewer",
+      "comment": "Link under the expanded activity list."
+    },
+    "settings.deviceSync.library.chip.inSync": {
+      "value": "In sync",
+      "comment": "Sync state chip: the same on all devices."
+    },
+    "settings.deviceSync.library.chip.shared": {
+      "value": "Shared",
+      "comment": "Sync state chip: only here so far, and sent to the other devices."
+    },
+    "settings.deviceSync.library.chip.newerHere": {
+      "value": "Newer here",
+      "comment": "Sync state chip: this Mac has the newer version."
+    },
+    "settings.deviceSync.library.chip.update": {
+      "value": "Update from {device}",
+      "comment": "Sync state chip: another device has a newer version.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "settings.deviceSync.library.chip.conflict": {
+      "value": "Both changed",
+      "comment": "Sync state chip: this Mac and another device both changed it."
+    },
+    "settings.deviceSync.library.chip.onlyOn": {
+      "value": "Only on {device}",
+      "comment": "Sync state chip: another device has it and this Mac does not.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "settings.deviceSync.library.chip.removedOn": {
+      "value": "Removed on {device}",
+      "comment": "Sync state chip: another device removed it.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "settings.deviceSync.library.chip.kept": {
+      "value": "Kept this Mac's",
+      "comment": "Sync state chip: the person chose this Mac's version."
+    },
+    "settings.deviceSync.library.chip.notSynced": {
+      "value": "Not synced",
+      "comment": "Sync state chip: this stays on this Mac."
+    },
+    "settings.deviceSync.library.chip.problem": {
+      "value": "Can't sync",
+      "comment": "Sync state chip: it cannot be synced as it is."
+    },
+    "settings.deviceSync.library.choice.useTheirs": {
+      "value": "Use theirs",
+      "comment": "Button: take the other device's version."
+    },
+    "settings.deviceSync.library.choice.keepMine": {
+      "value": "Keep mine",
+      "comment": "Button: keep this Mac's version."
+    },
+    "settings.deviceSync.library.choice.notNow": {
+      "value": "Not now",
+      "comment": "Button: do not install an offered skill; it asks again if it changes."
+    },
+    "settings.deviceSync.library.choice.stopSyncing": {
+      "value": "Don't sync",
+      "comment": "Button: keep this skill on this Mac only."
+    },
+    "settings.deviceSync.library.choice.startSyncing": {
+      "value": "Sync it",
+      "comment": "Button: sync a skill that was kept on this Mac only."
+    },
+    "settings.deviceSync.library.error.changed": {
+      "value": "It changed while you were deciding. Look again and choose.",
+      "comment": "A sync decision failed because the item changed."
+    },
+    "settings.deviceSync.library.error.busy": {
+      "value": "Another change is still being applied. Try again in a moment.",
+      "comment": "A sync decision failed because another one runs."
+    },
+    "settings.deviceSync.library.error.tooLarge": {
+      "value": "It's too large to sync: skills up to 8 MB, AGENTS.md up to 256 KB. Make it smaller or keep it on this Mac only.",
+      "comment": "An item is over the sync size limit."
+    },
+    "settings.deviceSync.library.error.invalid": {
+      "value": "It holds files that can't be synced, such as links or special files. Remove them, or keep it on this Mac only.",
+      "comment": "An item has content sync refuses."
+    },
+    "settings.deviceSync.library.error.confirm": {
+      "value": "Install it by name first; nothing from another device is installed without your confirmation.",
+      "comment": "A sync decision needs the first install confirmed."
+    },
+    "settings.deviceSync.library.error.conflict": {
+      "value": "Both versions changed the same part. Resolve it section by section.",
+      "comment": "AGENTS.md cannot be taken whole; sections conflict."
+    },
+    "settings.deviceSync.library.error.unavailable": {
+      "value": "Device sync isn't running right now. Check Settings › Device Sync, then try again.",
+      "comment": "A sync decision failed because sync is not running."
+    },
+    "settings.deviceSync.library.explain.inSync": {
+      "value": "This is the same on all your devices.",
+      "comment": "Sync details: in sync."
+    },
+    "settings.deviceSync.library.explain.shared": {
+      "value": "This exists only on this Mac so far and has been sent to your other devices.",
+      "comment": "Sync details: shared."
+    },
+    "settings.deviceSync.library.explain.newerHere": {
+      "value": "This Mac has a newer version; your other devices get it on their next check.",
+      "comment": "Sync details: newer here."
+    },
+    "settings.deviceSync.library.explain.update": {
+      "value": "{device} has a newer version. Use it, or keep this Mac's.",
+      "comment": "Sync details: update available.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "settings.deviceSync.library.explain.conflict": {
+      "value": "This Mac and {device} both changed this since they last matched. Choose one, or keep both under different names.",
+      "comment": "Sync details: both changed.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "settings.deviceSync.library.explain.onlyOn": {
+      "value": "{device} has this and this Mac doesn't. Install it if you want it here.",
+      "comment": "Sync details: only on another device.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "settings.deviceSync.library.explain.removedOn": {
+      "value": "{device} removed this. Your copy here stays until you remove it yourself.",
+      "comment": "Sync details: removed on another device.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "settings.deviceSync.library.explain.kept": {
+      "value": "You chose to keep this Mac's version. A newer change from another device asks again.",
+      "comment": "Sync details: kept this Mac's."
+    },
+    "settings.deviceSync.library.explain.notSynced": {
+      "value": "This stays on this Mac. Linked, built-in and companion skills never sync.",
+      "comment": "Sync details: not synced."
+    },
+    "settings.deviceSync.library.explain.problem": {
+      "value": "This can't be synced as it is.",
+      "comment": "Sync details: a problem; a sentence below says what to do."
+    },
+    "settings.deviceSync.library.files.added": {
+      "value": "{count, plural, one {# file added} other {# files added}}",
+      "comment": "File difference summary for a skill version.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "settings.deviceSync.library.files.changed": {
+      "value": "{count, plural, one {# file changed} other {# files changed}}",
+      "comment": "File difference summary for a skill version.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "settings.deviceSync.library.files.removed": {
+      "value": "{count, plural, one {# file removed} other {# files removed}}",
+      "comment": "File difference summary for a skill version.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "settings.deviceSync.library.files.separator": {
+      "value": ", ",
+      "comment": "Joins the parts of a file difference summary."
+    },
+    "settings.deviceSync.library.files.more": {
+      "value": "{count, plural, one {and # more} other {and # more}}",
+      "comment": "Under a shortened list of differing files.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "settings.deviceSync.library.chipHelp": {
+      "value": "Device sync state. Click for details and choices.",
+      "comment": "Tooltip of a skill row's sync chip."
+    },
+    "settings.deviceSync.library.chipAccessibility": {
+      "value": "Sync: {state}",
+      "comment": "VoiceOver label of a skill row's sync chip.",
+      "placeholders": {
+        "state": "string"
+      }
+    },
+    "settings.deviceSync.library.offered.title": {
+      "value": "{count, plural, one {# skill available from your other devices} other {# skills available from your other devices}}",
+      "comment": "Banner above the Skills list.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "settings.deviceSync.library.offered.detail": {
+      "value": "Nothing is installed until you choose it.",
+      "comment": "Second line of the offered skills banner."
+    },
+    "settings.deviceSync.library.offered.review": {
+      "value": "Review",
+      "comment": "Button on the offered skills banner."
+    },
+    "settings.deviceSync.library.offered.sheetDetail": {
+      "value": "A skill is installed only when you click Install for it. Not now hides it until it changes on the other device.",
+      "comment": "Explanation in the offered skills sheet."
+    },
+    "settings.deviceSync.library.offered.none": {
+      "value": "No skills are waiting.",
+      "comment": "Empty offered skills sheet."
+    },
+    "settings.deviceSync.library.instructions.title": {
+      "value": "AGENTS.md on your devices",
+      "comment": "Card title on the Instructions page."
+    },
+    "settings.deviceSync.library.instructions.detail": {
+      "value": "Edits to ~/.agents/AGENTS.md reach your other devices within a minute. Blocks marked local-only stay on this Mac.",
+      "comment": "Explanation on the Instructions page's sync card."
+    },
+    "settings.deviceSync.library.instructions.markerTitle": {
+      "value": "Keep a block on this Mac only",
+      "comment": "Disclosure on the Instructions page's sync card."
+    },
+    "settings.deviceSync.library.instructions.markerHow": {
+      "value": "Put the text between these two lines. Vibe Bar leaves it out of what it sends and puts it back in the same place when a change arrives.",
+      "comment": "How to mark a local-only block in AGENTS.md."
+    },
+    "settings.deviceSync.library.instructions.resolve": {
+      "value": "Resolve…",
+      "comment": "Button opening AGENTS.md conflict resolution."
+    },
+    "settings.deviceSync.library.instructions.resolveTitle": {
+      "value": "Resolve AGENTS.md",
+      "comment": "Title of the conflict resolution sheet."
+    },
+    "settings.deviceSync.library.instructions.resolveDetail": {
+      "value": "This Mac and {device} changed the same sections. Choose a version for each; the rest of the file merges by itself.",
+      "comment": "Explanation in the conflict resolution sheet.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "settings.deviceSync.library.instructions.result": {
+      "value": "The file will read",
+      "comment": "Label over the chosen section text."
+    },
+    "settings.deviceSync.library.instructions.removed": {
+      "value": "(section removed)",
+      "comment": "Stands for a section the version deleted."
+    },
+    "settings.deviceSync.library.instructions.untitled": {
+      "value": "Opening text",
+      "comment": "Name of the part of AGENTS.md before the first heading."
+    },
+    "settings.deviceSync.library.instructions.ready": {
+      "value": "Every section has a choice.",
+      "comment": "Footer of the conflict sheet when complete."
+    },
+    "settings.deviceSync.library.instructions.remaining": {
+      "value": "{count, plural, one {# section left to choose} other {# sections left to choose}}",
+      "comment": "Footer of the conflict sheet.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "settings.deviceSync.library.instructions.apply": {
+      "value": "Save merged file",
+      "comment": "Button that writes the resolved AGENTS.md."
+    },
+    "settings.deviceSync.quota.from": {
+      "value": "From {device}, {when}",
+      "comment": "Note on a quota card whose figures another device read more recently. when is relative.",
+      "placeholders": {
+        "device": "string",
+        "when": "string"
+      }
+    },
+    "settings.deviceSync.quota.help": {
+      "value": "Another device read this quota more recently than this Mac, so these figures are its reading.",
+      "comment": "Tooltip of the quota source note."
+    },
+    "popover.overview.devices.count": {
+      "value": "{count, plural, one {# device} other {# devices}}",
+      "comment": "Chip beside the Overview cost title: how many devices the figures cover.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "popover.overview.devices.all": {
+      "value": "{count, plural, one {All # device} other {All # devices}}",
+      "comment": "Segment: count all devices in the Overview cost card.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "popover.overview.devices.help": {
+      "value": "These totals cover all your devices. Click to see each device or to count this Mac only.",
+      "comment": "Tooltip of the Overview devices chip."
+    },
+    "popover.overview.devices.accessibility": {
+      "value": "Cost covers {scope}",
+      "comment": "VoiceOver label of the Overview devices chip.",
+      "placeholders": {
+        "scope": "string"
+      }
+    },
+    "popover.overview.devices.scope": {
+      "value": "Which devices to count",
+      "comment": "Accessibility label of the device scope picker."
+    },
+    "popover.overview.devices.note": {
+      "value": "Each request counts once, on the device that made it. Devices you leave out of totals on the Devices page are not included.",
+      "comment": "Footnote of the Overview devices breakdown."
+    },
+    "workbench.page.usageStats.allDevices": {
+      "value": "{count, plural, one {Per-request ledger of # device · all providers} other {Per-request ledger of # devices · all providers}}",
+      "comment": "Usage Stats subtitle when every device is included.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "workbench.page.usageStats.oneDevice": {
+      "value": "Per-request ledger of {device} · all providers",
+      "comment": "Usage Stats subtitle with one other device selected.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "workbench.sessions.device.help": {
+      "value": "Show sessions from all your devices or from one",
+      "comment": "Tooltip of the Sessions page device menu."
+    },
+    "workbench.sessions.device.loading": {
+      "value": "Loading sessions from your other devices…",
+      "comment": "Line in the device menu while remote rows load."
+    },
+    "workbench.sessions.remote.fetching": {
+      "value": "Getting this conversation from {device}…",
+      "comment": "Remote conversation pane while fetching.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "workbench.sessions.remote.waiting.title": {
+      "value": "Asked {device} for this conversation",
+      "comment": "Remote conversation pane: the request is out.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "workbench.sessions.remote.waiting.detail": {
+      "value": "It appears here as soon as {device} answers, usually within seconds. Vibe Bar keeps asking while this is open.",
+      "comment": "Remote conversation pane: waiting for the answer.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "workbench.sessions.remote.offline.title": {
+      "value": "{device} is asleep or offline",
+      "comment": "Remote conversation pane: the device is not reachable.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "workbench.sessions.remote.offline.detail": {
+      "value": "The conversation arrives once {device} is awake and online. To read conversations while it sleeps, turn on sending recent conversations ahead of time in that device's Device Sync settings.",
+      "comment": "Remote conversation pane: what to do when the device sleeps.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "workbench.sessions.remote.notShared.title": {
+      "value": "This conversation isn't shared",
+      "comment": "Remote conversation pane: the device does not share text."
+    },
+    "workbench.sessions.remote.notShared.detail": {
+      "value": "{device} doesn't send conversation text. To read it here, turn on Conversation text in Settings › Device Sync on that device.",
+      "comment": "Remote conversation pane: what to do when sharing is off.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "workbench.sessions.remote.notFound.title": {
+      "value": "This conversation is gone",
+      "comment": "Remote conversation pane: the device no longer has it."
+    },
+    "workbench.sessions.remote.notFound.detail": {
+      "value": "{device} no longer has this session, or it's older than 90 days.",
+      "comment": "Remote conversation pane: why it is gone.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "workbench.sessions.remote.unavailable.title": {
+      "value": "Couldn't get this conversation",
+      "comment": "Remote conversation pane: sync is not available."
+    },
+    "workbench.sessions.remote.unavailable.detail": {
+      "value": "Device sync isn't reachable right now. Check Settings › Device Sync, then try again.",
+      "comment": "Remote conversation pane: what to do."
+    },
+    "workbench.sessions.remote.empty": {
+      "value": "This conversation has no text to show.",
+      "comment": "Remote conversation pane with no messages."
+    },
+    "workbench.sessions.remote.excerpt": {
+      "value": "Shows part of the conversation; the middle was left out to keep it small.",
+      "comment": "Note above an excerpted remote conversation."
+    },
+    "workbench.sessions.remote.excerptHeadTail": {
+      "value": "Shows the first {head} and last {tail} messages; the middle was left out.",
+      "comment": "Note above an excerpted remote conversation.",
+      "placeholders": {
+        "head": "int",
+        "tail": "int"
+      }
+    },
+    "workbench.sessions.remote.excerptHead": {
+      "value": "Shows the first {head} messages.",
+      "comment": "Note above a remote conversation cut at its start.",
+      "placeholders": {
+        "head": "int"
+      }
+    },
+    "workbench.sessions.remote.localOnly": {
+      "value": "This session ran on {device}. Resume, Show in Finder, convert and Move to Trash work on that device.",
+      "comment": "Note in the remote conversation pane.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "workbench.sessions.remote.menuNote": {
+      "value": "From another device: resume or delete it there",
+      "comment": "Context menu of a remote session row."
+    },
+    "settings.deviceSync.summary.upToDateDetail": {
+      "value": "Everything that syncs is up to date on all your devices.",
+      "comment": "Second line of the overall state when all is in sync."
+    },
+    "settings.deviceSync.summary.waitingDetail": {
+      "value": "Changes go out on the next check, within a minute.",
+      "comment": "Second line of the overall state when changes wait to be sent."
+    },
+    "settings.deviceSync.range.attention.skills": {
+      "value": "Skills from your other devices wait for your choice on the Skills page.",
+      "comment": "Under the Skills row when it needs attention."
+    },
+    "settings.deviceSync.range.attention.instructions": {
+      "value": "AGENTS.md changed here and on another device. Choose what to keep on the AGENTS.md page.",
+      "comment": "Under the Instructions row when it needs attention."
+    },
+    "settings.deviceSync.range.attention.settings": {
+      "value": "A setting changed here and on another device. Choose in Settings that sync, below.",
+      "comment": "Under the Settings row when it needs attention."
+    },
+    "settings.deviceSync.setting.lastChange": {
+      "value": "Last change from another device",
+      "comment": "Label over the newest received settings change, in Settings that sync."
+    },
+    "workbench.page.sessions.subtitleDevices": {
+      "value": "Search and resume agent sessions from this Mac and your other devices",
+      "comment": "Sessions page subtitle while sessions sync between devices."
+    },
+    "workbench.sessions.remote.gap": {
+      "value": "{count, plural, one {# message left out} other {# messages left out}}",
+      "comment": "Divider where an excerpted remote conversation leaves out its middle.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "workbench.sessions.remote.gapUnknown": {
+      "value": "Some messages left out",
+      "comment": "Divider where an excerpt leaves out an unknown number of messages."
     }
   }
 }
