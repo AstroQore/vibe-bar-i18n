@@ -2454,6 +2454,42 @@
 /* Device Sync, Add a Device sheet. Warning under the six-digit number: approving a wrong number is the one mistake to avoid. */
 "settings.deviceSync.add.warning" = "数字不一致就不要批准。可能有人拿到了你的配对码，批准后就能看到你的用量。";
 
+/* Button on a pending item offered by several devices: the choice and the device it takes the version from. */
+"settings.deviceSync.attention.choiceFrom" = "%1$@（%2$@）";
+
+/* Explanation under the pending sync items sheet's title. */
+"settings.deviceSync.attention.detail" = "每一项都写明发生了什么、涉及哪台设备。可以直接在这里选择，也可以前往对应位置处理。";
+
+/* Pending sync items sheet when everything is decided. */
+"settings.deviceSync.attention.none" = "没有待处理的事项。";
+
+/* Stands for a setting value this Mac has not set, in a pending setting conflict. */
+"settings.deviceSync.attention.notSet" = "未设置";
+
+/* Link on a pending sync item: opens the page where it lives (Skills, AGENTS.md or Settings that sync). */
+"settings.deviceSync.attention.openItem" = "前往处理";
+
+/* Pending item: this Mac and other devices both changed it. devices is one or more device names. */
+"settings.deviceSync.attention.problem.conflict" = "上次一致之后，本机和 %@ 都改过。";
+
+/* Pending item: a skill another device has and this Mac does not. devices is one or more device names. */
+"settings.deviceSync.attention.problem.newSkill" = "%@ 上有这个技能，本机没有。你选择之前不会安装。";
+
+/* Pending item: other devices removed it. devices is one or more device names. */
+"settings.deviceSync.attention.problem.removed" = "%@ 已移除。本机的副本保留。";
+
+/* Pending item: another device has a newer version. devices is one or more device names. */
+"settings.deviceSync.attention.problem.update" = "%@ 有更新的版本。";
+
+/* Button or link that opens the list of sync items waiting for the person. */
+"settings.deviceSync.attention.review" = "查看待处理事项";
+
+/* Pending AGENTS.md conflict: the headings of the sections both sides changed, as a list. */
+"settings.deviceSync.attention.sections" = "双方都改过的小节：%@";
+
+/* Pending setting conflict: this Mac's value and another device's value. */
+"settings.deviceSync.attention.values" = "本机：%1$@ / %2$@：%3$@";
+
 /* Device Sync: label of a pairing code. */
 "settings.deviceSync.code" = "配对码";
 
@@ -2763,6 +2799,9 @@
 /* Tooltip of a skill row's sync chip. */
 "settings.deviceSync.library.chipHelp" = "设备同步状态。点按查看详情和选项。";
 
+/* Button: acknowledge that another device removed it; this Mac's copy stays. */
+"settings.deviceSync.library.choice.acknowledgeRemoval" = "知晓对方已移除";
+
 /* Button: keep this Mac's version. */
 "settings.deviceSync.library.choice.keepMine" = "保留我的";
 
@@ -2867,6 +2906,12 @@
 
 /* Name of the part of AGENTS.md before the first heading. */
 "settings.deviceSync.library.instructions.untitled" = "开头部分";
+
+/* When a version of a skill or AGENTS.md last changed. when is a date and time. */
+"settings.deviceSync.library.modifiedAt" = "最后修改于 %@";
+
+/* Note on a skill sync can't send: path is the link inside the skill folder. */
+"settings.deviceSync.library.notice.symbolicLink" = "%@ 是符号链接，此技能保留在本机。";
 
 /* Second line of the offered skills banner. */
 "settings.deviceSync.library.offered.detail" = "你选择之前，不会安装任何技能。";

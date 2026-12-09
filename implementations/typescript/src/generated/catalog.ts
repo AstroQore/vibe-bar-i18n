@@ -853,6 +853,19 @@ export type MessageKey =
   | "settings.deviceSync.add.title"
   | "settings.deviceSync.add.waiting"
   | "settings.deviceSync.add.warning"
+  | "settings.deviceSync.attention.choiceFrom"
+  | "settings.deviceSync.attention.detail"
+  | "settings.deviceSync.attention.none"
+  | "settings.deviceSync.attention.notSet"
+  | "settings.deviceSync.attention.openItem"
+  | "settings.deviceSync.attention.problem.conflict"
+  | "settings.deviceSync.attention.problem.newSkill"
+  | "settings.deviceSync.attention.problem.removed"
+  | "settings.deviceSync.attention.problem.update"
+  | "settings.deviceSync.attention.review"
+  | "settings.deviceSync.attention.sections"
+  | "settings.deviceSync.attention.title"
+  | "settings.deviceSync.attention.values"
   | "settings.deviceSync.code"
   | "settings.deviceSync.deviceDetail"
   | "settings.deviceSync.error.conflict"
@@ -956,6 +969,7 @@ export type MessageKey =
   | "settings.deviceSync.library.chip.update"
   | "settings.deviceSync.library.chipAccessibility"
   | "settings.deviceSync.library.chipHelp"
+  | "settings.deviceSync.library.choice.acknowledgeRemoval"
   | "settings.deviceSync.library.choice.keepMine"
   | "settings.deviceSync.library.choice.notNow"
   | "settings.deviceSync.library.choice.startSyncing"
@@ -996,6 +1010,8 @@ export type MessageKey =
   | "settings.deviceSync.library.instructions.result"
   | "settings.deviceSync.library.instructions.title"
   | "settings.deviceSync.library.instructions.untitled"
+  | "settings.deviceSync.library.modifiedAt"
+  | "settings.deviceSync.library.notice.symbolicLink"
   | "settings.deviceSync.library.offered.detail"
   | "settings.deviceSync.library.offered.none"
   | "settings.deviceSync.library.offered.review"
@@ -4057,6 +4073,19 @@ export interface MessageParams {
   "settings.deviceSync.add.title": undefined;
   "settings.deviceSync.add.waiting": undefined;
   "settings.deviceSync.add.warning": undefined;
+  "settings.deviceSync.attention.choiceFrom": { "choice": string; "device": string };
+  "settings.deviceSync.attention.detail": undefined;
+  "settings.deviceSync.attention.none": undefined;
+  "settings.deviceSync.attention.notSet": undefined;
+  "settings.deviceSync.attention.openItem": undefined;
+  "settings.deviceSync.attention.problem.conflict": { "devices": string };
+  "settings.deviceSync.attention.problem.newSkill": { "devices": string };
+  "settings.deviceSync.attention.problem.removed": { "devices": string };
+  "settings.deviceSync.attention.problem.update": { "devices": string };
+  "settings.deviceSync.attention.review": undefined;
+  "settings.deviceSync.attention.sections": { "titles": string };
+  "settings.deviceSync.attention.title": { "count": number };
+  "settings.deviceSync.attention.values": { "local": string; "device": string; "remote": string };
   "settings.deviceSync.code": undefined;
   "settings.deviceSync.deviceDetail": { "platform": string; "version": string };
   "settings.deviceSync.error.conflict": undefined;
@@ -4160,6 +4189,7 @@ export interface MessageParams {
   "settings.deviceSync.library.chip.update": { "device": string };
   "settings.deviceSync.library.chipAccessibility": { "state": string };
   "settings.deviceSync.library.chipHelp": undefined;
+  "settings.deviceSync.library.choice.acknowledgeRemoval": undefined;
   "settings.deviceSync.library.choice.keepMine": undefined;
   "settings.deviceSync.library.choice.notNow": undefined;
   "settings.deviceSync.library.choice.startSyncing": undefined;
@@ -4200,6 +4230,8 @@ export interface MessageParams {
   "settings.deviceSync.library.instructions.result": undefined;
   "settings.deviceSync.library.instructions.title": undefined;
   "settings.deviceSync.library.instructions.untitled": undefined;
+  "settings.deviceSync.library.modifiedAt": { "when": string };
+  "settings.deviceSync.library.notice.symbolicLink": { "path": string };
   "settings.deviceSync.library.offered.detail": undefined;
   "settings.deviceSync.library.offered.none": undefined;
   "settings.deviceSync.library.offered.review": undefined;
@@ -7262,6 +7294,19 @@ export const messages: {
     "settings.deviceSync.add.title": "Add a Device",
     "settings.deviceSync.add.waiting": "Waiting for the new device…",
     "settings.deviceSync.add.warning": "If the number is different, don't approve. Someone else may have your code, and could then see your usage.",
+    "settings.deviceSync.attention.choiceFrom": "{choice} ({device})",
+    "settings.deviceSync.attention.detail": "Each item says what happened and on which device. Choose here, or open it where it lives.",
+    "settings.deviceSync.attention.none": "Nothing is waiting.",
+    "settings.deviceSync.attention.notSet": "Not set",
+    "settings.deviceSync.attention.openItem": "Open item",
+    "settings.deviceSync.attention.problem.conflict": "Changed on this Mac and on {devices} since they last matched.",
+    "settings.deviceSync.attention.problem.newSkill": "Available from {devices}. Nothing is installed until you choose.",
+    "settings.deviceSync.attention.problem.removed": "Removed on {devices}. Your copy on this Mac stays.",
+    "settings.deviceSync.attention.problem.update": "{devices} has a newer version.",
+    "settings.deviceSync.attention.review": "Review pending items",
+    "settings.deviceSync.attention.sections": "Sections both changed: {titles}",
+    "settings.deviceSync.attention.title": "{count, plural, one {# item waits for you} other {# items wait for you}}",
+    "settings.deviceSync.attention.values": "This Mac: {local} / {device}: {remote}",
     "settings.deviceSync.code": "Code",
     "settings.deviceSync.deviceDetail": "{platform} · Vibe Bar {version}",
     "settings.deviceSync.error.conflict": "Another device changed the group at the same moment. Try again.",
@@ -7365,6 +7410,7 @@ export const messages: {
     "settings.deviceSync.library.chip.update": "Update from {device}",
     "settings.deviceSync.library.chipAccessibility": "Sync: {state}",
     "settings.deviceSync.library.chipHelp": "Device sync state. Click for details and choices.",
+    "settings.deviceSync.library.choice.acknowledgeRemoval": "Dismiss removal notice",
     "settings.deviceSync.library.choice.keepMine": "Keep mine",
     "settings.deviceSync.library.choice.notNow": "Not now",
     "settings.deviceSync.library.choice.startSyncing": "Sync it",
@@ -7405,6 +7451,8 @@ export const messages: {
     "settings.deviceSync.library.instructions.result": "The file will read",
     "settings.deviceSync.library.instructions.title": "AGENTS.md on your devices",
     "settings.deviceSync.library.instructions.untitled": "Opening text",
+    "settings.deviceSync.library.modifiedAt": "Last modified {when}",
+    "settings.deviceSync.library.notice.symbolicLink": "This skill stays on this Mac because {path} is a symbolic link.",
     "settings.deviceSync.library.offered.detail": "Nothing is installed until you choose it.",
     "settings.deviceSync.library.offered.none": "No skills are waiting.",
     "settings.deviceSync.library.offered.review": "Review",
@@ -10462,6 +10510,19 @@ export const messages: {
     "settings.deviceSync.add.title": "添加设备",
     "settings.deviceSync.add.waiting": "正在等待新设备…",
     "settings.deviceSync.add.warning": "数字不一致就不要批准。可能有人拿到了你的配对码，批准后就能看到你的用量。",
+    "settings.deviceSync.attention.choiceFrom": "{choice}（{device}）",
+    "settings.deviceSync.attention.detail": "每一项都写明发生了什么、涉及哪台设备。可以直接在这里选择，也可以前往对应位置处理。",
+    "settings.deviceSync.attention.none": "没有待处理的事项。",
+    "settings.deviceSync.attention.notSet": "未设置",
+    "settings.deviceSync.attention.openItem": "前往处理",
+    "settings.deviceSync.attention.problem.conflict": "上次一致之后，本机和 {devices} 都改过。",
+    "settings.deviceSync.attention.problem.newSkill": "{devices} 上有这个技能，本机没有。你选择之前不会安装。",
+    "settings.deviceSync.attention.problem.removed": "{devices} 已移除。本机的副本保留。",
+    "settings.deviceSync.attention.problem.update": "{devices} 有更新的版本。",
+    "settings.deviceSync.attention.review": "查看待处理事项",
+    "settings.deviceSync.attention.sections": "双方都改过的小节：{titles}",
+    "settings.deviceSync.attention.title": "{count, plural, other {# 项待处理}}",
+    "settings.deviceSync.attention.values": "本机：{local} / {device}：{remote}",
     "settings.deviceSync.code": "配对码",
     "settings.deviceSync.deviceDetail": "{platform} · Vibe Bar {version}",
     "settings.deviceSync.error.conflict": "另一台设备同时修改了同步组，请重试。",
@@ -10565,6 +10626,7 @@ export const messages: {
     "settings.deviceSync.library.chip.update": "{device} 有更新",
     "settings.deviceSync.library.chipAccessibility": "同步状态：{state}",
     "settings.deviceSync.library.chipHelp": "设备同步状态。点按查看详情和选项。",
+    "settings.deviceSync.library.choice.acknowledgeRemoval": "知晓对方已移除",
     "settings.deviceSync.library.choice.keepMine": "保留我的",
     "settings.deviceSync.library.choice.notNow": "暂不",
     "settings.deviceSync.library.choice.startSyncing": "开始同步",
@@ -10605,6 +10667,8 @@ export const messages: {
     "settings.deviceSync.library.instructions.result": "合并后的内容",
     "settings.deviceSync.library.instructions.title": "各设备上的 AGENTS.md",
     "settings.deviceSync.library.instructions.untitled": "开头部分",
+    "settings.deviceSync.library.modifiedAt": "最后修改于 {when}",
+    "settings.deviceSync.library.notice.symbolicLink": "{path} 是符号链接，此技能保留在本机。",
     "settings.deviceSync.library.offered.detail": "你选择之前，不会安装任何技能。",
     "settings.deviceSync.library.offered.none": "没有待安装的技能。",
     "settings.deviceSync.library.offered.review": "查看",

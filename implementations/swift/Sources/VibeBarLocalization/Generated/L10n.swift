@@ -6186,6 +6186,104 @@ public enum L10n {
                 public static var warning: String { L10nSupport.string("settings.deviceSync.add.warning") }
             }
 
+            public enum Attention {
+                /// Button on a pending item offered by several devices: the choice and the device it takes the version from.
+                ///
+                /// Key: `settings.deviceSync.attention.choiceFrom`
+                /// en: "{choice} ({device})"
+                public static func choiceFrom(choice: String, device: String) -> String {
+                    L10nSupport.format("settings.deviceSync.attention.choiceFrom", choice, device)
+                }
+
+                /// Explanation under the pending sync items sheet's title.
+                ///
+                /// Key: `settings.deviceSync.attention.detail`
+                /// en: "Each item says what happened and on which device. Choose here, or open it where it lives."
+                public static var detail: String { L10nSupport.string("settings.deviceSync.attention.detail") }
+
+                /// Pending sync items sheet when everything is decided.
+                ///
+                /// Key: `settings.deviceSync.attention.none`
+                /// en: "Nothing is waiting."
+                public static var `none`: String { L10nSupport.string("settings.deviceSync.attention.none") }
+
+                /// Stands for a setting value this Mac has not set, in a pending setting conflict.
+                ///
+                /// Key: `settings.deviceSync.attention.notSet`
+                /// en: "Not set"
+                public static var notSet: String { L10nSupport.string("settings.deviceSync.attention.notSet") }
+
+                /// Link on a pending sync item: opens the page where it lives (Skills, AGENTS.md or Settings that sync).
+                ///
+                /// Key: `settings.deviceSync.attention.openItem`
+                /// en: "Open item"
+                public static var openItem: String { L10nSupport.string("settings.deviceSync.attention.openItem") }
+
+                /// Button or link that opens the list of sync items waiting for the person.
+                ///
+                /// Key: `settings.deviceSync.attention.review`
+                /// en: "Review pending items"
+                public static var review: String { L10nSupport.string("settings.deviceSync.attention.review") }
+
+                /// Pending AGENTS.md conflict: the headings of the sections both sides changed, as a list.
+                ///
+                /// Key: `settings.deviceSync.attention.sections`
+                /// en: "Sections both changed: {titles}"
+                public static func sections(titles: String) -> String {
+                    L10nSupport.format("settings.deviceSync.attention.sections", titles)
+                }
+
+                /// Title of the pending sync items sheet.
+                ///
+                /// Key: `settings.deviceSync.attention.title`
+                /// en: "{count, plural, one {# item waits for you} other {# items wait for you}}"
+                public static func title(count: Int) -> String {
+                    L10nSupport.localizedFormat("settings.deviceSync.attention.title", count)
+                }
+
+                /// Pending setting conflict: this Mac's value and another device's value.
+                ///
+                /// Key: `settings.deviceSync.attention.values`
+                /// en: "This Mac: {local} / {device}: {remote}"
+                public static func values(local: String, device: String, remote: String) -> String {
+                    L10nSupport.format("settings.deviceSync.attention.values", local, device, remote)
+                }
+
+                public enum Problem {
+                    /// Pending item: this Mac and other devices both changed it. devices is one or more device names.
+                    ///
+                    /// Key: `settings.deviceSync.attention.problem.conflict`
+                    /// en: "Changed on this Mac and on {devices} since they last matched."
+                    public static func conflict(devices: String) -> String {
+                        L10nSupport.format("settings.deviceSync.attention.problem.conflict", devices)
+                    }
+
+                    /// Pending item: a skill another device has and this Mac does not. devices is one or more device names.
+                    ///
+                    /// Key: `settings.deviceSync.attention.problem.newSkill`
+                    /// en: "Available from {devices}. Nothing is installed until you choose."
+                    public static func newSkill(devices: String) -> String {
+                        L10nSupport.format("settings.deviceSync.attention.problem.newSkill", devices)
+                    }
+
+                    /// Pending item: other devices removed it. devices is one or more device names.
+                    ///
+                    /// Key: `settings.deviceSync.attention.problem.removed`
+                    /// en: "Removed on {devices}. Your copy on this Mac stays."
+                    public static func removed(devices: String) -> String {
+                        L10nSupport.format("settings.deviceSync.attention.problem.removed", devices)
+                    }
+
+                    /// Pending item: another device has a newer version. devices is one or more device names.
+                    ///
+                    /// Key: `settings.deviceSync.attention.problem.update`
+                    /// en: "{devices} has a newer version."
+                    public static func update(devices: String) -> String {
+                        L10nSupport.format("settings.deviceSync.attention.problem.update", devices)
+                    }
+                }
+            }
+
             public enum Error {
                 /// Device Sync error sentence: what happened and what to do.
                 ///
@@ -6699,6 +6797,14 @@ public enum L10n {
                 /// en: "Device sync state. Click for details and choices."
                 public static var chipHelp: String { L10nSupport.string("settings.deviceSync.library.chipHelp") }
 
+                /// When a version of a skill or AGENTS.md last changed. when is a date and time.
+                ///
+                /// Key: `settings.deviceSync.library.modifiedAt`
+                /// en: "Last modified {when}"
+                public static func modifiedAt(when: String) -> String {
+                    L10nSupport.format("settings.deviceSync.library.modifiedAt", when)
+                }
+
                 public enum Chip {
                     /// Sync state chip: this Mac and another device both changed it.
                     ///
@@ -6768,6 +6874,12 @@ public enum L10n {
                 }
 
                 public enum Choice {
+                    /// Button: acknowledge that another device removed it; this Mac's copy stays.
+                    ///
+                    /// Key: `settings.deviceSync.library.choice.acknowledgeRemoval`
+                    /// en: "Dismiss removal notice"
+                    public static var acknowledgeRemoval: String { L10nSupport.string("settings.deviceSync.library.choice.acknowledgeRemoval") }
+
                     /// Button: keep this Mac's version.
                     ///
                     /// Key: `settings.deviceSync.library.choice.keepMine`
@@ -7035,6 +7147,16 @@ public enum L10n {
                     /// Key: `settings.deviceSync.library.instructions.untitled`
                     /// en: "Opening text"
                     public static var untitled: String { L10nSupport.string("settings.deviceSync.library.instructions.untitled") }
+                }
+
+                public enum Notice {
+                    /// Note on a skill sync can't send: path is the link inside the skill folder.
+                    ///
+                    /// Key: `settings.deviceSync.library.notice.symbolicLink`
+                    /// en: "This skill stays on this Mac because {path} is a symbolic link."
+                    public static func symbolicLink(path: String) -> String {
+                        L10nSupport.format("settings.deviceSync.library.notice.symbolicLink", path)
+                    }
                 }
 
                 public enum Offered {
@@ -22248,6 +22370,19 @@ enum L10nCatalogFacts {
         "settings.deviceSync.add.title",
         "settings.deviceSync.add.waiting",
         "settings.deviceSync.add.warning",
+        "settings.deviceSync.attention.choiceFrom",
+        "settings.deviceSync.attention.detail",
+        "settings.deviceSync.attention.none",
+        "settings.deviceSync.attention.notSet",
+        "settings.deviceSync.attention.openItem",
+        "settings.deviceSync.attention.problem.conflict",
+        "settings.deviceSync.attention.problem.newSkill",
+        "settings.deviceSync.attention.problem.removed",
+        "settings.deviceSync.attention.problem.update",
+        "settings.deviceSync.attention.review",
+        "settings.deviceSync.attention.sections",
+        "settings.deviceSync.attention.title",
+        "settings.deviceSync.attention.values",
         "settings.deviceSync.code",
         "settings.deviceSync.deviceDetail",
         "settings.deviceSync.error.conflict",
@@ -22351,6 +22486,7 @@ enum L10nCatalogFacts {
         "settings.deviceSync.library.chip.update",
         "settings.deviceSync.library.chipAccessibility",
         "settings.deviceSync.library.chipHelp",
+        "settings.deviceSync.library.choice.acknowledgeRemoval",
         "settings.deviceSync.library.choice.keepMine",
         "settings.deviceSync.library.choice.notNow",
         "settings.deviceSync.library.choice.startSyncing",
@@ -22391,6 +22527,8 @@ enum L10nCatalogFacts {
         "settings.deviceSync.library.instructions.result",
         "settings.deviceSync.library.instructions.title",
         "settings.deviceSync.library.instructions.untitled",
+        "settings.deviceSync.library.modifiedAt",
+        "settings.deviceSync.library.notice.symbolicLink",
         "settings.deviceSync.library.offered.detail",
         "settings.deviceSync.library.offered.none",
         "settings.deviceSync.library.offered.review",
@@ -24632,6 +24770,7 @@ enum L10nCatalogFacts {
         "resetHistory.verdict.leaky",
         "resetHistory.verdict.wasteful",
         "resetHistory.wastedSummary",
+        "settings.deviceSync.attention.title",
         "settings.deviceSync.library.files.added",
         "settings.deviceSync.library.files.changed",
         "settings.deviceSync.library.files.more",
@@ -25574,6 +25713,19 @@ enum L10nCatalogFacts {
         "settings.deviceSync.add.title": 0,
         "settings.deviceSync.add.waiting": 0,
         "settings.deviceSync.add.warning": 0,
+        "settings.deviceSync.attention.choiceFrom": 2,
+        "settings.deviceSync.attention.detail": 0,
+        "settings.deviceSync.attention.none": 0,
+        "settings.deviceSync.attention.notSet": 0,
+        "settings.deviceSync.attention.openItem": 0,
+        "settings.deviceSync.attention.problem.conflict": 1,
+        "settings.deviceSync.attention.problem.newSkill": 1,
+        "settings.deviceSync.attention.problem.removed": 1,
+        "settings.deviceSync.attention.problem.update": 1,
+        "settings.deviceSync.attention.review": 0,
+        "settings.deviceSync.attention.sections": 1,
+        "settings.deviceSync.attention.title": 1,
+        "settings.deviceSync.attention.values": 3,
         "settings.deviceSync.code": 0,
         "settings.deviceSync.deviceDetail": 2,
         "settings.deviceSync.error.conflict": 0,
@@ -25677,6 +25829,7 @@ enum L10nCatalogFacts {
         "settings.deviceSync.library.chip.update": 1,
         "settings.deviceSync.library.chipAccessibility": 1,
         "settings.deviceSync.library.chipHelp": 0,
+        "settings.deviceSync.library.choice.acknowledgeRemoval": 0,
         "settings.deviceSync.library.choice.keepMine": 0,
         "settings.deviceSync.library.choice.notNow": 0,
         "settings.deviceSync.library.choice.startSyncing": 0,
@@ -25717,6 +25870,8 @@ enum L10nCatalogFacts {
         "settings.deviceSync.library.instructions.result": 0,
         "settings.deviceSync.library.instructions.title": 0,
         "settings.deviceSync.library.instructions.untitled": 0,
+        "settings.deviceSync.library.modifiedAt": 1,
+        "settings.deviceSync.library.notice.symbolicLink": 1,
         "settings.deviceSync.library.offered.detail": 0,
         "settings.deviceSync.library.offered.none": 0,
         "settings.deviceSync.library.offered.review": 0,

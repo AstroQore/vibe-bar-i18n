@@ -2454,6 +2454,42 @@
 /* Device Sync, Add a Device sheet. Warning under the six-digit number: approving a wrong number is the one mistake to avoid. */
 "settings.deviceSync.add.warning" = "If the number is different, don't approve. Someone else may have your code, and could then see your usage.";
 
+/* Button on a pending item offered by several devices: the choice and the device it takes the version from. */
+"settings.deviceSync.attention.choiceFrom" = "%1$@ (%2$@)";
+
+/* Explanation under the pending sync items sheet's title. */
+"settings.deviceSync.attention.detail" = "Each item says what happened and on which device. Choose here, or open it where it lives.";
+
+/* Pending sync items sheet when everything is decided. */
+"settings.deviceSync.attention.none" = "Nothing is waiting.";
+
+/* Stands for a setting value this Mac has not set, in a pending setting conflict. */
+"settings.deviceSync.attention.notSet" = "Not set";
+
+/* Link on a pending sync item: opens the page where it lives (Skills, AGENTS.md or Settings that sync). */
+"settings.deviceSync.attention.openItem" = "Open item";
+
+/* Pending item: this Mac and other devices both changed it. devices is one or more device names. */
+"settings.deviceSync.attention.problem.conflict" = "Changed on this Mac and on %@ since they last matched.";
+
+/* Pending item: a skill another device has and this Mac does not. devices is one or more device names. */
+"settings.deviceSync.attention.problem.newSkill" = "Available from %@. Nothing is installed until you choose.";
+
+/* Pending item: other devices removed it. devices is one or more device names. */
+"settings.deviceSync.attention.problem.removed" = "Removed on %@. Your copy on this Mac stays.";
+
+/* Pending item: another device has a newer version. devices is one or more device names. */
+"settings.deviceSync.attention.problem.update" = "%@ has a newer version.";
+
+/* Button or link that opens the list of sync items waiting for the person. */
+"settings.deviceSync.attention.review" = "Review pending items";
+
+/* Pending AGENTS.md conflict: the headings of the sections both sides changed, as a list. */
+"settings.deviceSync.attention.sections" = "Sections both changed: %@";
+
+/* Pending setting conflict: this Mac's value and another device's value. */
+"settings.deviceSync.attention.values" = "This Mac: %1$@ / %2$@: %3$@";
+
 /* Device Sync: label of a pairing code. */
 "settings.deviceSync.code" = "Code";
 
@@ -2763,6 +2799,9 @@
 /* Tooltip of a skill row's sync chip. */
 "settings.deviceSync.library.chipHelp" = "Device sync state. Click for details and choices.";
 
+/* Button: acknowledge that another device removed it; this Mac's copy stays. */
+"settings.deviceSync.library.choice.acknowledgeRemoval" = "Dismiss removal notice";
+
 /* Button: keep this Mac's version. */
 "settings.deviceSync.library.choice.keepMine" = "Keep mine";
 
@@ -2867,6 +2906,12 @@
 
 /* Name of the part of AGENTS.md before the first heading. */
 "settings.deviceSync.library.instructions.untitled" = "Opening text";
+
+/* When a version of a skill or AGENTS.md last changed. when is a date and time. */
+"settings.deviceSync.library.modifiedAt" = "Last modified %@";
+
+/* Note on a skill sync can't send: path is the link inside the skill folder. */
+"settings.deviceSync.library.notice.symbolicLink" = "This skill stays on this Mac because %@ is a symbolic link.";
 
 /* Second line of the offered skills banner. */
 "settings.deviceSync.library.offered.detail" = "Nothing is installed until you choose it.";

@@ -14960,6 +14960,103 @@
     "workbench.sessions.remote.gapUnknown": {
       "value": "Some messages left out",
       "comment": "Divider where an excerpt leaves out an unknown number of messages."
+    },
+    "settings.deviceSync.attention.review": {
+      "value": "Review pending items",
+      "comment": "Button or link that opens the list of sync items waiting for the person."
+    },
+    "settings.deviceSync.attention.openItem": {
+      "value": "Open item",
+      "comment": "Link on a pending sync item: opens the page where it lives (Skills, AGENTS.md or Settings that sync)."
+    },
+    "settings.deviceSync.attention.title": {
+      "value": "{count, plural, one {# item waits for you} other {# items wait for you}}",
+      "comment": "Title of the pending sync items sheet.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "settings.deviceSync.attention.detail": {
+      "value": "Each item says what happened and on which device. Choose here, or open it where it lives.",
+      "comment": "Explanation under the pending sync items sheet's title."
+    },
+    "settings.deviceSync.attention.none": {
+      "value": "Nothing is waiting.",
+      "comment": "Pending sync items sheet when everything is decided."
+    },
+    "settings.deviceSync.attention.problem.newSkill": {
+      "value": "Available from {devices}. Nothing is installed until you choose.",
+      "comment": "Pending item: a skill another device has and this Mac does not. devices is one or more device names.",
+      "placeholders": {
+        "devices": "string"
+      }
+    },
+    "settings.deviceSync.attention.problem.conflict": {
+      "value": "Changed on this Mac and on {devices} since they last matched.",
+      "comment": "Pending item: this Mac and other devices both changed it. devices is one or more device names.",
+      "placeholders": {
+        "devices": "string"
+      }
+    },
+    "settings.deviceSync.attention.problem.removed": {
+      "value": "Removed on {devices}. Your copy on this Mac stays.",
+      "comment": "Pending item: other devices removed it. devices is one or more device names.",
+      "placeholders": {
+        "devices": "string"
+      }
+    },
+    "settings.deviceSync.attention.problem.update": {
+      "value": "{devices} has a newer version.",
+      "comment": "Pending item: another device has a newer version. devices is one or more device names.",
+      "placeholders": {
+        "devices": "string"
+      }
+    },
+    "settings.deviceSync.attention.values": {
+      "value": "This Mac: {local} / {device}: {remote}",
+      "comment": "Pending setting conflict: this Mac's value and another device's value.",
+      "placeholders": {
+        "local": "string",
+        "device": "string",
+        "remote": "string"
+      }
+    },
+    "settings.deviceSync.attention.notSet": {
+      "value": "Not set",
+      "comment": "Stands for a setting value this Mac has not set, in a pending setting conflict."
+    },
+    "settings.deviceSync.attention.sections": {
+      "value": "Sections both changed: {titles}",
+      "comment": "Pending AGENTS.md conflict: the headings of the sections both sides changed, as a list.",
+      "placeholders": {
+        "titles": "string"
+      }
+    },
+    "settings.deviceSync.attention.choiceFrom": {
+      "value": "{choice} ({device})",
+      "comment": "Button on a pending item offered by several devices: the choice and the device it takes the version from.",
+      "placeholders": {
+        "choice": "string",
+        "device": "string"
+      }
+    },
+    "settings.deviceSync.library.choice.acknowledgeRemoval": {
+      "value": "Dismiss removal notice",
+      "comment": "Button: acknowledge that another device removed it; this Mac's copy stays."
+    },
+    "settings.deviceSync.library.modifiedAt": {
+      "value": "Last modified {when}",
+      "comment": "When a version of a skill or AGENTS.md last changed. when is a date and time.",
+      "placeholders": {
+        "when": "string"
+      }
+    },
+    "settings.deviceSync.library.notice.symbolicLink": {
+      "value": "This skill stays on this Mac because {path} is a symbolic link.",
+      "comment": "Note on a skill sync can't send: path is the link inside the skill folder.",
+      "placeholders": {
+        "path": "string"
+      }
     }
   }
 }

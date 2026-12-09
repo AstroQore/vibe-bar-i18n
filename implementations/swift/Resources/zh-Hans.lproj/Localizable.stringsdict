@@ -312,6 +312,20 @@
 			<string>%3$lld 个周期</string>
 		</dict>
 	</dict>
+	<key>settings.deviceSync.attention.title</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld 项待处理</string>
+		</dict>
+	</dict>
 	<key>settings.deviceSync.library.files.added</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>

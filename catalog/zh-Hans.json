@@ -9595,6 +9595,54 @@
     },
     "workbench.sessions.remote.gapUnknown": {
       "value": "略去部分消息"
+    },
+    "settings.deviceSync.attention.review": {
+      "value": "查看待处理事项"
+    },
+    "settings.deviceSync.attention.openItem": {
+      "value": "前往处理"
+    },
+    "settings.deviceSync.attention.title": {
+      "value": "{count, plural, other {# 项待处理}}"
+    },
+    "settings.deviceSync.attention.detail": {
+      "value": "每一项都写明发生了什么、涉及哪台设备。可以直接在这里选择，也可以前往对应位置处理。"
+    },
+    "settings.deviceSync.attention.none": {
+      "value": "没有待处理的事项。"
+    },
+    "settings.deviceSync.attention.problem.newSkill": {
+      "value": "{devices} 上有这个技能，本机没有。你选择之前不会安装。"
+    },
+    "settings.deviceSync.attention.problem.conflict": {
+      "value": "上次一致之后，本机和 {devices} 都改过。"
+    },
+    "settings.deviceSync.attention.problem.removed": {
+      "value": "{devices} 已移除。本机的副本保留。"
+    },
+    "settings.deviceSync.attention.problem.update": {
+      "value": "{devices} 有更新的版本。"
+    },
+    "settings.deviceSync.attention.values": {
+      "value": "本机：{local} / {device}：{remote}"
+    },
+    "settings.deviceSync.attention.notSet": {
+      "value": "未设置"
+    },
+    "settings.deviceSync.attention.sections": {
+      "value": "双方都改过的小节：{titles}"
+    },
+    "settings.deviceSync.attention.choiceFrom": {
+      "value": "{choice}（{device}）"
+    },
+    "settings.deviceSync.library.choice.acknowledgeRemoval": {
+      "value": "知晓对方已移除"
+    },
+    "settings.deviceSync.library.modifiedAt": {
+      "value": "最后修改于 {when}"
+    },
+    "settings.deviceSync.library.notice.symbolicLink": {
+      "value": "{path} 是符号链接，此技能保留在本机。"
     }
   }
 }
