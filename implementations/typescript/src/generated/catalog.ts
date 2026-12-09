@@ -855,10 +855,13 @@ export type MessageKey =
   | "settings.deviceSync.add.warning"
   | "settings.deviceSync.attention.choiceFrom"
   | "settings.deviceSync.attention.detail"
+  | "settings.deviceSync.attention.differentSections"
   | "settings.deviceSync.attention.none"
   | "settings.deviceSync.attention.notSet"
   | "settings.deviceSync.attention.openItem"
   | "settings.deviceSync.attention.problem.conflict"
+  | "settings.deviceSync.attention.problem.differentCopies"
+  | "settings.deviceSync.attention.problem.neverMatched"
   | "settings.deviceSync.attention.problem.newSkill"
   | "settings.deviceSync.attention.problem.removed"
   | "settings.deviceSync.attention.problem.update"
@@ -970,8 +973,10 @@ export type MessageKey =
   | "settings.deviceSync.library.chipAccessibility"
   | "settings.deviceSync.library.chipHelp"
   | "settings.deviceSync.library.choice.acknowledgeRemoval"
+  | "settings.deviceSync.library.choice.keepLocalCopy"
   | "settings.deviceSync.library.choice.keepMine"
   | "settings.deviceSync.library.choice.notNow"
+  | "settings.deviceSync.library.choice.removeLocal"
   | "settings.deviceSync.library.choice.startSyncing"
   | "settings.deviceSync.library.choice.stopSyncing"
   | "settings.deviceSync.library.choice.useTheirs"
@@ -994,7 +999,11 @@ export type MessageKey =
   | "settings.deviceSync.library.explain.update"
   | "settings.deviceSync.library.files.added"
   | "settings.deviceSync.library.files.changed"
+  | "settings.deviceSync.library.files.different"
   | "settings.deviceSync.library.files.more"
+  | "settings.deviceSync.library.files.notOnThisMac"
+  | "settings.deviceSync.library.files.onlyOnThisMac"
+  | "settings.deviceSync.library.files.relativeToThisMac"
   | "settings.deviceSync.library.files.removed"
   | "settings.deviceSync.library.files.separator"
   | "settings.deviceSync.library.instructions.apply"
@@ -1007,6 +1016,7 @@ export type MessageKey =
   | "settings.deviceSync.library.instructions.resolve"
   | "settings.deviceSync.library.instructions.resolveDetail"
   | "settings.deviceSync.library.instructions.resolveTitle"
+  | "settings.deviceSync.library.instructions.resolveUnrelatedDetail"
   | "settings.deviceSync.library.instructions.result"
   | "settings.deviceSync.library.instructions.title"
   | "settings.deviceSync.library.instructions.untitled"
@@ -4075,10 +4085,13 @@ export interface MessageParams {
   "settings.deviceSync.add.warning": undefined;
   "settings.deviceSync.attention.choiceFrom": { "choice": string; "device": string };
   "settings.deviceSync.attention.detail": undefined;
+  "settings.deviceSync.attention.differentSections": { "titles": string };
   "settings.deviceSync.attention.none": undefined;
   "settings.deviceSync.attention.notSet": undefined;
   "settings.deviceSync.attention.openItem": undefined;
   "settings.deviceSync.attention.problem.conflict": { "devices": string };
+  "settings.deviceSync.attention.problem.differentCopies": { "devices": string };
+  "settings.deviceSync.attention.problem.neverMatched": { "devices": string };
   "settings.deviceSync.attention.problem.newSkill": { "devices": string };
   "settings.deviceSync.attention.problem.removed": { "devices": string };
   "settings.deviceSync.attention.problem.update": { "devices": string };
@@ -4190,8 +4203,10 @@ export interface MessageParams {
   "settings.deviceSync.library.chipAccessibility": { "state": string };
   "settings.deviceSync.library.chipHelp": undefined;
   "settings.deviceSync.library.choice.acknowledgeRemoval": undefined;
+  "settings.deviceSync.library.choice.keepLocalCopy": undefined;
   "settings.deviceSync.library.choice.keepMine": undefined;
   "settings.deviceSync.library.choice.notNow": undefined;
+  "settings.deviceSync.library.choice.removeLocal": undefined;
   "settings.deviceSync.library.choice.startSyncing": undefined;
   "settings.deviceSync.library.choice.stopSyncing": undefined;
   "settings.deviceSync.library.choice.useTheirs": undefined;
@@ -4214,7 +4229,11 @@ export interface MessageParams {
   "settings.deviceSync.library.explain.update": { "device": string };
   "settings.deviceSync.library.files.added": { "count": number };
   "settings.deviceSync.library.files.changed": { "count": number };
+  "settings.deviceSync.library.files.different": { "count": number };
   "settings.deviceSync.library.files.more": { "count": number };
+  "settings.deviceSync.library.files.notOnThisMac": { "count": number };
+  "settings.deviceSync.library.files.onlyOnThisMac": { "count": number };
+  "settings.deviceSync.library.files.relativeToThisMac": { "summary": string };
   "settings.deviceSync.library.files.removed": { "count": number };
   "settings.deviceSync.library.files.separator": undefined;
   "settings.deviceSync.library.instructions.apply": undefined;
@@ -4227,6 +4246,7 @@ export interface MessageParams {
   "settings.deviceSync.library.instructions.resolve": undefined;
   "settings.deviceSync.library.instructions.resolveDetail": { "device": string };
   "settings.deviceSync.library.instructions.resolveTitle": undefined;
+  "settings.deviceSync.library.instructions.resolveUnrelatedDetail": { "device": string };
   "settings.deviceSync.library.instructions.result": undefined;
   "settings.deviceSync.library.instructions.title": undefined;
   "settings.deviceSync.library.instructions.untitled": undefined;
@@ -7296,12 +7316,15 @@ export const messages: {
     "settings.deviceSync.add.warning": "If the number is different, don't approve. Someone else may have your code, and could then see your usage.",
     "settings.deviceSync.attention.choiceFrom": "{choice} ({device})",
     "settings.deviceSync.attention.detail": "Each item says what happened and on which device. Choose here, or open it where it lives.",
+    "settings.deviceSync.attention.differentSections": "Sections that differ: {titles}",
     "settings.deviceSync.attention.none": "Nothing is waiting.",
     "settings.deviceSync.attention.notSet": "Not set",
     "settings.deviceSync.attention.openItem": "Open item",
     "settings.deviceSync.attention.problem.conflict": "Changed on this Mac and on {devices} since they last matched.",
+    "settings.deviceSync.attention.problem.differentCopies": "This Mac and {devices} have different copies.",
+    "settings.deviceSync.attention.problem.neverMatched": "This Mac and {devices} have different copies that never matched.",
     "settings.deviceSync.attention.problem.newSkill": "Available from {devices}. Nothing is installed until you choose.",
-    "settings.deviceSync.attention.problem.removed": "Removed on {devices}. Your copy on this Mac stays.",
+    "settings.deviceSync.attention.problem.removed": "Removed on {devices}. Removing it from this Mac creates a backup first.",
     "settings.deviceSync.attention.problem.update": "{devices} has a newer version.",
     "settings.deviceSync.attention.review": "Review pending items",
     "settings.deviceSync.attention.sections": "Sections both changed: {titles}",
@@ -7411,8 +7434,10 @@ export const messages: {
     "settings.deviceSync.library.chipAccessibility": "Sync: {state}",
     "settings.deviceSync.library.chipHelp": "Device sync state. Click for details and choices.",
     "settings.deviceSync.library.choice.acknowledgeRemoval": "Dismiss removal notice",
+    "settings.deviceSync.library.choice.keepLocalCopy": "Keep this Mac’s copy",
     "settings.deviceSync.library.choice.keepMine": "Keep mine",
     "settings.deviceSync.library.choice.notNow": "Not now",
+    "settings.deviceSync.library.choice.removeLocal": "Remove from this Mac too",
     "settings.deviceSync.library.choice.startSyncing": "Sync it",
     "settings.deviceSync.library.choice.stopSyncing": "Don't sync",
     "settings.deviceSync.library.choice.useTheirs": "Use theirs",
@@ -7435,7 +7460,11 @@ export const messages: {
     "settings.deviceSync.library.explain.update": "{device} has a newer version. Use it, or keep this Mac's.",
     "settings.deviceSync.library.files.added": "{count, plural, one {# file added} other {# files added}}",
     "settings.deviceSync.library.files.changed": "{count, plural, one {# file changed} other {# files changed}}",
+    "settings.deviceSync.library.files.different": "{count, plural, one {# file differs} other {# files differ}}",
     "settings.deviceSync.library.files.more": "{count, plural, one {and # more} other {and # more}}",
+    "settings.deviceSync.library.files.notOnThisMac": "{count, plural, one {# file missing here} other {# files missing here}}",
+    "settings.deviceSync.library.files.onlyOnThisMac": "{count, plural, one {# file only on this Mac} other {# files only on this Mac}}",
+    "settings.deviceSync.library.files.relativeToThisMac": "Compared with this Mac: {summary}",
     "settings.deviceSync.library.files.removed": "{count, plural, one {# file removed} other {# files removed}}",
     "settings.deviceSync.library.files.separator": ", ",
     "settings.deviceSync.library.instructions.apply": "Save merged file",
@@ -7448,6 +7477,7 @@ export const messages: {
     "settings.deviceSync.library.instructions.resolve": "Resolve…",
     "settings.deviceSync.library.instructions.resolveDetail": "This Mac and {device} changed the same sections. Choose a version for each; the rest of the file merges by itself.",
     "settings.deviceSync.library.instructions.resolveTitle": "Resolve AGENTS.md",
+    "settings.deviceSync.library.instructions.resolveUnrelatedDetail": "This Mac and {device} have different copies that never matched. Choose a version for each section below.",
     "settings.deviceSync.library.instructions.result": "The file will read",
     "settings.deviceSync.library.instructions.title": "AGENTS.md on your devices",
     "settings.deviceSync.library.instructions.untitled": "Opening text",
@@ -10512,12 +10542,15 @@ export const messages: {
     "settings.deviceSync.add.warning": "数字不一致就不要批准。可能有人拿到了你的配对码，批准后就能看到你的用量。",
     "settings.deviceSync.attention.choiceFrom": "{choice}（{device}）",
     "settings.deviceSync.attention.detail": "每一项都写明发生了什么、涉及哪台设备。可以直接在这里选择，也可以前往对应位置处理。",
+    "settings.deviceSync.attention.differentSections": "有差异的章节：{titles}",
     "settings.deviceSync.attention.none": "没有待处理的事项。",
     "settings.deviceSync.attention.notSet": "未设置",
     "settings.deviceSync.attention.openItem": "前往处理",
     "settings.deviceSync.attention.problem.conflict": "上次一致之后，本机和 {devices} 都改过。",
+    "settings.deviceSync.attention.problem.differentCopies": "本机与{devices}的副本不同。",
+    "settings.deviceSync.attention.problem.neverMatched": "本机与{devices}的副本不同，且从未一致过。",
     "settings.deviceSync.attention.problem.newSkill": "{devices} 上有这个技能，本机没有。你选择之前不会安装。",
-    "settings.deviceSync.attention.problem.removed": "{devices} 已移除。本机的副本保留。",
+    "settings.deviceSync.attention.problem.removed": "{devices}已删除此技能。在本机也删除时，会先留一份备份。",
     "settings.deviceSync.attention.problem.update": "{devices} 有更新的版本。",
     "settings.deviceSync.attention.review": "查看待处理事项",
     "settings.deviceSync.attention.sections": "双方都改过的小节：{titles}",
@@ -10627,8 +10660,10 @@ export const messages: {
     "settings.deviceSync.library.chipAccessibility": "同步状态：{state}",
     "settings.deviceSync.library.chipHelp": "设备同步状态。点按查看详情和选项。",
     "settings.deviceSync.library.choice.acknowledgeRemoval": "知晓对方已移除",
+    "settings.deviceSync.library.choice.keepLocalCopy": "保留本机副本",
     "settings.deviceSync.library.choice.keepMine": "保留我的",
     "settings.deviceSync.library.choice.notNow": "暂不",
+    "settings.deviceSync.library.choice.removeLocal": "本机也删除",
     "settings.deviceSync.library.choice.startSyncing": "开始同步",
     "settings.deviceSync.library.choice.stopSyncing": "不再同步",
     "settings.deviceSync.library.choice.useTheirs": "用对方的",
@@ -10651,7 +10686,11 @@ export const messages: {
     "settings.deviceSync.library.explain.update": "{device} 上有较新的版本。可以换成它，也可以保留本机的。",
     "settings.deviceSync.library.files.added": "{count, plural, other {新增 # 个文件}}",
     "settings.deviceSync.library.files.changed": "{count, plural, other {修改 # 个文件}}",
+    "settings.deviceSync.library.files.different": "{count, plural, other {# 个文件不同}}",
     "settings.deviceSync.library.files.more": "{count, plural, other {还有 # 个}}",
+    "settings.deviceSync.library.files.notOnThisMac": "{count, plural, other {# 个本机没有}}",
+    "settings.deviceSync.library.files.onlyOnThisMac": "{count, plural, other {# 个仅本机有}}",
+    "settings.deviceSync.library.files.relativeToThisMac": "相对本机：{summary}",
     "settings.deviceSync.library.files.removed": "{count, plural, other {删除 # 个文件}}",
     "settings.deviceSync.library.files.separator": "，",
     "settings.deviceSync.library.instructions.apply": "保存合并结果",
@@ -10664,6 +10703,7 @@ export const messages: {
     "settings.deviceSync.library.instructions.resolve": "处理冲突…",
     "settings.deviceSync.library.instructions.resolveDetail": "本机和 {device} 改了相同的段落。请为每一段选一个版本，文件其余部分会自动合并。",
     "settings.deviceSync.library.instructions.resolveTitle": "处理 AGENTS.md 冲突",
+    "settings.deviceSync.library.instructions.resolveUnrelatedDetail": "本机与{device}的副本不同，且从未一致过。请为下方每个章节选择一个版本。",
     "settings.deviceSync.library.instructions.result": "合并后的内容",
     "settings.deviceSync.library.instructions.title": "各设备上的 AGENTS.md",
     "settings.deviceSync.library.instructions.untitled": "开头部分",

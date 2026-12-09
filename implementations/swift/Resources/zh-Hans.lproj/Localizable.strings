@@ -2460,6 +2460,9 @@
 /* Explanation under the pending sync items sheet's title. */
 "settings.deviceSync.attention.detail" = "每一项都写明发生了什么、涉及哪台设备。可以直接在这里选择，也可以前往对应位置处理。";
 
+/* Section titles that differ across instruction copies without a shared history. */
+"settings.deviceSync.attention.differentSections" = "有差异的章节：%@";
+
 /* Pending sync items sheet when everything is decided. */
 "settings.deviceSync.attention.none" = "没有待处理的事项。";
 
@@ -2472,11 +2475,17 @@
 /* Pending item: this Mac and other devices both changed it. devices is one or more device names. */
 "settings.deviceSync.attention.problem.conflict" = "上次一致之后，本机和 %@ 都改过。";
 
+/* Pending library conflict across several peers whose copies have different histories. devices is a list of names. */
+"settings.deviceSync.attention.problem.differentCopies" = "本机与%@的副本不同。";
+
+/* Pending library conflict between copies with no shared ancestor. devices names one or more peers. */
+"settings.deviceSync.attention.problem.neverMatched" = "本机与%@的副本不同，且从未一致过。";
+
 /* Pending item: a skill another device has and this Mac does not. devices is one or more device names. */
 "settings.deviceSync.attention.problem.newSkill" = "%@ 上有这个技能，本机没有。你选择之前不会安装。";
 
 /* Pending item: other devices removed it. devices is one or more device names. */
-"settings.deviceSync.attention.problem.removed" = "%@ 已移除。本机的副本保留。";
+"settings.deviceSync.attention.problem.removed" = "%@已删除此技能。在本机也删除时，会先留一份备份。";
 
 /* Pending item: another device has a newer version. devices is one or more device names. */
 "settings.deviceSync.attention.problem.update" = "%@ 有更新的版本。";
@@ -2802,11 +2811,17 @@
 /* Button: acknowledge that another device removed it; this Mac's copy stays. */
 "settings.deviceSync.library.choice.acknowledgeRemoval" = "知晓对方已移除";
 
+/* Button clearing the skill removal notice while keeping the local copy in sync. */
+"settings.deviceSync.library.choice.keepLocalCopy" = "保留本机副本";
+
 /* Button: keep this Mac's version. */
 "settings.deviceSync.library.choice.keepMine" = "保留我的";
 
 /* Button: do not install an offered skill; it asks again if it changes. */
 "settings.deviceSync.library.choice.notNow" = "暂不";
+
+/* Primary button accepting another device's skill removal. This removes the local copy after a backup. */
+"settings.deviceSync.library.choice.removeLocal" = "本机也删除";
 
 /* Button: sync a skill that was kept on this Mac only. */
 "settings.deviceSync.library.choice.startSyncing" = "开始同步";
@@ -2868,6 +2883,9 @@
 /* Sync details: update available. */
 "settings.deviceSync.library.explain.update" = "%@ 上有较新的版本。可以换成它，也可以保留本机的。";
 
+/* Introduces the summary of differences between another device's skill and this Mac's copy. */
+"settings.deviceSync.library.files.relativeToThisMac" = "相对本机：%@";
+
 /* Joins the parts of a file difference summary. */
 "settings.deviceSync.library.files.separator" = "，";
 
@@ -2897,6 +2915,9 @@
 
 /* Title of the conflict resolution sheet. */
 "settings.deviceSync.library.instructions.resolveTitle" = "处理 AGENTS.md 冲突";
+
+/* Instruction conflict sheet for two copies with no shared history. */
+"settings.deviceSync.library.instructions.resolveUnrelatedDetail" = "本机与%@的副本不同，且从未一致过。请为下方每个章节选择一个版本。";
 
 /* Label over the chosen section text. */
 "settings.deviceSync.library.instructions.result" = "合并后的内容";

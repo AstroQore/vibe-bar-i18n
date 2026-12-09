@@ -6201,6 +6201,14 @@ public enum L10n {
                 /// en: "Each item says what happened and on which device. Choose here, or open it where it lives."
                 public static var detail: String { L10nSupport.string("settings.deviceSync.attention.detail") }
 
+                /// Section titles that differ across instruction copies without a shared history.
+                ///
+                /// Key: `settings.deviceSync.attention.differentSections`
+                /// en: "Sections that differ: {titles}"
+                public static func differentSections(titles: String) -> String {
+                    L10nSupport.format("settings.deviceSync.attention.differentSections", titles)
+                }
+
                 /// Pending sync items sheet when everything is decided.
                 ///
                 /// Key: `settings.deviceSync.attention.none`
@@ -6258,6 +6266,22 @@ public enum L10n {
                         L10nSupport.format("settings.deviceSync.attention.problem.conflict", devices)
                     }
 
+                    /// Pending library conflict across several peers whose copies have different histories. devices is a list of names.
+                    ///
+                    /// Key: `settings.deviceSync.attention.problem.differentCopies`
+                    /// en: "This Mac and {devices} have different copies."
+                    public static func differentCopies(devices: String) -> String {
+                        L10nSupport.format("settings.deviceSync.attention.problem.differentCopies", devices)
+                    }
+
+                    /// Pending library conflict between copies with no shared ancestor. devices names one or more peers.
+                    ///
+                    /// Key: `settings.deviceSync.attention.problem.neverMatched`
+                    /// en: "This Mac and {devices} have different copies that never matched."
+                    public static func neverMatched(devices: String) -> String {
+                        L10nSupport.format("settings.deviceSync.attention.problem.neverMatched", devices)
+                    }
+
                     /// Pending item: a skill another device has and this Mac does not. devices is one or more device names.
                     ///
                     /// Key: `settings.deviceSync.attention.problem.newSkill`
@@ -6269,7 +6293,7 @@ public enum L10n {
                     /// Pending item: other devices removed it. devices is one or more device names.
                     ///
                     /// Key: `settings.deviceSync.attention.problem.removed`
-                    /// en: "Removed on {devices}. Your copy on this Mac stays."
+                    /// en: "Removed on {devices}. Removing it from this Mac creates a backup first."
                     public static func removed(devices: String) -> String {
                         L10nSupport.format("settings.deviceSync.attention.problem.removed", devices)
                     }
@@ -6880,6 +6904,12 @@ public enum L10n {
                     /// en: "Dismiss removal notice"
                     public static var acknowledgeRemoval: String { L10nSupport.string("settings.deviceSync.library.choice.acknowledgeRemoval") }
 
+                    /// Button clearing the skill removal notice while keeping the local copy in sync.
+                    ///
+                    /// Key: `settings.deviceSync.library.choice.keepLocalCopy`
+                    /// en: "Keep this Mac’s copy"
+                    public static var keepLocalCopy: String { L10nSupport.string("settings.deviceSync.library.choice.keepLocalCopy") }
+
                     /// Button: keep this Mac's version.
                     ///
                     /// Key: `settings.deviceSync.library.choice.keepMine`
@@ -6891,6 +6921,12 @@ public enum L10n {
                     /// Key: `settings.deviceSync.library.choice.notNow`
                     /// en: "Not now"
                     public static var notNow: String { L10nSupport.string("settings.deviceSync.library.choice.notNow") }
+
+                    /// Primary button accepting another device's skill removal. This removes the local copy after a backup.
+                    ///
+                    /// Key: `settings.deviceSync.library.choice.removeLocal`
+                    /// en: "Remove from this Mac too"
+                    public static var removeLocal: String { L10nSupport.string("settings.deviceSync.library.choice.removeLocal") }
 
                     /// Button: sync a skill that was kept on this Mac only.
                     ///
@@ -7042,12 +7078,44 @@ public enum L10n {
                         L10nSupport.localizedFormat("settings.deviceSync.library.files.changed", count)
                     }
 
+                    /// Counts files present on both devices whose contents or executable modes differ.
+                    ///
+                    /// Key: `settings.deviceSync.library.files.different`
+                    /// en: "{count, plural, one {# file differs} other {# files differ}}"
+                    public static func different(count: Int) -> String {
+                        L10nSupport.localizedFormat("settings.deviceSync.library.files.different", count)
+                    }
+
                     /// Under a shortened list of differing files.
                     ///
                     /// Key: `settings.deviceSync.library.files.more`
                     /// en: "{count, plural, one {and # more} other {and # more}}"
                     public static func more(count: Int) -> String {
                         L10nSupport.localizedFormat("settings.deviceSync.library.files.more", count)
+                    }
+
+                    /// Counts files present in the other device's skill copy and absent on this Mac.
+                    ///
+                    /// Key: `settings.deviceSync.library.files.notOnThisMac`
+                    /// en: "{count, plural, one {# file missing here} other {# files missing here}}"
+                    public static func notOnThisMac(count: Int) -> String {
+                        L10nSupport.localizedFormat("settings.deviceSync.library.files.notOnThisMac", count)
+                    }
+
+                    /// Counts files present in this Mac's skill copy and absent on the other device.
+                    ///
+                    /// Key: `settings.deviceSync.library.files.onlyOnThisMac`
+                    /// en: "{count, plural, one {# file only on this Mac} other {# files only on this Mac}}"
+                    public static func onlyOnThisMac(count: Int) -> String {
+                        L10nSupport.localizedFormat("settings.deviceSync.library.files.onlyOnThisMac", count)
+                    }
+
+                    /// Introduces the summary of differences between another device's skill and this Mac's copy.
+                    ///
+                    /// Key: `settings.deviceSync.library.files.relativeToThisMac`
+                    /// en: "Compared with this Mac: {summary}"
+                    public static func relativeToThisMac(summary: String) -> String {
+                        L10nSupport.format("settings.deviceSync.library.files.relativeToThisMac", summary)
                     }
 
                     /// File difference summary for a skill version.
@@ -7129,6 +7197,14 @@ public enum L10n {
                     /// Key: `settings.deviceSync.library.instructions.resolveTitle`
                     /// en: "Resolve AGENTS.md"
                     public static var resolveTitle: String { L10nSupport.string("settings.deviceSync.library.instructions.resolveTitle") }
+
+                    /// Instruction conflict sheet for two copies with no shared history.
+                    ///
+                    /// Key: `settings.deviceSync.library.instructions.resolveUnrelatedDetail`
+                    /// en: "This Mac and {device} have different copies that never matched. Choose a version for each section below."
+                    public static func resolveUnrelatedDetail(device: String) -> String {
+                        L10nSupport.format("settings.deviceSync.library.instructions.resolveUnrelatedDetail", device)
+                    }
 
                     /// Label over the chosen section text.
                     ///
@@ -22372,10 +22448,13 @@ enum L10nCatalogFacts {
         "settings.deviceSync.add.warning",
         "settings.deviceSync.attention.choiceFrom",
         "settings.deviceSync.attention.detail",
+        "settings.deviceSync.attention.differentSections",
         "settings.deviceSync.attention.none",
         "settings.deviceSync.attention.notSet",
         "settings.deviceSync.attention.openItem",
         "settings.deviceSync.attention.problem.conflict",
+        "settings.deviceSync.attention.problem.differentCopies",
+        "settings.deviceSync.attention.problem.neverMatched",
         "settings.deviceSync.attention.problem.newSkill",
         "settings.deviceSync.attention.problem.removed",
         "settings.deviceSync.attention.problem.update",
@@ -22487,8 +22566,10 @@ enum L10nCatalogFacts {
         "settings.deviceSync.library.chipAccessibility",
         "settings.deviceSync.library.chipHelp",
         "settings.deviceSync.library.choice.acknowledgeRemoval",
+        "settings.deviceSync.library.choice.keepLocalCopy",
         "settings.deviceSync.library.choice.keepMine",
         "settings.deviceSync.library.choice.notNow",
+        "settings.deviceSync.library.choice.removeLocal",
         "settings.deviceSync.library.choice.startSyncing",
         "settings.deviceSync.library.choice.stopSyncing",
         "settings.deviceSync.library.choice.useTheirs",
@@ -22511,7 +22592,11 @@ enum L10nCatalogFacts {
         "settings.deviceSync.library.explain.update",
         "settings.deviceSync.library.files.added",
         "settings.deviceSync.library.files.changed",
+        "settings.deviceSync.library.files.different",
         "settings.deviceSync.library.files.more",
+        "settings.deviceSync.library.files.notOnThisMac",
+        "settings.deviceSync.library.files.onlyOnThisMac",
+        "settings.deviceSync.library.files.relativeToThisMac",
         "settings.deviceSync.library.files.removed",
         "settings.deviceSync.library.files.separator",
         "settings.deviceSync.library.instructions.apply",
@@ -22524,6 +22609,7 @@ enum L10nCatalogFacts {
         "settings.deviceSync.library.instructions.resolve",
         "settings.deviceSync.library.instructions.resolveDetail",
         "settings.deviceSync.library.instructions.resolveTitle",
+        "settings.deviceSync.library.instructions.resolveUnrelatedDetail",
         "settings.deviceSync.library.instructions.result",
         "settings.deviceSync.library.instructions.title",
         "settings.deviceSync.library.instructions.untitled",
@@ -24773,7 +24859,10 @@ enum L10nCatalogFacts {
         "settings.deviceSync.attention.title",
         "settings.deviceSync.library.files.added",
         "settings.deviceSync.library.files.changed",
+        "settings.deviceSync.library.files.different",
         "settings.deviceSync.library.files.more",
+        "settings.deviceSync.library.files.notOnThisMac",
+        "settings.deviceSync.library.files.onlyOnThisMac",
         "settings.deviceSync.library.files.removed",
         "settings.deviceSync.library.instructions.remaining",
         "settings.deviceSync.library.offered.title",
@@ -25715,10 +25804,13 @@ enum L10nCatalogFacts {
         "settings.deviceSync.add.warning": 0,
         "settings.deviceSync.attention.choiceFrom": 2,
         "settings.deviceSync.attention.detail": 0,
+        "settings.deviceSync.attention.differentSections": 1,
         "settings.deviceSync.attention.none": 0,
         "settings.deviceSync.attention.notSet": 0,
         "settings.deviceSync.attention.openItem": 0,
         "settings.deviceSync.attention.problem.conflict": 1,
+        "settings.deviceSync.attention.problem.differentCopies": 1,
+        "settings.deviceSync.attention.problem.neverMatched": 1,
         "settings.deviceSync.attention.problem.newSkill": 1,
         "settings.deviceSync.attention.problem.removed": 1,
         "settings.deviceSync.attention.problem.update": 1,
@@ -25830,8 +25922,10 @@ enum L10nCatalogFacts {
         "settings.deviceSync.library.chipAccessibility": 1,
         "settings.deviceSync.library.chipHelp": 0,
         "settings.deviceSync.library.choice.acknowledgeRemoval": 0,
+        "settings.deviceSync.library.choice.keepLocalCopy": 0,
         "settings.deviceSync.library.choice.keepMine": 0,
         "settings.deviceSync.library.choice.notNow": 0,
+        "settings.deviceSync.library.choice.removeLocal": 0,
         "settings.deviceSync.library.choice.startSyncing": 0,
         "settings.deviceSync.library.choice.stopSyncing": 0,
         "settings.deviceSync.library.choice.useTheirs": 0,
@@ -25854,7 +25948,11 @@ enum L10nCatalogFacts {
         "settings.deviceSync.library.explain.update": 1,
         "settings.deviceSync.library.files.added": 1,
         "settings.deviceSync.library.files.changed": 1,
+        "settings.deviceSync.library.files.different": 1,
         "settings.deviceSync.library.files.more": 1,
+        "settings.deviceSync.library.files.notOnThisMac": 1,
+        "settings.deviceSync.library.files.onlyOnThisMac": 1,
+        "settings.deviceSync.library.files.relativeToThisMac": 1,
         "settings.deviceSync.library.files.removed": 1,
         "settings.deviceSync.library.files.separator": 0,
         "settings.deviceSync.library.instructions.apply": 0,
@@ -25867,6 +25965,7 @@ enum L10nCatalogFacts {
         "settings.deviceSync.library.instructions.resolve": 0,
         "settings.deviceSync.library.instructions.resolveDetail": 1,
         "settings.deviceSync.library.instructions.resolveTitle": 0,
+        "settings.deviceSync.library.instructions.resolveUnrelatedDetail": 1,
         "settings.deviceSync.library.instructions.result": 0,
         "settings.deviceSync.library.instructions.title": 0,
         "settings.deviceSync.library.instructions.untitled": 0,

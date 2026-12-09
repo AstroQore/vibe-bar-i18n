@@ -404,6 +404,22 @@
 			<string>%lld files changed</string>
 		</dict>
 	</dict>
+	<key>settings.deviceSync.library.files.different</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld file differs</string>
+			<key>other</key>
+			<string>%lld files differ</string>
+		</dict>
+	</dict>
 	<key>settings.deviceSync.library.files.more</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -418,6 +434,38 @@
 			<string>and %lld more</string>
 			<key>other</key>
 			<string>and %lld more</string>
+		</dict>
+	</dict>
+	<key>settings.deviceSync.library.files.notOnThisMac</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld file missing here</string>
+			<key>other</key>
+			<string>%lld files missing here</string>
+		</dict>
+	</dict>
+	<key>settings.deviceSync.library.files.onlyOnThisMac</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld file only on this Mac</string>
+			<key>other</key>
+			<string>%lld files only on this Mac</string>
 		</dict>
 	</dict>
 	<key>settings.deviceSync.library.files.removed</key>

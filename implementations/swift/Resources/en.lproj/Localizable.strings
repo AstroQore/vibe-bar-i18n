@@ -2460,6 +2460,9 @@
 /* Explanation under the pending sync items sheet's title. */
 "settings.deviceSync.attention.detail" = "Each item says what happened and on which device. Choose here, or open it where it lives.";
 
+/* Section titles that differ across instruction copies without a shared history. */
+"settings.deviceSync.attention.differentSections" = "Sections that differ: %@";
+
 /* Pending sync items sheet when everything is decided. */
 "settings.deviceSync.attention.none" = "Nothing is waiting.";
 
@@ -2472,11 +2475,17 @@
 /* Pending item: this Mac and other devices both changed it. devices is one or more device names. */
 "settings.deviceSync.attention.problem.conflict" = "Changed on this Mac and on %@ since they last matched.";
 
+/* Pending library conflict across several peers whose copies have different histories. devices is a list of names. */
+"settings.deviceSync.attention.problem.differentCopies" = "This Mac and %@ have different copies.";
+
+/* Pending library conflict between copies with no shared ancestor. devices names one or more peers. */
+"settings.deviceSync.attention.problem.neverMatched" = "This Mac and %@ have different copies that never matched.";
+
 /* Pending item: a skill another device has and this Mac does not. devices is one or more device names. */
 "settings.deviceSync.attention.problem.newSkill" = "Available from %@. Nothing is installed until you choose.";
 
 /* Pending item: other devices removed it. devices is one or more device names. */
-"settings.deviceSync.attention.problem.removed" = "Removed on %@. Your copy on this Mac stays.";
+"settings.deviceSync.attention.problem.removed" = "Removed on %@. Removing it from this Mac creates a backup first.";
 
 /* Pending item: another device has a newer version. devices is one or more device names. */
 "settings.deviceSync.attention.problem.update" = "%@ has a newer version.";
@@ -2802,11 +2811,17 @@
 /* Button: acknowledge that another device removed it; this Mac's copy stays. */
 "settings.deviceSync.library.choice.acknowledgeRemoval" = "Dismiss removal notice";
 
+/* Button clearing the skill removal notice while keeping the local copy in sync. */
+"settings.deviceSync.library.choice.keepLocalCopy" = "Keep this Mac’s copy";
+
 /* Button: keep this Mac's version. */
 "settings.deviceSync.library.choice.keepMine" = "Keep mine";
 
 /* Button: do not install an offered skill; it asks again if it changes. */
 "settings.deviceSync.library.choice.notNow" = "Not now";
+
+/* Primary button accepting another device's skill removal. This removes the local copy after a backup. */
+"settings.deviceSync.library.choice.removeLocal" = "Remove from this Mac too";
 
 /* Button: sync a skill that was kept on this Mac only. */
 "settings.deviceSync.library.choice.startSyncing" = "Sync it";
@@ -2868,6 +2883,9 @@
 /* Sync details: update available. */
 "settings.deviceSync.library.explain.update" = "%@ has a newer version. Use it, or keep this Mac's.";
 
+/* Introduces the summary of differences between another device's skill and this Mac's copy. */
+"settings.deviceSync.library.files.relativeToThisMac" = "Compared with this Mac: %@";
+
 /* Joins the parts of a file difference summary. */
 "settings.deviceSync.library.files.separator" = ", ";
 
@@ -2897,6 +2915,9 @@
 
 /* Title of the conflict resolution sheet. */
 "settings.deviceSync.library.instructions.resolveTitle" = "Resolve AGENTS.md";
+
+/* Instruction conflict sheet for two copies with no shared history. */
+"settings.deviceSync.library.instructions.resolveUnrelatedDetail" = "This Mac and %@ have different copies that never matched. Choose a version for each section below.";
 
 /* Label over the chosen section text. */
 "settings.deviceSync.library.instructions.result" = "The file will read";

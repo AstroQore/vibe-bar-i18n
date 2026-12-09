@@ -9618,7 +9618,7 @@
       "value": "上次一致之后，本机和 {devices} 都改过。"
     },
     "settings.deviceSync.attention.problem.removed": {
-      "value": "{devices} 已移除。本机的副本保留。"
+      "value": "{devices}已删除此技能。在本机也删除时，会先留一份备份。"
     },
     "settings.deviceSync.attention.problem.update": {
       "value": "{devices} 有更新的版本。"
@@ -9643,6 +9643,36 @@
     },
     "settings.deviceSync.library.notice.symbolicLink": {
       "value": "{path} 是符号链接，此技能保留在本机。"
+    },
+    "settings.deviceSync.attention.problem.neverMatched": {
+      "value": "本机与{devices}的副本不同，且从未一致过。"
+    },
+    "settings.deviceSync.attention.problem.differentCopies": {
+      "value": "本机与{devices}的副本不同。"
+    },
+    "settings.deviceSync.attention.differentSections": {
+      "value": "有差异的章节：{titles}"
+    },
+    "settings.deviceSync.library.choice.removeLocal": {
+      "value": "本机也删除"
+    },
+    "settings.deviceSync.library.choice.keepLocalCopy": {
+      "value": "保留本机副本"
+    },
+    "settings.deviceSync.library.files.relativeToThisMac": {
+      "value": "相对本机：{summary}"
+    },
+    "settings.deviceSync.library.files.different": {
+      "value": "{count, plural, other {# 个文件不同}}"
+    },
+    "settings.deviceSync.library.files.notOnThisMac": {
+      "value": "{count, plural, other {# 个本机没有}}"
+    },
+    "settings.deviceSync.library.files.onlyOnThisMac": {
+      "value": "{count, plural, other {# 个仅本机有}}"
+    },
+    "settings.deviceSync.library.instructions.resolveUnrelatedDetail": {
+      "value": "本机与{device}的副本不同，且从未一致过。请为下方每个章节选择一个版本。"
     }
   }
 }

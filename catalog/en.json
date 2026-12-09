@@ -14999,7 +14999,7 @@
       }
     },
     "settings.deviceSync.attention.problem.removed": {
-      "value": "Removed on {devices}. Your copy on this Mac stays.",
+      "value": "Removed on {devices}. Removing it from this Mac creates a backup first.",
       "comment": "Pending item: other devices removed it. devices is one or more device names.",
       "placeholders": {
         "devices": "string"
@@ -15056,6 +15056,70 @@
       "comment": "Note on a skill sync can't send: path is the link inside the skill folder.",
       "placeholders": {
         "path": "string"
+      }
+    },
+    "settings.deviceSync.attention.problem.neverMatched": {
+      "value": "This Mac and {devices} have different copies that never matched.",
+      "comment": "Pending library conflict between copies with no shared ancestor. devices names one or more peers.",
+      "placeholders": {
+        "devices": "string"
+      }
+    },
+    "settings.deviceSync.attention.problem.differentCopies": {
+      "value": "This Mac and {devices} have different copies.",
+      "comment": "Pending library conflict across several peers whose copies have different histories. devices is a list of names.",
+      "placeholders": {
+        "devices": "string"
+      }
+    },
+    "settings.deviceSync.attention.differentSections": {
+      "value": "Sections that differ: {titles}",
+      "comment": "Section titles that differ across instruction copies without a shared history.",
+      "placeholders": {
+        "titles": "string"
+      }
+    },
+    "settings.deviceSync.library.choice.removeLocal": {
+      "value": "Remove from this Mac too",
+      "comment": "Primary button accepting another device's skill removal. This removes the local copy after a backup."
+    },
+    "settings.deviceSync.library.choice.keepLocalCopy": {
+      "value": "Keep this Mac’s copy",
+      "comment": "Button clearing the skill removal notice while keeping the local copy in sync."
+    },
+    "settings.deviceSync.library.files.relativeToThisMac": {
+      "value": "Compared with this Mac: {summary}",
+      "comment": "Introduces the summary of differences between another device's skill and this Mac's copy.",
+      "placeholders": {
+        "summary": "string"
+      }
+    },
+    "settings.deviceSync.library.files.different": {
+      "value": "{count, plural, one {# file differs} other {# files differ}}",
+      "comment": "Counts files present on both devices whose contents or executable modes differ.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "settings.deviceSync.library.files.notOnThisMac": {
+      "value": "{count, plural, one {# file missing here} other {# files missing here}}",
+      "comment": "Counts files present in the other device's skill copy and absent on this Mac.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "settings.deviceSync.library.files.onlyOnThisMac": {
+      "value": "{count, plural, one {# file only on this Mac} other {# files only on this Mac}}",
+      "comment": "Counts files present in this Mac's skill copy and absent on the other device.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "settings.deviceSync.library.instructions.resolveUnrelatedDetail": {
+      "value": "This Mac and {device} have different copies that never matched. Choose a version for each section below.",
+      "comment": "Instruction conflict sheet for two copies with no shared history.",
+      "placeholders": {
+        "device": "string"
       }
     }
   }
