@@ -1106,7 +1106,6 @@ export type MessageKey =
   | "settings.deviceSync.state.syncing"
   | "settings.deviceSync.state.waiting"
   | "settings.deviceSync.summary.accessibility"
-  | "settings.deviceSync.summary.attention"
   | "settings.deviceSync.summary.attentionDetail"
   | "settings.deviceSync.summary.openHelp"
   | "settings.deviceSync.summary.paused"
@@ -4336,7 +4335,6 @@ export interface MessageParams {
   "settings.deviceSync.state.syncing": undefined;
   "settings.deviceSync.state.waiting": undefined;
   "settings.deviceSync.summary.accessibility": { "state": string };
-  "settings.deviceSync.summary.attention": { "count": number };
   "settings.deviceSync.summary.attentionDetail": undefined;
   "settings.deviceSync.summary.openHelp": undefined;
   "settings.deviceSync.summary.paused": undefined;
@@ -6814,7 +6812,7 @@ export const messages: {
     "onboarding.welcome.cost.detail": "Priced locally from the agents' own session logs against a merged model price catalog.",
     "onboarding.welcome.cost.title": "Token cost",
     "onboarding.welcome.footer": "This takes about two minutes. Every choice here can be changed later in Settings, and the assistant is one click away under Settings → System.",
-    "onboarding.welcome.intro": "Vibe Bar sits in your menu bar and shows, at a glance, how much of each AI subscription you have left, what your coding agents are spending, and which sessions and skills live on this Mac. It reads what the Codex, Claude Code, Gemini, Grok, Muse Code, Devin and Mistral Vibe CLIs already keep here, adds web quotas from your browser's cookies when you ask it to, and never sends any of it anywhere but the provider it came from.",
+    "onboarding.welcome.intro": "Vibe Bar sits in your menu bar and shows, at a glance, how much of each AI subscription you have left, what your coding agents are spending, and which sessions and skills live on this Mac. It reads what the Codex, Claude Code, Gemini, Grok, Muse Code, Devin and Mistral Vibe CLIs already keep here and adds web quotas from your browser's cookies when you ask it to. You can also choose what to share with your other Macs in Device Sync.",
     "onboarding.welcome.mcp.detail": "Your agents can ask Vibe Bar for quota and cost over a Unix socket in your home directory.",
     "onboarding.welcome.mcp.title": "Local MCP server",
     "onboarding.welcome.quotas.detail": "Codex, Claude Code, Gemini, Grok, Muse Code, Muse, Devin, Mistral Vibe and a shelf of API-key plans, each with its reset countdown.",
@@ -7492,7 +7490,7 @@ export const messages: {
     "settings.deviceSync.onlyThisMac": "No other devices yet.",
     "settings.deviceSync.paused.detail": "To sync again, turn off privacy mode in Settings › Cost Data.",
     "settings.deviceSync.paused.title": "Paused in privacy mode",
-    "settings.deviceSync.privacy": "Token usage, cost and project folder paths go, encrypted, through a relay that cannot read them. Logins, cookies and conversations are never sent.",
+    "settings.deviceSync.privacy": "Your Mac encrypts usage, cost, project paths, quotas and session details before sending them through the relay. Conversation text is shared only if you turn it on. Provider logins and cookies stay on this Mac.",
     "settings.deviceSync.probes": "Linux Probes (Previous Version)",
     "settings.deviceSync.quota.from": "From {device}, {when}",
     "settings.deviceSync.quota.help": "Another device read this quota more recently than this Mac, so these figures are its reading.",
@@ -7567,7 +7565,6 @@ export const messages: {
     "settings.deviceSync.state.syncing": "Syncing…",
     "settings.deviceSync.state.waiting": "Waiting to sync",
     "settings.deviceSync.summary.accessibility": "Device sync: {state}",
-    "settings.deviceSync.summary.attention": "Needs attention ({count})",
     "settings.deviceSync.summary.attentionDetail": "Some things from your other devices wait for you. See below.",
     "settings.deviceSync.summary.openHelp": "Open Device Sync settings",
     "settings.deviceSync.summary.paused": "Paused",
@@ -10040,7 +10037,7 @@ export const messages: {
     "onboarding.welcome.cost.detail": "完全在本机按 agent 自己的会话日志计价，对照合并后的模型价目表。",
     "onboarding.welcome.cost.title": "Token 花费",
     "onboarding.welcome.footer": "全程约两分钟。此处的每项选择均可稍后在设置中修改，向导亦可在「设置 → 系统」中一键打开。",
-    "onboarding.welcome.intro": "Vibe Bar 常驻菜单栏，可一览各 AI 订阅的剩余量、编码 agent 的支出，以及本机存有哪些会话与 skills。它读取 Codex、Claude Code、Gemini、Grok、Muse Code、Devin、Mistral Vibe 等 CLI 已保存在本机的凭据与缓存，并在获得授权后从浏览器 cookies 补充网页端额度；所有数据仅发送至其来源厂商。",
+    "onboarding.welcome.intro": "Vibe Bar 常驻菜单栏，可一览各 AI 订阅的剩余量、编码 agent 的支出，以及本机存有哪些会话与 skills。它读取 Codex、Claude Code、Gemini、Grok、Muse Code、Devin、Mistral Vibe 等 CLI 已保存在本机的凭据与缓存，并在获得授权后从浏览器 cookies 补充网页端额度。你还可以在「设备同步」里选择与其他 Mac 共享哪些数据。",
     "onboarding.welcome.mcp.detail": "agent 可通过 home 目录下的 Unix socket 向 Vibe Bar 查询额度与花费。",
     "onboarding.welcome.mcp.title": "本地 MCP 服务",
     "onboarding.welcome.quotas.detail": "Codex、Claude Code、Gemini、Grok、Muse Code、Muse、Devin、Mistral Vibe，以及一系列 API key 套餐，均附带重置倒计时。",
@@ -10718,7 +10715,7 @@ export const messages: {
     "settings.deviceSync.onlyThisMac": "还没有其他设备。",
     "settings.deviceSync.paused.detail": "要恢复同步，请在「设置 › 花费数据」中关闭隐私模式。",
     "settings.deviceSync.paused.title": "隐私模式下已暂停",
-    "settings.deviceSync.privacy": "token 用量、花费和项目文件夹路径经中转服务器加密传送，服务器看不到内容；登录信息、Cookie 和对话不会发送。",
+    "settings.deviceSync.privacy": "本机会先加密用量、花费、项目路径、额度和会话索引，再通过中转服务器同步。对话内容默认关闭，开启后才会同步。服务商登录信息和 Cookie 留在本机。",
     "settings.deviceSync.probes": "Linux 探针（旧版）",
     "settings.deviceSync.quota.from": "来自 {device}，{when}",
     "settings.deviceSync.quota.help": "另一台设备的读数比本机更新，这里显示的是它的读数。",
@@ -10793,7 +10790,6 @@ export const messages: {
     "settings.deviceSync.state.syncing": "正在同步…",
     "settings.deviceSync.state.waiting": "等待同步",
     "settings.deviceSync.summary.accessibility": "设备同步：{state}",
-    "settings.deviceSync.summary.attention": "需要处理（{count}）",
     "settings.deviceSync.summary.attentionDetail": "有来自其他设备的内容在等你处理，详见下方。",
     "settings.deviceSync.summary.openHelp": "打开设备同步设置",
     "settings.deviceSync.summary.paused": "已暂停",

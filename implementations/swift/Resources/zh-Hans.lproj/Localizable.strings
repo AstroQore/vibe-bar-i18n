@@ -997,7 +997,7 @@
 "onboarding.welcome.footer" = "全程约两分钟。此处的每项选择均可稍后在设置中修改，向导亦可在「设置 → 系统」中一键打开。";
 
 /* Opening paragraph of the setup assistant */
-"onboarding.welcome.intro" = "Vibe Bar 常驻菜单栏，可一览各 AI 订阅的剩余量、编码 agent 的支出，以及本机存有哪些会话与 skills。它读取 Codex、Claude Code、Gemini、Grok、Muse Code、Devin、Mistral Vibe 等 CLI 已保存在本机的凭据与缓存，并在获得授权后从浏览器 cookies 补充网页端额度；所有数据仅发送至其来源厂商。";
+"onboarding.welcome.intro" = "Vibe Bar 常驻菜单栏，可一览各 AI 订阅的剩余量、编码 agent 的支出，以及本机存有哪些会话与 skills。它读取 Codex、Claude Code、Gemini、Grok、Muse Code、Devin、Mistral Vibe 等 CLI 已保存在本机的凭据与缓存，并在获得授权后从浏览器 cookies 补充网页端额度。你还可以在「设备同步」里选择与其他 Mac 共享哪些数据。";
 
 /* Feature row body */
 "onboarding.welcome.mcp.detail" = "agent 可通过 home 目录下的 Unix socket 向 Vibe Bar 查询额度与花费。";
@@ -2959,7 +2959,7 @@
 "settings.deviceSync.paused.title" = "隐私模式下已暂停";
 
 /* Settings › Device Sync. Second of two sentences before anything is set up: what is sent and what never is. */
-"settings.deviceSync.privacy" = "token 用量、花费和项目文件夹路径经中转服务器加密传送，服务器看不到内容；登录信息、Cookie 和对话不会发送。";
+"settings.deviceSync.privacy" = "本机会先加密用量、花费、项目路径、额度和会话索引，再通过中转服务器同步。对话内容默认关闭，开启后才会同步。服务商登录信息和 Cookie 留在本机。";
 
 /* Settings › Device Sync. Heading of the older remote feature, folded at the bottom of the page. */
 "settings.deviceSync.probes" = "Linux 探针（旧版）";
@@ -3030,7 +3030,7 @@
 /* What the Skills row sends. */
 "settings.deviceSync.range.skills.detail" = "共享技能库里的技能。其他设备的新技能要你确认后才会安装。";
 
-/* State chip: count items from other devices wait for a decision. */
+/* Used in the overall sync summary and individual rows for items awaiting a decision. */
 "settings.deviceSync.range.state.attention" = "需要你处理（%lld）";
 
 /* State chip: the last attempt failed; a sentence below says why. */
@@ -3176,9 +3176,6 @@
 
 /* VoiceOver label of the compact sync indicator. */
 "settings.deviceSync.summary.accessibility" = "设备同步：%@";
-
-/* Overall state: count things wait for the person. */
-"settings.deviceSync.summary.attention" = "需要处理（%lld）";
 
 /* Second line of the overall state when something needs attention. */
 "settings.deviceSync.summary.attentionDetail" = "有来自其他设备的内容在等你处理，详见下方。";

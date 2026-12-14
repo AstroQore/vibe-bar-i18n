@@ -1533,7 +1533,7 @@
       "comment": "Closing line of the welcome step"
     },
     "onboarding.welcome.intro": {
-      "value": "Vibe Bar sits in your menu bar and shows, at a glance, how much of each AI subscription you have left, what your coding agents are spending, and which sessions and skills live on this Mac. It reads what the Codex, Claude Code, Gemini, Grok, Muse Code, Devin and Mistral Vibe CLIs already keep here, adds web quotas from your browser's cookies when you ask it to, and never sends any of it anywhere but the provider it came from.",
+      "value": "Vibe Bar sits in your menu bar and shows, at a glance, how much of each AI subscription you have left, what your coding agents are spending, and which sessions and skills live on this Mac. It reads what the Codex, Claude Code, Gemini, Grok, Muse Code, Devin and Mistral Vibe CLIs already keep here and adds web quotas from your browser's cookies when you ask it to. You can also choose what to share with your other Macs in Device Sync.",
       "comment": "Opening paragraph of the setup assistant"
     },
     "onboarding.welcome.mcp.detail": {
@@ -13581,7 +13581,7 @@
       "comment": "Settings › Device Sync. First of two sentences before anything is set up."
     },
     "settings.deviceSync.privacy": {
-      "value": "Token usage, cost and project folder paths go, encrypted, through a relay that cannot read them. Logins, cookies and conversations are never sent.",
+      "value": "Your Mac encrypts usage, cost, project paths, quotas and session details before sending them through the relay. Conversation text is shared only if you turn it on. Provider logins and cookies stay on this Mac.",
       "comment": "Settings › Device Sync. Second of two sentences before anything is set up: what is sent and what never is."
     },
     "settings.deviceSync.joinButton": {
@@ -14322,7 +14322,7 @@
     },
     "settings.deviceSync.range.state.attention": {
       "value": "Needs your attention ({count})",
-      "comment": "State chip: count items from other devices wait for a decision.",
+      "comment": "Used in the overall sync summary and individual rows for items awaiting a decision.",
       "placeholders": {
         "count": "int"
       }
@@ -14372,13 +14372,6 @@
     "settings.deviceSync.summary.waiting": {
       "value": "{count, plural, one {# waiting to send} other {# waiting to send}}",
       "comment": "Overall state: this many kinds of data have changes not sent yet.",
-      "placeholders": {
-        "count": "int"
-      }
-    },
-    "settings.deviceSync.summary.attention": {
-      "value": "Needs attention ({count})",
-      "comment": "Overall state: count things wait for the person.",
       "placeholders": {
         "count": "int"
       }

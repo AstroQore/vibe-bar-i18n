@@ -1008,7 +1008,7 @@
       "value": "全程约两分钟。此处的每项选择均可稍后在设置中修改，向导亦可在「设置 → 系统」中一键打开。"
     },
     "onboarding.welcome.intro": {
-      "value": "Vibe Bar 常驻菜单栏，可一览各 AI 订阅的剩余量、编码 agent 的支出，以及本机存有哪些会话与 skills。它读取 Codex、Claude Code、Gemini、Grok、Muse Code、Devin、Mistral Vibe 等 CLI 已保存在本机的凭据与缓存，并在获得授权后从浏览器 cookies 补充网页端额度；所有数据仅发送至其来源厂商。"
+      "value": "Vibe Bar 常驻菜单栏，可一览各 AI 订阅的剩余量、编码 agent 的支出，以及本机存有哪些会话与 skills。它读取 Codex、Claude Code、Gemini、Grok、Muse Code、Devin、Mistral Vibe 等 CLI 已保存在本机的凭据与缓存，并在获得授权后从浏览器 cookies 补充网页端额度。你还可以在「设备同步」里选择与其他 Mac 共享哪些数据。"
     },
     "onboarding.welcome.mcp.detail": {
       "value": "agent 可通过 home 目录下的 Unix socket 向 Vibe Bar 查询额度与花费。"
@@ -8703,7 +8703,7 @@
       "value": "在任意一台 Mac 上查看所有 Mac 的用量和花费，其他 Mac 休眠时也能看。"
     },
     "settings.deviceSync.privacy": {
-      "value": "token 用量、花费和项目文件夹路径经中转服务器加密传送，服务器看不到内容；登录信息、Cookie 和对话不会发送。"
+      "value": "本机会先加密用量、花费、项目路径、额度和会话索引，再通过中转服务器同步。对话内容默认关闭，开启后才会同步。服务商登录信息和 Cookie 留在本机。"
     },
     "settings.deviceSync.joinButton": {
       "value": "用配对码加入"
@@ -9250,9 +9250,6 @@
     },
     "settings.deviceSync.summary.waiting": {
       "value": "{count, plural, other {# 项待发送}}"
-    },
-    "settings.deviceSync.summary.attention": {
-      "value": "需要处理（{count}）"
     },
     "settings.deviceSync.summary.attentionDetail": {
       "value": "有来自其他设备的内容在等你处理，详见下方。"

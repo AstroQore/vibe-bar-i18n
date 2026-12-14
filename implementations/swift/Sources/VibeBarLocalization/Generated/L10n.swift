@@ -2283,7 +2283,7 @@ public enum L10n {
             /// Opening paragraph of the setup assistant
             ///
             /// Key: `onboarding.welcome.intro`
-            /// en: "Vibe Bar sits in your menu bar and shows, at a glance, how much of each AI subscription you have left, what your coding agents are spending, and which sessions and skills live on this Mac. It reads what the Codex, Claude Code, Gemini, Grok, Muse Code, Devin and Mistral Vibe CLIs already keep here, adds web quotas from your browser's cookies when you ask it to, and never sends any of it anywhere but the provider it came from."
+            /// en: "Vibe Bar sits in your menu bar and shows, at a glance, how much of each AI subscription you have left, what your coding agents are spending, and which sessions and skills live on this Mac. It reads what the Codex, Claude Code, Gemini, Grok, Muse Code, Devin and Mistral Vibe CLIs already keep here and adds web quotas from your browser's cookies when you ask it to. You can also choose what to share with your other Macs in Device Sync."
             public static var intro: String { L10nSupport.string("onboarding.welcome.intro") }
 
             public enum Cost {
@@ -5927,7 +5927,7 @@ public enum L10n {
             /// Settings › Device Sync. Second of two sentences before anything is set up: what is sent and what never is.
             ///
             /// Key: `settings.deviceSync.privacy`
-            /// en: "Token usage, cost and project folder paths go, encrypted, through a relay that cannot read them. Logins, cookies and conversations are never sent."
+            /// en: "Your Mac encrypts usage, cost, project paths, quotas and session details before sending them through the relay. Conversation text is shared only if you turn it on. Provider logins and cookies stay on this Mac."
             public static var privacy: String { L10nSupport.string("settings.deviceSync.privacy") }
 
             /// Settings › Device Sync. Heading of the older remote feature, folded at the bottom of the page.
@@ -7452,7 +7452,7 @@ public enum L10n {
                 }
 
                 public enum State {
-                    /// State chip: count items from other devices wait for a decision.
+                    /// Used in the overall sync summary and individual rows for items awaiting a decision.
                     ///
                     /// Key: `settings.deviceSync.range.state.attention`
                     /// en: "Needs your attention ({count})"
@@ -7755,14 +7755,6 @@ public enum L10n {
                 /// en: "Device sync: {state}"
                 public static func accessibility(state: String) -> String {
                     L10nSupport.format("settings.deviceSync.summary.accessibility", state)
-                }
-
-                /// Overall state: count things wait for the person.
-                ///
-                /// Key: `settings.deviceSync.summary.attention`
-                /// en: "Needs attention ({count})"
-                public static func attention(count: Int) -> String {
-                    L10nSupport.format("settings.deviceSync.summary.attention", count)
                 }
 
                 /// Second line of the overall state when something needs attention.
@@ -22699,7 +22691,6 @@ enum L10nCatalogFacts {
         "settings.deviceSync.state.syncing",
         "settings.deviceSync.state.waiting",
         "settings.deviceSync.summary.accessibility",
-        "settings.deviceSync.summary.attention",
         "settings.deviceSync.summary.attentionDetail",
         "settings.deviceSync.summary.openHelp",
         "settings.deviceSync.summary.paused",
@@ -26055,7 +26046,6 @@ enum L10nCatalogFacts {
         "settings.deviceSync.state.syncing": 0,
         "settings.deviceSync.state.waiting": 0,
         "settings.deviceSync.summary.accessibility": 1,
-        "settings.deviceSync.summary.attention": 1,
         "settings.deviceSync.summary.attentionDetail": 0,
         "settings.deviceSync.summary.openHelp": 0,
         "settings.deviceSync.summary.paused": 0,

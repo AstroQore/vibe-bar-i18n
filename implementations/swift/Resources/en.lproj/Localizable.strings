@@ -997,7 +997,7 @@
 "onboarding.welcome.footer" = "This takes about two minutes. Every choice here can be changed later in Settings, and the assistant is one click away under Settings → System.";
 
 /* Opening paragraph of the setup assistant */
-"onboarding.welcome.intro" = "Vibe Bar sits in your menu bar and shows, at a glance, how much of each AI subscription you have left, what your coding agents are spending, and which sessions and skills live on this Mac. It reads what the Codex, Claude Code, Gemini, Grok, Muse Code, Devin and Mistral Vibe CLIs already keep here, adds web quotas from your browser's cookies when you ask it to, and never sends any of it anywhere but the provider it came from.";
+"onboarding.welcome.intro" = "Vibe Bar sits in your menu bar and shows, at a glance, how much of each AI subscription you have left, what your coding agents are spending, and which sessions and skills live on this Mac. It reads what the Codex, Claude Code, Gemini, Grok, Muse Code, Devin and Mistral Vibe CLIs already keep here and adds web quotas from your browser's cookies when you ask it to. You can also choose what to share with your other Macs in Device Sync.";
 
 /* Feature row body */
 "onboarding.welcome.mcp.detail" = "Your agents can ask Vibe Bar for quota and cost over a Unix socket in your home directory.";
@@ -2959,7 +2959,7 @@
 "settings.deviceSync.paused.title" = "Paused in privacy mode";
 
 /* Settings › Device Sync. Second of two sentences before anything is set up: what is sent and what never is. */
-"settings.deviceSync.privacy" = "Token usage, cost and project folder paths go, encrypted, through a relay that cannot read them. Logins, cookies and conversations are never sent.";
+"settings.deviceSync.privacy" = "Your Mac encrypts usage, cost, project paths, quotas and session details before sending them through the relay. Conversation text is shared only if you turn it on. Provider logins and cookies stay on this Mac.";
 
 /* Settings › Device Sync. Heading of the older remote feature, folded at the bottom of the page. */
 "settings.deviceSync.probes" = "Linux Probes (Previous Version)";
@@ -3030,7 +3030,7 @@
 /* What the Skills row sends. */
 "settings.deviceSync.range.skills.detail" = "Your shared skills. A skill from another device is installed only after you confirm it.";
 
-/* State chip: count items from other devices wait for a decision. */
+/* Used in the overall sync summary and individual rows for items awaiting a decision. */
 "settings.deviceSync.range.state.attention" = "Needs your attention (%lld)";
 
 /* State chip: the last attempt failed; a sentence below says why. */
@@ -3176,9 +3176,6 @@
 
 /* VoiceOver label of the compact sync indicator. */
 "settings.deviceSync.summary.accessibility" = "Device sync: %@";
-
-/* Overall state: count things wait for the person. */
-"settings.deviceSync.summary.attention" = "Needs attention (%lld)";
 
 /* Second line of the overall state when something needs attention. */
 "settings.deviceSync.summary.attentionDetail" = "Some things from your other devices wait for you. See below.";
