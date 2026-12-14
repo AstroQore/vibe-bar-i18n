@@ -9615,7 +9615,7 @@
       "value": "上次一致之后，本机和 {devices} 都改过。"
     },
     "settings.deviceSync.attention.problem.removed": {
-      "value": "{devices}已删除此技能。在本机也删除时，会先留一份备份。"
+      "value": "{devices} 已删除此项。在本机删除前会先备份。"
     },
     "settings.deviceSync.attention.problem.update": {
       "value": "{devices} 有更新的版本。"

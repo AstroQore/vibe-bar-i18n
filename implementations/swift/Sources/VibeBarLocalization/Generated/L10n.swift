@@ -6301,7 +6301,7 @@ public enum L10n {
                     /// Pending item: another device has a newer version. devices is one or more device names.
                     ///
                     /// Key: `settings.deviceSync.attention.problem.update`
-                    /// en: "{devices} has a newer version."
+                    /// en: "A newer version is available on {devices}."
                     public static func update(devices: String) -> String {
                         L10nSupport.format("settings.deviceSync.attention.problem.update", devices)
                     }

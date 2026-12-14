@@ -14999,7 +14999,7 @@
       }
     },
     "settings.deviceSync.attention.problem.update": {
-      "value": "{devices} has a newer version.",
+      "value": "A newer version is available on {devices}.",
       "comment": "Pending item: another device has a newer version. devices is one or more device names.",
       "placeholders": {
         "devices": "string"

@@ -2488,7 +2488,7 @@
 "settings.deviceSync.attention.problem.removed" = "Removed on %@. Removing it from this Mac creates a backup first.";
 
 /* Pending item: another device has a newer version. devices is one or more device names. */
-"settings.deviceSync.attention.problem.update" = "%@ has a newer version.";
+"settings.deviceSync.attention.problem.update" = "A newer version is available on %@.";
 
 /* Button or link that opens the list of sync items waiting for the person. */
 "settings.deviceSync.attention.review" = "Review pending items";

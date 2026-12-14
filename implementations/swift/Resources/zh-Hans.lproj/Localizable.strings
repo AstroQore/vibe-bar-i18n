@@ -2485,7 +2485,7 @@
 "settings.deviceSync.attention.problem.newSkill" = "%@ 上有这个技能，本机没有。你选择之前不会安装。";
 
 /* Pending item: other devices removed it. devices is one or more device names. */
-"settings.deviceSync.attention.problem.removed" = "%@已删除此技能。在本机也删除时，会先留一份备份。";
+"settings.deviceSync.attention.problem.removed" = "%@ 已删除此项。在本机删除前会先备份。";
 
 /* Pending item: another device has a newer version. devices is one or more device names. */
 "settings.deviceSync.attention.problem.update" = "%@ 有更新的版本。";
