@@ -116,6 +116,34 @@
 			<string>%lld 个空格</string>
 		</dict>
 	</dict>
+	<key>popover.overview.devices.all</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>全部 %lld 台</string>
+		</dict>
+	</dict>
+	<key>popover.overview.devices.count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld 台设备</string>
+		</dict>
+	</dict>
 	<key>quota.forecast.metric.comparableCycles</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -282,6 +310,188 @@
 			<string>lld</string>
 			<key>other</key>
 			<string>%3$lld 个周期</string>
+		</dict>
+	</dict>
+	<key>settings.deviceSync.attention.title</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld 项待处理</string>
+		</dict>
+	</dict>
+	<key>settings.deviceSync.library.files.added</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>新增 %lld 个文件</string>
+		</dict>
+	</dict>
+	<key>settings.deviceSync.library.files.changed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>修改 %lld 个文件</string>
+		</dict>
+	</dict>
+	<key>settings.deviceSync.library.files.different</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld 个文件不同</string>
+		</dict>
+	</dict>
+	<key>settings.deviceSync.library.files.more</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>还有 %lld 个</string>
+		</dict>
+	</dict>
+	<key>settings.deviceSync.library.files.notOnThisMac</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld 个本机没有</string>
+		</dict>
+	</dict>
+	<key>settings.deviceSync.library.files.onlyOnThisMac</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld 个仅本机有</string>
+		</dict>
+	</dict>
+	<key>settings.deviceSync.library.files.removed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>删除 %lld 个文件</string>
+		</dict>
+	</dict>
+	<key>settings.deviceSync.library.instructions.remaining</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>还有 %lld 段未选择</string>
+		</dict>
+	</dict>
+	<key>settings.deviceSync.library.offered.title</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>其他设备上有 %lld 个新技能</string>
+		</dict>
+	</dict>
+	<key>settings.deviceSync.range.items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld 项</string>
+		</dict>
+	</dict>
+	<key>settings.deviceSync.recover.removing</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>将移除 %#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld 台设备</string>
+		</dict>
+	</dict>
+	<key>settings.deviceSync.summary.waiting</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld 项待发送</string>
 		</dict>
 	</dict>
 	<key>settings.eink.content.capacity</key>
@@ -587,6 +797,20 @@
 			<string>%lld 条笔记</string>
 		</dict>
 	</dict>
+	<key>workbench.page.usageStats.allDevices</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld 台设备的逐请求账本 · 全部厂商</string>
+		</dict>
+	</dict>
 	<key>workbench.sessions.convert.doneMessage</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -738,6 +962,20 @@
 			<string>lld</string>
 			<key>other</key>
 			<string>%lld 个</string>
+		</dict>
+	</dict>
+	<key>workbench.sessions.remote.gap</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>略去 %lld 条消息</string>
 		</dict>
 	</dict>
 	<key>workbench.sessions.row.autoReviewsMerged</key>
@@ -934,6 +1172,20 @@
 			<string>lld</string>
 			<key>other</key>
 			<string>%lld 个其他副本</string>
+		</dict>
+	</dict>
+	<key>workbench.skills.badge.copiesDiffer</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld 个副本内容不同</string>
 		</dict>
 	</dict>
 	<key>workbench.skills.builtInCount</key>
@@ -1139,6 +1391,62 @@
 			<string>lld</string>
 			<key>other</key>
 			<string>%lld 个本地已修改</string>
+		</dict>
+	</dict>
+	<key>workbench.skills.tidy.done</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>已整理 %#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld 项</string>
+		</dict>
+	</dict>
+	<key>workbench.skills.tidy.previous</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>上次整理：%1$@，%2$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%2$lld 项</string>
+		</dict>
+	</dict>
+	<key>workbench.skills.tidy.selectedCount</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>将整理 %#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld 项</string>
+		</dict>
+	</dict>
+	<key>workbench.skills.tidy.undone</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>已恢复 %#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld 项</string>
 		</dict>
 	</dict>
 	<key>workbench.skills.toast.bulkDone</key>

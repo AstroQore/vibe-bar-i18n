@@ -132,6 +132,38 @@
 			<string>%lld spaces</string>
 		</dict>
 	</dict>
+	<key>popover.overview.devices.all</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>All %lld device</string>
+			<key>other</key>
+			<string>All %lld devices</string>
+		</dict>
+	</dict>
+	<key>popover.overview.devices.count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld device</string>
+			<key>other</key>
+			<string>%lld devices</string>
+		</dict>
+	</dict>
 	<key>quota.forecast.metric.comparableCycles</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -322,6 +354,214 @@
 			<string>1 cycle</string>
 			<key>other</key>
 			<string>%3$lld cycles</string>
+		</dict>
+	</dict>
+	<key>settings.deviceSync.attention.title</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld item waits for you</string>
+			<key>other</key>
+			<string>%lld items wait for you</string>
+		</dict>
+	</dict>
+	<key>settings.deviceSync.library.files.added</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld file added</string>
+			<key>other</key>
+			<string>%lld files added</string>
+		</dict>
+	</dict>
+	<key>settings.deviceSync.library.files.changed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld file changed</string>
+			<key>other</key>
+			<string>%lld files changed</string>
+		</dict>
+	</dict>
+	<key>settings.deviceSync.library.files.different</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld file differs</string>
+			<key>other</key>
+			<string>%lld files differ</string>
+		</dict>
+	</dict>
+	<key>settings.deviceSync.library.files.more</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>and %lld more</string>
+			<key>other</key>
+			<string>and %lld more</string>
+		</dict>
+	</dict>
+	<key>settings.deviceSync.library.files.notOnThisMac</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld file missing here</string>
+			<key>other</key>
+			<string>%lld files missing here</string>
+		</dict>
+	</dict>
+	<key>settings.deviceSync.library.files.onlyOnThisMac</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld file only on this Mac</string>
+			<key>other</key>
+			<string>%lld files only on this Mac</string>
+		</dict>
+	</dict>
+	<key>settings.deviceSync.library.files.removed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld file removed</string>
+			<key>other</key>
+			<string>%lld files removed</string>
+		</dict>
+	</dict>
+	<key>settings.deviceSync.library.instructions.remaining</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld section left to choose</string>
+			<key>other</key>
+			<string>%lld sections left to choose</string>
+		</dict>
+	</dict>
+	<key>settings.deviceSync.library.offered.title</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld skill available from your other devices</string>
+			<key>other</key>
+			<string>%lld skills available from your other devices</string>
+		</dict>
+	</dict>
+	<key>settings.deviceSync.range.items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld item</string>
+			<key>other</key>
+			<string>%lld items</string>
+		</dict>
+	</dict>
+	<key>settings.deviceSync.recover.removing</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld device will be removed</string>
+			<key>other</key>
+			<string>%lld devices will be removed</string>
+		</dict>
+	</dict>
+	<key>settings.deviceSync.summary.waiting</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld waiting to send</string>
+			<key>other</key>
+			<string>%lld waiting to send</string>
 		</dict>
 	</dict>
 	<key>settings.eink.content.capacity</key>
@@ -671,6 +911,22 @@
 			<string>%lld notes</string>
 		</dict>
 	</dict>
+	<key>workbench.page.usageStats.allDevices</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Per-request ledger of %lld device · all providers</string>
+			<key>other</key>
+			<string>Per-request ledger of %lld devices · all providers</string>
+		</dict>
+	</dict>
 	<key>workbench.sessions.convert.doneMessage</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -846,6 +1102,22 @@
 			<string>Includes 1 thread</string>
 			<key>other</key>
 			<string>Includes %lld threads</string>
+		</dict>
+	</dict>
+	<key>workbench.sessions.remote.gap</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld message left out</string>
+			<key>other</key>
+			<string>%lld messages left out</string>
 		</dict>
 	</dict>
 	<key>workbench.sessions.row.autoReviewsMerged</key>
@@ -1070,6 +1342,22 @@
 			<string>%lld OTHER COPY</string>
 			<key>other</key>
 			<string>%lld OTHER COPIES</string>
+		</dict>
+	</dict>
+	<key>workbench.skills.badge.copiesDiffer</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld DIFFERENT COPY</string>
+			<key>other</key>
+			<string>%lld DIFFERENT COPIES</string>
 		</dict>
 	</dict>
 	<key>workbench.skills.builtInCount</key>
@@ -1305,6 +1593,70 @@
 			<string>%lld modified locally</string>
 			<key>other</key>
 			<string>%lld modified locally</string>
+		</dict>
+	</dict>
+	<key>workbench.skills.tidy.done</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld item tidied up</string>
+			<key>other</key>
+			<string>%lld items tidied up</string>
+		</dict>
+	</dict>
+	<key>workbench.skills.tidy.previous</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Last tidied up %1$@: %2$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%2$lld item</string>
+			<key>other</key>
+			<string>%2$lld items</string>
+		</dict>
+	</dict>
+	<key>workbench.skills.tidy.selectedCount</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld item will be tidied up</string>
+			<key>other</key>
+			<string>%lld items will be tidied up</string>
+		</dict>
+	</dict>
+	<key>workbench.skills.tidy.undone</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld item restored</string>
+			<key>other</key>
+			<string>%lld items restored</string>
 		</dict>
 	</dict>
 	<key>workbench.skills.toast.bulkDone</key>
