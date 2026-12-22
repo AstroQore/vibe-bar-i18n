@@ -8735,6 +8735,9 @@
     "settings.deviceSync.kind.server": {
       "value": "服务器"
     },
+    "settings.deviceSync.kind.phone": {
+      "value": "iPhone"
+    },
     "settings.deviceSync.state.current": {
       "value": "已是最新"
     },

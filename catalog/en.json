@@ -13631,6 +13631,10 @@
       "value": "Server",
       "comment": "Kind of device that is joining: it sends its usage and shows nothing."
     },
+    "settings.deviceSync.kind.phone": {
+      "value": "iPhone",
+      "comment": "Kind of device that is joining: a phone that reads quota, usage and sessions and publishes nothing."
+    },
     "settings.deviceSync.state.current": {
       "value": "Up to date",
       "comment": "Device state. distinct-from: workbench.skills.badge.upToDate"
