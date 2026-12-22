@@ -9212,6 +9212,9 @@
     "settings.deviceSync.official.error.noRegions": {
       "value": "现在没有可用的区域。请稍后再试，或者使用自建中转服务器。"
     },
+    "settings.deviceSync.official.error.accessClosed": {
+      "value": "Vibe Bar 的中转服务器还没有向这个账号开放。请改用自建中转服务器。"
+    },
     "settings.deviceSync.issue.suspended.title": {
       "value": "同步组已被服务方暂停"
     },
