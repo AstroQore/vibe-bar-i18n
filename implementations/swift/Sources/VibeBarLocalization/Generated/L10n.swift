@@ -6755,6 +6755,12 @@ public enum L10n {
                 /// en: "Mac"
                 public static var mac: String { L10nSupport.string("settings.deviceSync.kind.mac") }
 
+                /// Kind of device that is joining: a phone that reads quota, usage and sessions and publishes nothing.
+                ///
+                /// Key: `settings.deviceSync.kind.phone`
+                /// en: "iPhone"
+                public static var phone: String { L10nSupport.string("settings.deviceSync.kind.phone") }
+
                 /// Kind of device that is joining: it sends its usage and shows nothing.
                 ///
                 /// Key: `settings.deviceSync.kind.server`
@@ -22534,6 +22540,7 @@ enum L10nCatalogFacts {
         "settings.deviceSync.joining.title",
         "settings.deviceSync.justNow",
         "settings.deviceSync.kind.mac",
+        "settings.deviceSync.kind.phone",
         "settings.deviceSync.kind.server",
         "settings.deviceSync.lastSeen",
         "settings.deviceSync.lastSynced",
@@ -25889,6 +25896,7 @@ enum L10nCatalogFacts {
         "settings.deviceSync.joining.title": 0,
         "settings.deviceSync.justNow": 0,
         "settings.deviceSync.kind.mac": 0,
+        "settings.deviceSync.kind.phone": 0,
         "settings.deviceSync.kind.server": 0,
         "settings.deviceSync.lastSeen": 1,
         "settings.deviceSync.lastSynced": 1,

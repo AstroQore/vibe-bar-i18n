@@ -3,12 +3,12 @@ import PackageDescription
 
 let package = Package(
     name: "vibe-bar-i18n",
-    // The catalog is shared with a cross-platform client, but the Swift
-    // lane exists for one consumer: the macOS menu-bar app, which is
-    // macOS 26 only.
+    // The Swift lane has two consumers: the macOS menu-bar app and the
+    // iPhone client, both on their platform's 26 release.
     defaultLocalization: "en",
     platforms: [
-        .macOS(.v26)
+        .macOS(.v26),
+        .iOS(.v26)
     ],
     products: [
         .library(name: "VibeBarLocalization", targets: ["VibeBarLocalization"])

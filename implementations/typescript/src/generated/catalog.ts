@@ -949,6 +949,7 @@ export type MessageKey =
   | "settings.deviceSync.joining.title"
   | "settings.deviceSync.justNow"
   | "settings.deviceSync.kind.mac"
+  | "settings.deviceSync.kind.phone"
   | "settings.deviceSync.kind.server"
   | "settings.deviceSync.lastSeen"
   | "settings.deviceSync.lastSynced"
@@ -4178,6 +4179,7 @@ export interface MessageParams {
   "settings.deviceSync.joining.title": undefined;
   "settings.deviceSync.justNow": undefined;
   "settings.deviceSync.kind.mac": undefined;
+  "settings.deviceSync.kind.phone": undefined;
   "settings.deviceSync.kind.server": undefined;
   "settings.deviceSync.lastSeen": { "when": string };
   "settings.deviceSync.lastSynced": { "when": string };
@@ -7408,6 +7410,7 @@ export const messages: {
     "settings.deviceSync.joining.title": "Waiting for approval on the other Mac",
     "settings.deviceSync.justNow": "just now",
     "settings.deviceSync.kind.mac": "Mac",
+    "settings.deviceSync.kind.phone": "iPhone",
     "settings.deviceSync.kind.server": "Server",
     "settings.deviceSync.lastSeen": "Last seen {when}",
     "settings.deviceSync.lastSynced": "Last synced {when}",
@@ -10633,6 +10636,7 @@ export const messages: {
     "settings.deviceSync.joining.title": "等待在另一台 Mac 上批准",
     "settings.deviceSync.justNow": "刚刚",
     "settings.deviceSync.kind.mac": "Mac",
+    "settings.deviceSync.kind.phone": "iPhone",
     "settings.deviceSync.kind.server": "服务器",
     "settings.deviceSync.lastSeen": "上次在线：{when}",
     "settings.deviceSync.lastSynced": "上次同步：{when}",

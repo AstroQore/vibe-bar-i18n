@@ -2739,6 +2739,9 @@
 /* Kind of device that is joining. */
 "settings.deviceSync.kind.mac" = "Mac";
 
+/* Kind of device that is joining: a phone that reads quota, usage and sessions and publishes nothing. */
+"settings.deviceSync.kind.phone" = "iPhone";
+
 /* Kind of device that is joining: it sends its usage and shows nothing. */
 "settings.deviceSync.kind.server" = "Server";
 

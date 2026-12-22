@@ -12,6 +12,7 @@ One catalog of user-facing strings, shared by every Vibe Bar client:
 | --- | --- | --- |
 | `AstroQore/vibe-bar` | macOS native (Swift, AppKit/SwiftUI) | SwiftPM dependency, exact-pinned tag |
 | `AstroQore/vibe-bar-desktop` | Cross-platform (Tauri 2 + Rust + React) | npm package, exact-pinned version |
+| `AstroQore/vibe-bar-ios` | iPhone (Swift, SwiftUI, WidgetKit) | SwiftPM dependency, the version `vibe-bar` pins |
 
 It holds **strings only**. It has no product logic, no quota maths, no
 provider adapters. If a change here needs a code change there, the change
@@ -115,7 +116,7 @@ file is detail.
 **Key namespaces.** `common.*`, `menuBar.*`, `popover.*`, `quota.*`,
 `resetHistory.*`, `cost.*`, `session.*`, `settings.*`, `workbench.*`,
 `onboarding.*`, `error.*`. A string only one client can ever show goes under
-`platform.macos.*` or `platform.desktop.*` — use it sparingly; a key that
+`platform.macos.*`, `platform.ios.*` or `platform.desktop.*` — use it sparingly; a key that
 needs a platform prefix is usually a key that needs rethinking.
 
 **Placeholder types** are `string`, `int` and `double`. Formatting a

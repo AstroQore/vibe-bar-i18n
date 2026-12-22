@@ -195,6 +195,11 @@
       "note": "The update framework, named in the updater UI."
     },
     {
+      "term": "iPhone",
+      "kind": "product",
+      "note": "Apple's device name; the iPhone client joins a sync group as a read-only device."
+    },
+    {
       "term": "Keychain",
       "kind": "product",
       "note": "macOS Keychain — Apple's own term, kept in English in Chinese UI too."
