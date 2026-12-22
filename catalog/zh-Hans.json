@@ -9188,6 +9188,12 @@
     "settings.deviceSync.official.error.regionMismatch": {
       "value": "这个同步组之前已在另一个区域（{region}）申请过。请选择那个区域，再点一次「创建同步组」。"
     },
+    "settings.deviceSync.official.error.regionMismatchUnlisted": {
+      "value": "这个同步组之前已在另一个区域（{region}）申请过，列表中没有这个区域。点「创建同步组」即在那里创建。"
+    },
+    "settings.deviceSync.official.waiting": {
+      "value": "Vibe Bar 的服务器要求稍等，将在 {time} 重试…"
+    },
     "settings.deviceSync.official.error.unknownRegion": {
       "value": "这个区域已不再提供。请选择其他区域。"
     },

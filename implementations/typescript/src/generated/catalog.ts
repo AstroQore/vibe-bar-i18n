@@ -1057,6 +1057,7 @@ export type MessageKey =
   | "settings.deviceSync.official.error.pending"
   | "settings.deviceSync.official.error.rateLimited"
   | "settings.deviceSync.official.error.regionMismatch"
+  | "settings.deviceSync.official.error.regionMismatchUnlisted"
   | "settings.deviceSync.official.error.signInFailed"
   | "settings.deviceSync.official.error.signedOut"
   | "settings.deviceSync.official.error.unavailable"
@@ -1064,6 +1065,7 @@ export type MessageKey =
   | "settings.deviceSync.official.error.workspaceExists"
   | "settings.deviceSync.official.signOut"
   | "settings.deviceSync.official.startOver"
+  | "settings.deviceSync.official.waiting"
   | "settings.deviceSync.onlyThisMac"
   | "settings.deviceSync.paused.detail"
   | "settings.deviceSync.paused.title"
@@ -4324,6 +4326,7 @@ export interface MessageParams {
   "settings.deviceSync.official.error.pending": undefined;
   "settings.deviceSync.official.error.rateLimited": undefined;
   "settings.deviceSync.official.error.regionMismatch": { "region": string };
+  "settings.deviceSync.official.error.regionMismatchUnlisted": { "region": string };
   "settings.deviceSync.official.error.signInFailed": undefined;
   "settings.deviceSync.official.error.signedOut": undefined;
   "settings.deviceSync.official.error.unavailable": undefined;
@@ -4331,6 +4334,7 @@ export interface MessageParams {
   "settings.deviceSync.official.error.workspaceExists": undefined;
   "settings.deviceSync.official.signOut": undefined;
   "settings.deviceSync.official.startOver": undefined;
+  "settings.deviceSync.official.waiting": { "time": string };
   "settings.deviceSync.onlyThisMac": undefined;
   "settings.deviceSync.paused.detail": undefined;
   "settings.deviceSync.paused.title": undefined;
@@ -7592,6 +7596,7 @@ export const messages: {
     "settings.deviceSync.official.error.pending": "The server has not finished an earlier attempt to create this group. Wait a minute and try again, or start a new attempt.",
     "settings.deviceSync.official.error.rateLimited": "Too many attempts in a short time. Wait a minute and try again.",
     "settings.deviceSync.official.error.regionMismatch": "This group was already requested in another region ({region}). Choose that region and press Create Group again.",
+    "settings.deviceSync.official.error.regionMismatchUnlisted": "This group was already requested in another region ({region}), which is not in the list. Press Create Group to create it there.",
     "settings.deviceSync.official.error.signInFailed": "GitHub sign-in did not finish. Try again.",
     "settings.deviceSync.official.error.signedOut": "Your sign-in has expired. Sign in with GitHub again.",
     "settings.deviceSync.official.error.unavailable": "Vibe Bar's server did not answer. Check the network and try again.",
@@ -7599,6 +7604,7 @@ export const messages: {
     "settings.deviceSync.official.error.workspaceExists": "This account already has a group. On a Mac that is already in it, choose Add a Device and join with that code.",
     "settings.deviceSync.official.signOut": "Sign Out",
     "settings.deviceSync.official.startOver": "Start a New Attempt",
+    "settings.deviceSync.official.waiting": "Vibe Bar's server asked to wait. Trying again at {time}…",
     "settings.deviceSync.onlyThisMac": "No other devices yet.",
     "settings.deviceSync.paused.detail": "To sync again, turn off privacy mode in Settings › Cost Data.",
     "settings.deviceSync.paused.title": "Paused in privacy mode",
@@ -10855,6 +10861,7 @@ export const messages: {
     "settings.deviceSync.official.error.pending": "服务器还没处理完上一次创建。请稍等一分钟再试，或者重新开始一次。",
     "settings.deviceSync.official.error.rateLimited": "短时间内尝试次数太多。请稍等一分钟再试。",
     "settings.deviceSync.official.error.regionMismatch": "这个同步组之前已在另一个区域（{region}）申请过。请选择那个区域，再点一次「创建同步组」。",
+    "settings.deviceSync.official.error.regionMismatchUnlisted": "这个同步组之前已在另一个区域（{region}）申请过，列表中没有这个区域。点「创建同步组」即在那里创建。",
     "settings.deviceSync.official.error.signInFailed": "GitHub 登录没有完成，请重试。",
     "settings.deviceSync.official.error.signedOut": "登录已过期，请重新用 GitHub 登录。",
     "settings.deviceSync.official.error.unavailable": "Vibe Bar 的服务器没有响应。请检查网络后重试。",
@@ -10862,6 +10869,7 @@ export const messages: {
     "settings.deviceSync.official.error.workspaceExists": "这个账号已经有同步组了。请在已加入的 Mac 上选择“添加设备”，再用生成的配对码加入。",
     "settings.deviceSync.official.signOut": "退出登录",
     "settings.deviceSync.official.startOver": "重新开始",
+    "settings.deviceSync.official.waiting": "Vibe Bar 的服务器要求稍等，将在 {time} 重试…",
     "settings.deviceSync.onlyThisMac": "还没有其他设备。",
     "settings.deviceSync.paused.detail": "要恢复同步，请在「设置 › 花费数据」中关闭隐私模式。",
     "settings.deviceSync.paused.title": "隐私模式下已暂停",

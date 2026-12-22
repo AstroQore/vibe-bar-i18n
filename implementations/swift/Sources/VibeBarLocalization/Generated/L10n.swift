@@ -7441,6 +7441,14 @@ public enum L10n {
                 /// en: "Start a New Attempt"
                 public static var startOver: String { L10nSupport.string("settings.deviceSync.official.startOver") }
 
+                /// Device Sync, Set Up the First Mac sheet, step 2. Progress text after Retry was pressed before the time the server asked to wait for. {time} is a clock time, already formatted.
+                ///
+                /// Key: `settings.deviceSync.official.waiting`
+                /// en: "Vibe Bar's server asked to wait. Trying again at {time}…"
+                public static func waiting(time: String) -> String {
+                    L10nSupport.format("settings.deviceSync.official.waiting", time)
+                }
+
                 public enum Error {
                     /// Device Sync, Set Up the First Mac sheet, step 2. Error when the account reached its group limit.
                     ///
@@ -7472,6 +7480,14 @@ public enum L10n {
                     /// en: "This group was already requested in another region ({region}). Choose that region and press Create Group again."
                     public static func regionMismatch(region: String) -> String {
                         L10nSupport.format("settings.deviceSync.official.error.regionMismatch", region)
+                    }
+
+                    /// Device Sync, Set Up the First Mac sheet, step 2. Error when a retried creation names a different region that the region menu does not offer; pressing Create Group again creates the group in that region. {region} is the region's identifier.
+                    ///
+                    /// Key: `settings.deviceSync.official.error.regionMismatchUnlisted`
+                    /// en: "This group was already requested in another region ({region}), which is not in the list. Press Create Group to create it there."
+                    public static func regionMismatchUnlisted(region: String) -> String {
+                        L10nSupport.format("settings.deviceSync.official.error.regionMismatchUnlisted", region)
                     }
 
                     /// Device Sync, Set Up the First Mac sheet, step 2. Error when the sign-in sheet returned without a usable result.
@@ -8019,7 +8035,7 @@ public enum L10n {
                 /// en: "Open Device Sync settings"
                 public static var openHelp: String { L10nSupport.string("settings.deviceSync.summary.openHelp") }
 
-                /// Overall state while privacy mode pauses sync.
+                /// Overall state while sync is paused: by privacy mode on this Mac, or for this Mac's own row on the device list when the relay's operator paused the group.
                 ///
                 /// Key: `settings.deviceSync.summary.paused`
                 /// en: "Paused"
@@ -22892,6 +22908,7 @@ enum L10nCatalogFacts {
         "settings.deviceSync.official.error.pending",
         "settings.deviceSync.official.error.rateLimited",
         "settings.deviceSync.official.error.regionMismatch",
+        "settings.deviceSync.official.error.regionMismatchUnlisted",
         "settings.deviceSync.official.error.signInFailed",
         "settings.deviceSync.official.error.signedOut",
         "settings.deviceSync.official.error.unavailable",
@@ -22899,6 +22916,7 @@ enum L10nCatalogFacts {
         "settings.deviceSync.official.error.workspaceExists",
         "settings.deviceSync.official.signOut",
         "settings.deviceSync.official.startOver",
+        "settings.deviceSync.official.waiting",
         "settings.deviceSync.onlyThisMac",
         "settings.deviceSync.paused.detail",
         "settings.deviceSync.paused.title",
@@ -26285,6 +26303,7 @@ enum L10nCatalogFacts {
         "settings.deviceSync.official.error.pending": 0,
         "settings.deviceSync.official.error.rateLimited": 0,
         "settings.deviceSync.official.error.regionMismatch": 1,
+        "settings.deviceSync.official.error.regionMismatchUnlisted": 1,
         "settings.deviceSync.official.error.signInFailed": 0,
         "settings.deviceSync.official.error.signedOut": 0,
         "settings.deviceSync.official.error.unavailable": 0,
@@ -26292,6 +26311,7 @@ enum L10nCatalogFacts {
         "settings.deviceSync.official.error.workspaceExists": 0,
         "settings.deviceSync.official.signOut": 0,
         "settings.deviceSync.official.startOver": 0,
+        "settings.deviceSync.official.waiting": 1,
         "settings.deviceSync.onlyThisMac": 0,
         "settings.deviceSync.paused.detail": 0,
         "settings.deviceSync.paused.title": 0,

@@ -3036,6 +3036,9 @@
 /* Device Sync, Set Up the First Mac sheet, step 2. Error when a retried creation names a different region. {region} is that region's name. */
 "settings.deviceSync.official.error.regionMismatch" = "This group was already requested in another region (%@). Choose that region and press Create Group again.";
 
+/* Device Sync, Set Up the First Mac sheet, step 2. Error when a retried creation names a different region that the region menu does not offer; pressing Create Group again creates the group in that region. {region} is the region's identifier. */
+"settings.deviceSync.official.error.regionMismatchUnlisted" = "This group was already requested in another region (%@), which is not in the list. Press Create Group to create it there.";
+
 /* Device Sync, Set Up the First Mac sheet, step 2. Error when the sign-in sheet returned without a usable result. */
 "settings.deviceSync.official.error.signInFailed" = "GitHub sign-in did not finish. Try again.";
 
@@ -3056,6 +3059,9 @@
 
 /* Device Sync, Set Up the First Mac sheet, step 2. Button after the unfinished-attempt error that starts a fresh creation request. */
 "settings.deviceSync.official.startOver" = "Start a New Attempt";
+
+/* Device Sync, Set Up the First Mac sheet, step 2. Progress text after Retry was pressed before the time the server asked to wait for. {time} is a clock time, already formatted. */
+"settings.deviceSync.official.waiting" = "Vibe Bar's server asked to wait. Trying again at %@…";
 
 /* Settings › Device Sync. Under the device list when this Mac is the only device. */
 "settings.deviceSync.onlyThisMac" = "No other devices yet.";
@@ -3297,7 +3303,7 @@
 /* Tooltip of the compact sync indicator. */
 "settings.deviceSync.summary.openHelp" = "Open Device Sync settings";
 
-/* Overall state while privacy mode pauses sync. */
+/* Overall state while sync is paused: by privacy mode on this Mac, or for this Mac's own row on the device list when the relay's operator paused the group. */
 "settings.deviceSync.summary.paused" = "Paused";
 
 /* Overall sync state, short. when is relative, e.g. 1 minute ago. */

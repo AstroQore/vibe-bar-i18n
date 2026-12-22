@@ -14278,6 +14278,20 @@
         "region": "string"
       }
     },
+    "settings.deviceSync.official.error.regionMismatchUnlisted": {
+      "value": "This group was already requested in another region ({region}), which is not in the list. Press Create Group to create it there.",
+      "comment": "Device Sync, Set Up the First Mac sheet, step 2. Error when a retried creation names a different region that the region menu does not offer; pressing Create Group again creates the group in that region. {region} is the region's identifier.",
+      "placeholders": {
+        "region": "string"
+      }
+    },
+    "settings.deviceSync.official.waiting": {
+      "value": "Vibe Bar's server asked to wait. Trying again at {time}…",
+      "comment": "Device Sync, Set Up the First Mac sheet, step 2. Progress text after Retry was pressed before the time the server asked to wait for. {time} is a clock time, already formatted.",
+      "placeholders": {
+        "time": "string"
+      }
+    },
     "settings.deviceSync.official.error.unknownRegion": {
       "value": "That region is no longer offered. Choose another one.",
       "comment": "Device Sync, Set Up the First Mac sheet, step 2. Error when the chosen region disappeared."
@@ -14550,7 +14564,7 @@
     },
     "settings.deviceSync.summary.paused": {
       "value": "Paused",
-      "comment": "Overall state while privacy mode pauses sync."
+      "comment": "Overall state while sync is paused: by privacy mode on this Mac, or for this Mac's own row on the device list when the relay's operator paused the group."
     },
     "settings.deviceSync.summary.openHelp": {
       "value": "Open Device Sync settings",
