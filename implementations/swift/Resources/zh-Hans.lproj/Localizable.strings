@@ -2454,6 +2454,9 @@
 /* Device Sync, Add a Device sheet. Warning under the six-digit number: approving a wrong number is the one mistake to avoid. */
 "settings.deviceSync.add.warning" = "数字不一致就不要批准。可能有人拿到了你的配对码，批准后就能看到你的用量。";
 
+/* Device Sync, Add a Device sheet. Explanation under a write-only server's join request. */
+"settings.deviceSync.add.writerDetail" = "它只能发送自己的用量和状态，读不到同步组里的任何内容。";
+
 /* Button on a pending item offered by several devices: the choice and the device it takes the version from. */
 "settings.deviceSync.attention.choiceFrom" = "%1$@（%2$@）";
 
@@ -2550,6 +2553,9 @@
 /* Device Sync error sentence: what happened and what to do. */
 "settings.deviceSync.error.storage" = "本机或中转服务器的空间不足，无法保存。请清理空间后重试。";
 
+/* Device Sync sheets. Error when the relay answers that the group is suspended. */
+"settings.deviceSync.error.suspended" = "同步组已被服务方暂停，恢复后会自动继续。";
+
 /* Device Sync error sentence: what happened and what to do. */
 "settings.deviceSync.error.unexpected" = "出了点问题，请稍后重试。";
 
@@ -2610,11 +2616,53 @@
 /* Device Sync, sheet that sets up the first Mac. While the keys are made. */
 "settings.deviceSync.first.making" = "正在生成密钥…";
 
+/* Device Sync, Set Up the First Mac sheet, step 2. Label of the advanced field for a self-hosted control center. */
+"settings.deviceSync.first.official.controlAddress" = "控制台地址";
+
+/* Device Sync, Set Up the First Mac sheet, step 2. Shown under the control center field when the address is not a bare https origin. */
+"settings.deviceSync.first.official.controlAddressInvalid" = "请填写不带路径的 https:// 地址。";
+
+/* Device Sync, Set Up the First Mac sheet, step 2. Explanation under the hosted relay choice. */
+"settings.deviceSync.first.official.detail" = "用 GitHub 登录后，Vibe Bar 会替你建好同步组。其他设备用配对码加入，不需要账号。";
+
+/* Device Sync, Set Up the First Mac sheet, step 2. One entry in the region menu. {region} is the region's name, {milliseconds} the measured round trip. A region and its timing, not a failure with a reason, so it is translated on its own (distinct-from: settings.models.test.failed). */
+"settings.deviceSync.first.official.latency" = "%1$@ · %2$lld 毫秒";
+
+/* Device Sync, Set Up the First Mac sheet, step 2. Progress text while Vibe Bar times each region's relay. */
+"settings.deviceSync.first.official.measuring" = "正在寻找最近的区域…";
+
+/* Device Sync, Set Up the First Mac sheet, step 2. Privacy note under the hosted relay choice. */
+"settings.deviceSync.first.official.privacy" = "Vibe Bar 的服务器会收到你的 GitHub 登录、这台 Mac 的两把公钥、所选区域和一个随机请求 ID。用量在你的设备上加密，服务器和中转服务器都读不到。";
+
+/* Device Sync, Set Up the First Mac sheet, step 2. Note beside the region menu. */
+"settings.deviceSync.first.official.regionNote" = "同步组建好后，如果要换区域，需要新建同步组，并让所有设备重新配对。";
+
+/* Device Sync, Set Up the First Mac sheet, step 2. Button that opens the GitHub sign-in page in a system web sheet. */
+"settings.deviceSync.first.official.signIn" = "用 GitHub 登录";
+
+/* Device Sync, Set Up the First Mac sheet, step 2. Shown after sign-in. {account} is the GitHub user name. */
+"settings.deviceSync.first.official.signedIn" = "已登录：%@";
+
+/* Device Sync, Set Up the First Mac sheet, step 2. Progress text while the sign-in web sheet is open. */
+"settings.deviceSync.first.official.signingIn" = "正在等待 GitHub 登录…";
+
+/* Device Sync, Set Up the First Mac sheet, step 2. Title of the default choice: the hosted relay run by Vibe Bar. */
+"settings.deviceSync.first.official.title" = "使用 Vibe Bar 的中转服务器";
+
+/* Device Sync, Set Up the First Mac sheet, step 2. One entry in the region menu for a region whose relay did not answer. {region} is the region's name. */
+"settings.deviceSync.first.official.unreachable" = "%@ · 无法连接";
+
 /* Device Sync, sheet that sets up the first Mac. Subtitle of the second step. */
 "settings.deviceSync.first.relaySubtitle" = "第 2 步（共 2 步）：连接中转服务器";
 
 /* Device Sync, sheet that sets up the first Mac. Checkbox that must be on to continue. */
 "settings.deviceSync.first.saved" = "我已把恢复密钥保存到安全的地方";
+
+/* Device Sync, Set Up the First Mac sheet, step 2. Explanation under the self-hosted relay choice. */
+"settings.deviceSync.first.selfHosted.detail" = "在自己的服务器上运行中转服务器，再在这里填写地址、同步组 ID 和凭据。";
+
+/* Device Sync, Set Up the First Mac sheet, step 2. Title of the second choice: a relay the person runs on their own server. */
+"settings.deviceSync.first.selfHosted.title" = "使用自建中转服务器";
 
 /* Settings › Device Sync. Secondary button, and the title of the sheet it opens. */
 "settings.deviceSync.firstButton" = "设置第一台 Mac";
@@ -2685,6 +2733,12 @@
 /* Settings › Device Sync. State headline: it was removed on another device, or the relay refuses it. */
 "settings.deviceSync.issue.removed.title" = "本机已不在同步组中";
 
+/* Device Sync settings and Devices page. Notice detail when the relay operator suspended the group. */
+"settings.deviceSync.issue.suspended.detail" = "恢复后会自动继续。这台 Mac 上的数据和密钥都会保留。";
+
+/* Device Sync settings and Devices page. Notice title when the relay operator suspended the group. */
+"settings.deviceSync.issue.suspended.title" = "同步组已被服务方暂停";
+
 /* Device Sync, Join sheet. Under the six-digit number. */
 "settings.deviceSync.join.background" = "可以关闭此窗口，加入会继续进行。";
 
@@ -2744,6 +2798,9 @@
 
 /* Kind of device that is joining: it sends its usage and shows nothing. */
 "settings.deviceSync.kind.server" = "服务器";
+
+/* Device Sync, Add a Device sheet. Kind of the device asking to join: a Linux probe that writes its usage and reads nothing. */
+"settings.deviceSync.kind.writer" = "只上报用量的服务器";
 
 /* Device line. {when} is "3 hours ago" or "just now". */
 "settings.deviceSync.lastSeen" = "上次在线：%@";
@@ -2952,6 +3009,60 @@
 /* Settings › Device Sync. This Mac has not finished a sync. */
 "settings.deviceSync.neverSynced" = "尚未同步";
 
+/* Device Sync settings. Row showing which account this Mac is signed in to for the hosted relay. {account} is the GitHub user name. */
+"settings.deviceSync.official.account" = "Vibe Bar 账号：%@";
+
+/* Device Sync settings. Explanation under the Vibe Bar account row. */
+"settings.deviceSync.official.accountDetail" = "只在 Vibe Bar 中转服务器上创建同步组时使用。退出登录不影响同步。";
+
+/* Device Sync settings. Title of the card that shows the account this Mac signed in to for creating groups on the hosted relay, with its Sign Out button. */
+"settings.deviceSync.official.accountTitle" = "Vibe Bar 账号";
+
+/* Device Sync, Set Up the First Mac sheet, step 2. Button after the 'already has a group' error that creates a separate group anyway. */
+"settings.deviceSync.official.createAnother" = "仍然新建一个同步组";
+
+/* Device Sync, Set Up the First Mac sheet, step 2. Error when the account reached its group limit. */
+"settings.deviceSync.official.error.limit" = "这个账号已经有 5 个同步组，达到上限。请改用配对码加入其中一个。";
+
+/* Device Sync, Set Up the First Mac sheet, step 2. Error when the server lists no regions. */
+"settings.deviceSync.official.error.noRegions" = "现在没有可用的区域。请稍后再试，或者使用自建中转服务器。";
+
+/* Device Sync, Set Up the First Mac sheet, step 2. Error when the server still holds an unresolved earlier creation. */
+"settings.deviceSync.official.error.pending" = "服务器还没处理完上一次创建。请稍等一分钟再试，或者重新开始一次。";
+
+/* Device Sync, Set Up the First Mac sheet, step 2. Error when the server rate-limits sign-in or creation. */
+"settings.deviceSync.official.error.rateLimited" = "短时间内尝试次数太多。请稍等一分钟再试。";
+
+/* Device Sync, Set Up the First Mac sheet, step 2. Error when a retried creation names a different region. {region} is that region's name. */
+"settings.deviceSync.official.error.regionMismatch" = "这个同步组之前已在另一个区域（%@）申请过。请选择那个区域，再点一次「创建同步组」。";
+
+/* Device Sync, Set Up the First Mac sheet, step 2. Error when a retried creation names a different region that the region menu does not offer; pressing Create Group again creates the group in that region. {region} is the region's identifier. */
+"settings.deviceSync.official.error.regionMismatchUnlisted" = "这个同步组之前已在另一个区域（%@）申请过，列表中没有这个区域。点「创建同步组」即在那里创建。";
+
+/* Device Sync, Set Up the First Mac sheet, step 2. Error when the sign-in sheet returned without a usable result. */
+"settings.deviceSync.official.error.signInFailed" = "GitHub 登录没有完成，请重试。";
+
+/* Device Sync, Set Up the First Mac sheet, step 2. Error when the stored sign-in is no longer accepted. */
+"settings.deviceSync.official.error.signedOut" = "登录已过期，请重新用 GitHub 登录。";
+
+/* Device Sync, Set Up the First Mac sheet, step 2. Error when the control center is unreachable or busy. */
+"settings.deviceSync.official.error.unavailable" = "Vibe Bar 的服务器没有响应。请检查网络后重试。";
+
+/* Device Sync, Set Up the First Mac sheet, step 2. Error when the chosen region disappeared. */
+"settings.deviceSync.official.error.unknownRegion" = "这个区域已不再提供。请选择其他区域。";
+
+/* Device Sync, Set Up the First Mac sheet, step 2. Error when the account already owns a group. */
+"settings.deviceSync.official.error.workspaceExists" = "这个账号已经有同步组了。请在已加入的 Mac 上选择“添加设备”，再用生成的配对码加入。";
+
+/* Device Sync. Button that signs this Mac out of the Vibe Bar account used to create groups on the hosted relay. */
+"settings.deviceSync.official.signOut" = "退出登录";
+
+/* Device Sync, Set Up the First Mac sheet, step 2. Button after the unfinished-attempt error that starts a fresh creation request. */
+"settings.deviceSync.official.startOver" = "重新开始";
+
+/* Device Sync, Set Up the First Mac sheet, step 2. Progress text after Retry was pressed before the time the server asked to wait for. {time} is a clock time, already formatted. */
+"settings.deviceSync.official.waiting" = "Vibe Bar 的服务器要求稍等，将在 %@ 重试…";
+
 /* Settings › Device Sync. Under the device list when this Mac is the only device. */
 "settings.deviceSync.onlyThisMac" = "还没有其他设备。";
 
@@ -3135,6 +3246,12 @@
 /* Settings › Device Sync. Confirmation title. */
 "settings.deviceSync.remove.title" = "将“%@”移出同步组？";
 
+/* Device Sync device list. Badge for a device that only reads, such as an iPhone. */
+"settings.deviceSync.role.viewer" = "只读";
+
+/* Device Sync device list. Badge for a server that only sends its usage. */
+"settings.deviceSync.role.writer" = "只写";
+
 /* Name of the popover density setting. */
 "settings.deviceSync.setting.density" = "弹窗信息密度";
 
@@ -3186,7 +3303,7 @@
 /* Tooltip of the compact sync indicator. */
 "settings.deviceSync.summary.openHelp" = "打开设备同步设置";
 
-/* Overall state while privacy mode pauses sync. */
+/* Overall state while sync is paused: by privacy mode on this Mac, or for this Mac's own row on the device list when the relay's operator paused the group. */
 "settings.deviceSync.summary.paused" = "已暂停";
 
 /* Overall sync state, short. when is relative, e.g. 1 minute ago. */

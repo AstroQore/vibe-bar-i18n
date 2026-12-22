@@ -853,6 +853,7 @@ export type MessageKey =
   | "settings.deviceSync.add.title"
   | "settings.deviceSync.add.waiting"
   | "settings.deviceSync.add.warning"
+  | "settings.deviceSync.add.writerDetail"
   | "settings.deviceSync.attention.choiceFrom"
   | "settings.deviceSync.attention.detail"
   | "settings.deviceSync.attention.differentSections"
@@ -886,6 +887,7 @@ export type MessageKey =
   | "settings.deviceSync.error.refusedRecovery"
   | "settings.deviceSync.error.relayUnavailable"
   | "settings.deviceSync.error.storage"
+  | "settings.deviceSync.error.suspended"
   | "settings.deviceSync.error.unexpected"
   | "settings.deviceSync.error.unexpectedCode"
   | "settings.deviceSync.error.usedCode"
@@ -906,8 +908,22 @@ export type MessageKey =
   | "settings.deviceSync.first.keySubtitle"
   | "settings.deviceSync.first.keyWhy"
   | "settings.deviceSync.first.making"
+  | "settings.deviceSync.first.official.controlAddress"
+  | "settings.deviceSync.first.official.controlAddressInvalid"
+  | "settings.deviceSync.first.official.detail"
+  | "settings.deviceSync.first.official.latency"
+  | "settings.deviceSync.first.official.measuring"
+  | "settings.deviceSync.first.official.privacy"
+  | "settings.deviceSync.first.official.regionNote"
+  | "settings.deviceSync.first.official.signIn"
+  | "settings.deviceSync.first.official.signedIn"
+  | "settings.deviceSync.first.official.signingIn"
+  | "settings.deviceSync.first.official.title"
+  | "settings.deviceSync.first.official.unreachable"
   | "settings.deviceSync.first.relaySubtitle"
   | "settings.deviceSync.first.saved"
+  | "settings.deviceSync.first.selfHosted.detail"
+  | "settings.deviceSync.first.selfHosted.title"
   | "settings.deviceSync.firstButton"
   | "settings.deviceSync.folders.add"
   | "settings.deviceSync.folders.choose"
@@ -931,6 +947,8 @@ export type MessageKey =
   | "settings.deviceSync.issue.relay.title"
   | "settings.deviceSync.issue.removed.detail"
   | "settings.deviceSync.issue.removed.title"
+  | "settings.deviceSync.issue.suspended.detail"
+  | "settings.deviceSync.issue.suspended.title"
   | "settings.deviceSync.join.background"
   | "settings.deviceSync.join.check"
   | "settings.deviceSync.join.connecting"
@@ -951,6 +969,7 @@ export type MessageKey =
   | "settings.deviceSync.kind.mac"
   | "settings.deviceSync.kind.phone"
   | "settings.deviceSync.kind.server"
+  | "settings.deviceSync.kind.writer"
   | "settings.deviceSync.lastSeen"
   | "settings.deviceSync.lastSynced"
   | "settings.deviceSync.leave.button"
@@ -1029,6 +1048,24 @@ export type MessageKey =
   | "settings.deviceSync.library.offered.sheetDetail"
   | "settings.deviceSync.library.offered.title"
   | "settings.deviceSync.neverSynced"
+  | "settings.deviceSync.official.account"
+  | "settings.deviceSync.official.accountDetail"
+  | "settings.deviceSync.official.accountTitle"
+  | "settings.deviceSync.official.createAnother"
+  | "settings.deviceSync.official.error.limit"
+  | "settings.deviceSync.official.error.noRegions"
+  | "settings.deviceSync.official.error.pending"
+  | "settings.deviceSync.official.error.rateLimited"
+  | "settings.deviceSync.official.error.regionMismatch"
+  | "settings.deviceSync.official.error.regionMismatchUnlisted"
+  | "settings.deviceSync.official.error.signInFailed"
+  | "settings.deviceSync.official.error.signedOut"
+  | "settings.deviceSync.official.error.unavailable"
+  | "settings.deviceSync.official.error.unknownRegion"
+  | "settings.deviceSync.official.error.workspaceExists"
+  | "settings.deviceSync.official.signOut"
+  | "settings.deviceSync.official.startOver"
+  | "settings.deviceSync.official.waiting"
   | "settings.deviceSync.onlyThisMac"
   | "settings.deviceSync.paused.detail"
   | "settings.deviceSync.paused.title"
@@ -1092,6 +1129,8 @@ export type MessageKey =
   | "settings.deviceSync.remove.detail"
   | "settings.deviceSync.remove.label"
   | "settings.deviceSync.remove.title"
+  | "settings.deviceSync.role.viewer"
+  | "settings.deviceSync.role.writer"
   | "settings.deviceSync.setting.density"
   | "settings.deviceSync.setting.detail"
   | "settings.deviceSync.setting.displayMode"
@@ -4083,6 +4122,7 @@ export interface MessageParams {
   "settings.deviceSync.add.title": undefined;
   "settings.deviceSync.add.waiting": undefined;
   "settings.deviceSync.add.warning": undefined;
+  "settings.deviceSync.add.writerDetail": undefined;
   "settings.deviceSync.attention.choiceFrom": { "choice": string; "device": string };
   "settings.deviceSync.attention.detail": undefined;
   "settings.deviceSync.attention.differentSections": { "titles": string };
@@ -4116,6 +4156,7 @@ export interface MessageParams {
   "settings.deviceSync.error.refusedRecovery": undefined;
   "settings.deviceSync.error.relayUnavailable": undefined;
   "settings.deviceSync.error.storage": undefined;
+  "settings.deviceSync.error.suspended": undefined;
   "settings.deviceSync.error.unexpected": undefined;
   "settings.deviceSync.error.unexpectedCode": undefined;
   "settings.deviceSync.error.usedCode": undefined;
@@ -4136,8 +4177,22 @@ export interface MessageParams {
   "settings.deviceSync.first.keySubtitle": undefined;
   "settings.deviceSync.first.keyWhy": undefined;
   "settings.deviceSync.first.making": undefined;
+  "settings.deviceSync.first.official.controlAddress": undefined;
+  "settings.deviceSync.first.official.controlAddressInvalid": undefined;
+  "settings.deviceSync.first.official.detail": undefined;
+  "settings.deviceSync.first.official.latency": { "region": string; "milliseconds": number };
+  "settings.deviceSync.first.official.measuring": undefined;
+  "settings.deviceSync.first.official.privacy": undefined;
+  "settings.deviceSync.first.official.regionNote": undefined;
+  "settings.deviceSync.first.official.signIn": undefined;
+  "settings.deviceSync.first.official.signedIn": { "account": string };
+  "settings.deviceSync.first.official.signingIn": undefined;
+  "settings.deviceSync.first.official.title": undefined;
+  "settings.deviceSync.first.official.unreachable": { "region": string };
   "settings.deviceSync.first.relaySubtitle": undefined;
   "settings.deviceSync.first.saved": undefined;
+  "settings.deviceSync.first.selfHosted.detail": undefined;
+  "settings.deviceSync.first.selfHosted.title": undefined;
   "settings.deviceSync.firstButton": undefined;
   "settings.deviceSync.folders.add": undefined;
   "settings.deviceSync.folders.choose": undefined;
@@ -4161,6 +4216,8 @@ export interface MessageParams {
   "settings.deviceSync.issue.relay.title": undefined;
   "settings.deviceSync.issue.removed.detail": undefined;
   "settings.deviceSync.issue.removed.title": undefined;
+  "settings.deviceSync.issue.suspended.detail": undefined;
+  "settings.deviceSync.issue.suspended.title": undefined;
   "settings.deviceSync.join.background": undefined;
   "settings.deviceSync.join.check": undefined;
   "settings.deviceSync.join.connecting": undefined;
@@ -4181,6 +4238,7 @@ export interface MessageParams {
   "settings.deviceSync.kind.mac": undefined;
   "settings.deviceSync.kind.phone": undefined;
   "settings.deviceSync.kind.server": undefined;
+  "settings.deviceSync.kind.writer": undefined;
   "settings.deviceSync.lastSeen": { "when": string };
   "settings.deviceSync.lastSynced": { "when": string };
   "settings.deviceSync.leave.button": undefined;
@@ -4259,6 +4317,24 @@ export interface MessageParams {
   "settings.deviceSync.library.offered.sheetDetail": undefined;
   "settings.deviceSync.library.offered.title": { "count": number };
   "settings.deviceSync.neverSynced": undefined;
+  "settings.deviceSync.official.account": { "account": string };
+  "settings.deviceSync.official.accountDetail": undefined;
+  "settings.deviceSync.official.accountTitle": undefined;
+  "settings.deviceSync.official.createAnother": undefined;
+  "settings.deviceSync.official.error.limit": undefined;
+  "settings.deviceSync.official.error.noRegions": undefined;
+  "settings.deviceSync.official.error.pending": undefined;
+  "settings.deviceSync.official.error.rateLimited": undefined;
+  "settings.deviceSync.official.error.regionMismatch": { "region": string };
+  "settings.deviceSync.official.error.regionMismatchUnlisted": { "region": string };
+  "settings.deviceSync.official.error.signInFailed": undefined;
+  "settings.deviceSync.official.error.signedOut": undefined;
+  "settings.deviceSync.official.error.unavailable": undefined;
+  "settings.deviceSync.official.error.unknownRegion": undefined;
+  "settings.deviceSync.official.error.workspaceExists": undefined;
+  "settings.deviceSync.official.signOut": undefined;
+  "settings.deviceSync.official.startOver": undefined;
+  "settings.deviceSync.official.waiting": { "time": string };
   "settings.deviceSync.onlyThisMac": undefined;
   "settings.deviceSync.paused.detail": undefined;
   "settings.deviceSync.paused.title": undefined;
@@ -4322,6 +4398,8 @@ export interface MessageParams {
   "settings.deviceSync.remove.detail": undefined;
   "settings.deviceSync.remove.label": { "device": string };
   "settings.deviceSync.remove.title": { "device": string };
+  "settings.deviceSync.role.viewer": undefined;
+  "settings.deviceSync.role.writer": undefined;
   "settings.deviceSync.setting.density": undefined;
   "settings.deviceSync.setting.detail": undefined;
   "settings.deviceSync.setting.displayMode": undefined;
@@ -7314,6 +7392,7 @@ export const messages: {
     "settings.deviceSync.add.title": "Add a Device",
     "settings.deviceSync.add.waiting": "Waiting for the new device…",
     "settings.deviceSync.add.warning": "If the number is different, don't approve. Someone else may have your code, and could then see your usage.",
+    "settings.deviceSync.add.writerDetail": "It can send its own usage and status. It cannot read anything from the group.",
     "settings.deviceSync.attention.choiceFrom": "{choice} ({device})",
     "settings.deviceSync.attention.detail": "Each item says what happened and on which device. Choose here, or open it where it lives.",
     "settings.deviceSync.attention.differentSections": "Sections that differ: {titles}",
@@ -7347,6 +7426,7 @@ export const messages: {
     "settings.deviceSync.error.refusedRecovery": "The relay refused the recovery key. Check that the key and the group ID belong together.",
     "settings.deviceSync.error.relayUnavailable": "The relay did not answer. Check the network and the relay address, then try again.",
     "settings.deviceSync.error.storage": "There is no room to save this, on this Mac or on the relay. Free up space and try again.",
+    "settings.deviceSync.error.suspended": "The service has paused this group. It continues by itself once it is resumed.",
     "settings.deviceSync.error.unexpected": "Something went wrong. Try again in a moment.",
     "settings.deviceSync.error.unexpectedCode": "The relay didn't accept this code. Get a new one on the other Mac and try again.",
     "settings.deviceSync.error.usedCode": "Another device has already used this code. Get a new one on the other Mac.",
@@ -7367,8 +7447,22 @@ export const messages: {
     "settings.deviceSync.first.keySubtitle": "Step 1 of 2: save the recovery key",
     "settings.deviceSync.first.keyWhy": "If you lose all your devices, only this key brings the group back. Vibe Bar does not keep a copy.",
     "settings.deviceSync.first.making": "Making the keys…",
+    "settings.deviceSync.first.official.controlAddress": "Control center address",
+    "settings.deviceSync.first.official.controlAddressInvalid": "Use an https:// address without a path.",
+    "settings.deviceSync.first.official.detail": "Sign in with GitHub and Vibe Bar sets up the group for you. Your other devices join with a code, without an account.",
+    "settings.deviceSync.first.official.latency": "{region} · {milliseconds} ms",
+    "settings.deviceSync.first.official.measuring": "Finding the nearest region…",
+    "settings.deviceSync.first.official.privacy": "Vibe Bar's server receives your GitHub sign-in, this Mac's two public keys, the region and a random request ID. Your usage is encrypted on your devices; neither the server nor the relay can read it.",
+    "settings.deviceSync.first.official.regionNote": "To change the region after the group is created, you need a new group, and every device has to pair again.",
+    "settings.deviceSync.first.official.signIn": "Sign In with GitHub",
+    "settings.deviceSync.first.official.signedIn": "Signed in as {account}",
+    "settings.deviceSync.first.official.signingIn": "Waiting for GitHub sign-in…",
+    "settings.deviceSync.first.official.title": "Use the Vibe Bar relay",
+    "settings.deviceSync.first.official.unreachable": "{region} · not reachable",
     "settings.deviceSync.first.relaySubtitle": "Step 2 of 2: connect to the relay",
     "settings.deviceSync.first.saved": "I have saved the recovery key in a safe place",
+    "settings.deviceSync.first.selfHosted.detail": "Run the relay on your own server, then enter its address, the group ID and the credential here.",
+    "settings.deviceSync.first.selfHosted.title": "Use my own relay",
     "settings.deviceSync.firstButton": "Set Up the First Mac",
     "settings.deviceSync.folders.add": "Add Folder…",
     "settings.deviceSync.folders.choose": "Exclude",
@@ -7392,6 +7486,8 @@ export const messages: {
     "settings.deviceSync.issue.relay.title": "The relay can't be reached",
     "settings.deviceSync.issue.removed.detail": "It was probably removed on another device. To sync again, leave the group here and join with a new code.",
     "settings.deviceSync.issue.removed.title": "This Mac is no longer in the group",
+    "settings.deviceSync.issue.suspended.detail": "Syncing continues by itself once it is resumed. The data and keys on this Mac are kept.",
+    "settings.deviceSync.issue.suspended.title": "The service has paused this group",
     "settings.deviceSync.join.background": "You can close this window. Joining continues.",
     "settings.deviceSync.join.check": "Check that the other Mac shows the same number, then approve it there.",
     "settings.deviceSync.join.connecting": "Connecting…",
@@ -7412,6 +7508,7 @@ export const messages: {
     "settings.deviceSync.kind.mac": "Mac",
     "settings.deviceSync.kind.phone": "iPhone",
     "settings.deviceSync.kind.server": "Server",
+    "settings.deviceSync.kind.writer": "Server that only sends usage",
     "settings.deviceSync.lastSeen": "Last seen {when}",
     "settings.deviceSync.lastSynced": "Last synced {when}",
     "settings.deviceSync.leave.button": "Leave…",
@@ -7490,6 +7587,24 @@ export const messages: {
     "settings.deviceSync.library.offered.sheetDetail": "A skill is installed only when you click Install for it. Not now hides it until it changes on the other device.",
     "settings.deviceSync.library.offered.title": "{count, plural, one {# skill available from your other devices} other {# skills available from your other devices}}",
     "settings.deviceSync.neverSynced": "Not synced yet",
+    "settings.deviceSync.official.account": "Vibe Bar account: {account}",
+    "settings.deviceSync.official.accountDetail": "Used only to create groups on the Vibe Bar relay. Signing out does not affect syncing.",
+    "settings.deviceSync.official.accountTitle": "Vibe Bar Account",
+    "settings.deviceSync.official.createAnother": "Create Another Group",
+    "settings.deviceSync.official.error.limit": "This account already has five groups, the most it can have. Join one of them with a code instead.",
+    "settings.deviceSync.official.error.noRegions": "No region is available right now. Try again later, or use your own relay.",
+    "settings.deviceSync.official.error.pending": "The server has not finished an earlier attempt to create this group. Wait a minute and try again, or start a new attempt.",
+    "settings.deviceSync.official.error.rateLimited": "Too many attempts in a short time. Wait a minute and try again.",
+    "settings.deviceSync.official.error.regionMismatch": "This group was already requested in another region ({region}). Choose that region and press Create Group again.",
+    "settings.deviceSync.official.error.regionMismatchUnlisted": "This group was already requested in another region ({region}), which is not in the list. Press Create Group to create it there.",
+    "settings.deviceSync.official.error.signInFailed": "GitHub sign-in did not finish. Try again.",
+    "settings.deviceSync.official.error.signedOut": "Your sign-in has expired. Sign in with GitHub again.",
+    "settings.deviceSync.official.error.unavailable": "Vibe Bar's server did not answer. Check the network and try again.",
+    "settings.deviceSync.official.error.unknownRegion": "That region is no longer offered. Choose another one.",
+    "settings.deviceSync.official.error.workspaceExists": "This account already has a group. On a Mac that is already in it, choose Add a Device and join with that code.",
+    "settings.deviceSync.official.signOut": "Sign Out",
+    "settings.deviceSync.official.startOver": "Start a New Attempt",
+    "settings.deviceSync.official.waiting": "Vibe Bar's server asked to wait. Trying again at {time}…",
     "settings.deviceSync.onlyThisMac": "No other devices yet.",
     "settings.deviceSync.paused.detail": "To sync again, turn off privacy mode in Settings › Cost Data.",
     "settings.deviceSync.paused.title": "Paused in privacy mode",
@@ -7553,6 +7668,8 @@ export const messages: {
     "settings.deviceSync.remove.detail": "It stops syncing. The usage it already sent stays here.",
     "settings.deviceSync.remove.label": "Remove {device}",
     "settings.deviceSync.remove.title": "Remove {device} from the group?",
+    "settings.deviceSync.role.viewer": "View only",
+    "settings.deviceSync.role.writer": "Sends usage only",
     "settings.deviceSync.setting.density": "Popover density",
     "settings.deviceSync.setting.detail": "Only these travel between your devices. Accounts, folders, privacy and everything else about this Mac stay here.",
     "settings.deviceSync.setting.displayMode": "Quota display",
@@ -10540,6 +10657,7 @@ export const messages: {
     "settings.deviceSync.add.title": "添加设备",
     "settings.deviceSync.add.waiting": "正在等待新设备…",
     "settings.deviceSync.add.warning": "数字不一致就不要批准。可能有人拿到了你的配对码，批准后就能看到你的用量。",
+    "settings.deviceSync.add.writerDetail": "它只能发送自己的用量和状态，读不到同步组里的任何内容。",
     "settings.deviceSync.attention.choiceFrom": "{choice}（{device}）",
     "settings.deviceSync.attention.detail": "每一项都写明发生了什么、涉及哪台设备。可以直接在这里选择，也可以前往对应位置处理。",
     "settings.deviceSync.attention.differentSections": "有差异的章节：{titles}",
@@ -10573,6 +10691,7 @@ export const messages: {
     "settings.deviceSync.error.refusedRecovery": "中转服务器拒绝了恢复密钥。请确认密钥与同步组 ID 是同一组。",
     "settings.deviceSync.error.relayUnavailable": "中转服务器没有响应。请检查网络和服务器地址后重试。",
     "settings.deviceSync.error.storage": "本机或中转服务器的空间不足，无法保存。请清理空间后重试。",
+    "settings.deviceSync.error.suspended": "同步组已被服务方暂停，恢复后会自动继续。",
     "settings.deviceSync.error.unexpected": "出了点问题，请稍后重试。",
     "settings.deviceSync.error.unexpectedCode": "中转服务器没有接受这个配对码，请在另一台 Mac 上重新生成后再试。",
     "settings.deviceSync.error.usedCode": "这个配对码已被其他设备使用，请在另一台 Mac 上重新生成。",
@@ -10593,8 +10712,22 @@ export const messages: {
     "settings.deviceSync.first.keySubtitle": "第 1 步（共 2 步）：保存恢复密钥",
     "settings.deviceSync.first.keyWhy": "如果所有设备都丢了，只有这把密钥能找回同步组。Vibe Bar 不会留存副本。",
     "settings.deviceSync.first.making": "正在生成密钥…",
+    "settings.deviceSync.first.official.controlAddress": "控制台地址",
+    "settings.deviceSync.first.official.controlAddressInvalid": "请填写不带路径的 https:// 地址。",
+    "settings.deviceSync.first.official.detail": "用 GitHub 登录后，Vibe Bar 会替你建好同步组。其他设备用配对码加入，不需要账号。",
+    "settings.deviceSync.first.official.latency": "{region} · {milliseconds} 毫秒",
+    "settings.deviceSync.first.official.measuring": "正在寻找最近的区域…",
+    "settings.deviceSync.first.official.privacy": "Vibe Bar 的服务器会收到你的 GitHub 登录、这台 Mac 的两把公钥、所选区域和一个随机请求 ID。用量在你的设备上加密，服务器和中转服务器都读不到。",
+    "settings.deviceSync.first.official.regionNote": "同步组建好后，如果要换区域，需要新建同步组，并让所有设备重新配对。",
+    "settings.deviceSync.first.official.signIn": "用 GitHub 登录",
+    "settings.deviceSync.first.official.signedIn": "已登录：{account}",
+    "settings.deviceSync.first.official.signingIn": "正在等待 GitHub 登录…",
+    "settings.deviceSync.first.official.title": "使用 Vibe Bar 的中转服务器",
+    "settings.deviceSync.first.official.unreachable": "{region} · 无法连接",
     "settings.deviceSync.first.relaySubtitle": "第 2 步（共 2 步）：连接中转服务器",
     "settings.deviceSync.first.saved": "我已把恢复密钥保存到安全的地方",
+    "settings.deviceSync.first.selfHosted.detail": "在自己的服务器上运行中转服务器，再在这里填写地址、同步组 ID 和凭据。",
+    "settings.deviceSync.first.selfHosted.title": "使用自建中转服务器",
     "settings.deviceSync.firstButton": "设置第一台 Mac",
     "settings.deviceSync.folders.add": "添加文件夹…",
     "settings.deviceSync.folders.choose": "排除",
@@ -10618,6 +10751,8 @@ export const messages: {
     "settings.deviceSync.issue.relay.title": "连不上中转服务器",
     "settings.deviceSync.issue.removed.detail": "本机可能已在另一台设备上被移除。要继续同步，请先退出同步组，再用新的配对码加入。",
     "settings.deviceSync.issue.removed.title": "本机已不在同步组中",
+    "settings.deviceSync.issue.suspended.detail": "恢复后会自动继续。这台 Mac 上的数据和密钥都会保留。",
+    "settings.deviceSync.issue.suspended.title": "同步组已被服务方暂停",
     "settings.deviceSync.join.background": "可以关闭此窗口，加入会继续进行。",
     "settings.deviceSync.join.check": "请核对另一台 Mac 上的数字是否一致，然后在那边批准。",
     "settings.deviceSync.join.connecting": "正在连接…",
@@ -10638,6 +10773,7 @@ export const messages: {
     "settings.deviceSync.kind.mac": "Mac",
     "settings.deviceSync.kind.phone": "iPhone",
     "settings.deviceSync.kind.server": "服务器",
+    "settings.deviceSync.kind.writer": "只上报用量的服务器",
     "settings.deviceSync.lastSeen": "上次在线：{when}",
     "settings.deviceSync.lastSynced": "上次同步：{when}",
     "settings.deviceSync.leave.button": "退出…",
@@ -10716,6 +10852,24 @@ export const messages: {
     "settings.deviceSync.library.offered.sheetDetail": "只有点「安装」的技能才会安装。选「暂不」后会隐藏，直到它在其他设备上有变化。",
     "settings.deviceSync.library.offered.title": "{count, plural, other {其他设备上有 # 个新技能}}",
     "settings.deviceSync.neverSynced": "尚未同步",
+    "settings.deviceSync.official.account": "Vibe Bar 账号：{account}",
+    "settings.deviceSync.official.accountDetail": "只在 Vibe Bar 中转服务器上创建同步组时使用。退出登录不影响同步。",
+    "settings.deviceSync.official.accountTitle": "Vibe Bar 账号",
+    "settings.deviceSync.official.createAnother": "仍然新建一个同步组",
+    "settings.deviceSync.official.error.limit": "这个账号已经有 5 个同步组，达到上限。请改用配对码加入其中一个。",
+    "settings.deviceSync.official.error.noRegions": "现在没有可用的区域。请稍后再试，或者使用自建中转服务器。",
+    "settings.deviceSync.official.error.pending": "服务器还没处理完上一次创建。请稍等一分钟再试，或者重新开始一次。",
+    "settings.deviceSync.official.error.rateLimited": "短时间内尝试次数太多。请稍等一分钟再试。",
+    "settings.deviceSync.official.error.regionMismatch": "这个同步组之前已在另一个区域（{region}）申请过。请选择那个区域，再点一次「创建同步组」。",
+    "settings.deviceSync.official.error.regionMismatchUnlisted": "这个同步组之前已在另一个区域（{region}）申请过，列表中没有这个区域。点「创建同步组」即在那里创建。",
+    "settings.deviceSync.official.error.signInFailed": "GitHub 登录没有完成，请重试。",
+    "settings.deviceSync.official.error.signedOut": "登录已过期，请重新用 GitHub 登录。",
+    "settings.deviceSync.official.error.unavailable": "Vibe Bar 的服务器没有响应。请检查网络后重试。",
+    "settings.deviceSync.official.error.unknownRegion": "这个区域已不再提供。请选择其他区域。",
+    "settings.deviceSync.official.error.workspaceExists": "这个账号已经有同步组了。请在已加入的 Mac 上选择“添加设备”，再用生成的配对码加入。",
+    "settings.deviceSync.official.signOut": "退出登录",
+    "settings.deviceSync.official.startOver": "重新开始",
+    "settings.deviceSync.official.waiting": "Vibe Bar 的服务器要求稍等，将在 {time} 重试…",
     "settings.deviceSync.onlyThisMac": "还没有其他设备。",
     "settings.deviceSync.paused.detail": "要恢复同步，请在「设置 › 花费数据」中关闭隐私模式。",
     "settings.deviceSync.paused.title": "隐私模式下已暂停",
@@ -10779,6 +10933,8 @@ export const messages: {
     "settings.deviceSync.remove.detail": "它将停止同步，已传来的用量会保留。",
     "settings.deviceSync.remove.label": "移除“{device}”",
     "settings.deviceSync.remove.title": "将“{device}”移出同步组？",
+    "settings.deviceSync.role.viewer": "只读",
+    "settings.deviceSync.role.writer": "只写",
     "settings.deviceSync.setting.density": "弹窗信息密度",
     "settings.deviceSync.setting.detail": "只有这些设置会在设备间同步。账号、文件夹、隐私等与本机有关的设置不会发出。",
     "settings.deviceSync.setting.displayMode": "额度显示方式",

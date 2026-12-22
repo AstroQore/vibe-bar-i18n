@@ -9116,6 +9116,123 @@
     "settings.deviceSync.first.keepGoing": {
       "value": "继续设置"
     },
+    "settings.deviceSync.first.official.title": {
+      "value": "使用 Vibe Bar 的中转服务器"
+    },
+    "settings.deviceSync.first.official.detail": {
+      "value": "用 GitHub 登录后，Vibe Bar 会替你建好同步组。其他设备用配对码加入，不需要账号。"
+    },
+    "settings.deviceSync.first.selfHosted.title": {
+      "value": "使用自建中转服务器"
+    },
+    "settings.deviceSync.first.selfHosted.detail": {
+      "value": "在自己的服务器上运行中转服务器，再在这里填写地址、同步组 ID 和凭据。"
+    },
+    "settings.deviceSync.first.official.signIn": {
+      "value": "用 GitHub 登录"
+    },
+    "settings.deviceSync.first.official.signingIn": {
+      "value": "正在等待 GitHub 登录…"
+    },
+    "settings.deviceSync.first.official.signedIn": {
+      "value": "已登录：{account}"
+    },
+    "settings.deviceSync.official.signOut": {
+      "value": "退出登录"
+    },
+    "settings.deviceSync.official.account": {
+      "value": "Vibe Bar 账号：{account}"
+    },
+    "settings.deviceSync.official.accountDetail": {
+      "value": "只在 Vibe Bar 中转服务器上创建同步组时使用。退出登录不影响同步。"
+    },
+    "settings.deviceSync.official.accountTitle": {
+      "value": "Vibe Bar 账号"
+    },
+    "settings.deviceSync.first.official.measuring": {
+      "value": "正在寻找最近的区域…"
+    },
+    "settings.deviceSync.first.official.latency": {
+      "value": "{region} · {milliseconds} 毫秒"
+    },
+    "settings.deviceSync.first.official.unreachable": {
+      "value": "{region} · 无法连接"
+    },
+    "settings.deviceSync.first.official.regionNote": {
+      "value": "同步组建好后，如果要换区域，需要新建同步组，并让所有设备重新配对。"
+    },
+    "settings.deviceSync.first.official.privacy": {
+      "value": "Vibe Bar 的服务器会收到你的 GitHub 登录、这台 Mac 的两把公钥、所选区域和一个随机请求 ID。用量在你的设备上加密，服务器和中转服务器都读不到。"
+    },
+    "settings.deviceSync.first.official.controlAddress": {
+      "value": "控制台地址"
+    },
+    "settings.deviceSync.first.official.controlAddressInvalid": {
+      "value": "请填写不带路径的 https:// 地址。"
+    },
+    "settings.deviceSync.official.error.workspaceExists": {
+      "value": "这个账号已经有同步组了。请在已加入的 Mac 上选择“添加设备”，再用生成的配对码加入。"
+    },
+    "settings.deviceSync.official.createAnother": {
+      "value": "仍然新建一个同步组"
+    },
+    "settings.deviceSync.official.error.pending": {
+      "value": "服务器还没处理完上一次创建。请稍等一分钟再试，或者重新开始一次。"
+    },
+    "settings.deviceSync.official.startOver": {
+      "value": "重新开始"
+    },
+    "settings.deviceSync.official.error.limit": {
+      "value": "这个账号已经有 5 个同步组，达到上限。请改用配对码加入其中一个。"
+    },
+    "settings.deviceSync.official.error.regionMismatch": {
+      "value": "这个同步组之前已在另一个区域（{region}）申请过。请选择那个区域，再点一次「创建同步组」。"
+    },
+    "settings.deviceSync.official.error.regionMismatchUnlisted": {
+      "value": "这个同步组之前已在另一个区域（{region}）申请过，列表中没有这个区域。点「创建同步组」即在那里创建。"
+    },
+    "settings.deviceSync.official.waiting": {
+      "value": "Vibe Bar 的服务器要求稍等，将在 {time} 重试…"
+    },
+    "settings.deviceSync.official.error.unknownRegion": {
+      "value": "这个区域已不再提供。请选择其他区域。"
+    },
+    "settings.deviceSync.official.error.rateLimited": {
+      "value": "短时间内尝试次数太多。请稍等一分钟再试。"
+    },
+    "settings.deviceSync.official.error.signedOut": {
+      "value": "登录已过期，请重新用 GitHub 登录。"
+    },
+    "settings.deviceSync.official.error.signInFailed": {
+      "value": "GitHub 登录没有完成，请重试。"
+    },
+    "settings.deviceSync.official.error.unavailable": {
+      "value": "Vibe Bar 的服务器没有响应。请检查网络后重试。"
+    },
+    "settings.deviceSync.official.error.noRegions": {
+      "value": "现在没有可用的区域。请稍后再试，或者使用自建中转服务器。"
+    },
+    "settings.deviceSync.issue.suspended.title": {
+      "value": "同步组已被服务方暂停"
+    },
+    "settings.deviceSync.issue.suspended.detail": {
+      "value": "恢复后会自动继续。这台 Mac 上的数据和密钥都会保留。"
+    },
+    "settings.deviceSync.error.suspended": {
+      "value": "同步组已被服务方暂停，恢复后会自动继续。"
+    },
+    "settings.deviceSync.kind.writer": {
+      "value": "只上报用量的服务器"
+    },
+    "settings.deviceSync.add.writerDetail": {
+      "value": "它只能发送自己的用量和状态，读不到同步组里的任何内容。"
+    },
+    "settings.deviceSync.role.writer": {
+      "value": "只写"
+    },
+    "settings.deviceSync.role.viewer": {
+      "value": "只读"
+    },
     "settings.deviceSync.recover.title": {
       "value": "找回同步组"
     },

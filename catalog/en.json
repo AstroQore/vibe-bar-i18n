@@ -14166,6 +14166,184 @@
       "value": "Keep Going",
       "comment": "Device Sync, sheet that sets up the first Mac. Confirmation button that stays in the sheet."
     },
+    "settings.deviceSync.first.official.title": {
+      "value": "Use the Vibe Bar relay",
+      "comment": "Device Sync, Set Up the First Mac sheet, step 2. Title of the default choice: the hosted relay run by Vibe Bar."
+    },
+    "settings.deviceSync.first.official.detail": {
+      "value": "Sign in with GitHub and Vibe Bar sets up the group for you. Your other devices join with a code, without an account.",
+      "comment": "Device Sync, Set Up the First Mac sheet, step 2. Explanation under the hosted relay choice."
+    },
+    "settings.deviceSync.first.selfHosted.title": {
+      "value": "Use my own relay",
+      "comment": "Device Sync, Set Up the First Mac sheet, step 2. Title of the second choice: a relay the person runs on their own server."
+    },
+    "settings.deviceSync.first.selfHosted.detail": {
+      "value": "Run the relay on your own server, then enter its address, the group ID and the credential here.",
+      "comment": "Device Sync, Set Up the First Mac sheet, step 2. Explanation under the self-hosted relay choice."
+    },
+    "settings.deviceSync.first.official.signIn": {
+      "value": "Sign In with GitHub",
+      "comment": "Device Sync, Set Up the First Mac sheet, step 2. Button that opens the GitHub sign-in page in a system web sheet."
+    },
+    "settings.deviceSync.first.official.signingIn": {
+      "value": "Waiting for GitHub sign-in…",
+      "comment": "Device Sync, Set Up the First Mac sheet, step 2. Progress text while the sign-in web sheet is open."
+    },
+    "settings.deviceSync.first.official.signedIn": {
+      "value": "Signed in as {account}",
+      "comment": "Device Sync, Set Up the First Mac sheet, step 2. Shown after sign-in. {account} is the GitHub user name.",
+      "placeholders": {
+        "account": "string"
+      }
+    },
+    "settings.deviceSync.official.signOut": {
+      "value": "Sign Out",
+      "comment": "Device Sync. Button that signs this Mac out of the Vibe Bar account used to create groups on the hosted relay."
+    },
+    "settings.deviceSync.official.account": {
+      "value": "Vibe Bar account: {account}",
+      "comment": "Device Sync settings. Row showing which account this Mac is signed in to for the hosted relay. {account} is the GitHub user name.",
+      "placeholders": {
+        "account": "string"
+      }
+    },
+    "settings.deviceSync.official.accountDetail": {
+      "value": "Used only to create groups on the Vibe Bar relay. Signing out does not affect syncing.",
+      "comment": "Device Sync settings. Explanation under the Vibe Bar account row."
+    },
+    "settings.deviceSync.official.accountTitle": {
+      "value": "Vibe Bar Account",
+      "comment": "Device Sync settings. Title of the card that shows the account this Mac signed in to for creating groups on the hosted relay, with its Sign Out button."
+    },
+    "settings.deviceSync.first.official.measuring": {
+      "value": "Finding the nearest region…",
+      "comment": "Device Sync, Set Up the First Mac sheet, step 2. Progress text while Vibe Bar times each region's relay."
+    },
+    "settings.deviceSync.first.official.latency": {
+      "value": "{region} · {milliseconds} ms",
+      "comment": "Device Sync, Set Up the First Mac sheet, step 2. One entry in the region menu. {region} is the region's name, {milliseconds} the measured round trip. A region and its timing, not a failure with a reason, so it is translated on its own (distinct-from: settings.models.test.failed).",
+      "placeholders": {
+        "region": "string",
+        "milliseconds": "int"
+      }
+    },
+    "settings.deviceSync.first.official.unreachable": {
+      "value": "{region} · not reachable",
+      "comment": "Device Sync, Set Up the First Mac sheet, step 2. One entry in the region menu for a region whose relay did not answer. {region} is the region's name.",
+      "placeholders": {
+        "region": "string"
+      }
+    },
+    "settings.deviceSync.first.official.regionNote": {
+      "value": "To change the region after the group is created, you need a new group, and every device has to pair again.",
+      "comment": "Device Sync, Set Up the First Mac sheet, step 2. Note beside the region menu."
+    },
+    "settings.deviceSync.first.official.privacy": {
+      "value": "Vibe Bar's server receives your GitHub sign-in, this Mac's two public keys, the region and a random request ID. Your usage is encrypted on your devices; neither the server nor the relay can read it.",
+      "comment": "Device Sync, Set Up the First Mac sheet, step 2. Privacy note under the hosted relay choice."
+    },
+    "settings.deviceSync.first.official.controlAddress": {
+      "value": "Control center address",
+      "comment": "Device Sync, Set Up the First Mac sheet, step 2. Label of the advanced field for a self-hosted control center."
+    },
+    "settings.deviceSync.first.official.controlAddressInvalid": {
+      "value": "Use an https:// address without a path.",
+      "comment": "Device Sync, Set Up the First Mac sheet, step 2. Shown under the control center field when the address is not a bare https origin."
+    },
+    "settings.deviceSync.official.error.workspaceExists": {
+      "value": "This account already has a group. On a Mac that is already in it, choose Add a Device and join with that code.",
+      "comment": "Device Sync, Set Up the First Mac sheet, step 2. Error when the account already owns a group."
+    },
+    "settings.deviceSync.official.createAnother": {
+      "value": "Create Another Group",
+      "comment": "Device Sync, Set Up the First Mac sheet, step 2. Button after the 'already has a group' error that creates a separate group anyway."
+    },
+    "settings.deviceSync.official.error.pending": {
+      "value": "The server has not finished an earlier attempt to create this group. Wait a minute and try again, or start a new attempt.",
+      "comment": "Device Sync, Set Up the First Mac sheet, step 2. Error when the server still holds an unresolved earlier creation."
+    },
+    "settings.deviceSync.official.startOver": {
+      "value": "Start a New Attempt",
+      "comment": "Device Sync, Set Up the First Mac sheet, step 2. Button after the unfinished-attempt error that starts a fresh creation request."
+    },
+    "settings.deviceSync.official.error.limit": {
+      "value": "This account already has five groups, the most it can have. Join one of them with a code instead.",
+      "comment": "Device Sync, Set Up the First Mac sheet, step 2. Error when the account reached its group limit."
+    },
+    "settings.deviceSync.official.error.regionMismatch": {
+      "value": "This group was already requested in another region ({region}). Choose that region and press Create Group again.",
+      "comment": "Device Sync, Set Up the First Mac sheet, step 2. Error when a retried creation names a different region. {region} is that region's name.",
+      "placeholders": {
+        "region": "string"
+      }
+    },
+    "settings.deviceSync.official.error.regionMismatchUnlisted": {
+      "value": "This group was already requested in another region ({region}), which is not in the list. Press Create Group to create it there.",
+      "comment": "Device Sync, Set Up the First Mac sheet, step 2. Error when a retried creation names a different region that the region menu does not offer; pressing Create Group again creates the group in that region. {region} is the region's identifier.",
+      "placeholders": {
+        "region": "string"
+      }
+    },
+    "settings.deviceSync.official.waiting": {
+      "value": "Vibe Bar's server asked to wait. Trying again at {time}…",
+      "comment": "Device Sync, Set Up the First Mac sheet, step 2. Progress text after Retry was pressed before the time the server asked to wait for. {time} is a clock time, already formatted.",
+      "placeholders": {
+        "time": "string"
+      }
+    },
+    "settings.deviceSync.official.error.unknownRegion": {
+      "value": "That region is no longer offered. Choose another one.",
+      "comment": "Device Sync, Set Up the First Mac sheet, step 2. Error when the chosen region disappeared."
+    },
+    "settings.deviceSync.official.error.rateLimited": {
+      "value": "Too many attempts in a short time. Wait a minute and try again.",
+      "comment": "Device Sync, Set Up the First Mac sheet, step 2. Error when the server rate-limits sign-in or creation."
+    },
+    "settings.deviceSync.official.error.signedOut": {
+      "value": "Your sign-in has expired. Sign in with GitHub again.",
+      "comment": "Device Sync, Set Up the First Mac sheet, step 2. Error when the stored sign-in is no longer accepted."
+    },
+    "settings.deviceSync.official.error.signInFailed": {
+      "value": "GitHub sign-in did not finish. Try again.",
+      "comment": "Device Sync, Set Up the First Mac sheet, step 2. Error when the sign-in sheet returned without a usable result."
+    },
+    "settings.deviceSync.official.error.unavailable": {
+      "value": "Vibe Bar's server did not answer. Check the network and try again.",
+      "comment": "Device Sync, Set Up the First Mac sheet, step 2. Error when the control center is unreachable or busy."
+    },
+    "settings.deviceSync.official.error.noRegions": {
+      "value": "No region is available right now. Try again later, or use your own relay.",
+      "comment": "Device Sync, Set Up the First Mac sheet, step 2. Error when the server lists no regions."
+    },
+    "settings.deviceSync.issue.suspended.title": {
+      "value": "The service has paused this group",
+      "comment": "Device Sync settings and Devices page. Notice title when the relay operator suspended the group."
+    },
+    "settings.deviceSync.issue.suspended.detail": {
+      "value": "Syncing continues by itself once it is resumed. The data and keys on this Mac are kept.",
+      "comment": "Device Sync settings and Devices page. Notice detail when the relay operator suspended the group."
+    },
+    "settings.deviceSync.error.suspended": {
+      "value": "The service has paused this group. It continues by itself once it is resumed.",
+      "comment": "Device Sync sheets. Error when the relay answers that the group is suspended."
+    },
+    "settings.deviceSync.kind.writer": {
+      "value": "Server that only sends usage",
+      "comment": "Device Sync, Add a Device sheet. Kind of the device asking to join: a Linux probe that writes its usage and reads nothing."
+    },
+    "settings.deviceSync.add.writerDetail": {
+      "value": "It can send its own usage and status. It cannot read anything from the group.",
+      "comment": "Device Sync, Add a Device sheet. Explanation under a write-only server's join request."
+    },
+    "settings.deviceSync.role.writer": {
+      "value": "Sends usage only",
+      "comment": "Device Sync device list. Badge for a server that only sends its usage."
+    },
+    "settings.deviceSync.role.viewer": {
+      "value": "View only",
+      "comment": "Device Sync device list. Badge for a device that only reads, such as an iPhone."
+    },
     "settings.deviceSync.recover.title": {
       "value": "Recover the Group",
       "comment": "Device Sync, sheet that recovers the group with the recovery key. Title."
@@ -14386,7 +14564,7 @@
     },
     "settings.deviceSync.summary.paused": {
       "value": "Paused",
-      "comment": "Overall state while privacy mode pauses sync."
+      "comment": "Overall state while sync is paused: by privacy mode on this Mac, or for this Mac's own row on the device list when the relay's operator paused the group."
     },
     "settings.deviceSync.summary.openHelp": {
       "value": "Open Device Sync settings",
