@@ -6184,6 +6184,12 @@ public enum L10n {
                 /// Key: `settings.deviceSync.add.warning`
                 /// en: "If the number is different, don't approve. Someone else may have your code, and could then see your usage."
                 public static var warning: String { L10nSupport.string("settings.deviceSync.add.warning") }
+
+                /// Device Sync, Add a Device sheet. Explanation under a write-only server's join request.
+                ///
+                /// Key: `settings.deviceSync.add.writerDetail`
+                /// en: "It can send its own usage and status. It cannot read anything from the group."
+                public static var writerDetail: String { L10nSupport.string("settings.deviceSync.add.writerDetail") }
             }
 
             public enum Attention {
@@ -6399,6 +6405,12 @@ public enum L10n {
                 /// en: "There is no room to save this, on this Mac or on the relay. Free up space and try again."
                 public static var storage: String { L10nSupport.string("settings.deviceSync.error.storage") }
 
+                /// Device Sync sheets. Error when the relay answers that the group is suspended.
+                ///
+                /// Key: `settings.deviceSync.error.suspended`
+                /// en: "The service has paused this group. It continues by itself once it is resumed."
+                public static var suspended: String { L10nSupport.string("settings.deviceSync.error.suspended") }
+
                 /// Device Sync error sentence: what happened and what to do.
                 ///
                 /// Key: `settings.deviceSync.error.unexpected`
@@ -6532,6 +6544,100 @@ public enum L10n {
                 /// Key: `settings.deviceSync.first.saved`
                 /// en: "I have saved the recovery key in a safe place"
                 public static var saved: String { L10nSupport.string("settings.deviceSync.first.saved") }
+
+                public enum Official {
+                    /// Device Sync, Set Up the First Mac sheet, step 2. Label of the advanced field for a self-hosted control center.
+                    ///
+                    /// Key: `settings.deviceSync.first.official.controlAddress`
+                    /// en: "Control center address"
+                    public static var controlAddress: String { L10nSupport.string("settings.deviceSync.first.official.controlAddress") }
+
+                    /// Device Sync, Set Up the First Mac sheet, step 2. Shown under the control center field when the address is not a bare https origin.
+                    ///
+                    /// Key: `settings.deviceSync.first.official.controlAddressInvalid`
+                    /// en: "Use an https:// address without a path."
+                    public static var controlAddressInvalid: String { L10nSupport.string("settings.deviceSync.first.official.controlAddressInvalid") }
+
+                    /// Device Sync, Set Up the First Mac sheet, step 2. Explanation under the hosted relay choice.
+                    ///
+                    /// Key: `settings.deviceSync.first.official.detail`
+                    /// en: "Sign in with GitHub and Vibe Bar sets up the group for you. Your other devices join with a code, without an account."
+                    public static var detail: String { L10nSupport.string("settings.deviceSync.first.official.detail") }
+
+                    /// Device Sync, Set Up the First Mac sheet, step 2. One entry in the region menu. {region} is the region's name, {milliseconds} the measured round trip. A region and its timing, not a failure with a reason, so it is translated on its own (distinct-from: settings.models.test.failed).
+                    ///
+                    /// Key: `settings.deviceSync.first.official.latency`
+                    /// en: "{region} · {milliseconds} ms"
+                    public static func latency(region: String, milliseconds: Int) -> String {
+                        L10nSupport.format("settings.deviceSync.first.official.latency", region, milliseconds)
+                    }
+
+                    /// Device Sync, Set Up the First Mac sheet, step 2. Progress text while Vibe Bar times each region's relay.
+                    ///
+                    /// Key: `settings.deviceSync.first.official.measuring`
+                    /// en: "Finding the nearest region…"
+                    public static var measuring: String { L10nSupport.string("settings.deviceSync.first.official.measuring") }
+
+                    /// Device Sync, Set Up the First Mac sheet, step 2. Privacy note under the hosted relay choice.
+                    ///
+                    /// Key: `settings.deviceSync.first.official.privacy`
+                    /// en: "Vibe Bar's server receives your GitHub sign-in, this Mac's two public keys and the region. Your usage is encrypted on your devices; neither the server nor the relay can read it."
+                    public static var privacy: String { L10nSupport.string("settings.deviceSync.first.official.privacy") }
+
+                    /// Device Sync, Set Up the First Mac sheet, step 2. Note beside the region menu.
+                    ///
+                    /// Key: `settings.deviceSync.first.official.regionNote`
+                    /// en: "To change the region after the group is created, you need a new group, and every device has to pair again."
+                    public static var regionNote: String { L10nSupport.string("settings.deviceSync.first.official.regionNote") }
+
+                    /// Device Sync, Set Up the First Mac sheet, step 2. Button that opens the GitHub sign-in page in a system web sheet.
+                    ///
+                    /// Key: `settings.deviceSync.first.official.signIn`
+                    /// en: "Sign In with GitHub"
+                    public static var signIn: String { L10nSupport.string("settings.deviceSync.first.official.signIn") }
+
+                    /// Device Sync, Set Up the First Mac sheet, step 2. Shown after sign-in. {account} is the GitHub user name.
+                    ///
+                    /// Key: `settings.deviceSync.first.official.signedIn`
+                    /// en: "Signed in as {account}"
+                    public static func signedIn(account: String) -> String {
+                        L10nSupport.format("settings.deviceSync.first.official.signedIn", account)
+                    }
+
+                    /// Device Sync, Set Up the First Mac sheet, step 2. Progress text while the sign-in web sheet is open.
+                    ///
+                    /// Key: `settings.deviceSync.first.official.signingIn`
+                    /// en: "Waiting for GitHub sign-in…"
+                    public static var signingIn: String { L10nSupport.string("settings.deviceSync.first.official.signingIn") }
+
+                    /// Device Sync, Set Up the First Mac sheet, step 2. Title of the default choice: the hosted relay run by Vibe Bar.
+                    ///
+                    /// Key: `settings.deviceSync.first.official.title`
+                    /// en: "Use the Vibe Bar relay"
+                    public static var title: String { L10nSupport.string("settings.deviceSync.first.official.title") }
+
+                    /// Device Sync, Set Up the First Mac sheet, step 2. One entry in the region menu for a region whose relay did not answer. {region} is the region's name.
+                    ///
+                    /// Key: `settings.deviceSync.first.official.unreachable`
+                    /// en: "{region} · not reachable"
+                    public static func unreachable(region: String) -> String {
+                        L10nSupport.format("settings.deviceSync.first.official.unreachable", region)
+                    }
+                }
+
+                public enum SelfHosted {
+                    /// Device Sync, Set Up the First Mac sheet, step 2. Explanation under the self-hosted relay choice.
+                    ///
+                    /// Key: `settings.deviceSync.first.selfHosted.detail`
+                    /// en: "Run the relay on your own server, then enter its address, the group ID and the credential here."
+                    public static var detail: String { L10nSupport.string("settings.deviceSync.first.selfHosted.detail") }
+
+                    /// Device Sync, Set Up the First Mac sheet, step 2. Title of the second choice: a relay the person runs on their own server.
+                    ///
+                    /// Key: `settings.deviceSync.first.selfHosted.title`
+                    /// en: "Use my own relay"
+                    public static var title: String { L10nSupport.string("settings.deviceSync.first.selfHosted.title") }
+                }
             }
 
             public enum Folders {
@@ -6652,6 +6758,20 @@ public enum L10n {
                     /// en: "This Mac is no longer in the group"
                     public static var title: String { L10nSupport.string("settings.deviceSync.issue.removed.title") }
                 }
+
+                public enum Suspended {
+                    /// Device Sync settings and Devices page. Notice detail when the relay operator suspended the group.
+                    ///
+                    /// Key: `settings.deviceSync.issue.suspended.detail`
+                    /// en: "Syncing continues by itself once it is resumed. The data and keys on this Mac are kept."
+                    public static var detail: String { L10nSupport.string("settings.deviceSync.issue.suspended.detail") }
+
+                    /// Device Sync settings and Devices page. Notice title when the relay operator suspended the group.
+                    ///
+                    /// Key: `settings.deviceSync.issue.suspended.title`
+                    /// en: "The service has paused this group"
+                    public static var title: String { L10nSupport.string("settings.deviceSync.issue.suspended.title") }
+                }
             }
 
             public enum Join {
@@ -6766,6 +6886,12 @@ public enum L10n {
                 /// Key: `settings.deviceSync.kind.server`
                 /// en: "Server"
                 public static var server: String { L10nSupport.string("settings.deviceSync.kind.server") }
+
+                /// Device Sync, Add a Device sheet. Kind of the device asking to join: a Linux probe that writes its usage and reads nothing.
+                ///
+                /// Key: `settings.deviceSync.kind.writer`
+                /// en: "Server that only sends usage"
+                public static var writer: String { L10nSupport.string("settings.deviceSync.kind.writer") }
             }
 
             public enum Leave {
@@ -7276,6 +7402,104 @@ public enum L10n {
                 }
             }
 
+            public enum Official {
+                /// Device Sync settings. Row showing which account this Mac is signed in to for the hosted relay. {account} is the GitHub user name.
+                ///
+                /// Key: `settings.deviceSync.official.account`
+                /// en: "Vibe Bar account: {account}"
+                public static func account(account: String) -> String {
+                    L10nSupport.format("settings.deviceSync.official.account", account)
+                }
+
+                /// Device Sync settings. Explanation under the Vibe Bar account row.
+                ///
+                /// Key: `settings.deviceSync.official.accountDetail`
+                /// en: "Used only to create groups on the Vibe Bar relay. Signing out does not affect syncing."
+                public static var accountDetail: String { L10nSupport.string("settings.deviceSync.official.accountDetail") }
+
+                /// Device Sync, Set Up the First Mac sheet, step 2. Button after the 'already has a group' error that creates a separate group anyway.
+                ///
+                /// Key: `settings.deviceSync.official.createAnother`
+                /// en: "Create Another Group"
+                public static var createAnother: String { L10nSupport.string("settings.deviceSync.official.createAnother") }
+
+                /// Device Sync. Button that signs this Mac out of the Vibe Bar account used to create groups on the hosted relay.
+                ///
+                /// Key: `settings.deviceSync.official.signOut`
+                /// en: "Sign Out"
+                public static var signOut: String { L10nSupport.string("settings.deviceSync.official.signOut") }
+
+                /// Device Sync, Set Up the First Mac sheet, step 2. Button after the unfinished-attempt error that starts a fresh creation request.
+                ///
+                /// Key: `settings.deviceSync.official.startOver`
+                /// en: "Start a New Attempt"
+                public static var startOver: String { L10nSupport.string("settings.deviceSync.official.startOver") }
+
+                public enum Error {
+                    /// Device Sync, Set Up the First Mac sheet, step 2. Error when the account reached its group limit.
+                    ///
+                    /// Key: `settings.deviceSync.official.error.limit`
+                    /// en: "This account already has five groups, the most it can have. Join one of them with a code instead."
+                    public static var limit: String { L10nSupport.string("settings.deviceSync.official.error.limit") }
+
+                    /// Device Sync, Set Up the First Mac sheet, step 2. Error when the server lists no regions.
+                    ///
+                    /// Key: `settings.deviceSync.official.error.noRegions`
+                    /// en: "No region is available right now. Try again later, or use your own relay."
+                    public static var noRegions: String { L10nSupport.string("settings.deviceSync.official.error.noRegions") }
+
+                    /// Device Sync, Set Up the First Mac sheet, step 2. Error when the server still holds an unresolved earlier creation.
+                    ///
+                    /// Key: `settings.deviceSync.official.error.pending`
+                    /// en: "The server has not finished an earlier attempt to create this group. Wait a minute and try again, or start a new attempt."
+                    public static var pending: String { L10nSupport.string("settings.deviceSync.official.error.pending") }
+
+                    /// Device Sync, Set Up the First Mac sheet, step 2. Error when the server rate-limits sign-in or creation.
+                    ///
+                    /// Key: `settings.deviceSync.official.error.rateLimited`
+                    /// en: "Too many attempts in a short time. Wait a minute and try again."
+                    public static var rateLimited: String { L10nSupport.string("settings.deviceSync.official.error.rateLimited") }
+
+                    /// Device Sync, Set Up the First Mac sheet, step 2. Error when a retried creation names a different region. {region} is that region's name.
+                    ///
+                    /// Key: `settings.deviceSync.official.error.regionMismatch`
+                    /// en: "This attempt was started in another region ({region}). Choose that region, or start a new attempt."
+                    public static func regionMismatch(region: String) -> String {
+                        L10nSupport.format("settings.deviceSync.official.error.regionMismatch", region)
+                    }
+
+                    /// Device Sync, Set Up the First Mac sheet, step 2. Error when the sign-in sheet returned without a usable result.
+                    ///
+                    /// Key: `settings.deviceSync.official.error.signInFailed`
+                    /// en: "GitHub sign-in did not finish. Try again."
+                    public static var signInFailed: String { L10nSupport.string("settings.deviceSync.official.error.signInFailed") }
+
+                    /// Device Sync, Set Up the First Mac sheet, step 2. Error when the stored sign-in is no longer accepted.
+                    ///
+                    /// Key: `settings.deviceSync.official.error.signedOut`
+                    /// en: "Your sign-in has expired. Sign in with GitHub again."
+                    public static var signedOut: String { L10nSupport.string("settings.deviceSync.official.error.signedOut") }
+
+                    /// Device Sync, Set Up the First Mac sheet, step 2. Error when the control center is unreachable or busy.
+                    ///
+                    /// Key: `settings.deviceSync.official.error.unavailable`
+                    /// en: "Vibe Bar's server did not answer. Check the network and try again."
+                    public static var unavailable: String { L10nSupport.string("settings.deviceSync.official.error.unavailable") }
+
+                    /// Device Sync, Set Up the First Mac sheet, step 2. Error when the chosen region disappeared.
+                    ///
+                    /// Key: `settings.deviceSync.official.error.unknownRegion`
+                    /// en: "That region is no longer offered. Choose another one."
+                    public static var unknownRegion: String { L10nSupport.string("settings.deviceSync.official.error.unknownRegion") }
+
+                    /// Device Sync, Set Up the First Mac sheet, step 2. Error when the account already owns a group.
+                    ///
+                    /// Key: `settings.deviceSync.official.error.workspaceExists`
+                    /// en: "This account already has a group. On a Mac that is already in it, choose Add a Device and join with that code."
+                    public static var workspaceExists: String { L10nSupport.string("settings.deviceSync.official.error.workspaceExists") }
+                }
+            }
+
             public enum Paused {
                 /// Settings › Device Sync. Under "Paused in privacy mode".
                 ///
@@ -7664,6 +7888,20 @@ public enum L10n {
                 public static func title(device: String) -> String {
                     L10nSupport.format("settings.deviceSync.remove.title", device)
                 }
+            }
+
+            public enum Role {
+                /// Device Sync device list. Badge for a device that only reads, such as an iPhone.
+                ///
+                /// Key: `settings.deviceSync.role.viewer`
+                /// en: "View only"
+                public static var viewer: String { L10nSupport.string("settings.deviceSync.role.viewer") }
+
+                /// Device Sync device list. Badge for a server that only sends its usage.
+                ///
+                /// Key: `settings.deviceSync.role.writer`
+                /// en: "Sends usage only"
+                public static var writer: String { L10nSupport.string("settings.deviceSync.role.writer") }
             }
 
             public enum Setting {
@@ -22444,6 +22682,7 @@ enum L10nCatalogFacts {
         "settings.deviceSync.add.title",
         "settings.deviceSync.add.waiting",
         "settings.deviceSync.add.warning",
+        "settings.deviceSync.add.writerDetail",
         "settings.deviceSync.attention.choiceFrom",
         "settings.deviceSync.attention.detail",
         "settings.deviceSync.attention.differentSections",
@@ -22477,6 +22716,7 @@ enum L10nCatalogFacts {
         "settings.deviceSync.error.refusedRecovery",
         "settings.deviceSync.error.relayUnavailable",
         "settings.deviceSync.error.storage",
+        "settings.deviceSync.error.suspended",
         "settings.deviceSync.error.unexpected",
         "settings.deviceSync.error.unexpectedCode",
         "settings.deviceSync.error.usedCode",
@@ -22497,8 +22737,22 @@ enum L10nCatalogFacts {
         "settings.deviceSync.first.keySubtitle",
         "settings.deviceSync.first.keyWhy",
         "settings.deviceSync.first.making",
+        "settings.deviceSync.first.official.controlAddress",
+        "settings.deviceSync.first.official.controlAddressInvalid",
+        "settings.deviceSync.first.official.detail",
+        "settings.deviceSync.first.official.latency",
+        "settings.deviceSync.first.official.measuring",
+        "settings.deviceSync.first.official.privacy",
+        "settings.deviceSync.first.official.regionNote",
+        "settings.deviceSync.first.official.signIn",
+        "settings.deviceSync.first.official.signedIn",
+        "settings.deviceSync.first.official.signingIn",
+        "settings.deviceSync.first.official.title",
+        "settings.deviceSync.first.official.unreachable",
         "settings.deviceSync.first.relaySubtitle",
         "settings.deviceSync.first.saved",
+        "settings.deviceSync.first.selfHosted.detail",
+        "settings.deviceSync.first.selfHosted.title",
         "settings.deviceSync.firstButton",
         "settings.deviceSync.folders.add",
         "settings.deviceSync.folders.choose",
@@ -22522,6 +22776,8 @@ enum L10nCatalogFacts {
         "settings.deviceSync.issue.relay.title",
         "settings.deviceSync.issue.removed.detail",
         "settings.deviceSync.issue.removed.title",
+        "settings.deviceSync.issue.suspended.detail",
+        "settings.deviceSync.issue.suspended.title",
         "settings.deviceSync.join.background",
         "settings.deviceSync.join.check",
         "settings.deviceSync.join.connecting",
@@ -22542,6 +22798,7 @@ enum L10nCatalogFacts {
         "settings.deviceSync.kind.mac",
         "settings.deviceSync.kind.phone",
         "settings.deviceSync.kind.server",
+        "settings.deviceSync.kind.writer",
         "settings.deviceSync.lastSeen",
         "settings.deviceSync.lastSynced",
         "settings.deviceSync.leave.button",
@@ -22620,6 +22877,21 @@ enum L10nCatalogFacts {
         "settings.deviceSync.library.offered.sheetDetail",
         "settings.deviceSync.library.offered.title",
         "settings.deviceSync.neverSynced",
+        "settings.deviceSync.official.account",
+        "settings.deviceSync.official.accountDetail",
+        "settings.deviceSync.official.createAnother",
+        "settings.deviceSync.official.error.limit",
+        "settings.deviceSync.official.error.noRegions",
+        "settings.deviceSync.official.error.pending",
+        "settings.deviceSync.official.error.rateLimited",
+        "settings.deviceSync.official.error.regionMismatch",
+        "settings.deviceSync.official.error.signInFailed",
+        "settings.deviceSync.official.error.signedOut",
+        "settings.deviceSync.official.error.unavailable",
+        "settings.deviceSync.official.error.unknownRegion",
+        "settings.deviceSync.official.error.workspaceExists",
+        "settings.deviceSync.official.signOut",
+        "settings.deviceSync.official.startOver",
         "settings.deviceSync.onlyThisMac",
         "settings.deviceSync.paused.detail",
         "settings.deviceSync.paused.title",
@@ -22683,6 +22955,8 @@ enum L10nCatalogFacts {
         "settings.deviceSync.remove.detail",
         "settings.deviceSync.remove.label",
         "settings.deviceSync.remove.title",
+        "settings.deviceSync.role.viewer",
+        "settings.deviceSync.role.writer",
         "settings.deviceSync.setting.density",
         "settings.deviceSync.setting.detail",
         "settings.deviceSync.setting.displayMode",
@@ -25800,6 +26074,7 @@ enum L10nCatalogFacts {
         "settings.deviceSync.add.title": 0,
         "settings.deviceSync.add.waiting": 0,
         "settings.deviceSync.add.warning": 0,
+        "settings.deviceSync.add.writerDetail": 0,
         "settings.deviceSync.attention.choiceFrom": 2,
         "settings.deviceSync.attention.detail": 0,
         "settings.deviceSync.attention.differentSections": 1,
@@ -25833,6 +26108,7 @@ enum L10nCatalogFacts {
         "settings.deviceSync.error.refusedRecovery": 0,
         "settings.deviceSync.error.relayUnavailable": 0,
         "settings.deviceSync.error.storage": 0,
+        "settings.deviceSync.error.suspended": 0,
         "settings.deviceSync.error.unexpected": 0,
         "settings.deviceSync.error.unexpectedCode": 0,
         "settings.deviceSync.error.usedCode": 0,
@@ -25853,8 +26129,22 @@ enum L10nCatalogFacts {
         "settings.deviceSync.first.keySubtitle": 0,
         "settings.deviceSync.first.keyWhy": 0,
         "settings.deviceSync.first.making": 0,
+        "settings.deviceSync.first.official.controlAddress": 0,
+        "settings.deviceSync.first.official.controlAddressInvalid": 0,
+        "settings.deviceSync.first.official.detail": 0,
+        "settings.deviceSync.first.official.latency": 2,
+        "settings.deviceSync.first.official.measuring": 0,
+        "settings.deviceSync.first.official.privacy": 0,
+        "settings.deviceSync.first.official.regionNote": 0,
+        "settings.deviceSync.first.official.signIn": 0,
+        "settings.deviceSync.first.official.signedIn": 1,
+        "settings.deviceSync.first.official.signingIn": 0,
+        "settings.deviceSync.first.official.title": 0,
+        "settings.deviceSync.first.official.unreachable": 1,
         "settings.deviceSync.first.relaySubtitle": 0,
         "settings.deviceSync.first.saved": 0,
+        "settings.deviceSync.first.selfHosted.detail": 0,
+        "settings.deviceSync.first.selfHosted.title": 0,
         "settings.deviceSync.firstButton": 0,
         "settings.deviceSync.folders.add": 0,
         "settings.deviceSync.folders.choose": 0,
@@ -25878,6 +26168,8 @@ enum L10nCatalogFacts {
         "settings.deviceSync.issue.relay.title": 0,
         "settings.deviceSync.issue.removed.detail": 0,
         "settings.deviceSync.issue.removed.title": 0,
+        "settings.deviceSync.issue.suspended.detail": 0,
+        "settings.deviceSync.issue.suspended.title": 0,
         "settings.deviceSync.join.background": 0,
         "settings.deviceSync.join.check": 0,
         "settings.deviceSync.join.connecting": 0,
@@ -25898,6 +26190,7 @@ enum L10nCatalogFacts {
         "settings.deviceSync.kind.mac": 0,
         "settings.deviceSync.kind.phone": 0,
         "settings.deviceSync.kind.server": 0,
+        "settings.deviceSync.kind.writer": 0,
         "settings.deviceSync.lastSeen": 1,
         "settings.deviceSync.lastSynced": 1,
         "settings.deviceSync.leave.button": 0,
@@ -25976,6 +26269,21 @@ enum L10nCatalogFacts {
         "settings.deviceSync.library.offered.sheetDetail": 0,
         "settings.deviceSync.library.offered.title": 1,
         "settings.deviceSync.neverSynced": 0,
+        "settings.deviceSync.official.account": 1,
+        "settings.deviceSync.official.accountDetail": 0,
+        "settings.deviceSync.official.createAnother": 0,
+        "settings.deviceSync.official.error.limit": 0,
+        "settings.deviceSync.official.error.noRegions": 0,
+        "settings.deviceSync.official.error.pending": 0,
+        "settings.deviceSync.official.error.rateLimited": 0,
+        "settings.deviceSync.official.error.regionMismatch": 1,
+        "settings.deviceSync.official.error.signInFailed": 0,
+        "settings.deviceSync.official.error.signedOut": 0,
+        "settings.deviceSync.official.error.unavailable": 0,
+        "settings.deviceSync.official.error.unknownRegion": 0,
+        "settings.deviceSync.official.error.workspaceExists": 0,
+        "settings.deviceSync.official.signOut": 0,
+        "settings.deviceSync.official.startOver": 0,
         "settings.deviceSync.onlyThisMac": 0,
         "settings.deviceSync.paused.detail": 0,
         "settings.deviceSync.paused.title": 0,
@@ -26039,6 +26347,8 @@ enum L10nCatalogFacts {
         "settings.deviceSync.remove.detail": 0,
         "settings.deviceSync.remove.label": 1,
         "settings.deviceSync.remove.title": 1,
+        "settings.deviceSync.role.viewer": 0,
+        "settings.deviceSync.role.writer": 0,
         "settings.deviceSync.setting.density": 0,
         "settings.deviceSync.setting.detail": 0,
         "settings.deviceSync.setting.displayMode": 0,
