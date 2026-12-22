@@ -96,7 +96,9 @@ struct LocalizationTests {
                 for key in L10nCatalogFacts.keys {
                     let expected = L10nCatalogFacts.placeholderCounts[key] ?? 0
                     let template = L10nSupport.string(key)
-                    let found = Self.formatSpecifierCount(in: template)
+                    // A key with no placeholders is never a format string:
+                    // its `%` is a literal and is stored single.
+                    let found = expected == 0 ? 0 : Self.formatSpecifierCount(in: template)
                     #expect(
                         found == expected,
                         "\(locale): \(key) has \(found) format specifiers, expected \(expected); template was \(template)"
@@ -171,6 +173,19 @@ struct LocalizationTests {
         withOverride("zh-Hans-CN") { #expect(L10n.Common.retry == "重试") }
         withOverride("zh") { #expect(L10n.Common.retry == "重试") }
         withOverride("en-US") { #expect(L10n.Common.retry == "Retry") }
+    }
+
+    /// A key with no placeholders is read back without `String(format:)`,
+    /// so its `%` must be stored single: a doubled one reaches the screen.
+    @Test func plainValuesKeepASinglePercentSign() {
+        withOverride("en") {
+            #expect(L10n.Quota.UsedByProduct.belowOne == "<1%")
+            #expect(L10n.MenuBar.Composer.Metric.usedPercent == "Used %")
+        }
+        withOverride("zh-Hans") {
+            #expect(L10n.Quota.UsedByProduct.belowOne == "<1%")
+            #expect(L10n.Quota.usedPercent(percent: 42) == "已用 42%")
+        }
     }
 
     /// Placeholder-only sanity for the remaining shapes the generator emits.

@@ -1084,7 +1084,7 @@
 "platform.macos.menuBar.mergeGroupWindows" = "合并同组的窗口";
 
 /* Caption under the combine toggle. macOS-only. */
-"platform.macos.menuBar.mergeGroupWindowsDetail" = "把 5 小时与每周显示为 5%%/100%%，而不是两条独立条目。";
+"platform.macos.menuBar.mergeGroupWindowsDetail" = "把 5 小时与每周显示为 5%/100%，而不是两条独立条目。";
 
 /* Picker choosing what colours the menu-bar percentage. macOS-only. */
 "platform.macos.menuBar.percentColor" = "百分比配色";
@@ -1957,7 +1957,7 @@
 "quota.update.failed" = "更新失败：%@";
 
 /* Legend value in the used-by-product line for a product that used something but less than half a percentage point of the pool. */
-"quota.usedByProduct.belowOne" = "<1%%";
+"quota.usedByProduct.belowOne" = "<1%";
 
 /* Small uppercase label above the thin segmented bar under a quota row that splits what the pool has used by product (Claude Code, Chats, Grok Build, Imagine …). */
 "quota.usedByProduct.title" = "按产品用量";
@@ -5071,7 +5071,7 @@
 "settings.quotaAlerts.resetCredits" = "重置券过期前";
 
 /* Field label for the threshold list. */
-"settings.quotaAlerts.thresholds" = "阈值（已用 %%）";
+"settings.quotaAlerts.thresholds" = "阈值（已用 %）";
 
 /* Help under the thresholds field. */
 "settings.quotaAlerts.thresholdsDetail" = "最多四个，用逗号分隔。一次越过两个阈值时只提醒较高的那个。";
@@ -8947,7 +8947,7 @@
 "workbench.usage.health.rating.unknown" = "数据不足";
 
 /* Tooltip on a harness health score. */
-"workbench.usage.health.scoreHelp" = "加权：缓存 35%%、起步精简 20%%、增长节奏 20%%、可靠性 25%%。无数据的部分不计入。";
+"workbench.usage.health.scoreHelp" = "加权：缓存 35%、起步精简 20%、增长节奏 20%、可靠性 25%。无数据的部分不计入。";
 
 /* Harness health part: how small a session's first prompt is. */
 "workbench.usage.health.sub.leanStart" = "起步精简";

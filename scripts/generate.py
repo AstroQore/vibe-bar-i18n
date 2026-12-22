@@ -127,12 +127,17 @@ def render_flat(nodes: Sequence[Node], entry: Entry, plural_name: Optional[str] 
 
     `plural_name`, when given, is the plural argument whose `#` tokens are
     being rendered — used for the inside of a `.stringsdict` branch.
+
+    A literal `%` is doubled only when the value is a format string. A key
+    with no placeholders is read back as-is (`L10nSupport.string`), never
+    through `String(format:)`, so a doubled `%` there would reach the screen.
     """
     parts: List[str] = []
     positional = uses_positional(entry)
+    formatted = bool(entry.placeholders) or plural_name is not None
     for node in nodes:
         if node[0] == TEXT:
-            parts.append(node[1].replace("%", "%%"))
+            parts.append(node[1].replace("%", "%%") if formatted else node[1])
         elif node[0] == ARG:
             parts.append(specifier(entry, node[1], positional))
         elif node[0] == HASH:
