@@ -517,7 +517,7 @@
 "menuBar.composer.metric.pace" = "Pace";
 
 /* Quota metric: the remaining percentage. */
-"menuBar.composer.metric.remainingPercent" = "Remaining %%";
+"menuBar.composer.metric.remainingPercent" = "Remaining %";
 
 /* Quota metric: the wall-clock time of the refill. */
 "menuBar.composer.metric.resetAt" = "Resets at";
@@ -529,7 +529,7 @@
 "menuBar.composer.metric.runsOutIn" = "Runs out in";
 
 /* Quota metric: the used percentage. */
-"menuBar.composer.metric.usedPercent" = "Used %%";
+"menuBar.composer.metric.usedPercent" = "Used %";
 
 /* Segment: the strip the user assembles out of blocks. distinct-from: menuBar.composer.colour.fixed — a colour the user picks, whose ellipsis promises the well that opens, and the strip the user assembles are different things. */
 "menuBar.composer.mode.custom" = "Custom";
@@ -1084,7 +1084,7 @@
 "platform.macos.menuBar.mergeGroupWindows" = "Combine a group's windows";
 
 /* Caption under the combine toggle. macOS-only. */
-"platform.macos.menuBar.mergeGroupWindowsDetail" = "Shows 5 Hours and Weekly as 5%%/100%% instead of two entries.";
+"platform.macos.menuBar.mergeGroupWindowsDetail" = "Shows 5 Hours and Weekly as 5%/100% instead of two entries.";
 
 /* Picker choosing what colours the menu-bar percentage. macOS-only. */
 "platform.macos.menuBar.percentColor" = "Percent color";
@@ -1957,7 +1957,7 @@
 "quota.update.failed" = "Update failed: %@";
 
 /* Legend value in the used-by-product line for a product that used something but less than half a percentage point of the pool. */
-"quota.usedByProduct.belowOne" = "<1%%";
+"quota.usedByProduct.belowOne" = "<1%";
 
 /* Small uppercase label above the thin segmented bar under a quota row that splits what the pool has used by product (Claude Code, Chats, Grok Build, Imagine …). */
 "quota.usedByProduct.title" = "Used by product";
@@ -5071,7 +5071,7 @@
 "settings.quotaAlerts.resetCredits" = "Before reset credits expire";
 
 /* Field label for the threshold list. */
-"settings.quotaAlerts.thresholds" = "Thresholds (%% used)";
+"settings.quotaAlerts.thresholds" = "Thresholds (% used)";
 
 /* Help under the thresholds field. */
 "settings.quotaAlerts.thresholdsDetail" = "Up to four, separated by commas. A read past two at once sends only the higher.";
@@ -8947,7 +8947,7 @@
 "workbench.usage.health.rating.unknown" = "Not enough data";
 
 /* Tooltip on a harness health score. */
-"workbench.usage.health.scoreHelp" = "Weighted: cache 35%%, lean start 20%%, pace 20%%, reliability 25%%. A part without data is left out.";
+"workbench.usage.health.scoreHelp" = "Weighted: cache 35%, lean start 20%, pace 20%, reliability 25%. A part without data is left out.";
 
 /* Harness health part: how small a session's first prompt is. */
 "workbench.usage.health.sub.leanStart" = "Lean start";
