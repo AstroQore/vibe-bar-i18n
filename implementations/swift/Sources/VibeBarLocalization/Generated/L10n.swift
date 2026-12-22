@@ -6581,7 +6581,7 @@ public enum L10n {
                     /// Device Sync, Set Up the First Mac sheet, step 2. Privacy note under the hosted relay choice.
                     ///
                     /// Key: `settings.deviceSync.first.official.privacy`
-                    /// en: "Vibe Bar's server receives your GitHub sign-in, this Mac's two public keys and the region. Your usage is encrypted on your devices; neither the server nor the relay can read it."
+                    /// en: "Vibe Bar's server receives your GitHub sign-in, this Mac's two public keys, the region and a random request ID. Your usage is encrypted on your devices; neither the server nor the relay can read it."
                     public static var privacy: String { L10nSupport.string("settings.deviceSync.first.official.privacy") }
 
                     /// Device Sync, Set Up the First Mac sheet, step 2. Note beside the region menu.
@@ -7417,6 +7417,12 @@ public enum L10n {
                 /// en: "Used only to create groups on the Vibe Bar relay. Signing out does not affect syncing."
                 public static var accountDetail: String { L10nSupport.string("settings.deviceSync.official.accountDetail") }
 
+                /// Device Sync settings. Title of the card that shows the account this Mac signed in to for creating groups on the hosted relay, with its Sign Out button.
+                ///
+                /// Key: `settings.deviceSync.official.accountTitle`
+                /// en: "Vibe Bar Account"
+                public static var accountTitle: String { L10nSupport.string("settings.deviceSync.official.accountTitle") }
+
                 /// Device Sync, Set Up the First Mac sheet, step 2. Button after the 'already has a group' error that creates a separate group anyway.
                 ///
                 /// Key: `settings.deviceSync.official.createAnother`
@@ -7463,7 +7469,7 @@ public enum L10n {
                     /// Device Sync, Set Up the First Mac sheet, step 2. Error when a retried creation names a different region. {region} is that region's name.
                     ///
                     /// Key: `settings.deviceSync.official.error.regionMismatch`
-                    /// en: "This attempt was started in another region ({region}). Choose that region, or start a new attempt."
+                    /// en: "This group was already requested in another region ({region}). Choose that region and press Create Group again."
                     public static func regionMismatch(region: String) -> String {
                         L10nSupport.format("settings.deviceSync.official.error.regionMismatch", region)
                     }
@@ -22879,6 +22885,7 @@ enum L10nCatalogFacts {
         "settings.deviceSync.neverSynced",
         "settings.deviceSync.official.account",
         "settings.deviceSync.official.accountDetail",
+        "settings.deviceSync.official.accountTitle",
         "settings.deviceSync.official.createAnother",
         "settings.deviceSync.official.error.limit",
         "settings.deviceSync.official.error.noRegions",
@@ -26271,6 +26278,7 @@ enum L10nCatalogFacts {
         "settings.deviceSync.neverSynced": 0,
         "settings.deviceSync.official.account": 1,
         "settings.deviceSync.official.accountDetail": 0,
+        "settings.deviceSync.official.accountTitle": 0,
         "settings.deviceSync.official.createAnother": 0,
         "settings.deviceSync.official.error.limit": 0,
         "settings.deviceSync.official.error.noRegions": 0,

@@ -2632,7 +2632,7 @@
 "settings.deviceSync.first.official.measuring" = "正在寻找最近的区域…";
 
 /* Device Sync, Set Up the First Mac sheet, step 2. Privacy note under the hosted relay choice. */
-"settings.deviceSync.first.official.privacy" = "Vibe Bar 的服务器只会收到你的 GitHub 登录、这台 Mac 的两把公钥和所选区域。用量在你的设备上加密，服务器和中转服务器都读不到。";
+"settings.deviceSync.first.official.privacy" = "Vibe Bar 的服务器会收到你的 GitHub 登录、这台 Mac 的两把公钥、所选区域和一个随机请求 ID。用量在你的设备上加密，服务器和中转服务器都读不到。";
 
 /* Device Sync, Set Up the First Mac sheet, step 2. Note beside the region menu. */
 "settings.deviceSync.first.official.regionNote" = "同步组建好后，如果要换区域，需要新建同步组，并让所有设备重新配对。";
@@ -3015,6 +3015,9 @@
 /* Device Sync settings. Explanation under the Vibe Bar account row. */
 "settings.deviceSync.official.accountDetail" = "只在 Vibe Bar 中转服务器上创建同步组时使用。退出登录不影响同步。";
 
+/* Device Sync settings. Title of the card that shows the account this Mac signed in to for creating groups on the hosted relay, with its Sign Out button. */
+"settings.deviceSync.official.accountTitle" = "Vibe Bar 账号";
+
 /* Device Sync, Set Up the First Mac sheet, step 2. Button after the 'already has a group' error that creates a separate group anyway. */
 "settings.deviceSync.official.createAnother" = "仍然新建一个同步组";
 
@@ -3031,7 +3034,7 @@
 "settings.deviceSync.official.error.rateLimited" = "短时间内尝试次数太多。请稍等一分钟再试。";
 
 /* Device Sync, Set Up the First Mac sheet, step 2. Error when a retried creation names a different region. {region} is that region's name. */
-"settings.deviceSync.official.error.regionMismatch" = "这次创建是在另一个区域（%@）开始的。请选回那个区域，或者重新开始。";
+"settings.deviceSync.official.error.regionMismatch" = "这个同步组之前已在另一个区域（%@）申请过。请选择那个区域，再点一次「创建同步组」。";
 
 /* Device Sync, Set Up the First Mac sheet, step 2. Error when the sign-in sheet returned without a usable result. */
 "settings.deviceSync.official.error.signInFailed" = "GitHub 登录没有完成，请重试。";

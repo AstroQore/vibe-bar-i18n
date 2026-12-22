@@ -2632,7 +2632,7 @@
 "settings.deviceSync.first.official.measuring" = "Finding the nearest region…";
 
 /* Device Sync, Set Up the First Mac sheet, step 2. Privacy note under the hosted relay choice. */
-"settings.deviceSync.first.official.privacy" = "Vibe Bar's server receives your GitHub sign-in, this Mac's two public keys and the region. Your usage is encrypted on your devices; neither the server nor the relay can read it.";
+"settings.deviceSync.first.official.privacy" = "Vibe Bar's server receives your GitHub sign-in, this Mac's two public keys, the region and a random request ID. Your usage is encrypted on your devices; neither the server nor the relay can read it.";
 
 /* Device Sync, Set Up the First Mac sheet, step 2. Note beside the region menu. */
 "settings.deviceSync.first.official.regionNote" = "To change the region after the group is created, you need a new group, and every device has to pair again.";
@@ -3015,6 +3015,9 @@
 /* Device Sync settings. Explanation under the Vibe Bar account row. */
 "settings.deviceSync.official.accountDetail" = "Used only to create groups on the Vibe Bar relay. Signing out does not affect syncing.";
 
+/* Device Sync settings. Title of the card that shows the account this Mac signed in to for creating groups on the hosted relay, with its Sign Out button. */
+"settings.deviceSync.official.accountTitle" = "Vibe Bar Account";
+
 /* Device Sync, Set Up the First Mac sheet, step 2. Button after the 'already has a group' error that creates a separate group anyway. */
 "settings.deviceSync.official.createAnother" = "Create Another Group";
 
@@ -3031,7 +3034,7 @@
 "settings.deviceSync.official.error.rateLimited" = "Too many attempts in a short time. Wait a minute and try again.";
 
 /* Device Sync, Set Up the First Mac sheet, step 2. Error when a retried creation names a different region. {region} is that region's name. */
-"settings.deviceSync.official.error.regionMismatch" = "This attempt was started in another region (%@). Choose that region, or start a new attempt.";
+"settings.deviceSync.official.error.regionMismatch" = "This group was already requested in another region (%@). Choose that region and press Create Group again.";
 
 /* Device Sync, Set Up the First Mac sheet, step 2. Error when the sign-in sheet returned without a usable result. */
 "settings.deviceSync.official.error.signInFailed" = "GitHub sign-in did not finish. Try again.";

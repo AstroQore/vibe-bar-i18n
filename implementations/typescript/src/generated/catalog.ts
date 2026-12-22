@@ -1050,6 +1050,7 @@ export type MessageKey =
   | "settings.deviceSync.neverSynced"
   | "settings.deviceSync.official.account"
   | "settings.deviceSync.official.accountDetail"
+  | "settings.deviceSync.official.accountTitle"
   | "settings.deviceSync.official.createAnother"
   | "settings.deviceSync.official.error.limit"
   | "settings.deviceSync.official.error.noRegions"
@@ -4316,6 +4317,7 @@ export interface MessageParams {
   "settings.deviceSync.neverSynced": undefined;
   "settings.deviceSync.official.account": { "account": string };
   "settings.deviceSync.official.accountDetail": undefined;
+  "settings.deviceSync.official.accountTitle": undefined;
   "settings.deviceSync.official.createAnother": undefined;
   "settings.deviceSync.official.error.limit": undefined;
   "settings.deviceSync.official.error.noRegions": undefined;
@@ -7446,7 +7448,7 @@ export const messages: {
     "settings.deviceSync.first.official.detail": "Sign in with GitHub and Vibe Bar sets up the group for you. Your other devices join with a code, without an account.",
     "settings.deviceSync.first.official.latency": "{region} · {milliseconds} ms",
     "settings.deviceSync.first.official.measuring": "Finding the nearest region…",
-    "settings.deviceSync.first.official.privacy": "Vibe Bar's server receives your GitHub sign-in, this Mac's two public keys and the region. Your usage is encrypted on your devices; neither the server nor the relay can read it.",
+    "settings.deviceSync.first.official.privacy": "Vibe Bar's server receives your GitHub sign-in, this Mac's two public keys, the region and a random request ID. Your usage is encrypted on your devices; neither the server nor the relay can read it.",
     "settings.deviceSync.first.official.regionNote": "To change the region after the group is created, you need a new group, and every device has to pair again.",
     "settings.deviceSync.first.official.signIn": "Sign In with GitHub",
     "settings.deviceSync.first.official.signedIn": "Signed in as {account}",
@@ -7583,12 +7585,13 @@ export const messages: {
     "settings.deviceSync.neverSynced": "Not synced yet",
     "settings.deviceSync.official.account": "Vibe Bar account: {account}",
     "settings.deviceSync.official.accountDetail": "Used only to create groups on the Vibe Bar relay. Signing out does not affect syncing.",
+    "settings.deviceSync.official.accountTitle": "Vibe Bar Account",
     "settings.deviceSync.official.createAnother": "Create Another Group",
     "settings.deviceSync.official.error.limit": "This account already has five groups, the most it can have. Join one of them with a code instead.",
     "settings.deviceSync.official.error.noRegions": "No region is available right now. Try again later, or use your own relay.",
     "settings.deviceSync.official.error.pending": "The server has not finished an earlier attempt to create this group. Wait a minute and try again, or start a new attempt.",
     "settings.deviceSync.official.error.rateLimited": "Too many attempts in a short time. Wait a minute and try again.",
-    "settings.deviceSync.official.error.regionMismatch": "This attempt was started in another region ({region}). Choose that region, or start a new attempt.",
+    "settings.deviceSync.official.error.regionMismatch": "This group was already requested in another region ({region}). Choose that region and press Create Group again.",
     "settings.deviceSync.official.error.signInFailed": "GitHub sign-in did not finish. Try again.",
     "settings.deviceSync.official.error.signedOut": "Your sign-in has expired. Sign in with GitHub again.",
     "settings.deviceSync.official.error.unavailable": "Vibe Bar's server did not answer. Check the network and try again.",
@@ -10708,7 +10711,7 @@ export const messages: {
     "settings.deviceSync.first.official.detail": "用 GitHub 登录后，Vibe Bar 会替你建好同步组。其他设备用配对码加入，不需要账号。",
     "settings.deviceSync.first.official.latency": "{region} · {milliseconds} 毫秒",
     "settings.deviceSync.first.official.measuring": "正在寻找最近的区域…",
-    "settings.deviceSync.first.official.privacy": "Vibe Bar 的服务器只会收到你的 GitHub 登录、这台 Mac 的两把公钥和所选区域。用量在你的设备上加密，服务器和中转服务器都读不到。",
+    "settings.deviceSync.first.official.privacy": "Vibe Bar 的服务器会收到你的 GitHub 登录、这台 Mac 的两把公钥、所选区域和一个随机请求 ID。用量在你的设备上加密，服务器和中转服务器都读不到。",
     "settings.deviceSync.first.official.regionNote": "同步组建好后，如果要换区域，需要新建同步组，并让所有设备重新配对。",
     "settings.deviceSync.first.official.signIn": "用 GitHub 登录",
     "settings.deviceSync.first.official.signedIn": "已登录：{account}",
@@ -10845,12 +10848,13 @@ export const messages: {
     "settings.deviceSync.neverSynced": "尚未同步",
     "settings.deviceSync.official.account": "Vibe Bar 账号：{account}",
     "settings.deviceSync.official.accountDetail": "只在 Vibe Bar 中转服务器上创建同步组时使用。退出登录不影响同步。",
+    "settings.deviceSync.official.accountTitle": "Vibe Bar 账号",
     "settings.deviceSync.official.createAnother": "仍然新建一个同步组",
     "settings.deviceSync.official.error.limit": "这个账号已经有 5 个同步组，达到上限。请改用配对码加入其中一个。",
     "settings.deviceSync.official.error.noRegions": "现在没有可用的区域。请稍后再试，或者使用自建中转服务器。",
     "settings.deviceSync.official.error.pending": "服务器还没处理完上一次创建。请稍等一分钟再试，或者重新开始一次。",
     "settings.deviceSync.official.error.rateLimited": "短时间内尝试次数太多。请稍等一分钟再试。",
-    "settings.deviceSync.official.error.regionMismatch": "这次创建是在另一个区域（{region}）开始的。请选回那个区域，或者重新开始。",
+    "settings.deviceSync.official.error.regionMismatch": "这个同步组之前已在另一个区域（{region}）申请过。请选择那个区域，再点一次「创建同步组」。",
     "settings.deviceSync.official.error.signInFailed": "GitHub 登录没有完成，请重试。",
     "settings.deviceSync.official.error.signedOut": "登录已过期，请重新用 GitHub 登录。",
     "settings.deviceSync.official.error.unavailable": "Vibe Bar 的服务器没有响应。请检查网络后重试。",
