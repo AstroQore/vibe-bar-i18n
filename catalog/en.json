@@ -14316,6 +14316,10 @@
       "value": "No region is available right now. Try again later, or use your own relay.",
       "comment": "Device Sync, Set Up the First Mac sheet, step 2. Error when the server lists no regions."
     },
+    "settings.deviceSync.official.error.accessClosed": {
+      "value": "The Vibe Bar relay is not open to this account yet. Use your own relay instead.",
+      "comment": "Device Sync, Set Up the First Mac sheet, step 2. Error when the hosted relay is still limited to invited accounts during early access and the signed-in account is not one of them. Not retried automatically."
+    },
     "settings.deviceSync.issue.suspended.title": {
       "value": "The service has paused this group",
       "comment": "Device Sync settings and Devices page. Notice title when the relay operator suspended the group."

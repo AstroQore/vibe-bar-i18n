@@ -3021,6 +3021,9 @@
 /* Device Sync, Set Up the First Mac sheet, step 2. Button after the 'already has a group' error that creates a separate group anyway. */
 "settings.deviceSync.official.createAnother" = "Create Another Group";
 
+/* Device Sync, Set Up the First Mac sheet, step 2. Error when the hosted relay is still limited to invited accounts during early access and the signed-in account is not one of them. Not retried automatically. */
+"settings.deviceSync.official.error.accessClosed" = "The Vibe Bar relay is not open to this account yet. Use your own relay instead.";
+
 /* Device Sync, Set Up the First Mac sheet, step 2. Error when the account reached its group limit. */
 "settings.deviceSync.official.error.limit" = "This account already has five groups, the most it can have. Join one of them with a code instead.";
 

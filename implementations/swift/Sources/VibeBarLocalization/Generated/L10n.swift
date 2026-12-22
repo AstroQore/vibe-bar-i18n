@@ -7450,6 +7450,12 @@ public enum L10n {
                 }
 
                 public enum Error {
+                    /// Device Sync, Set Up the First Mac sheet, step 2. Error when the hosted relay is still limited to invited accounts during early access and the signed-in account is not one of them. Not retried automatically.
+                    ///
+                    /// Key: `settings.deviceSync.official.error.accessClosed`
+                    /// en: "The Vibe Bar relay is not open to this account yet. Use your own relay instead."
+                    public static var accessClosed: String { L10nSupport.string("settings.deviceSync.official.error.accessClosed") }
+
                     /// Device Sync, Set Up the First Mac sheet, step 2. Error when the account reached its group limit.
                     ///
                     /// Key: `settings.deviceSync.official.error.limit`
@@ -22903,6 +22909,7 @@ enum L10nCatalogFacts {
         "settings.deviceSync.official.accountDetail",
         "settings.deviceSync.official.accountTitle",
         "settings.deviceSync.official.createAnother",
+        "settings.deviceSync.official.error.accessClosed",
         "settings.deviceSync.official.error.limit",
         "settings.deviceSync.official.error.noRegions",
         "settings.deviceSync.official.error.pending",
@@ -26298,6 +26305,7 @@ enum L10nCatalogFacts {
         "settings.deviceSync.official.accountDetail": 0,
         "settings.deviceSync.official.accountTitle": 0,
         "settings.deviceSync.official.createAnother": 0,
+        "settings.deviceSync.official.error.accessClosed": 0,
         "settings.deviceSync.official.error.limit": 0,
         "settings.deviceSync.official.error.noRegions": 0,
         "settings.deviceSync.official.error.pending": 0,

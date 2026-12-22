@@ -1052,6 +1052,7 @@ export type MessageKey =
   | "settings.deviceSync.official.accountDetail"
   | "settings.deviceSync.official.accountTitle"
   | "settings.deviceSync.official.createAnother"
+  | "settings.deviceSync.official.error.accessClosed"
   | "settings.deviceSync.official.error.limit"
   | "settings.deviceSync.official.error.noRegions"
   | "settings.deviceSync.official.error.pending"
@@ -4321,6 +4322,7 @@ export interface MessageParams {
   "settings.deviceSync.official.accountDetail": undefined;
   "settings.deviceSync.official.accountTitle": undefined;
   "settings.deviceSync.official.createAnother": undefined;
+  "settings.deviceSync.official.error.accessClosed": undefined;
   "settings.deviceSync.official.error.limit": undefined;
   "settings.deviceSync.official.error.noRegions": undefined;
   "settings.deviceSync.official.error.pending": undefined;
@@ -7591,6 +7593,7 @@ export const messages: {
     "settings.deviceSync.official.accountDetail": "Used only to create groups on the Vibe Bar relay. Signing out does not affect syncing.",
     "settings.deviceSync.official.accountTitle": "Vibe Bar Account",
     "settings.deviceSync.official.createAnother": "Create Another Group",
+    "settings.deviceSync.official.error.accessClosed": "The Vibe Bar relay is not open to this account yet. Use your own relay instead.",
     "settings.deviceSync.official.error.limit": "This account already has five groups, the most it can have. Join one of them with a code instead.",
     "settings.deviceSync.official.error.noRegions": "No region is available right now. Try again later, or use your own relay.",
     "settings.deviceSync.official.error.pending": "The server has not finished an earlier attempt to create this group. Wait a minute and try again, or start a new attempt.",
@@ -10856,6 +10859,7 @@ export const messages: {
     "settings.deviceSync.official.accountDetail": "只在 Vibe Bar 中转服务器上创建同步组时使用。退出登录不影响同步。",
     "settings.deviceSync.official.accountTitle": "Vibe Bar 账号",
     "settings.deviceSync.official.createAnother": "仍然新建一个同步组",
+    "settings.deviceSync.official.error.accessClosed": "Vibe Bar 的中转服务器还没有向这个账号开放。请改用自建中转服务器。",
     "settings.deviceSync.official.error.limit": "这个账号已经有 5 个同步组，达到上限。请改用配对码加入其中一个。",
     "settings.deviceSync.official.error.noRegions": "现在没有可用的区域。请稍后再试，或者使用自建中转服务器。",
     "settings.deviceSync.official.error.pending": "服务器还没处理完上一次创建。请稍等一分钟再试，或者重新开始一次。",
