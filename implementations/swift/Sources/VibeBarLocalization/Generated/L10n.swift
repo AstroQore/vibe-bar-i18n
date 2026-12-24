@@ -753,7 +753,7 @@ public enum L10n {
             /// Card title; the company name is never translated
             ///
             /// Key: `cost.spaceXAI.title`
-            /// en: "SpaceXAI Cost"
+            /// en: "SpaceXSI Cost"
             public static var title: String { L10nSupport.string("cost.spaceXAI.title") }
         }
 
@@ -2693,7 +2693,7 @@ public enum L10n {
         /// en: "Refresh Gemini Web + AntiGravity"
         public static var refreshGoogleAI: String { L10nSupport.string("popover.refreshGoogleAI") }
 
-        /// Tooltip on the SpaceXAI page's refresh button
+        /// Tooltip on the SpaceXSI page's refresh button
         ///
         /// Key: `popover.refreshSpaceXAI`
         /// en: "Refresh Grok + Cursor"
@@ -2940,7 +2940,7 @@ public enum L10n {
             /// en: "Misc"
             public static var miscShort: String { L10nSupport.string("popover.tab.miscShort") }
 
-            /// Popover tab. The other tabs are company names (OpenAI, Anthropic, Google AI, SpaceXAI) and are never translated.
+            /// Popover tab. The other tabs are company names (OpenAI, Anthropic, Google AI, SpaceXSI) and are never translated.
             ///
             /// Key: `popover.tab.overview`
             /// en: "Overview"
@@ -3065,6 +3065,24 @@ public enum L10n {
             }
         }
 
+        public enum Amount {
+            /// Quota amount display in remaining mode. Both amounts are preformatted strings.
+            ///
+            /// Key: `quota.amount.remaining`
+            /// en: "{amount} / {total} remaining"
+            public static func remaining(amount: String, total: String) -> String {
+                L10nSupport.format("quota.amount.remaining", amount, total)
+            }
+
+            /// Quota amount display in used mode. Both amounts are preformatted strings.
+            ///
+            /// Key: `quota.amount.used`
+            /// en: "{amount} / {total} used"
+            public static func used(amount: String, total: String) -> String {
+                L10nSupport.format("quota.amount.used", amount, total)
+            }
+        }
+
         public enum Bridge {
             /// Empty state of the CodexBar bridge card when every bridged provider is one Vibe Bar already reads natively
             ///
@@ -3129,6 +3147,40 @@ public enum L10n {
             /// Key: `quota.capacity.help`
             /// en: "Requests this Mac logged since the window began, divided by the share of the window used, at API list prices. Use on the web, in the desktop app, in cloud tasks or on other machines draws on the same allowance unseen, so the real window is at least this large."
             public static var help: String { L10nSupport.string("quota.capacity.help") }
+
+            /// Tooltip on the local-only estimate explaining the account evidence needed to include usage from other devices.
+            ///
+            /// Key: `quota.capacity.localOnlyHelp`
+            /// en: "This estimate uses only this Mac’s attributable usage. Other devices require account evidence covering the counted period."
+            public static var localOnlyHelp: String { L10nSupport.string("quota.capacity.localOnlyHelp") }
+
+            /// Approximate whole-window capacity based on synced usage, shown under a quota bar. Tokens is a compact number and cost is a currency amount, both formatted by the client.
+            ///
+            /// Key: `quota.capacity.syncedEstimate`
+            /// en: "Whole-window estimate from synced usage · ≈ {tokens} tokens · ≈ {cost}"
+            public static func syncedEstimate(tokens: String, cost: String) -> String {
+                L10nSupport.format("quota.capacity.syncedEstimate", tokens, cost)
+            }
+
+            /// Approximate whole-window capacity based on synced usage, shown under a quota bar when no price is known. Tokens is a compact number formatted by the client.
+            ///
+            /// Key: `quota.capacity.syncedEstimateTokensOnly`
+            /// en: "Whole-window estimate from synced usage · ≈ {tokens} tokens"
+            public static func syncedEstimateTokensOnly(tokens: String) -> String {
+                L10nSupport.format("quota.capacity.syncedEstimateTokensOnly", tokens)
+            }
+
+            /// Tooltip explaining how approximate whole-window capacity is calculated from synced usage and what may affect the estimate.
+            ///
+            /// Key: `quota.capacity.syncedHelp`
+            /// en: "An estimate based on attributable usage and quota increase since the latest refill. Actual capacity may be higher if usage is delayed or missing. Cost uses API list prices."
+            public static var syncedHelp: String { L10nSupport.string("quota.capacity.syncedHelp") }
+
+            /// Note shown with the synced capacity estimate when it includes usage from write-only devices with unverified subscription accounts.
+            ///
+            /// Key: `quota.capacity.unverifiedWriter`
+            /// en: "Includes usage from write-only devices whose subscription account could not be verified."
+            public static var unverifiedWriter: String { L10nSupport.string("quota.capacity.unverifiedWriter") }
         }
 
         public enum Chat {
@@ -5611,10 +5663,10 @@ public enum L10n {
         /// en: "Walk through subscriptions, browser cookies, API keys, model pricing and login items again. Nothing is reset."
         public static var showAssistantDetail: String { L10nSupport.string("settings.showAssistantDetail") }
 
-        /// Explanation on the SpaceXAI settings page
+        /// Explanation on the SpaceXSI settings page
         ///
         /// Key: `settings.spaceXAIIntro`
-        /// en: "The SpaceXAI page combines Grok with Cursor. Grok reads `~/.grok/auth.json` or grok.com cookies; Cursor reads Cursor.app first, then cursor.com cookie slots. Grok Bot contributes quota, plus read-only sessions from its local cache — its cloud runs still add no token/cost rows."
+        /// en: "The SpaceXSI page combines Grok with Cursor. Grok reads `~/.grok/auth.json` or grok.com cookies; Cursor reads Cursor.app first, then cursor.com cookie slots. Grok Bot contributes quota, plus read-only sessions from its local cache — its cloud runs still add no token/cost rows."
         public static var spaceXAIIntro: String { L10nSupport.string("settings.spaceXAIIntro") }
 
         /// Global format for subscription plan labels; options show ChatGPT Pro examples.
@@ -5797,6 +5849,56 @@ public enum L10n {
             /// Key: `settings.cookies.retryToggle`
             /// en: "Re-read browser cookies after each failed refresh"
             public static var retryToggle: String { L10nSupport.string("settings.cookies.retryToggle") }
+
+            public enum Import {
+                /// Browser Cookie import error when the Keychain prompt was denied or dismissed. browser is the browser name.
+                ///
+                /// Key: `settings.cookies.import.keychainDenied`
+                /// en: "{browser}: Keychain access was not allowed. Import again and choose Always Allow."
+                public static func keychainDenied(browser: String) -> String {
+                    L10nSupport.format("settings.cookies.import.keychainDenied", browser)
+                }
+
+                /// Browser Cookie import result when no signed-in session is found. site is the target website.
+                ///
+                /// Key: `settings.cookies.import.noSession`
+                /// en: "No signed-in {site} session found. Sign in there in your browser, then import again."
+                public static func noSession(site: String) -> String {
+                    L10nSupport.format("settings.cookies.import.noSession", site)
+                }
+
+                /// Browser Cookie import success. site is the target website and source identifies where the session came from.
+                ///
+                /// Key: `settings.cookies.import.saved`
+                /// en: "Imported the {site} session from {source}."
+                public static func saved(site: String, source: String) -> String {
+                    L10nSupport.format("settings.cookies.import.saved", site, source)
+                }
+
+                /// Browser Cookie import result naming the browser whose cookie file was not found.
+                ///
+                /// Key: `settings.cookies.import.storeMissing`
+                /// en: "{browser}: no cookie file found."
+                public static func storeMissing(browser: String) -> String {
+                    L10nSupport.format("settings.cookies.import.storeMissing", browser)
+                }
+
+                /// Browser Cookie import error when macOS denies access to the cookie file. browser is the browser name.
+                ///
+                /// Key: `settings.cookies.import.storeUnreadable`
+                /// en: "{browser}: macOS blocked access to its cookie file. Allow it in Privacy & Security, then import again."
+                public static func storeUnreadable(browser: String) -> String {
+                    L10nSupport.format("settings.cookies.import.storeUnreadable", browser)
+                }
+
+                /// Browser Cookie import error when cookies cannot be read or decrypted. browser is the browser name.
+                ///
+                /// Key: `settings.cookies.import.undecryptable`
+                /// en: "{browser}: its cookies could not be read or decrypted. Restart the browser, then import again."
+                public static func undecryptable(browser: String) -> String {
+                    L10nSupport.format("settings.cookies.import.undecryptable", browser)
+                }
+            }
         }
 
         public enum CredentialSource {
@@ -9681,6 +9783,58 @@ public enum L10n {
             /// Key: `settings.externalChange.title`
             /// en: "Another Vibe Bar replaced your change"
             public static var title: String { L10nSupport.string("settings.externalChange.title") }
+        }
+
+        public enum GrokDesktopHook {
+            /// Confirmation prompt shown before installing the user hook for Grok Build desktop usage.
+            ///
+            /// Key: `settings.grokDesktopHook.confirm`
+            /// en: "Turn on Grok Build desktop usage collection?"
+            public static var confirm: String { L10nSupport.string("settings.grokDesktopHook.confirm") }
+
+            /// Confirmation detail explaining how Vibe Bar handles Cursor events from the shared user hook.
+            ///
+            /// Key: `settings.grokDesktopHook.cursorExecution`
+            /// en: "Cursor IDE and CLI also run this command. Vibe Bar ignores their events."
+            public static var cursorExecution: String { L10nSupport.string("settings.grokDesktopHook.cursorExecution") }
+
+            /// Confirmation detail describing the additional folder trust prompts after installing the user hook.
+            ///
+            /// Key: `settings.grokDesktopHook.folderTrust`
+            /// en: "Once a user hook is installed, Grok Build asks you to trust more folders."
+            public static var folderTrust: String { L10nSupport.string("settings.grokDesktopHook.folderTrust") }
+
+            /// Title of the settings section for collecting Grok Build desktop usage.
+            ///
+            /// Key: `settings.grokDesktopHook.title`
+            /// en: "Grok Build desktop usage"
+            public static var title: String { L10nSupport.string("settings.grokDesktopHook.title") }
+
+            public enum Status {
+                /// Status when the Grok Build desktop usage hook has no entry. The Chinese label refers to hook entry registration rather than macOS login item registration. distinct-from: platform.macos.permissions.notRegistered
+                ///
+                /// Key: `settings.grokDesktopHook.status.absent`
+                /// en: "Not registered"
+                public static var absent: String { L10nSupport.string("settings.grokDesktopHook.status.absent") }
+
+                /// Status when the existing Grok Build desktop usage hook entry is no longer valid.
+                ///
+                /// Key: `settings.grokDesktopHook.status.invalid`
+                /// en: "Entry no longer valid"
+                public static var invalid: String { L10nSupport.string("settings.grokDesktopHook.status.invalid") }
+
+                /// Status when the Grok Build desktop usage hook has a valid entry.
+                ///
+                /// Key: `settings.grokDesktopHook.status.registered`
+                /// en: "Registered"
+                public static var registered: String { L10nSupport.string("settings.grokDesktopHook.status.registered") }
+
+                /// Shown in Settings when the Grok Build desktop usage collection inbox reaches its storage limit.
+                ///
+                /// Key: `settings.grokDesktopHook.status.truncated`
+                /// en: "Some turns were not recorded because the inbox was full."
+                public static var truncated: String { L10nSupport.string("settings.grokDesktopHook.status.truncated") }
+            }
         }
 
         public enum Language {
@@ -14093,10 +14247,10 @@ public enum L10n {
                 L10nSupport.format("usage.whenYouUse.provider", provider)
             }
 
-            /// Heatmap title on the SpaceXAI page
+            /// Heatmap title on the SpaceXSI page
             ///
             /// Key: `usage.whenYouUse.spaceXAI`
-            /// en: "When you use SpaceXAI"
+            /// en: "When you use SpaceXSI"
             public static var spaceXAI: String { L10nSupport.string("usage.whenYouUse.spaceXAI") }
         }
 
@@ -22318,6 +22472,8 @@ enum L10nCatalogFacts {
         "quota.alert.unusedBeforeReset.title",
         "quota.alert.usageThreshold.body",
         "quota.alert.usageThreshold.title",
+        "quota.amount.remaining",
+        "quota.amount.used",
         "quota.awaitingFirstObservation",
         "quota.bridge.empty",
         "quota.bridge.refresh",
@@ -22328,6 +22484,11 @@ enum L10nCatalogFacts {
         "quota.capacity.estimate",
         "quota.capacity.estimateTokensOnly",
         "quota.capacity.help",
+        "quota.capacity.localOnlyHelp",
+        "quota.capacity.syncedEstimate",
+        "quota.capacity.syncedEstimateTokensOnly",
+        "quota.capacity.syncedHelp",
+        "quota.capacity.unverifiedWriter",
         "quota.chat.allowanceLearningHelp",
         "quota.chat.astraLimit",
         "quota.chat.astraReset",
@@ -22661,6 +22822,12 @@ enum L10nCatalogFacts {
         "settings.clearCostData",
         "settings.cognitionIntro",
         "settings.connectionHealth",
+        "settings.cookies.import.keychainDenied",
+        "settings.cookies.import.noSession",
+        "settings.cookies.import.saved",
+        "settings.cookies.import.storeMissing",
+        "settings.cookies.import.storeUnreadable",
+        "settings.cookies.import.undecryptable",
         "settings.cookies.retryHelp",
         "settings.cookies.retryToggle",
         "settings.costDataIntro",
@@ -23271,6 +23438,14 @@ enum L10nCatalogFacts {
         "settings.geminiSource",
         "settings.grokAuthDetected",
         "settings.grokCookiesSaved",
+        "settings.grokDesktopHook.confirm",
+        "settings.grokDesktopHook.cursorExecution",
+        "settings.grokDesktopHook.folderTrust",
+        "settings.grokDesktopHook.status.absent",
+        "settings.grokDesktopHook.status.invalid",
+        "settings.grokDesktopHook.status.registered",
+        "settings.grokDesktopHook.status.truncated",
+        "settings.grokDesktopHook.title",
         "settings.keepHistory",
         "settings.keepHistoryDetail",
         "settings.kitDetail",
@@ -25714,6 +25889,8 @@ enum L10nCatalogFacts {
         "quota.alert.unusedBeforeReset.title": 2,
         "quota.alert.usageThreshold.body": 1,
         "quota.alert.usageThreshold.title": 3,
+        "quota.amount.remaining": 2,
+        "quota.amount.used": 2,
         "quota.awaitingFirstObservation": 0,
         "quota.bridge.empty": 0,
         "quota.bridge.refresh": 0,
@@ -25724,6 +25901,11 @@ enum L10nCatalogFacts {
         "quota.capacity.estimate": 2,
         "quota.capacity.estimateTokensOnly": 1,
         "quota.capacity.help": 0,
+        "quota.capacity.localOnlyHelp": 0,
+        "quota.capacity.syncedEstimate": 2,
+        "quota.capacity.syncedEstimateTokensOnly": 1,
+        "quota.capacity.syncedHelp": 0,
+        "quota.capacity.unverifiedWriter": 0,
         "quota.chat.allowanceLearningHelp": 0,
         "quota.chat.astraLimit": 0,
         "quota.chat.astraReset": 0,
@@ -26057,6 +26239,12 @@ enum L10nCatalogFacts {
         "settings.clearCostData": 0,
         "settings.cognitionIntro": 0,
         "settings.connectionHealth": 0,
+        "settings.cookies.import.keychainDenied": 1,
+        "settings.cookies.import.noSession": 1,
+        "settings.cookies.import.saved": 2,
+        "settings.cookies.import.storeMissing": 1,
+        "settings.cookies.import.storeUnreadable": 1,
+        "settings.cookies.import.undecryptable": 1,
         "settings.cookies.retryHelp": 0,
         "settings.cookies.retryToggle": 0,
         "settings.costDataIntro": 0,
@@ -26667,6 +26855,14 @@ enum L10nCatalogFacts {
         "settings.geminiSource": 0,
         "settings.grokAuthDetected": 0,
         "settings.grokCookiesSaved": 0,
+        "settings.grokDesktopHook.confirm": 0,
+        "settings.grokDesktopHook.cursorExecution": 0,
+        "settings.grokDesktopHook.folderTrust": 0,
+        "settings.grokDesktopHook.status.absent": 0,
+        "settings.grokDesktopHook.status.invalid": 0,
+        "settings.grokDesktopHook.status.registered": 0,
+        "settings.grokDesktopHook.status.truncated": 0,
+        "settings.grokDesktopHook.title": 0,
         "settings.keepHistory": 0,
         "settings.keepHistoryDetail": 0,
         "settings.kitDetail": 0,

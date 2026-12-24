@@ -310,7 +310,7 @@
 "cost.spaceXAI.empty" = "暂未发现 Grok 或 Cursor 的用量。";
 
 /* Card title; the company name is never translated */
-"cost.spaceXAI.title" = "SpaceXAI 花费";
+"cost.spaceXAI.title" = "SpaceXSI 花费";
 
 /* Cost timeframe label covering all recorded history distinct-from: common.all — a filter chip that selects every item and a timeframe covering all recorded history are different spans. */
 "cost.timeframe.all" = "全部";
@@ -1266,7 +1266,7 @@
 /* Tooltip on the Google AI page's refresh button; the SubProvider names are never translated */
 "popover.refreshGoogleAI" = "刷新 Gemini Web + AntiGravity";
 
-/* Tooltip on the SpaceXAI page's refresh button */
+/* Tooltip on the SpaceXSI page's refresh button */
 "popover.refreshSpaceXAI" = "刷新 Grok + Cursor";
 
 /* Tooltip on a page switcher button; page is the tab's own label */
@@ -1284,7 +1284,7 @@
 /* The Misc tab's label in the compact switcher, where the full name does not fit */
 "popover.tab.miscShort" = "其他";
 
-/* Popover tab. The other tabs are company names (OpenAI, Anthropic, Google AI, SpaceXAI) and are never translated. */
+/* Popover tab. The other tabs are company names (OpenAI, Anthropic, Google AI, SpaceXSI) and are never translated. */
 "popover.tab.overview" = "总览";
 
 /* Notification body; both values are currency amounts the client formats. */
@@ -1313,6 +1313,12 @@
 
 /* Notification title when a quota window passes a usage threshold; window is the window's display name. */
 "quota.alert.usageThreshold.title" = "%1$@：%2$@ 已用 %3$lld%%";
+
+/* Quota amount display in remaining mode. Both amounts are preformatted strings. */
+"quota.amount.remaining" = "剩余 %1$@ / %2$@";
+
+/* Quota amount display in used mode. Both amounts are preformatted strings. */
+"quota.amount.used" = "已用 %1$@ / %2$@";
 
 /* Placeholder inside an empty reset-history strip, before any quota reading has landed */
 "quota.awaitingFirstObservation" = "等待首次额度观测";
@@ -1343,6 +1349,21 @@
 
 /* Tooltip on the window-size estimate. */
 "quota.capacity.help" = "按窗口开始以来本机记录的请求量除以已用比例估算，花费按 API 列表价折算。网页端、桌面应用、云端任务或其他电脑的用量也消耗同一额度但这里看不到，所以实际窗口至少有这么大。";
+
+/* Tooltip on the local-only estimate explaining the account evidence needed to include usage from other devices. */
+"quota.capacity.localOnlyHelp" = "仅按本机可归属的用量估算。其他设备需有覆盖计数区间的账户证据才会计入。";
+
+/* Approximate whole-window capacity based on synced usage, shown under a quota bar. Tokens is a compact number and cost is a currency amount, both formatted by the client. */
+"quota.capacity.syncedEstimate" = "按同步用量估算的整窗额度 · ≈ %1$@ tokens · ≈ %2$@";
+
+/* Approximate whole-window capacity based on synced usage, shown under a quota bar when no price is known. Tokens is a compact number formatted by the client. */
+"quota.capacity.syncedEstimateTokensOnly" = "按同步用量估算的整窗额度 · ≈ %@ tokens";
+
+/* Tooltip explaining how approximate whole-window capacity is calculated from synced usage and what may affect the estimate. */
+"quota.capacity.syncedHelp" = "按最近一次补满后可归属的用量和额度增量估算。如果用量延迟上报或缺失，实际额度可能更高。金额按 API 标价计算。";
+
+/* Note shown with the synced capacity estimate when it includes usage from write-only devices with unverified subscription accounts. */
+"quota.capacity.unverifiedWriter" = "包含订阅账户未经确认的只写设备用量。";
 
 /* ChatGPT Chat learned feature allowance display and settings. */
 "quota.chat.allowanceLearningHelp" = "额度会在重置后自动学习，套餐变更后重新学习。";
@@ -2306,6 +2327,24 @@
 
 /* Heading over the per-provider connection rows */
 "settings.connectionHealth" = "连接状态";
+
+/* Browser Cookie import error when the Keychain prompt was denied or dismissed. browser is the browser name. */
+"settings.cookies.import.keychainDenied" = "%@：未获得 Keychain 访问权限。请重新导入并选择「始终允许」。";
+
+/* Browser Cookie import result when no signed-in session is found. site is the target website. */
+"settings.cookies.import.noSession" = "未找到 %@ 的登录会话。请先在浏览器中登录，再重新导入。";
+
+/* Browser Cookie import success. site is the target website and source identifies where the session came from. */
+"settings.cookies.import.saved" = "已从 %2$@ 导入 %1$@ 的登录会话。";
+
+/* Browser Cookie import result naming the browser whose cookie file was not found. */
+"settings.cookies.import.storeMissing" = "%@：未找到 Cookie 文件。";
+
+/* Browser Cookie import error when macOS denies access to the cookie file. browser is the browser name. */
+"settings.cookies.import.storeUnreadable" = "%@：macOS 阻止读取 Cookie 文件。请在「隐私与安全性」中允许后重新导入。";
+
+/* Browser Cookie import error when cookies cannot be read or decrypted. browser is the browser name. */
+"settings.cookies.import.undecryptable" = "%@：无法读取或解密 Cookie。请重启浏览器后重新导入。";
 
 /* Help below the browser-cookie recovery toggle explaining retry limits and manual-cookie and Keychain boundaries. */
 "settings.cookies.retryHelp" = "开启后，每次 Cookie 方式刷新失败都会静默重读一次浏览器，包括没有已保存 Cookie 的情况。Cookie 更新后仅重试一次，并遵循手动 Cookie 设置和 Keychain 拒绝状态。";
@@ -4080,6 +4119,30 @@
 /* Confirmation line */
 "settings.grokCookiesSaved" = "Grok 的 cookies 已保存。";
 
+/* Confirmation prompt shown before installing the user hook for Grok Build desktop usage. */
+"settings.grokDesktopHook.confirm" = "启用 Grok Build 桌面用量采集？";
+
+/* Confirmation detail explaining how Vibe Bar handles Cursor events from the shared user hook. */
+"settings.grokDesktopHook.cursorExecution" = "Cursor IDE 和 CLI 也会执行此命令，Vibe Bar 会忽略它们的事件。";
+
+/* Confirmation detail describing the additional folder trust prompts after installing the user hook. */
+"settings.grokDesktopHook.folderTrust" = "安装用户钩子后，Grok Build 会在更多文件夹中要求确认信任。";
+
+/* Status when the Grok Build desktop usage hook has no entry. The Chinese label refers to hook entry registration rather than macOS login item registration. distinct-from: platform.macos.permissions.notRegistered */
+"settings.grokDesktopHook.status.absent" = "未登记";
+
+/* Status when the existing Grok Build desktop usage hook entry is no longer valid. */
+"settings.grokDesktopHook.status.invalid" = "条目失效";
+
+/* Status when the Grok Build desktop usage hook has a valid entry. */
+"settings.grokDesktopHook.status.registered" = "已登记";
+
+/* Shown in Settings when the Grok Build desktop usage collection inbox reaches its storage limit. */
+"settings.grokDesktopHook.status.truncated" = "收件箱已满，部分回合未记录。";
+
+/* Title of the settings section for collecting Grok Build desktop usage. */
+"settings.grokDesktopHook.title" = "Grok Build 桌面用量";
+
 /* Picker label for the retention window */
 "settings.keepHistory" = "保留历史";
 
@@ -5526,8 +5589,8 @@
 /* Tooltip on the toggle that removes a provider from the Overview */
 "settings.sidebar.hideFromOverview" = "从总览中隐藏";
 
-/* Explanation on the SpaceXAI settings page */
-"settings.spaceXAIIntro" = "SpaceXAI 页面同时包含 Grok 与 Cursor。Grok 读取 `~/.grok/auth.json` 或 grok.com 的 cookies；Cursor 先读 Cursor.app，再读 cursor.com 的 cookie 槽位。Grok Bot 提供额度，以及来自本地缓存的只读会话 — 其云端运行仍不产生 token 或花费记录。";
+/* Explanation on the SpaceXSI settings page */
+"settings.spaceXAIIntro" = "SpaceXSI 页面同时包含 Grok 与 Cursor。Grok 读取 `~/.grok/auth.json` 或 grok.com 的 cookies；Cursor 先读 Cursor.app，再读 cursor.com 的 cookie 槽位。Grok Bot 提供额度，以及来自本地缓存的只读会话 — 其云端运行仍不产生 token 或花费记录。";
 
 /* Global format for subscription plan labels; options show ChatGPT Pro examples. */
 "settings.subscriptionNameFormat" = "订阅名称格式";
@@ -6207,8 +6270,8 @@
 /* Title of the weekday-by-hour activity card for one provider */
 "usage.whenYouUse.provider" = "%@ 使用时段";
 
-/* Heatmap title on the SpaceXAI page */
-"usage.whenYouUse.spaceXAI" = "SpaceXAI 使用时段";
+/* Heatmap title on the SpaceXSI page */
+"usage.whenYouUse.spaceXAI" = "SpaceXSI 使用时段";
 
 /* Low end of the past-year grid's intensity legend */
 "usage.yearHeatmap.less" = "较少";

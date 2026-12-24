@@ -461,6 +461,8 @@ export type MessageKey =
   | "quota.alert.unusedBeforeReset.title"
   | "quota.alert.usageThreshold.body"
   | "quota.alert.usageThreshold.title"
+  | "quota.amount.remaining"
+  | "quota.amount.used"
   | "quota.awaitingFirstObservation"
   | "quota.bridge.empty"
   | "quota.bridge.refresh"
@@ -471,6 +473,11 @@ export type MessageKey =
   | "quota.capacity.estimate"
   | "quota.capacity.estimateTokensOnly"
   | "quota.capacity.help"
+  | "quota.capacity.localOnlyHelp"
+  | "quota.capacity.syncedEstimate"
+  | "quota.capacity.syncedEstimateTokensOnly"
+  | "quota.capacity.syncedHelp"
+  | "quota.capacity.unverifiedWriter"
   | "quota.chat.allowanceLearningHelp"
   | "quota.chat.astraLimit"
   | "quota.chat.astraReset"
@@ -804,6 +811,12 @@ export type MessageKey =
   | "settings.clearCostData"
   | "settings.cognitionIntro"
   | "settings.connectionHealth"
+  | "settings.cookies.import.keychainDenied"
+  | "settings.cookies.import.noSession"
+  | "settings.cookies.import.saved"
+  | "settings.cookies.import.storeMissing"
+  | "settings.cookies.import.storeUnreadable"
+  | "settings.cookies.import.undecryptable"
   | "settings.cookies.retryHelp"
   | "settings.cookies.retryToggle"
   | "settings.costDataIntro"
@@ -1414,6 +1427,14 @@ export type MessageKey =
   | "settings.geminiSource"
   | "settings.grokAuthDetected"
   | "settings.grokCookiesSaved"
+  | "settings.grokDesktopHook.confirm"
+  | "settings.grokDesktopHook.cursorExecution"
+  | "settings.grokDesktopHook.folderTrust"
+  | "settings.grokDesktopHook.status.absent"
+  | "settings.grokDesktopHook.status.invalid"
+  | "settings.grokDesktopHook.status.registered"
+  | "settings.grokDesktopHook.status.truncated"
+  | "settings.grokDesktopHook.title"
   | "settings.keepHistory"
   | "settings.keepHistoryDetail"
   | "settings.kitDetail"
@@ -3731,6 +3752,8 @@ export interface MessageParams {
   "quota.alert.unusedBeforeReset.title": { "provider": string; "window": string };
   "quota.alert.usageThreshold.body": { "threshold": number };
   "quota.alert.usageThreshold.title": { "provider": string; "window": string; "percent": number };
+  "quota.amount.remaining": { "amount": string; "total": string };
+  "quota.amount.used": { "amount": string; "total": string };
   "quota.awaitingFirstObservation": undefined;
   "quota.bridge.empty": undefined;
   "quota.bridge.refresh": undefined;
@@ -3741,6 +3764,11 @@ export interface MessageParams {
   "quota.capacity.estimate": { "tokens": string; "cost": string };
   "quota.capacity.estimateTokensOnly": { "tokens": string };
   "quota.capacity.help": undefined;
+  "quota.capacity.localOnlyHelp": undefined;
+  "quota.capacity.syncedEstimate": { "tokens": string; "cost": string };
+  "quota.capacity.syncedEstimateTokensOnly": { "tokens": string };
+  "quota.capacity.syncedHelp": undefined;
+  "quota.capacity.unverifiedWriter": undefined;
   "quota.chat.allowanceLearningHelp": undefined;
   "quota.chat.astraLimit": undefined;
   "quota.chat.astraReset": undefined;
@@ -4074,6 +4102,12 @@ export interface MessageParams {
   "settings.clearCostData": undefined;
   "settings.cognitionIntro": undefined;
   "settings.connectionHealth": undefined;
+  "settings.cookies.import.keychainDenied": { "browser": string };
+  "settings.cookies.import.noSession": { "site": string };
+  "settings.cookies.import.saved": { "site": string; "source": string };
+  "settings.cookies.import.storeMissing": { "browser": string };
+  "settings.cookies.import.storeUnreadable": { "browser": string };
+  "settings.cookies.import.undecryptable": { "browser": string };
   "settings.cookies.retryHelp": undefined;
   "settings.cookies.retryToggle": undefined;
   "settings.costDataIntro": undefined;
@@ -4684,6 +4718,14 @@ export interface MessageParams {
   "settings.geminiSource": undefined;
   "settings.grokAuthDetected": undefined;
   "settings.grokCookiesSaved": undefined;
+  "settings.grokDesktopHook.confirm": undefined;
+  "settings.grokDesktopHook.cursorExecution": undefined;
+  "settings.grokDesktopHook.folderTrust": undefined;
+  "settings.grokDesktopHook.status.absent": undefined;
+  "settings.grokDesktopHook.status.invalid": undefined;
+  "settings.grokDesktopHook.status.registered": undefined;
+  "settings.grokDesktopHook.status.truncated": undefined;
+  "settings.grokDesktopHook.title": undefined;
   "settings.keepHistory": undefined;
   "settings.keepHistoryDetail": undefined;
   "settings.kitDetail": undefined;
@@ -6663,7 +6705,7 @@ export const messages: {
     "cost.refreshData": "Refresh cost data",
     "cost.refreshProvider": "Refresh {provider} cost",
     "cost.spaceXAI.empty": "No Grok or Cursor usage found yet.",
-    "cost.spaceXAI.title": "SpaceXAI Cost",
+    "cost.spaceXAI.title": "SpaceXSI Cost",
     "cost.timeframe.all": "All",
     "cost.timeframe.month": "30 days",
     "cost.timeframe.monthShort": "30d",
@@ -7002,6 +7044,8 @@ export const messages: {
     "quota.alert.unusedBeforeReset.title": "{provider}: {window} renews soon",
     "quota.alert.usageThreshold.body": "Past your {threshold}% alert.",
     "quota.alert.usageThreshold.title": "{provider}: {window} {percent}% used",
+    "quota.amount.remaining": "{amount} / {total} remaining",
+    "quota.amount.used": "{amount} / {total} used",
     "quota.awaitingFirstObservation": "Waiting for the first quota observation",
     "quota.bridge.empty": "No enabled CodexBar-only provider returned a quota window. Overlapping providers remain on Vibe Bar's native cards.",
     "quota.bridge.refresh": "Refresh CodexBar providers",
@@ -7012,6 +7056,11 @@ export const messages: {
     "quota.capacity.estimate": "Whole window ≈ {tokens} tokens · ≈ {cost} (this Mac's usage only)",
     "quota.capacity.estimateTokensOnly": "Whole window ≈ {tokens} tokens (this Mac's usage only)",
     "quota.capacity.help": "Requests this Mac logged since the window began, divided by the share of the window used, at API list prices. Use on the web, in the desktop app, in cloud tasks or on other machines draws on the same allowance unseen, so the real window is at least this large.",
+    "quota.capacity.localOnlyHelp": "This estimate uses only this Mac’s attributable usage. Other devices require account evidence covering the counted period.",
+    "quota.capacity.syncedEstimate": "Whole-window estimate from synced usage · ≈ {tokens} tokens · ≈ {cost}",
+    "quota.capacity.syncedEstimateTokensOnly": "Whole-window estimate from synced usage · ≈ {tokens} tokens",
+    "quota.capacity.syncedHelp": "An estimate based on attributable usage and quota increase since the latest refill. Actual capacity may be higher if usage is delayed or missing. Cost uses API list prices.",
+    "quota.capacity.unverifiedWriter": "Includes usage from write-only devices whose subscription account could not be verified.",
     "quota.chat.allowanceLearningHelp": "Allowances are learned after resets. Changing your plan starts learning again.",
     "quota.chat.astraLimit": "GPT-6 Pro weekly limit",
     "quota.chat.astraReset": "Set GPT-6 Pro reset time",
@@ -7345,6 +7394,12 @@ export const messages: {
     "settings.clearCostData": "Clear cost data",
     "settings.cognitionIntro": "The Cognition page tracks Devin. Quota comes from the plan status the devin CLI caches on this Mac, so it is as current as Devin's last run; token usage comes from the session database the CLI and the Devin app share, and its cost is what the same tokens cost at the model's API rates.",
     "settings.connectionHealth": "Connection health",
+    "settings.cookies.import.keychainDenied": "{browser}: Keychain access was not allowed. Import again and choose Always Allow.",
+    "settings.cookies.import.noSession": "No signed-in {site} session found. Sign in there in your browser, then import again.",
+    "settings.cookies.import.saved": "Imported the {site} session from {source}.",
+    "settings.cookies.import.storeMissing": "{browser}: no cookie file found.",
+    "settings.cookies.import.storeUnreadable": "{browser}: macOS blocked access to its cookie file. Allow it in Privacy & Security, then import again.",
+    "settings.cookies.import.undecryptable": "{browser}: its cookies could not be read or decrypted. Restart the browser, then import again.",
     "settings.cookies.retryHelp": "When enabled, each failed cookie-based refresh gets one silent browser re-read, including when no saved cookie is available. Changed cookies are retried once. Manual cookies and Keychain denials are respected.",
     "settings.cookies.retryToggle": "Re-read browser cookies after each failed refresh",
     "settings.costDataIntro": "Cost is computed from local CLI session JSONL logs at ~/.codex/sessions and ~/.claude/projects. Web/desktop usage is not tracked.",
@@ -7955,6 +8010,14 @@ export const messages: {
     "settings.geminiSource": "Gemini source",
     "settings.grokAuthDetected": "~/.grok/auth.json detected",
     "settings.grokCookiesSaved": "Grok cookies saved.",
+    "settings.grokDesktopHook.confirm": "Turn on Grok Build desktop usage collection?",
+    "settings.grokDesktopHook.cursorExecution": "Cursor IDE and CLI also run this command. Vibe Bar ignores their events.",
+    "settings.grokDesktopHook.folderTrust": "Once a user hook is installed, Grok Build asks you to trust more folders.",
+    "settings.grokDesktopHook.status.absent": "Not registered",
+    "settings.grokDesktopHook.status.invalid": "Entry no longer valid",
+    "settings.grokDesktopHook.status.registered": "Registered",
+    "settings.grokDesktopHook.status.truncated": "Some turns were not recorded because the inbox was full.",
+    "settings.grokDesktopHook.title": "Grok Build desktop usage",
     "settings.keepHistory": "Keep history",
     "settings.keepHistoryDetail": "Applies to cost history and subscription fill history.",
     "settings.kitDetail": "Session discovery, harness naming, and the MCP transport. A separate repository, pinned to an exact tag and compiled into this build.",
@@ -8437,7 +8500,7 @@ export const messages: {
     "settings.sidebar.disableProvider": "Disable Provider",
     "settings.sidebar.enableProvider": "Enable Provider",
     "settings.sidebar.hideFromOverview": "Hide from Overview",
-    "settings.spaceXAIIntro": "The SpaceXAI page combines Grok with Cursor. Grok reads `~/.grok/auth.json` or grok.com cookies; Cursor reads Cursor.app first, then cursor.com cookie slots. Grok Bot contributes quota, plus read-only sessions from its local cache — its cloud runs still add no token/cost rows.",
+    "settings.spaceXAIIntro": "The SpaceXSI page combines Grok with Cursor. Grok reads `~/.grok/auth.json` or grok.com cookies; Cursor reads Cursor.app first, then cursor.com cookie slots. Grok Bot contributes quota, plus read-only sessions from its local cache — its cloud runs still add no token/cost rows.",
     "settings.subscriptionNameFormat": "Subscription name format",
     "settings.subscriptionNameFormatDetail": "Applies to all subscription labels. Plans without a multiplier keep their name; custom labels stay unchanged.",
     "settings.terminal.copyOnly": "Copy to clipboard",
@@ -8677,7 +8740,7 @@ export const messages: {
     "usage.whenYouUse.everything": "When you use everything",
     "usage.whenYouUse.googleAI": "When you use Google AI",
     "usage.whenYouUse.provider": "When you use {provider}",
-    "usage.whenYouUse.spaceXAI": "When you use SpaceXAI",
+    "usage.whenYouUse.spaceXAI": "When you use SpaceXSI",
     "usage.yearHeatmap.a11y": "{provider} daily spend over the past year, {count, plural, one {1 week} other {# weeks}}",
     "usage.yearHeatmap.less": "Less",
     "usage.yearHeatmap.more": "More",
@@ -9929,7 +9992,7 @@ export const messages: {
     "cost.refreshData": "刷新花费数据",
     "cost.refreshProvider": "刷新 {provider} 花费",
     "cost.spaceXAI.empty": "暂未发现 Grok 或 Cursor 的用量。",
-    "cost.spaceXAI.title": "SpaceXAI 花费",
+    "cost.spaceXAI.title": "SpaceXSI 花费",
     "cost.timeframe.all": "全部",
     "cost.timeframe.month": "30 天",
     "cost.timeframe.monthShort": "30 天",
@@ -10268,6 +10331,8 @@ export const messages: {
     "quota.alert.unusedBeforeReset.title": "{provider}：{window} 即将重置",
     "quota.alert.usageThreshold.body": "已超过你设置的 {threshold}% 提醒线。",
     "quota.alert.usageThreshold.title": "{provider}：{window} 已用 {percent}%",
+    "quota.amount.remaining": "剩余 {amount} / {total}",
+    "quota.amount.used": "已用 {amount} / {total}",
     "quota.awaitingFirstObservation": "等待首次额度观测",
     "quota.bridge.empty": "没有仅存在于 CodexBar 的厂商返回额度窗口。重叠的厂商仍显示在 Vibe Bar 自己的卡片上。",
     "quota.bridge.refresh": "刷新 CodexBar 厂商",
@@ -10278,6 +10343,11 @@ export const messages: {
     "quota.capacity.estimate": "本窗口约 ≈ {tokens} tokens · ≈ {cost}（仅按本机用量估算）",
     "quota.capacity.estimateTokensOnly": "本窗口约 ≈ {tokens} tokens（仅按本机用量估算）",
     "quota.capacity.help": "按窗口开始以来本机记录的请求量除以已用比例估算，花费按 API 列表价折算。网页端、桌面应用、云端任务或其他电脑的用量也消耗同一额度但这里看不到，所以实际窗口至少有这么大。",
+    "quota.capacity.localOnlyHelp": "仅按本机可归属的用量估算。其他设备需有覆盖计数区间的账户证据才会计入。",
+    "quota.capacity.syncedEstimate": "按同步用量估算的整窗额度 · ≈ {tokens} tokens · ≈ {cost}",
+    "quota.capacity.syncedEstimateTokensOnly": "按同步用量估算的整窗额度 · ≈ {tokens} tokens",
+    "quota.capacity.syncedHelp": "按最近一次补满后可归属的用量和额度增量估算。如果用量延迟上报或缺失，实际额度可能更高。金额按 API 标价计算。",
+    "quota.capacity.unverifiedWriter": "包含订阅账户未经确认的只写设备用量。",
     "quota.chat.allowanceLearningHelp": "额度会在重置后自动学习，套餐变更后重新学习。",
     "quota.chat.astraLimit": "GPT-6 Pro 每周上限",
     "quota.chat.astraReset": "设置 GPT-6 Pro 重置时间",
@@ -10611,6 +10681,12 @@ export const messages: {
     "settings.clearCostData": "清除花费数据",
     "settings.cognitionIntro": "Cognition 页面追踪 Devin。额度来自 devin CLI 在本机缓存的套餐状态，新鲜程度取决于 Devin 上次运行的时间；token 用量来自 CLI 与 Devin 桌面 app 共用的会话数据库，成本按对应模型的 API 单价折算。",
     "settings.connectionHealth": "连接状态",
+    "settings.cookies.import.keychainDenied": "{browser}：未获得 Keychain 访问权限。请重新导入并选择「始终允许」。",
+    "settings.cookies.import.noSession": "未找到 {site} 的登录会话。请先在浏览器中登录，再重新导入。",
+    "settings.cookies.import.saved": "已从 {source} 导入 {site} 的登录会话。",
+    "settings.cookies.import.storeMissing": "{browser}：未找到 Cookie 文件。",
+    "settings.cookies.import.storeUnreadable": "{browser}：macOS 阻止读取 Cookie 文件。请在「隐私与安全性」中允许后重新导入。",
+    "settings.cookies.import.undecryptable": "{browser}：无法读取或解密 Cookie。请重启浏览器后重新导入。",
     "settings.cookies.retryHelp": "开启后，每次 Cookie 方式刷新失败都会静默重读一次浏览器，包括没有已保存 Cookie 的情况。Cookie 更新后仅重试一次，并遵循手动 Cookie 设置和 Keychain 拒绝状态。",
     "settings.cookies.retryToggle": "每次刷新失败后重新读取浏览器 Cookie",
     "settings.costDataIntro": "花费根据 ~/.codex/sessions 与 ~/.claude/projects 下的本地 CLI 会话 JSONL 日志计算。网页端与桌面端用量不计入。",
@@ -11221,6 +11297,14 @@ export const messages: {
     "settings.geminiSource": "Gemini 来源",
     "settings.grokAuthDetected": "已检测到 ~/.grok/auth.json",
     "settings.grokCookiesSaved": "Grok 的 cookies 已保存。",
+    "settings.grokDesktopHook.confirm": "启用 Grok Build 桌面用量采集？",
+    "settings.grokDesktopHook.cursorExecution": "Cursor IDE 和 CLI 也会执行此命令，Vibe Bar 会忽略它们的事件。",
+    "settings.grokDesktopHook.folderTrust": "安装用户钩子后，Grok Build 会在更多文件夹中要求确认信任。",
+    "settings.grokDesktopHook.status.absent": "未登记",
+    "settings.grokDesktopHook.status.invalid": "条目失效",
+    "settings.grokDesktopHook.status.registered": "已登记",
+    "settings.grokDesktopHook.status.truncated": "收件箱已满，部分回合未记录。",
+    "settings.grokDesktopHook.title": "Grok Build 桌面用量",
     "settings.keepHistory": "保留历史",
     "settings.keepHistoryDetail": "适用于花费历史与订阅填充历史。",
     "settings.kitDetail": "会话发现、harness 命名与 MCP 传输。独立仓库，固定到确切 tag 并编译进本次构建。",
@@ -11703,7 +11787,7 @@ export const messages: {
     "settings.sidebar.disableProvider": "停用厂商",
     "settings.sidebar.enableProvider": "启用厂商",
     "settings.sidebar.hideFromOverview": "从总览中隐藏",
-    "settings.spaceXAIIntro": "SpaceXAI 页面同时包含 Grok 与 Cursor。Grok 读取 `~/.grok/auth.json` 或 grok.com 的 cookies；Cursor 先读 Cursor.app，再读 cursor.com 的 cookie 槽位。Grok Bot 提供额度，以及来自本地缓存的只读会话 — 其云端运行仍不产生 token 或花费记录。",
+    "settings.spaceXAIIntro": "SpaceXSI 页面同时包含 Grok 与 Cursor。Grok 读取 `~/.grok/auth.json` 或 grok.com 的 cookies；Cursor 先读 Cursor.app，再读 cursor.com 的 cookie 槽位。Grok Bot 提供额度，以及来自本地缓存的只读会话 — 其云端运行仍不产生 token 或花费记录。",
     "settings.subscriptionNameFormat": "订阅名称格式",
     "settings.subscriptionNameFormatDetail": "应用于所有订阅标签。没有倍率的套餐保留名称；自定义标签保持原样。",
     "settings.terminal.copyOnly": "复制到剪贴板",
@@ -11943,7 +12027,7 @@ export const messages: {
     "usage.whenYouUse.everything": "整体使用时段",
     "usage.whenYouUse.googleAI": "Google AI 使用时段",
     "usage.whenYouUse.provider": "{provider} 使用时段",
-    "usage.whenYouUse.spaceXAI": "SpaceXAI 使用时段",
+    "usage.whenYouUse.spaceXAI": "SpaceXSI 使用时段",
     "usage.yearHeatmap.a11y": "{provider} 过去一年的每日花费，共 {count, plural, other {# 周}}",
     "usage.yearHeatmap.less": "较少",
     "usage.yearHeatmap.more": "较多",

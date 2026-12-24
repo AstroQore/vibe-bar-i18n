@@ -520,7 +520,7 @@
       "comment": "Empty cost card"
     },
     "cost.spaceXAI.title": {
-      "value": "SpaceXAI Cost",
+      "value": "SpaceXSI Cost",
       "comment": "Card title; the company name is never translated"
     },
     "cost.timeframe.all": {
@@ -1768,7 +1768,7 @@
     },
     "popover.refreshSpaceXAI": {
       "value": "Refresh Grok + Cursor",
-      "comment": "Tooltip on the SpaceXAI page's refresh button"
+      "comment": "Tooltip on the SpaceXSI page's refresh button"
     },
     "popover.showPage": {
       "value": "Show {page}",
@@ -1791,7 +1791,7 @@
     },
     "popover.tab.overview": {
       "value": "Overview",
-      "comment": "Popover tab. The other tabs are company names (OpenAI, Anthropic, Google AI, SpaceXAI) and are never translated."
+      "comment": "Popover tab. The other tabs are company names (OpenAI, Anthropic, Google AI, SpaceXSI) and are never translated."
     },
     "quota.awaitingFirstObservation": {
       "value": "Waiting for the first quota observation",
@@ -3953,6 +3953,38 @@
       "value": "Grok cookies saved.",
       "comment": "Confirmation line"
     },
+    "settings.grokDesktopHook.title": {
+      "value": "Grok Build desktop usage",
+      "comment": "Title of the settings section for collecting Grok Build desktop usage."
+    },
+    "settings.grokDesktopHook.confirm": {
+      "value": "Turn on Grok Build desktop usage collection?",
+      "comment": "Confirmation prompt shown before installing the user hook for Grok Build desktop usage."
+    },
+    "settings.grokDesktopHook.cursorExecution": {
+      "value": "Cursor IDE and CLI also run this command. Vibe Bar ignores their events.",
+      "comment": "Confirmation detail explaining how Vibe Bar handles Cursor events from the shared user hook."
+    },
+    "settings.grokDesktopHook.folderTrust": {
+      "value": "Once a user hook is installed, Grok Build asks you to trust more folders.",
+      "comment": "Confirmation detail describing the additional folder trust prompts after installing the user hook."
+    },
+    "settings.grokDesktopHook.status.absent": {
+      "value": "Not registered",
+      "comment": "Status when the Grok Build desktop usage hook has no entry. The Chinese label refers to hook entry registration rather than macOS login item registration. distinct-from: platform.macos.permissions.notRegistered"
+    },
+    "settings.grokDesktopHook.status.registered": {
+      "value": "Registered",
+      "comment": "Status when the Grok Build desktop usage hook has a valid entry."
+    },
+    "settings.grokDesktopHook.status.invalid": {
+      "value": "Entry no longer valid",
+      "comment": "Status when the existing Grok Build desktop usage hook entry is no longer valid."
+    },
+    "settings.grokDesktopHook.status.truncated": {
+      "value": "Some turns were not recorded because the inbox was full.",
+      "comment": "Shown in Settings when the Grok Build desktop usage collection inbox reaches its storage limit."
+    },
     "settings.keepHistory": {
       "value": "Keep history",
       "comment": "Picker label for the retention window"
@@ -5171,8 +5203,8 @@
       "comment": "Tooltip on the toggle that removes a provider from the Overview"
     },
     "settings.spaceXAIIntro": {
-      "value": "The SpaceXAI page combines Grok with Cursor. Grok reads `~/.grok/auth.json` or grok.com cookies; Cursor reads Cursor.app first, then cursor.com cookie slots. Grok Bot contributes quota, plus read-only sessions from its local cache — its cloud runs still add no token/cost rows.",
-      "comment": "Explanation on the SpaceXAI settings page"
+      "value": "The SpaceXSI page combines Grok with Cursor. Grok reads `~/.grok/auth.json` or grok.com cookies; Cursor reads Cursor.app first, then cursor.com cookie slots. Grok Bot contributes quota, plus read-only sessions from its local cache — its cloud runs still add no token/cost rows.",
+      "comment": "Explanation on the SpaceXSI settings page"
     },
     "settings.metaAIIntro": {
       "value": "The Meta AI page tracks Muse Code. Quota comes from the login `muse login` saved in the macOS Keychain; token usage comes from Muse Code's local session logs, and its cost is what the same tokens would cost at Meta's API rates.",
@@ -6351,8 +6383,8 @@
       }
     },
     "usage.whenYouUse.spaceXAI": {
-      "value": "When you use SpaceXAI",
-      "comment": "Heatmap title on the SpaceXAI page"
+      "value": "When you use SpaceXSI",
+      "comment": "Heatmap title on the SpaceXSI page"
     },
     "usage.yearHeatmap.a11y": {
       "value": "{provider} daily spend over the past year, {count, plural, one {1 week} other {# weeks}}",
@@ -11769,6 +11801,33 @@
       "value": "Requests this Mac logged since the window began, divided by the share of the window used, at API list prices. Use on the web, in the desktop app, in cloud tasks or on other machines draws on the same allowance unseen, so the real window is at least this large.",
       "comment": "Tooltip on the window-size estimate."
     },
+    "quota.capacity.syncedEstimate": {
+      "value": "Whole-window estimate from synced usage · ≈ {tokens} tokens · ≈ {cost}",
+      "comment": "Approximate whole-window capacity based on synced usage, shown under a quota bar. Tokens is a compact number and cost is a currency amount, both formatted by the client.",
+      "placeholders": {
+        "tokens": "string",
+        "cost": "string"
+      }
+    },
+    "quota.capacity.syncedEstimateTokensOnly": {
+      "value": "Whole-window estimate from synced usage · ≈ {tokens} tokens",
+      "comment": "Approximate whole-window capacity based on synced usage, shown under a quota bar when no price is known. Tokens is a compact number formatted by the client.",
+      "placeholders": {
+        "tokens": "string"
+      }
+    },
+    "quota.capacity.syncedHelp": {
+      "value": "An estimate based on attributable usage and quota increase since the latest refill. Actual capacity may be higher if usage is delayed or missing. Cost uses API list prices.",
+      "comment": "Tooltip explaining how approximate whole-window capacity is calculated from synced usage and what may affect the estimate."
+    },
+    "quota.capacity.unverifiedWriter": {
+      "value": "Includes usage from write-only devices whose subscription account could not be verified.",
+      "comment": "Note shown with the synced capacity estimate when it includes usage from write-only devices with unverified subscription accounts."
+    },
+    "quota.capacity.localOnlyHelp": {
+      "value": "This estimate uses only this Mac’s attributable usage. Other devices require account evidence covering the counted period.",
+      "comment": "Tooltip on the local-only estimate explaining the account evidence needed to include usage from other devices."
+    },
     "quota.alert.usageThreshold.title": {
       "value": "{provider}: {window} {percent}% used",
       "comment": "Notification title when a quota window passes a usage threshold; window is the window's display name.",
@@ -15299,6 +15358,65 @@
       "comment": "Instruction conflict sheet for two copies with no shared history.",
       "placeholders": {
         "device": "string"
+      }
+    },
+    "quota.amount.remaining": {
+      "value": "{amount} / {total} remaining",
+      "comment": "Quota amount display in remaining mode. Both amounts are preformatted strings.",
+      "placeholders": {
+        "amount": "string",
+        "total": "string"
+      }
+    },
+    "quota.amount.used": {
+      "value": "{amount} / {total} used",
+      "comment": "Quota amount display in used mode. Both amounts are preformatted strings.",
+      "placeholders": {
+        "amount": "string",
+        "total": "string"
+      }
+    },
+    "settings.cookies.import.keychainDenied": {
+      "value": "{browser}: Keychain access was not allowed. Import again and choose Always Allow.",
+      "comment": "Browser Cookie import error when the Keychain prompt was denied or dismissed. browser is the browser name.",
+      "placeholders": {
+        "browser": "string"
+      }
+    },
+    "settings.cookies.import.storeUnreadable": {
+      "value": "{browser}: macOS blocked access to its cookie file. Allow it in Privacy & Security, then import again.",
+      "comment": "Browser Cookie import error when macOS denies access to the cookie file. browser is the browser name.",
+      "placeholders": {
+        "browser": "string"
+      }
+    },
+    "settings.cookies.import.undecryptable": {
+      "value": "{browser}: its cookies could not be read or decrypted. Restart the browser, then import again.",
+      "comment": "Browser Cookie import error when cookies cannot be read or decrypted. browser is the browser name.",
+      "placeholders": {
+        "browser": "string"
+      }
+    },
+    "settings.cookies.import.storeMissing": {
+      "value": "{browser}: no cookie file found.",
+      "comment": "Browser Cookie import result naming the browser whose cookie file was not found.",
+      "placeholders": {
+        "browser": "string"
+      }
+    },
+    "settings.cookies.import.noSession": {
+      "value": "No signed-in {site} session found. Sign in there in your browser, then import again.",
+      "comment": "Browser Cookie import result when no signed-in session is found. site is the target website.",
+      "placeholders": {
+        "site": "string"
+      }
+    },
+    "settings.cookies.import.saved": {
+      "value": "Imported the {site} session from {source}.",
+      "comment": "Browser Cookie import success. site is the target website and source identifies where the session came from.",
+      "placeholders": {
+        "site": "string",
+        "source": "string"
       }
     }
   }

@@ -321,7 +321,7 @@
       "value": "暂未发现 Grok 或 Cursor 的用量。"
     },
     "cost.spaceXAI.title": {
-      "value": "SpaceXAI 花费"
+      "value": "SpaceXSI 花费"
     },
     "cost.timeframe.all": {
       "value": "全部"
@@ -2480,6 +2480,30 @@
     "settings.grokCookiesSaved": {
       "value": "Grok 的 cookies 已保存。"
     },
+    "settings.grokDesktopHook.title": {
+      "value": "Grok Build 桌面用量"
+    },
+    "settings.grokDesktopHook.confirm": {
+      "value": "启用 Grok Build 桌面用量采集？"
+    },
+    "settings.grokDesktopHook.cursorExecution": {
+      "value": "Cursor IDE 和 CLI 也会执行此命令，Vibe Bar 会忽略它们的事件。"
+    },
+    "settings.grokDesktopHook.folderTrust": {
+      "value": "安装用户钩子后，Grok Build 会在更多文件夹中要求确认信任。"
+    },
+    "settings.grokDesktopHook.status.absent": {
+      "value": "未登记"
+    },
+    "settings.grokDesktopHook.status.registered": {
+      "value": "已登记"
+    },
+    "settings.grokDesktopHook.status.invalid": {
+      "value": "条目失效"
+    },
+    "settings.grokDesktopHook.status.truncated": {
+      "value": "收件箱已满，部分回合未记录。"
+    },
     "settings.keepHistory": {
       "value": "保留历史"
     },
@@ -3345,7 +3369,7 @@
       "value": "从总览中隐藏"
     },
     "settings.spaceXAIIntro": {
-      "value": "SpaceXAI 页面同时包含 Grok 与 Cursor。Grok 读取 `~/.grok/auth.json` 或 grok.com 的 cookies；Cursor 先读 Cursor.app，再读 cursor.com 的 cookie 槽位。Grok Bot 提供额度，以及来自本地缓存的只读会话 — 其云端运行仍不产生 token 或花费记录。"
+      "value": "SpaceXSI 页面同时包含 Grok 与 Cursor。Grok 读取 `~/.grok/auth.json` 或 grok.com 的 cookies；Cursor 先读 Cursor.app，再读 cursor.com 的 cookie 槽位。Grok Bot 提供额度，以及来自本地缓存的只读会话 — 其云端运行仍不产生 token 或花费记录。"
     },
     "settings.metaAIIntro": {
       "value": "Meta AI 页面追踪 Muse Code。额度来自 `muse login` 保存在 macOS Keychain 中的登录信息；token 用量来自 Muse Code 的本地会话日志，成本按 Meta API 的单价折算。"
@@ -4107,7 +4131,7 @@
       "value": "{provider} 使用时段"
     },
     "usage.whenYouUse.spaceXAI": {
-      "value": "SpaceXAI 使用时段"
+      "value": "SpaceXSI 使用时段"
     },
     "usage.yearHeatmap.a11y": {
       "value": "{provider} 过去一年的每日花费，共 {count, plural, other {# 周}}"
@@ -7529,6 +7553,21 @@
     "quota.capacity.help": {
       "value": "按窗口开始以来本机记录的请求量除以已用比例估算，花费按 API 列表价折算。网页端、桌面应用、云端任务或其他电脑的用量也消耗同一额度但这里看不到，所以实际窗口至少有这么大。"
     },
+    "quota.capacity.syncedEstimate": {
+      "value": "按同步用量估算的整窗额度 · ≈ {tokens} tokens · ≈ {cost}"
+    },
+    "quota.capacity.syncedEstimateTokensOnly": {
+      "value": "按同步用量估算的整窗额度 · ≈ {tokens} tokens"
+    },
+    "quota.capacity.syncedHelp": {
+      "value": "按最近一次补满后可归属的用量和额度增量估算。如果用量延迟上报或缺失，实际额度可能更高。金额按 API 标价计算。"
+    },
+    "quota.capacity.unverifiedWriter": {
+      "value": "包含订阅账户未经确认的只写设备用量。"
+    },
+    "quota.capacity.localOnlyHelp": {
+      "value": "仅按本机可归属的用量估算。其他设备需有覆盖计数区间的账户证据才会计入。"
+    },
     "quota.alert.usageThreshold.title": {
       "value": "{provider}：{window} 已用 {percent}%"
     },
@@ -9793,6 +9832,30 @@
     },
     "settings.deviceSync.library.instructions.resolveUnrelatedDetail": {
       "value": "本机与{device}的副本不同，且从未一致过。请为下方每个章节选择一个版本。"
+    },
+    "quota.amount.remaining": {
+      "value": "剩余 {amount} / {total}"
+    },
+    "quota.amount.used": {
+      "value": "已用 {amount} / {total}"
+    },
+    "settings.cookies.import.keychainDenied": {
+      "value": "{browser}：未获得 Keychain 访问权限。请重新导入并选择「始终允许」。"
+    },
+    "settings.cookies.import.storeUnreadable": {
+      "value": "{browser}：macOS 阻止读取 Cookie 文件。请在「隐私与安全性」中允许后重新导入。"
+    },
+    "settings.cookies.import.undecryptable": {
+      "value": "{browser}：无法读取或解密 Cookie。请重启浏览器后重新导入。"
+    },
+    "settings.cookies.import.storeMissing": {
+      "value": "{browser}：未找到 Cookie 文件。"
+    },
+    "settings.cookies.import.noSession": {
+      "value": "未找到 {site} 的登录会话。请先在浏览器中登录，再重新导入。"
+    },
+    "settings.cookies.import.saved": {
+      "value": "已从 {source} 导入 {site} 的登录会话。"
     }
   }
 }
