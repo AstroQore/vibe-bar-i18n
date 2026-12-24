@@ -3154,26 +3154,26 @@ public enum L10n {
             /// en: "This estimate uses only this Mac’s attributable usage. Other devices require account evidence covering the counted period."
             public static var localOnlyHelp: String { L10nSupport.string("quota.capacity.localOnlyHelp") }
 
-            /// Synced capacity estimate under a quota bar. Tokens is a compact number and cost is a currency amount, both formatted by the client.
+            /// Approximate whole-window capacity based on synced usage, shown under a quota bar. Tokens is a compact number and cost is a currency amount, both formatted by the client.
             ///
             /// Key: `quota.capacity.syncedEstimate`
-            /// en: "Whole-window lower bound from synced usage · ≥ {tokens} tokens · ≥ {cost}"
+            /// en: "Whole-window estimate from synced usage · ≈ {tokens} tokens · ≈ {cost}"
             public static func syncedEstimate(tokens: String, cost: String) -> String {
                 L10nSupport.format("quota.capacity.syncedEstimate", tokens, cost)
             }
 
-            /// Synced capacity estimate under a quota bar when no price is known. Tokens is a compact number formatted by the client.
+            /// Approximate whole-window capacity based on synced usage, shown under a quota bar when no price is known. Tokens is a compact number formatted by the client.
             ///
             /// Key: `quota.capacity.syncedEstimateTokensOnly`
-            /// en: "Whole-window lower bound from synced usage · ≥ {tokens} tokens"
+            /// en: "Whole-window estimate from synced usage · ≈ {tokens} tokens"
             public static func syncedEstimateTokensOnly(tokens: String) -> String {
                 L10nSupport.format("quota.capacity.syncedEstimateTokensOnly", tokens)
             }
 
-            /// Tooltip explaining the calculation and coverage of the synced capacity estimate.
+            /// Tooltip explaining how approximate whole-window capacity is calculated from synced usage and what may affect the estimate.
             ///
             /// Key: `quota.capacity.syncedHelp`
-            /// en: "Based on attributable usage and quota increase since the latest refill. Actual capacity may be higher if usage is delayed or missing. Cost uses API list prices."
+            /// en: "An estimate based on attributable usage and quota increase since the latest refill. Actual capacity may be higher if usage is delayed or missing. Cost uses API list prices."
             public static var syncedHelp: String { L10nSupport.string("quota.capacity.syncedHelp") }
 
             /// Note shown with the synced capacity estimate when it includes usage from write-only devices with unverified subscription accounts.

@@ -11770,23 +11770,23 @@
       "comment": "Tooltip on the window-size estimate."
     },
     "quota.capacity.syncedEstimate": {
-      "value": "Whole-window lower bound from synced usage · ≥ {tokens} tokens · ≥ {cost}",
-      "comment": "Synced capacity estimate under a quota bar. Tokens is a compact number and cost is a currency amount, both formatted by the client.",
+      "value": "Whole-window estimate from synced usage · ≈ {tokens} tokens · ≈ {cost}",
+      "comment": "Approximate whole-window capacity based on synced usage, shown under a quota bar. Tokens is a compact number and cost is a currency amount, both formatted by the client.",
       "placeholders": {
         "tokens": "string",
         "cost": "string"
       }
     },
     "quota.capacity.syncedEstimateTokensOnly": {
-      "value": "Whole-window lower bound from synced usage · ≥ {tokens} tokens",
-      "comment": "Synced capacity estimate under a quota bar when no price is known. Tokens is a compact number formatted by the client.",
+      "value": "Whole-window estimate from synced usage · ≈ {tokens} tokens",
+      "comment": "Approximate whole-window capacity based on synced usage, shown under a quota bar when no price is known. Tokens is a compact number formatted by the client.",
       "placeholders": {
         "tokens": "string"
       }
     },
     "quota.capacity.syncedHelp": {
-      "value": "Based on attributable usage and quota increase since the latest refill. Actual capacity may be higher if usage is delayed or missing. Cost uses API list prices.",
-      "comment": "Tooltip explaining the calculation and coverage of the synced capacity estimate."
+      "value": "An estimate based on attributable usage and quota increase since the latest refill. Actual capacity may be higher if usage is delayed or missing. Cost uses API list prices.",
+      "comment": "Tooltip explaining how approximate whole-window capacity is calculated from synced usage and what may affect the estimate."
     },
     "quota.capacity.unverifiedWriter": {
       "value": "Includes usage from write-only devices whose subscription account could not be verified.",

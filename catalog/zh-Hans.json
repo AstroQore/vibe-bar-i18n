@@ -7530,13 +7530,13 @@
       "value": "按窗口开始以来本机记录的请求量除以已用比例估算，花费按 API 列表价折算。网页端、桌面应用、云端任务或其他电脑的用量也消耗同一额度但这里看不到，所以实际窗口至少有这么大。"
     },
     "quota.capacity.syncedEstimate": {
-      "value": "按同步用量估算的整窗下界 · ≥ {tokens} tokens · ≥ {cost}"
+      "value": "按同步用量估算的整窗额度 · ≈ {tokens} tokens · ≈ {cost}"
     },
     "quota.capacity.syncedEstimateTokensOnly": {
-      "value": "按同步用量估算的整窗下界 · ≥ {tokens} tokens"
+      "value": "按同步用量估算的整窗额度 · ≈ {tokens} tokens"
     },
     "quota.capacity.syncedHelp": {
-      "value": "按最近一次补满后可归属的用量和额度增量外推。如果用量延迟上报或缺失，实际额度可能更高。金额按 API 标价计算。"
+      "value": "按最近一次补满后可归属的用量和额度增量估算。如果用量延迟上报或缺失，实际额度可能更高。金额按 API 标价计算。"
     },
     "quota.capacity.unverifiedWriter": {
       "value": "包含订阅账户未经确认的只写设备用量。"

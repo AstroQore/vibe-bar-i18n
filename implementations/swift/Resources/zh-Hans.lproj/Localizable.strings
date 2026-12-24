@@ -1353,14 +1353,14 @@
 /* Tooltip on the local-only estimate explaining the account evidence needed to include usage from other devices. */
 "quota.capacity.localOnlyHelp" = "仅按本机可归属的用量估算。其他设备需有覆盖计数区间的账户证据才会计入。";
 
-/* Synced capacity estimate under a quota bar. Tokens is a compact number and cost is a currency amount, both formatted by the client. */
-"quota.capacity.syncedEstimate" = "按同步用量估算的整窗下界 · ≥ %1$@ tokens · ≥ %2$@";
+/* Approximate whole-window capacity based on synced usage, shown under a quota bar. Tokens is a compact number and cost is a currency amount, both formatted by the client. */
+"quota.capacity.syncedEstimate" = "按同步用量估算的整窗额度 · ≈ %1$@ tokens · ≈ %2$@";
 
-/* Synced capacity estimate under a quota bar when no price is known. Tokens is a compact number formatted by the client. */
-"quota.capacity.syncedEstimateTokensOnly" = "按同步用量估算的整窗下界 · ≥ %@ tokens";
+/* Approximate whole-window capacity based on synced usage, shown under a quota bar when no price is known. Tokens is a compact number formatted by the client. */
+"quota.capacity.syncedEstimateTokensOnly" = "按同步用量估算的整窗额度 · ≈ %@ tokens";
 
-/* Tooltip explaining the calculation and coverage of the synced capacity estimate. */
-"quota.capacity.syncedHelp" = "按最近一次补满后可归属的用量和额度增量外推。如果用量延迟上报或缺失，实际额度可能更高。金额按 API 标价计算。";
+/* Tooltip explaining how approximate whole-window capacity is calculated from synced usage and what may affect the estimate. */
+"quota.capacity.syncedHelp" = "按最近一次补满后可归属的用量和额度增量估算。如果用量延迟上报或缺失，实际额度可能更高。金额按 API 标价计算。";
 
 /* Note shown with the synced capacity estimate when it includes usage from write-only devices with unverified subscription accounts. */
 "quota.capacity.unverifiedWriter" = "包含订阅账户未经确认的只写设备用量。";

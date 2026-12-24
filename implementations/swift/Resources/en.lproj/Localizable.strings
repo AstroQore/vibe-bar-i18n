@@ -1353,14 +1353,14 @@
 /* Tooltip on the local-only estimate explaining the account evidence needed to include usage from other devices. */
 "quota.capacity.localOnlyHelp" = "This estimate uses only this Mac’s attributable usage. Other devices require account evidence covering the counted period.";
 
-/* Synced capacity estimate under a quota bar. Tokens is a compact number and cost is a currency amount, both formatted by the client. */
-"quota.capacity.syncedEstimate" = "Whole-window lower bound from synced usage · ≥ %1$@ tokens · ≥ %2$@";
+/* Approximate whole-window capacity based on synced usage, shown under a quota bar. Tokens is a compact number and cost is a currency amount, both formatted by the client. */
+"quota.capacity.syncedEstimate" = "Whole-window estimate from synced usage · ≈ %1$@ tokens · ≈ %2$@";
 
-/* Synced capacity estimate under a quota bar when no price is known. Tokens is a compact number formatted by the client. */
-"quota.capacity.syncedEstimateTokensOnly" = "Whole-window lower bound from synced usage · ≥ %@ tokens";
+/* Approximate whole-window capacity based on synced usage, shown under a quota bar when no price is known. Tokens is a compact number formatted by the client. */
+"quota.capacity.syncedEstimateTokensOnly" = "Whole-window estimate from synced usage · ≈ %@ tokens";
 
-/* Tooltip explaining the calculation and coverage of the synced capacity estimate. */
-"quota.capacity.syncedHelp" = "Based on attributable usage and quota increase since the latest refill. Actual capacity may be higher if usage is delayed or missing. Cost uses API list prices.";
+/* Tooltip explaining how approximate whole-window capacity is calculated from synced usage and what may affect the estimate. */
+"quota.capacity.syncedHelp" = "An estimate based on attributable usage and quota increase since the latest refill. Actual capacity may be higher if usage is delayed or missing. Cost uses API list prices.";
 
 /* Note shown with the synced capacity estimate when it includes usage from write-only devices with unverified subscription accounts. */
 "quota.capacity.unverifiedWriter" = "Includes usage from write-only devices whose subscription account could not be verified.";
