@@ -4137,6 +4137,9 @@
 /* Status when the Grok Build desktop usage hook has a valid entry. */
 "settings.grokDesktopHook.status.registered" = "Registered";
 
+/* Shown in Settings when the Grok Build desktop usage collection inbox reaches its storage limit. */
+"settings.grokDesktopHook.status.truncated" = "Some turns were not recorded because the inbox was full.";
+
 /* Title of the settings section for collecting Grok Build desktop usage. */
 "settings.grokDesktopHook.title" = "Grok Build desktop usage";
 

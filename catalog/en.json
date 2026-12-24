@@ -3981,6 +3981,10 @@
       "value": "Entry no longer valid",
       "comment": "Status when the existing Grok Build desktop usage hook entry is no longer valid."
     },
+    "settings.grokDesktopHook.status.truncated": {
+      "value": "Some turns were not recorded because the inbox was full.",
+      "comment": "Shown in Settings when the Grok Build desktop usage collection inbox reaches its storage limit."
+    },
     "settings.keepHistory": {
       "value": "Keep history",
       "comment": "Picker label for the retention window"

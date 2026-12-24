@@ -1433,6 +1433,7 @@ export type MessageKey =
   | "settings.grokDesktopHook.status.absent"
   | "settings.grokDesktopHook.status.invalid"
   | "settings.grokDesktopHook.status.registered"
+  | "settings.grokDesktopHook.status.truncated"
   | "settings.grokDesktopHook.title"
   | "settings.keepHistory"
   | "settings.keepHistoryDetail"
@@ -4723,6 +4724,7 @@ export interface MessageParams {
   "settings.grokDesktopHook.status.absent": undefined;
   "settings.grokDesktopHook.status.invalid": undefined;
   "settings.grokDesktopHook.status.registered": undefined;
+  "settings.grokDesktopHook.status.truncated": undefined;
   "settings.grokDesktopHook.title": undefined;
   "settings.keepHistory": undefined;
   "settings.keepHistoryDetail": undefined;
@@ -8014,6 +8016,7 @@ export const messages: {
     "settings.grokDesktopHook.status.absent": "Not registered",
     "settings.grokDesktopHook.status.invalid": "Entry no longer valid",
     "settings.grokDesktopHook.status.registered": "Registered",
+    "settings.grokDesktopHook.status.truncated": "Some turns were not recorded because the inbox was full.",
     "settings.grokDesktopHook.title": "Grok Build desktop usage",
     "settings.keepHistory": "Keep history",
     "settings.keepHistoryDetail": "Applies to cost history and subscription fill history.",
@@ -11300,6 +11303,7 @@ export const messages: {
     "settings.grokDesktopHook.status.absent": "未登记",
     "settings.grokDesktopHook.status.invalid": "条目失效",
     "settings.grokDesktopHook.status.registered": "已登记",
+    "settings.grokDesktopHook.status.truncated": "收件箱已满，部分回合未记录。",
     "settings.grokDesktopHook.title": "Grok Build 桌面用量",
     "settings.keepHistory": "保留历史",
     "settings.keepHistoryDetail": "适用于花费历史与订阅填充历史。",

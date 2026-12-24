@@ -2501,6 +2501,9 @@
     "settings.grokDesktopHook.status.invalid": {
       "value": "条目失效"
     },
+    "settings.grokDesktopHook.status.truncated": {
+      "value": "收件箱已满，部分回合未记录。"
+    },
     "settings.keepHistory": {
       "value": "保留历史"
     },

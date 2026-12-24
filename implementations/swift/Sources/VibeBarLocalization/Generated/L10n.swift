@@ -9828,6 +9828,12 @@ public enum L10n {
                 /// Key: `settings.grokDesktopHook.status.registered`
                 /// en: "Registered"
                 public static var registered: String { L10nSupport.string("settings.grokDesktopHook.status.registered") }
+
+                /// Shown in Settings when the Grok Build desktop usage collection inbox reaches its storage limit.
+                ///
+                /// Key: `settings.grokDesktopHook.status.truncated`
+                /// en: "Some turns were not recorded because the inbox was full."
+                public static var truncated: String { L10nSupport.string("settings.grokDesktopHook.status.truncated") }
             }
         }
 
@@ -23438,6 +23444,7 @@ enum L10nCatalogFacts {
         "settings.grokDesktopHook.status.absent",
         "settings.grokDesktopHook.status.invalid",
         "settings.grokDesktopHook.status.registered",
+        "settings.grokDesktopHook.status.truncated",
         "settings.grokDesktopHook.title",
         "settings.keepHistory",
         "settings.keepHistoryDetail",
@@ -26854,6 +26861,7 @@ enum L10nCatalogFacts {
         "settings.grokDesktopHook.status.absent": 0,
         "settings.grokDesktopHook.status.invalid": 0,
         "settings.grokDesktopHook.status.registered": 0,
+        "settings.grokDesktopHook.status.truncated": 0,
         "settings.grokDesktopHook.title": 0,
         "settings.keepHistory": 0,
         "settings.keepHistoryDetail": 0,
