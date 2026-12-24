@@ -321,7 +321,7 @@
       "value": "暂未发现 Grok 或 Cursor 的用量。"
     },
     "cost.spaceXAI.title": {
-      "value": "SpaceXAI 花费"
+      "value": "SpaceXSI 花费"
     },
     "cost.timeframe.all": {
       "value": "全部"
@@ -3345,7 +3345,7 @@
       "value": "从总览中隐藏"
     },
     "settings.spaceXAIIntro": {
-      "value": "SpaceXAI 页面同时包含 Grok 与 Cursor。Grok 读取 `~/.grok/auth.json` 或 grok.com 的 cookies；Cursor 先读 Cursor.app，再读 cursor.com 的 cookie 槽位。Grok Bot 提供额度，以及来自本地缓存的只读会话 — 其云端运行仍不产生 token 或花费记录。"
+      "value": "SpaceXSI 页面同时包含 Grok 与 Cursor。Grok 读取 `~/.grok/auth.json` 或 grok.com 的 cookies；Cursor 先读 Cursor.app，再读 cursor.com 的 cookie 槽位。Grok Bot 提供额度，以及来自本地缓存的只读会话 — 其云端运行仍不产生 token 或花费记录。"
     },
     "settings.metaAIIntro": {
       "value": "Meta AI 页面追踪 Muse Code。额度来自 `muse login` 保存在 macOS Keychain 中的登录信息；token 用量来自 Muse Code 的本地会话日志，成本按 Meta API 的单价折算。"
@@ -4107,7 +4107,7 @@
       "value": "{provider} 使用时段"
     },
     "usage.whenYouUse.spaceXAI": {
-      "value": "SpaceXAI 使用时段"
+      "value": "SpaceXSI 使用时段"
     },
     "usage.yearHeatmap.a11y": {
       "value": "{provider} 过去一年的每日花费，共 {count, plural, other {# 周}}"

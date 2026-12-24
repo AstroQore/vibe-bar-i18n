@@ -14,8 +14,9 @@
       "kind": "company"
     },
     {
-      "term": "SpaceXAI",
-      "kind": "company"
+      "term": "SpaceXSI",
+      "kind": "company",
+      "note": "Official name of the company behind Grok (legal entity: SpaceX Super Intelligence LLC). SpaceXAI (2026-07 through 2026-10) and xAI are historical names."
     },
     {
       "term": "Meta AI",
@@ -93,12 +94,12 @@
     {
       "term": "Grok Bot",
       "kind": "subProvider",
-      "note": "Deliberately listed on both axes: the quota SubProvider under SpaceXAI (Cursor's grok_bot_weekly bucket) and, separately, the harness that spends it."
+      "note": "Deliberately listed on both axes: the quota SubProvider under SpaceXSI (Cursor's grok_bot_weekly bucket) and, separately, the harness that spends it."
     },
     {
       "term": "X Subscription",
       "kind": "product",
-      "note": "SpaceXAI's bundle of Grok, Grok Bot, Cursor and X Premium (2026-10-12): the plan row on the SpaceXAI card names it. Always the English name, 'The' dropped in UI."
+      "note": "SpaceXSI's bundle of Grok, Grok Bot, Cursor and X Premium (2026-10-12): the plan row on the SpaceXSI card names it. Always the English name, 'The' dropped in UI."
     },
     {
       "term": "Muse Code",

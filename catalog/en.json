@@ -520,7 +520,7 @@
       "comment": "Empty cost card"
     },
     "cost.spaceXAI.title": {
-      "value": "SpaceXAI Cost",
+      "value": "SpaceXSI Cost",
       "comment": "Card title; the company name is never translated"
     },
     "cost.timeframe.all": {
@@ -1768,7 +1768,7 @@
     },
     "popover.refreshSpaceXAI": {
       "value": "Refresh Grok + Cursor",
-      "comment": "Tooltip on the SpaceXAI page's refresh button"
+      "comment": "Tooltip on the SpaceXSI page's refresh button"
     },
     "popover.showPage": {
       "value": "Show {page}",
@@ -1791,7 +1791,7 @@
     },
     "popover.tab.overview": {
       "value": "Overview",
-      "comment": "Popover tab. The other tabs are company names (OpenAI, Anthropic, Google AI, SpaceXAI) and are never translated."
+      "comment": "Popover tab. The other tabs are company names (OpenAI, Anthropic, Google AI, SpaceXSI) and are never translated."
     },
     "quota.awaitingFirstObservation": {
       "value": "Waiting for the first quota observation",
@@ -5171,8 +5171,8 @@
       "comment": "Tooltip on the toggle that removes a provider from the Overview"
     },
     "settings.spaceXAIIntro": {
-      "value": "The SpaceXAI page combines Grok with Cursor. Grok reads `~/.grok/auth.json` or grok.com cookies; Cursor reads Cursor.app first, then cursor.com cookie slots. Grok Bot contributes quota, plus read-only sessions from its local cache — its cloud runs still add no token/cost rows.",
-      "comment": "Explanation on the SpaceXAI settings page"
+      "value": "The SpaceXSI page combines Grok with Cursor. Grok reads `~/.grok/auth.json` or grok.com cookies; Cursor reads Cursor.app first, then cursor.com cookie slots. Grok Bot contributes quota, plus read-only sessions from its local cache — its cloud runs still add no token/cost rows.",
+      "comment": "Explanation on the SpaceXSI settings page"
     },
     "settings.metaAIIntro": {
       "value": "The Meta AI page tracks Muse Code. Quota comes from the login `muse login` saved in the macOS Keychain; token usage comes from Muse Code's local session logs, and its cost is what the same tokens would cost at Meta's API rates.",
@@ -6351,8 +6351,8 @@
       }
     },
     "usage.whenYouUse.spaceXAI": {
-      "value": "When you use SpaceXAI",
-      "comment": "Heatmap title on the SpaceXAI page"
+      "value": "When you use SpaceXSI",
+      "comment": "Heatmap title on the SpaceXSI page"
     },
     "usage.yearHeatmap.a11y": {
       "value": "{provider} daily spend over the past year, {count, plural, one {1 week} other {# weeks}}",

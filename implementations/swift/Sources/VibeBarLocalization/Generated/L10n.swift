@@ -753,7 +753,7 @@ public enum L10n {
             /// Card title; the company name is never translated
             ///
             /// Key: `cost.spaceXAI.title`
-            /// en: "SpaceXAI Cost"
+            /// en: "SpaceXSI Cost"
             public static var title: String { L10nSupport.string("cost.spaceXAI.title") }
         }
 
@@ -2693,7 +2693,7 @@ public enum L10n {
         /// en: "Refresh Gemini Web + AntiGravity"
         public static var refreshGoogleAI: String { L10nSupport.string("popover.refreshGoogleAI") }
 
-        /// Tooltip on the SpaceXAI page's refresh button
+        /// Tooltip on the SpaceXSI page's refresh button
         ///
         /// Key: `popover.refreshSpaceXAI`
         /// en: "Refresh Grok + Cursor"
@@ -2940,7 +2940,7 @@ public enum L10n {
             /// en: "Misc"
             public static var miscShort: String { L10nSupport.string("popover.tab.miscShort") }
 
-            /// Popover tab. The other tabs are company names (OpenAI, Anthropic, Google AI, SpaceXAI) and are never translated.
+            /// Popover tab. The other tabs are company names (OpenAI, Anthropic, Google AI, SpaceXSI) and are never translated.
             ///
             /// Key: `popover.tab.overview`
             /// en: "Overview"
@@ -5663,10 +5663,10 @@ public enum L10n {
         /// en: "Walk through subscriptions, browser cookies, API keys, model pricing and login items again. Nothing is reset."
         public static var showAssistantDetail: String { L10nSupport.string("settings.showAssistantDetail") }
 
-        /// Explanation on the SpaceXAI settings page
+        /// Explanation on the SpaceXSI settings page
         ///
         /// Key: `settings.spaceXAIIntro`
-        /// en: "The SpaceXAI page combines Grok with Cursor. Grok reads `~/.grok/auth.json` or grok.com cookies; Cursor reads Cursor.app first, then cursor.com cookie slots. Grok Bot contributes quota, plus read-only sessions from its local cache — its cloud runs still add no token/cost rows."
+        /// en: "The SpaceXSI page combines Grok with Cursor. Grok reads `~/.grok/auth.json` or grok.com cookies; Cursor reads Cursor.app first, then cursor.com cookie slots. Grok Bot contributes quota, plus read-only sessions from its local cache — its cloud runs still add no token/cost rows."
         public static var spaceXAIIntro: String { L10nSupport.string("settings.spaceXAIIntro") }
 
         /// Global format for subscription plan labels; options show ChatGPT Pro examples.
@@ -14195,10 +14195,10 @@ public enum L10n {
                 L10nSupport.format("usage.whenYouUse.provider", provider)
             }
 
-            /// Heatmap title on the SpaceXAI page
+            /// Heatmap title on the SpaceXSI page
             ///
             /// Key: `usage.whenYouUse.spaceXAI`
-            /// en: "When you use SpaceXAI"
+            /// en: "When you use SpaceXSI"
             public static var spaceXAI: String { L10nSupport.string("usage.whenYouUse.spaceXAI") }
         }
 

@@ -310,7 +310,7 @@
 "cost.spaceXAI.empty" = "No Grok or Cursor usage found yet.";
 
 /* Card title; the company name is never translated */
-"cost.spaceXAI.title" = "SpaceXAI Cost";
+"cost.spaceXAI.title" = "SpaceXSI Cost";
 
 /* Cost timeframe label covering all recorded history distinct-from: common.all — a filter chip that selects every item and a timeframe covering all recorded history are different spans. */
 "cost.timeframe.all" = "All";
@@ -1266,7 +1266,7 @@
 /* Tooltip on the Google AI page's refresh button; the SubProvider names are never translated */
 "popover.refreshGoogleAI" = "Refresh Gemini Web + AntiGravity";
 
-/* Tooltip on the SpaceXAI page's refresh button */
+/* Tooltip on the SpaceXSI page's refresh button */
 "popover.refreshSpaceXAI" = "Refresh Grok + Cursor";
 
 /* Tooltip on a page switcher button; page is the tab's own label */
@@ -1284,7 +1284,7 @@
 /* The Misc tab's label in the compact switcher, where the full name does not fit */
 "popover.tab.miscShort" = "Misc";
 
-/* Popover tab. The other tabs are company names (OpenAI, Anthropic, Google AI, SpaceXAI) and are never translated. */
+/* Popover tab. The other tabs are company names (OpenAI, Anthropic, Google AI, SpaceXSI) and are never translated. */
 "popover.tab.overview" = "Overview";
 
 /* Notification body; both values are currency amounts the client formats. */
@@ -5565,8 +5565,8 @@
 /* Tooltip on the toggle that removes a provider from the Overview */
 "settings.sidebar.hideFromOverview" = "Hide from Overview";
 
-/* Explanation on the SpaceXAI settings page */
-"settings.spaceXAIIntro" = "The SpaceXAI page combines Grok with Cursor. Grok reads `~/.grok/auth.json` or grok.com cookies; Cursor reads Cursor.app first, then cursor.com cookie slots. Grok Bot contributes quota, plus read-only sessions from its local cache — its cloud runs still add no token/cost rows.";
+/* Explanation on the SpaceXSI settings page */
+"settings.spaceXAIIntro" = "The SpaceXSI page combines Grok with Cursor. Grok reads `~/.grok/auth.json` or grok.com cookies; Cursor reads Cursor.app first, then cursor.com cookie slots. Grok Bot contributes quota, plus read-only sessions from its local cache — its cloud runs still add no token/cost rows.";
 
 /* Global format for subscription plan labels; options show ChatGPT Pro examples. */
 "settings.subscriptionNameFormat" = "Subscription name format";
@@ -6246,8 +6246,8 @@
 /* Title of the weekday-by-hour activity card for one provider */
 "usage.whenYouUse.provider" = "When you use %@";
 
-/* Heatmap title on the SpaceXAI page */
-"usage.whenYouUse.spaceXAI" = "When you use SpaceXAI";
+/* Heatmap title on the SpaceXSI page */
+"usage.whenYouUse.spaceXAI" = "When you use SpaceXSI";
 
 /* Low end of the past-year grid's intensity legend */
 "usage.yearHeatmap.less" = "Less";
