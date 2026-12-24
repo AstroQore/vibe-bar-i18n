@@ -1427,6 +1427,13 @@ export type MessageKey =
   | "settings.geminiSource"
   | "settings.grokAuthDetected"
   | "settings.grokCookiesSaved"
+  | "settings.grokDesktopHook.confirm"
+  | "settings.grokDesktopHook.cursorExecution"
+  | "settings.grokDesktopHook.folderTrust"
+  | "settings.grokDesktopHook.status.absent"
+  | "settings.grokDesktopHook.status.invalid"
+  | "settings.grokDesktopHook.status.registered"
+  | "settings.grokDesktopHook.title"
   | "settings.keepHistory"
   | "settings.keepHistoryDetail"
   | "settings.kitDetail"
@@ -4710,6 +4717,13 @@ export interface MessageParams {
   "settings.geminiSource": undefined;
   "settings.grokAuthDetected": undefined;
   "settings.grokCookiesSaved": undefined;
+  "settings.grokDesktopHook.confirm": undefined;
+  "settings.grokDesktopHook.cursorExecution": undefined;
+  "settings.grokDesktopHook.folderTrust": undefined;
+  "settings.grokDesktopHook.status.absent": undefined;
+  "settings.grokDesktopHook.status.invalid": undefined;
+  "settings.grokDesktopHook.status.registered": undefined;
+  "settings.grokDesktopHook.title": undefined;
   "settings.keepHistory": undefined;
   "settings.keepHistoryDetail": undefined;
   "settings.kitDetail": undefined;
@@ -7994,6 +8008,13 @@ export const messages: {
     "settings.geminiSource": "Gemini source",
     "settings.grokAuthDetected": "~/.grok/auth.json detected",
     "settings.grokCookiesSaved": "Grok cookies saved.",
+    "settings.grokDesktopHook.confirm": "Turn on Grok Build desktop usage collection?",
+    "settings.grokDesktopHook.cursorExecution": "Cursor IDE and CLI also run this command. Vibe Bar ignores their events.",
+    "settings.grokDesktopHook.folderTrust": "Once a user hook is installed, Grok Build asks you to trust more folders.",
+    "settings.grokDesktopHook.status.absent": "Not registered",
+    "settings.grokDesktopHook.status.invalid": "Entry no longer valid",
+    "settings.grokDesktopHook.status.registered": "Registered",
+    "settings.grokDesktopHook.title": "Grok Build desktop usage",
     "settings.keepHistory": "Keep history",
     "settings.keepHistoryDetail": "Applies to cost history and subscription fill history.",
     "settings.kitDetail": "Session discovery, harness naming, and the MCP transport. A separate repository, pinned to an exact tag and compiled into this build.",
@@ -11273,6 +11294,13 @@ export const messages: {
     "settings.geminiSource": "Gemini 来源",
     "settings.grokAuthDetected": "已检测到 ~/.grok/auth.json",
     "settings.grokCookiesSaved": "Grok 的 cookies 已保存。",
+    "settings.grokDesktopHook.confirm": "启用 Grok Build 桌面用量采集？",
+    "settings.grokDesktopHook.cursorExecution": "Cursor IDE 和 CLI 也会执行此命令，Vibe Bar 会忽略它们的事件。",
+    "settings.grokDesktopHook.folderTrust": "安装用户钩子后，Grok Build 会在更多文件夹中要求确认信任。",
+    "settings.grokDesktopHook.status.absent": "未登记",
+    "settings.grokDesktopHook.status.invalid": "条目失效",
+    "settings.grokDesktopHook.status.registered": "已登记",
+    "settings.grokDesktopHook.title": "Grok Build 桌面用量",
     "settings.keepHistory": "保留历史",
     "settings.keepHistoryDetail": "适用于花费历史与订阅填充历史。",
     "settings.kitDetail": "会话发现、harness 命名与 MCP 传输。独立仓库，固定到确切 tag 并编译进本次构建。",

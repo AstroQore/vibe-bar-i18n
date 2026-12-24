@@ -9785,6 +9785,52 @@ public enum L10n {
             public static var title: String { L10nSupport.string("settings.externalChange.title") }
         }
 
+        public enum GrokDesktopHook {
+            /// Confirmation prompt shown before installing the user hook for Grok Build desktop usage.
+            ///
+            /// Key: `settings.grokDesktopHook.confirm`
+            /// en: "Turn on Grok Build desktop usage collection?"
+            public static var confirm: String { L10nSupport.string("settings.grokDesktopHook.confirm") }
+
+            /// Confirmation detail explaining how Vibe Bar handles Cursor events from the shared user hook.
+            ///
+            /// Key: `settings.grokDesktopHook.cursorExecution`
+            /// en: "Cursor IDE and CLI also run this command. Vibe Bar ignores their events."
+            public static var cursorExecution: String { L10nSupport.string("settings.grokDesktopHook.cursorExecution") }
+
+            /// Confirmation detail describing the additional folder trust prompts after installing the user hook.
+            ///
+            /// Key: `settings.grokDesktopHook.folderTrust`
+            /// en: "Once a user hook is installed, Grok Build asks you to trust more folders."
+            public static var folderTrust: String { L10nSupport.string("settings.grokDesktopHook.folderTrust") }
+
+            /// Title of the settings section for collecting Grok Build desktop usage.
+            ///
+            /// Key: `settings.grokDesktopHook.title`
+            /// en: "Grok Build desktop usage"
+            public static var title: String { L10nSupport.string("settings.grokDesktopHook.title") }
+
+            public enum Status {
+                /// Status when the Grok Build desktop usage hook has no entry. The Chinese label refers to hook entry registration rather than macOS login item registration. distinct-from: platform.macos.permissions.notRegistered
+                ///
+                /// Key: `settings.grokDesktopHook.status.absent`
+                /// en: "Not registered"
+                public static var absent: String { L10nSupport.string("settings.grokDesktopHook.status.absent") }
+
+                /// Status when the existing Grok Build desktop usage hook entry is no longer valid.
+                ///
+                /// Key: `settings.grokDesktopHook.status.invalid`
+                /// en: "Entry no longer valid"
+                public static var invalid: String { L10nSupport.string("settings.grokDesktopHook.status.invalid") }
+
+                /// Status when the Grok Build desktop usage hook has a valid entry.
+                ///
+                /// Key: `settings.grokDesktopHook.status.registered`
+                /// en: "Registered"
+                public static var registered: String { L10nSupport.string("settings.grokDesktopHook.status.registered") }
+            }
+        }
+
         public enum Language {
             /// Caption under the language picker in Settings
             ///
@@ -23386,6 +23432,13 @@ enum L10nCatalogFacts {
         "settings.geminiSource",
         "settings.grokAuthDetected",
         "settings.grokCookiesSaved",
+        "settings.grokDesktopHook.confirm",
+        "settings.grokDesktopHook.cursorExecution",
+        "settings.grokDesktopHook.folderTrust",
+        "settings.grokDesktopHook.status.absent",
+        "settings.grokDesktopHook.status.invalid",
+        "settings.grokDesktopHook.status.registered",
+        "settings.grokDesktopHook.title",
         "settings.keepHistory",
         "settings.keepHistoryDetail",
         "settings.kitDetail",
@@ -26795,6 +26848,13 @@ enum L10nCatalogFacts {
         "settings.geminiSource": 0,
         "settings.grokAuthDetected": 0,
         "settings.grokCookiesSaved": 0,
+        "settings.grokDesktopHook.confirm": 0,
+        "settings.grokDesktopHook.cursorExecution": 0,
+        "settings.grokDesktopHook.folderTrust": 0,
+        "settings.grokDesktopHook.status.absent": 0,
+        "settings.grokDesktopHook.status.invalid": 0,
+        "settings.grokDesktopHook.status.registered": 0,
+        "settings.grokDesktopHook.title": 0,
         "settings.keepHistory": 0,
         "settings.keepHistoryDetail": 0,
         "settings.kitDetail": 0,

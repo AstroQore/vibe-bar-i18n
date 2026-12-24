@@ -2480,6 +2480,27 @@
     "settings.grokCookiesSaved": {
       "value": "Grok 的 cookies 已保存。"
     },
+    "settings.grokDesktopHook.title": {
+      "value": "Grok Build 桌面用量"
+    },
+    "settings.grokDesktopHook.confirm": {
+      "value": "启用 Grok Build 桌面用量采集？"
+    },
+    "settings.grokDesktopHook.cursorExecution": {
+      "value": "Cursor IDE 和 CLI 也会执行此命令，Vibe Bar 会忽略它们的事件。"
+    },
+    "settings.grokDesktopHook.folderTrust": {
+      "value": "安装用户钩子后，Grok Build 会在更多文件夹中要求确认信任。"
+    },
+    "settings.grokDesktopHook.status.absent": {
+      "value": "未登记"
+    },
+    "settings.grokDesktopHook.status.registered": {
+      "value": "已登记"
+    },
+    "settings.grokDesktopHook.status.invalid": {
+      "value": "条目失效"
+    },
     "settings.keepHistory": {
       "value": "保留历史"
     },

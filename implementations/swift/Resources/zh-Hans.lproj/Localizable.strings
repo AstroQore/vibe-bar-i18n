@@ -4119,6 +4119,27 @@
 /* Confirmation line */
 "settings.grokCookiesSaved" = "Grok 的 cookies 已保存。";
 
+/* Confirmation prompt shown before installing the user hook for Grok Build desktop usage. */
+"settings.grokDesktopHook.confirm" = "启用 Grok Build 桌面用量采集？";
+
+/* Confirmation detail explaining how Vibe Bar handles Cursor events from the shared user hook. */
+"settings.grokDesktopHook.cursorExecution" = "Cursor IDE 和 CLI 也会执行此命令，Vibe Bar 会忽略它们的事件。";
+
+/* Confirmation detail describing the additional folder trust prompts after installing the user hook. */
+"settings.grokDesktopHook.folderTrust" = "安装用户钩子后，Grok Build 会在更多文件夹中要求确认信任。";
+
+/* Status when the Grok Build desktop usage hook has no entry. The Chinese label refers to hook entry registration rather than macOS login item registration. distinct-from: platform.macos.permissions.notRegistered */
+"settings.grokDesktopHook.status.absent" = "未登记";
+
+/* Status when the existing Grok Build desktop usage hook entry is no longer valid. */
+"settings.grokDesktopHook.status.invalid" = "条目失效";
+
+/* Status when the Grok Build desktop usage hook has a valid entry. */
+"settings.grokDesktopHook.status.registered" = "已登记";
+
+/* Title of the settings section for collecting Grok Build desktop usage. */
+"settings.grokDesktopHook.title" = "Grok Build 桌面用量";
+
 /* Picker label for the retention window */
 "settings.keepHistory" = "保留历史";
 
