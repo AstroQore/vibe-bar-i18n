@@ -1314,6 +1314,12 @@
 /* Notification title when a quota window passes a usage threshold; window is the window's display name. */
 "quota.alert.usageThreshold.title" = "%1$@：%2$@ 已用 %3$lld%%";
 
+/* Quota amount display in remaining mode. Both amounts are preformatted strings. */
+"quota.amount.remaining" = "剩余 %1$@ / %2$@";
+
+/* Quota amount display in used mode. Both amounts are preformatted strings. */
+"quota.amount.used" = "已用 %1$@ / %2$@";
+
 /* Placeholder inside an empty reset-history strip, before any quota reading has landed */
 "quota.awaitingFirstObservation" = "等待首次额度观测";
 
@@ -2321,6 +2327,24 @@
 
 /* Heading over the per-provider connection rows */
 "settings.connectionHealth" = "连接状态";
+
+/* Browser Cookie import error when the Keychain prompt was denied or dismissed. browser is the browser name. */
+"settings.cookies.import.keychainDenied" = "%@：未获得 Keychain 访问权限。请重新导入并选择「始终允许」。";
+
+/* Browser Cookie import result when no signed-in session is found. site is the target website. */
+"settings.cookies.import.noSession" = "未找到 %@ 的登录会话。请先在浏览器中登录，再重新导入。";
+
+/* Browser Cookie import success. site is the target website and source identifies where the session came from. */
+"settings.cookies.import.saved" = "已从 %2$@ 导入 %1$@ 的登录会话。";
+
+/* Browser Cookie import result naming the browser whose cookie file was not found. */
+"settings.cookies.import.storeMissing" = "%@：未找到 Cookie 文件。";
+
+/* Browser Cookie import error when macOS denies access to the cookie file. browser is the browser name. */
+"settings.cookies.import.storeUnreadable" = "%@：macOS 阻止读取 Cookie 文件。请在「隐私与安全性」中允许后重新导入。";
+
+/* Browser Cookie import error when cookies cannot be read or decrypted. browser is the browser name. */
+"settings.cookies.import.undecryptable" = "%@：无法读取或解密 Cookie。请重启浏览器后重新导入。";
 
 /* Help below the browser-cookie recovery toggle explaining retry limits and manual-cookie and Keychain boundaries. */
 "settings.cookies.retryHelp" = "开启后，每次 Cookie 方式刷新失败都会静默重读一次浏览器，包括没有已保存 Cookie 的情况。Cookie 更新后仅重试一次，并遵循手动 Cookie 设置和 Keychain 拒绝状态。";

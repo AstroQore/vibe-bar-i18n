@@ -9808,6 +9808,30 @@
     },
     "settings.deviceSync.library.instructions.resolveUnrelatedDetail": {
       "value": "本机与{device}的副本不同，且从未一致过。请为下方每个章节选择一个版本。"
+    },
+    "quota.amount.remaining": {
+      "value": "剩余 {amount} / {total}"
+    },
+    "quota.amount.used": {
+      "value": "已用 {amount} / {total}"
+    },
+    "settings.cookies.import.keychainDenied": {
+      "value": "{browser}：未获得 Keychain 访问权限。请重新导入并选择「始终允许」。"
+    },
+    "settings.cookies.import.storeUnreadable": {
+      "value": "{browser}：macOS 阻止读取 Cookie 文件。请在「隐私与安全性」中允许后重新导入。"
+    },
+    "settings.cookies.import.undecryptable": {
+      "value": "{browser}：无法读取或解密 Cookie。请重启浏览器后重新导入。"
+    },
+    "settings.cookies.import.storeMissing": {
+      "value": "{browser}：未找到 Cookie 文件。"
+    },
+    "settings.cookies.import.noSession": {
+      "value": "未找到 {site} 的登录会话。请先在浏览器中登录，再重新导入。"
+    },
+    "settings.cookies.import.saved": {
+      "value": "已从 {source} 导入 {site} 的登录会话。"
     }
   }
 }

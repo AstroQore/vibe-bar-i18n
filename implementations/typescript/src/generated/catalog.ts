@@ -461,6 +461,8 @@ export type MessageKey =
   | "quota.alert.unusedBeforeReset.title"
   | "quota.alert.usageThreshold.body"
   | "quota.alert.usageThreshold.title"
+  | "quota.amount.remaining"
+  | "quota.amount.used"
   | "quota.awaitingFirstObservation"
   | "quota.bridge.empty"
   | "quota.bridge.refresh"
@@ -809,6 +811,12 @@ export type MessageKey =
   | "settings.clearCostData"
   | "settings.cognitionIntro"
   | "settings.connectionHealth"
+  | "settings.cookies.import.keychainDenied"
+  | "settings.cookies.import.noSession"
+  | "settings.cookies.import.saved"
+  | "settings.cookies.import.storeMissing"
+  | "settings.cookies.import.storeUnreadable"
+  | "settings.cookies.import.undecryptable"
   | "settings.cookies.retryHelp"
   | "settings.cookies.retryToggle"
   | "settings.costDataIntro"
@@ -3736,6 +3744,8 @@ export interface MessageParams {
   "quota.alert.unusedBeforeReset.title": { "provider": string; "window": string };
   "quota.alert.usageThreshold.body": { "threshold": number };
   "quota.alert.usageThreshold.title": { "provider": string; "window": string; "percent": number };
+  "quota.amount.remaining": { "amount": string; "total": string };
+  "quota.amount.used": { "amount": string; "total": string };
   "quota.awaitingFirstObservation": undefined;
   "quota.bridge.empty": undefined;
   "quota.bridge.refresh": undefined;
@@ -4084,6 +4094,12 @@ export interface MessageParams {
   "settings.clearCostData": undefined;
   "settings.cognitionIntro": undefined;
   "settings.connectionHealth": undefined;
+  "settings.cookies.import.keychainDenied": { "browser": string };
+  "settings.cookies.import.noSession": { "site": string };
+  "settings.cookies.import.saved": { "site": string; "source": string };
+  "settings.cookies.import.storeMissing": { "browser": string };
+  "settings.cookies.import.storeUnreadable": { "browser": string };
+  "settings.cookies.import.undecryptable": { "browser": string };
   "settings.cookies.retryHelp": undefined;
   "settings.cookies.retryToggle": undefined;
   "settings.costDataIntro": undefined;
@@ -7012,6 +7028,8 @@ export const messages: {
     "quota.alert.unusedBeforeReset.title": "{provider}: {window} renews soon",
     "quota.alert.usageThreshold.body": "Past your {threshold}% alert.",
     "quota.alert.usageThreshold.title": "{provider}: {window} {percent}% used",
+    "quota.amount.remaining": "{amount} / {total} remaining",
+    "quota.amount.used": "{amount} / {total} used",
     "quota.awaitingFirstObservation": "Waiting for the first quota observation",
     "quota.bridge.empty": "No enabled CodexBar-only provider returned a quota window. Overlapping providers remain on Vibe Bar's native cards.",
     "quota.bridge.refresh": "Refresh CodexBar providers",
@@ -7360,6 +7378,12 @@ export const messages: {
     "settings.clearCostData": "Clear cost data",
     "settings.cognitionIntro": "The Cognition page tracks Devin. Quota comes from the plan status the devin CLI caches on this Mac, so it is as current as Devin's last run; token usage comes from the session database the CLI and the Devin app share, and its cost is what the same tokens cost at the model's API rates.",
     "settings.connectionHealth": "Connection health",
+    "settings.cookies.import.keychainDenied": "{browser}: Keychain access was not allowed. Import again and choose Always Allow.",
+    "settings.cookies.import.noSession": "No signed-in {site} session found. Sign in there in your browser, then import again.",
+    "settings.cookies.import.saved": "Imported the {site} session from {source}.",
+    "settings.cookies.import.storeMissing": "{browser}: no cookie file found.",
+    "settings.cookies.import.storeUnreadable": "{browser}: macOS blocked access to its cookie file. Allow it in Privacy & Security, then import again.",
+    "settings.cookies.import.undecryptable": "{browser}: its cookies could not be read or decrypted. Restart the browser, then import again.",
     "settings.cookies.retryHelp": "When enabled, each failed cookie-based refresh gets one silent browser re-read, including when no saved cookie is available. Changed cookies are retried once. Manual cookies and Keychain denials are respected.",
     "settings.cookies.retryToggle": "Re-read browser cookies after each failed refresh",
     "settings.costDataIntro": "Cost is computed from local CLI session JSONL logs at ~/.codex/sessions and ~/.claude/projects. Web/desktop usage is not tracked.",
@@ -10283,6 +10307,8 @@ export const messages: {
     "quota.alert.unusedBeforeReset.title": "{provider}：{window} 即将重置",
     "quota.alert.usageThreshold.body": "已超过你设置的 {threshold}% 提醒线。",
     "quota.alert.usageThreshold.title": "{provider}：{window} 已用 {percent}%",
+    "quota.amount.remaining": "剩余 {amount} / {total}",
+    "quota.amount.used": "已用 {amount} / {total}",
     "quota.awaitingFirstObservation": "等待首次额度观测",
     "quota.bridge.empty": "没有仅存在于 CodexBar 的厂商返回额度窗口。重叠的厂商仍显示在 Vibe Bar 自己的卡片上。",
     "quota.bridge.refresh": "刷新 CodexBar 厂商",
@@ -10631,6 +10657,12 @@ export const messages: {
     "settings.clearCostData": "清除花费数据",
     "settings.cognitionIntro": "Cognition 页面追踪 Devin。额度来自 devin CLI 在本机缓存的套餐状态，新鲜程度取决于 Devin 上次运行的时间；token 用量来自 CLI 与 Devin 桌面 app 共用的会话数据库，成本按对应模型的 API 单价折算。",
     "settings.connectionHealth": "连接状态",
+    "settings.cookies.import.keychainDenied": "{browser}：未获得 Keychain 访问权限。请重新导入并选择「始终允许」。",
+    "settings.cookies.import.noSession": "未找到 {site} 的登录会话。请先在浏览器中登录，再重新导入。",
+    "settings.cookies.import.saved": "已从 {source} 导入 {site} 的登录会话。",
+    "settings.cookies.import.storeMissing": "{browser}：未找到 Cookie 文件。",
+    "settings.cookies.import.storeUnreadable": "{browser}：macOS 阻止读取 Cookie 文件。请在「隐私与安全性」中允许后重新导入。",
+    "settings.cookies.import.undecryptable": "{browser}：无法读取或解密 Cookie。请重启浏览器后重新导入。",
     "settings.cookies.retryHelp": "开启后，每次 Cookie 方式刷新失败都会静默重读一次浏览器，包括没有已保存 Cookie 的情况。Cookie 更新后仅重试一次，并遵循手动 Cookie 设置和 Keychain 拒绝状态。",
     "settings.cookies.retryToggle": "每次刷新失败后重新读取浏览器 Cookie",
     "settings.costDataIntro": "花费根据 ~/.codex/sessions 与 ~/.claude/projects 下的本地 CLI 会话 JSONL 日志计算。网页端与桌面端用量不计入。",

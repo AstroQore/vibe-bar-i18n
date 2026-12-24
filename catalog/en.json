@@ -15327,6 +15327,65 @@
       "placeholders": {
         "device": "string"
       }
+    },
+    "quota.amount.remaining": {
+      "value": "{amount} / {total} remaining",
+      "comment": "Quota amount display in remaining mode. Both amounts are preformatted strings.",
+      "placeholders": {
+        "amount": "string",
+        "total": "string"
+      }
+    },
+    "quota.amount.used": {
+      "value": "{amount} / {total} used",
+      "comment": "Quota amount display in used mode. Both amounts are preformatted strings.",
+      "placeholders": {
+        "amount": "string",
+        "total": "string"
+      }
+    },
+    "settings.cookies.import.keychainDenied": {
+      "value": "{browser}: Keychain access was not allowed. Import again and choose Always Allow.",
+      "comment": "Browser Cookie import error when the Keychain prompt was denied or dismissed. browser is the browser name.",
+      "placeholders": {
+        "browser": "string"
+      }
+    },
+    "settings.cookies.import.storeUnreadable": {
+      "value": "{browser}: macOS blocked access to its cookie file. Allow it in Privacy & Security, then import again.",
+      "comment": "Browser Cookie import error when macOS denies access to the cookie file. browser is the browser name.",
+      "placeholders": {
+        "browser": "string"
+      }
+    },
+    "settings.cookies.import.undecryptable": {
+      "value": "{browser}: its cookies could not be read or decrypted. Restart the browser, then import again.",
+      "comment": "Browser Cookie import error when cookies cannot be read or decrypted. browser is the browser name.",
+      "placeholders": {
+        "browser": "string"
+      }
+    },
+    "settings.cookies.import.storeMissing": {
+      "value": "{browser}: no cookie file found.",
+      "comment": "Browser Cookie import result naming the browser whose cookie file was not found.",
+      "placeholders": {
+        "browser": "string"
+      }
+    },
+    "settings.cookies.import.noSession": {
+      "value": "No signed-in {site} session found. Sign in there in your browser, then import again.",
+      "comment": "Browser Cookie import result when no signed-in session is found. site is the target website.",
+      "placeholders": {
+        "site": "string"
+      }
+    },
+    "settings.cookies.import.saved": {
+      "value": "Imported the {site} session from {source}.",
+      "comment": "Browser Cookie import success. site is the target website and source identifies where the session came from.",
+      "placeholders": {
+        "site": "string",
+        "source": "string"
+      }
     }
   }
 }

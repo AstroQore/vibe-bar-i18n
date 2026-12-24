@@ -1314,6 +1314,12 @@
 /* Notification title when a quota window passes a usage threshold; window is the window's display name. */
 "quota.alert.usageThreshold.title" = "%1$@: %2$@ %3$lld%% used";
 
+/* Quota amount display in remaining mode. Both amounts are preformatted strings. */
+"quota.amount.remaining" = "%1$@ / %2$@ remaining";
+
+/* Quota amount display in used mode. Both amounts are preformatted strings. */
+"quota.amount.used" = "%1$@ / %2$@ used";
+
 /* Placeholder inside an empty reset-history strip, before any quota reading has landed */
 "quota.awaitingFirstObservation" = "Waiting for the first quota observation";
 
@@ -2321,6 +2327,24 @@
 
 /* Heading over the per-provider connection rows */
 "settings.connectionHealth" = "Connection health";
+
+/* Browser Cookie import error when the Keychain prompt was denied or dismissed. browser is the browser name. */
+"settings.cookies.import.keychainDenied" = "%@: Keychain access was not allowed. Import again and choose Always Allow.";
+
+/* Browser Cookie import result when no signed-in session is found. site is the target website. */
+"settings.cookies.import.noSession" = "No signed-in %@ session found. Sign in there in your browser, then import again.";
+
+/* Browser Cookie import success. site is the target website and source identifies where the session came from. */
+"settings.cookies.import.saved" = "Imported the %1$@ session from %2$@.";
+
+/* Browser Cookie import result naming the browser whose cookie file was not found. */
+"settings.cookies.import.storeMissing" = "%@: no cookie file found.";
+
+/* Browser Cookie import error when macOS denies access to the cookie file. browser is the browser name. */
+"settings.cookies.import.storeUnreadable" = "%@: macOS blocked access to its cookie file. Allow it in Privacy & Security, then import again.";
+
+/* Browser Cookie import error when cookies cannot be read or decrypted. browser is the browser name. */
+"settings.cookies.import.undecryptable" = "%@: its cookies could not be read or decrypted. Restart the browser, then import again.";
 
 /* Help below the browser-cookie recovery toggle explaining retry limits and manual-cookie and Keychain boundaries. */
 "settings.cookies.retryHelp" = "When enabled, each failed cookie-based refresh gets one silent browser re-read, including when no saved cookie is available. Changed cookies are retried once. Manual cookies and Keychain denials are respected.";

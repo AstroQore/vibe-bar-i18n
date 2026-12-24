@@ -3065,6 +3065,24 @@ public enum L10n {
             }
         }
 
+        public enum Amount {
+            /// Quota amount display in remaining mode. Both amounts are preformatted strings.
+            ///
+            /// Key: `quota.amount.remaining`
+            /// en: "{amount} / {total} remaining"
+            public static func remaining(amount: String, total: String) -> String {
+                L10nSupport.format("quota.amount.remaining", amount, total)
+            }
+
+            /// Quota amount display in used mode. Both amounts are preformatted strings.
+            ///
+            /// Key: `quota.amount.used`
+            /// en: "{amount} / {total} used"
+            public static func used(amount: String, total: String) -> String {
+                L10nSupport.format("quota.amount.used", amount, total)
+            }
+        }
+
         public enum Bridge {
             /// Empty state of the CodexBar bridge card when every bridged provider is one Vibe Bar already reads natively
             ///
@@ -5831,6 +5849,56 @@ public enum L10n {
             /// Key: `settings.cookies.retryToggle`
             /// en: "Re-read browser cookies after each failed refresh"
             public static var retryToggle: String { L10nSupport.string("settings.cookies.retryToggle") }
+
+            public enum Import {
+                /// Browser Cookie import error when the Keychain prompt was denied or dismissed. browser is the browser name.
+                ///
+                /// Key: `settings.cookies.import.keychainDenied`
+                /// en: "{browser}: Keychain access was not allowed. Import again and choose Always Allow."
+                public static func keychainDenied(browser: String) -> String {
+                    L10nSupport.format("settings.cookies.import.keychainDenied", browser)
+                }
+
+                /// Browser Cookie import result when no signed-in session is found. site is the target website.
+                ///
+                /// Key: `settings.cookies.import.noSession`
+                /// en: "No signed-in {site} session found. Sign in there in your browser, then import again."
+                public static func noSession(site: String) -> String {
+                    L10nSupport.format("settings.cookies.import.noSession", site)
+                }
+
+                /// Browser Cookie import success. site is the target website and source identifies where the session came from.
+                ///
+                /// Key: `settings.cookies.import.saved`
+                /// en: "Imported the {site} session from {source}."
+                public static func saved(site: String, source: String) -> String {
+                    L10nSupport.format("settings.cookies.import.saved", site, source)
+                }
+
+                /// Browser Cookie import result naming the browser whose cookie file was not found.
+                ///
+                /// Key: `settings.cookies.import.storeMissing`
+                /// en: "{browser}: no cookie file found."
+                public static func storeMissing(browser: String) -> String {
+                    L10nSupport.format("settings.cookies.import.storeMissing", browser)
+                }
+
+                /// Browser Cookie import error when macOS denies access to the cookie file. browser is the browser name.
+                ///
+                /// Key: `settings.cookies.import.storeUnreadable`
+                /// en: "{browser}: macOS blocked access to its cookie file. Allow it in Privacy & Security, then import again."
+                public static func storeUnreadable(browser: String) -> String {
+                    L10nSupport.format("settings.cookies.import.storeUnreadable", browser)
+                }
+
+                /// Browser Cookie import error when cookies cannot be read or decrypted. browser is the browser name.
+                ///
+                /// Key: `settings.cookies.import.undecryptable`
+                /// en: "{browser}: its cookies could not be read or decrypted. Restart the browser, then import again."
+                public static func undecryptable(browser: String) -> String {
+                    L10nSupport.format("settings.cookies.import.undecryptable", browser)
+                }
+            }
         }
 
         public enum CredentialSource {
@@ -22352,6 +22420,8 @@ enum L10nCatalogFacts {
         "quota.alert.unusedBeforeReset.title",
         "quota.alert.usageThreshold.body",
         "quota.alert.usageThreshold.title",
+        "quota.amount.remaining",
+        "quota.amount.used",
         "quota.awaitingFirstObservation",
         "quota.bridge.empty",
         "quota.bridge.refresh",
@@ -22700,6 +22770,12 @@ enum L10nCatalogFacts {
         "settings.clearCostData",
         "settings.cognitionIntro",
         "settings.connectionHealth",
+        "settings.cookies.import.keychainDenied",
+        "settings.cookies.import.noSession",
+        "settings.cookies.import.saved",
+        "settings.cookies.import.storeMissing",
+        "settings.cookies.import.storeUnreadable",
+        "settings.cookies.import.undecryptable",
         "settings.cookies.retryHelp",
         "settings.cookies.retryToggle",
         "settings.costDataIntro",
@@ -25753,6 +25829,8 @@ enum L10nCatalogFacts {
         "quota.alert.unusedBeforeReset.title": 2,
         "quota.alert.usageThreshold.body": 1,
         "quota.alert.usageThreshold.title": 3,
+        "quota.amount.remaining": 2,
+        "quota.amount.used": 2,
         "quota.awaitingFirstObservation": 0,
         "quota.bridge.empty": 0,
         "quota.bridge.refresh": 0,
@@ -26101,6 +26179,12 @@ enum L10nCatalogFacts {
         "settings.clearCostData": 0,
         "settings.cognitionIntro": 0,
         "settings.connectionHealth": 0,
+        "settings.cookies.import.keychainDenied": 1,
+        "settings.cookies.import.noSession": 1,
+        "settings.cookies.import.saved": 2,
+        "settings.cookies.import.storeMissing": 1,
+        "settings.cookies.import.storeUnreadable": 1,
+        "settings.cookies.import.undecryptable": 1,
         "settings.cookies.retryHelp": 0,
         "settings.cookies.retryToggle": 0,
         "settings.costDataIntro": 0,
