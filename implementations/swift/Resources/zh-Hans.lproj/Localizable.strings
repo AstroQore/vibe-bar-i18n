@@ -1344,6 +1344,21 @@
 /* Tooltip on the window-size estimate. */
 "quota.capacity.help" = "按窗口开始以来本机记录的请求量除以已用比例估算，花费按 API 列表价折算。网页端、桌面应用、云端任务或其他电脑的用量也消耗同一额度但这里看不到，所以实际窗口至少有这么大。";
 
+/* Tooltip on the local-only estimate explaining the account evidence needed to include usage from other devices. */
+"quota.capacity.localOnlyHelp" = "仅按本机可归属的用量估算。其他设备需有覆盖计数区间的账户证据才会计入。";
+
+/* Synced capacity estimate under a quota bar. Tokens is a compact number and cost is a currency amount, both formatted by the client. */
+"quota.capacity.syncedEstimate" = "按同步用量估算的整窗下界 · ≥ %1$@ tokens · ≥ %2$@";
+
+/* Synced capacity estimate under a quota bar when no price is known. Tokens is a compact number formatted by the client. */
+"quota.capacity.syncedEstimateTokensOnly" = "按同步用量估算的整窗下界 · ≥ %@ tokens";
+
+/* Tooltip explaining the calculation and coverage of the synced capacity estimate. */
+"quota.capacity.syncedHelp" = "按最近一次补满后可归属的用量和额度增量外推。如果用量延迟上报或缺失，实际额度可能更高。金额按 API 标价计算。";
+
+/* Note shown with the synced capacity estimate when it includes usage from write-only devices with unverified subscription accounts. */
+"quota.capacity.unverifiedWriter" = "包含订阅账户未经确认的只写设备用量。";
+
 /* ChatGPT Chat learned feature allowance display and settings. */
 "quota.chat.allowanceLearningHelp" = "额度会在重置后自动学习，套餐变更后重新学习。";
 

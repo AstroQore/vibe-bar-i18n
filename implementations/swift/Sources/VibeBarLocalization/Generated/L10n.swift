@@ -3129,6 +3129,40 @@ public enum L10n {
             /// Key: `quota.capacity.help`
             /// en: "Requests this Mac logged since the window began, divided by the share of the window used, at API list prices. Use on the web, in the desktop app, in cloud tasks or on other machines draws on the same allowance unseen, so the real window is at least this large."
             public static var help: String { L10nSupport.string("quota.capacity.help") }
+
+            /// Tooltip on the local-only estimate explaining the account evidence needed to include usage from other devices.
+            ///
+            /// Key: `quota.capacity.localOnlyHelp`
+            /// en: "This estimate uses only this Mac’s attributable usage. Other devices require account evidence covering the counted period."
+            public static var localOnlyHelp: String { L10nSupport.string("quota.capacity.localOnlyHelp") }
+
+            /// Synced capacity estimate under a quota bar. Tokens is a compact number and cost is a currency amount, both formatted by the client.
+            ///
+            /// Key: `quota.capacity.syncedEstimate`
+            /// en: "Whole-window lower bound from synced usage · ≥ {tokens} tokens · ≥ {cost}"
+            public static func syncedEstimate(tokens: String, cost: String) -> String {
+                L10nSupport.format("quota.capacity.syncedEstimate", tokens, cost)
+            }
+
+            /// Synced capacity estimate under a quota bar when no price is known. Tokens is a compact number formatted by the client.
+            ///
+            /// Key: `quota.capacity.syncedEstimateTokensOnly`
+            /// en: "Whole-window lower bound from synced usage · ≥ {tokens} tokens"
+            public static func syncedEstimateTokensOnly(tokens: String) -> String {
+                L10nSupport.format("quota.capacity.syncedEstimateTokensOnly", tokens)
+            }
+
+            /// Tooltip explaining the calculation and coverage of the synced capacity estimate.
+            ///
+            /// Key: `quota.capacity.syncedHelp`
+            /// en: "Based on attributable usage and quota increase since the latest refill. Actual capacity may be higher if usage is delayed or missing. Cost uses API list prices."
+            public static var syncedHelp: String { L10nSupport.string("quota.capacity.syncedHelp") }
+
+            /// Note shown with the synced capacity estimate when it includes usage from write-only devices with unverified subscription accounts.
+            ///
+            /// Key: `quota.capacity.unverifiedWriter`
+            /// en: "Includes usage from write-only devices whose subscription account could not be verified."
+            public static var unverifiedWriter: String { L10nSupport.string("quota.capacity.unverifiedWriter") }
         }
 
         public enum Chat {
@@ -22328,6 +22362,11 @@ enum L10nCatalogFacts {
         "quota.capacity.estimate",
         "quota.capacity.estimateTokensOnly",
         "quota.capacity.help",
+        "quota.capacity.localOnlyHelp",
+        "quota.capacity.syncedEstimate",
+        "quota.capacity.syncedEstimateTokensOnly",
+        "quota.capacity.syncedHelp",
+        "quota.capacity.unverifiedWriter",
         "quota.chat.allowanceLearningHelp",
         "quota.chat.astraLimit",
         "quota.chat.astraReset",
@@ -25724,6 +25763,11 @@ enum L10nCatalogFacts {
         "quota.capacity.estimate": 2,
         "quota.capacity.estimateTokensOnly": 1,
         "quota.capacity.help": 0,
+        "quota.capacity.localOnlyHelp": 0,
+        "quota.capacity.syncedEstimate": 2,
+        "quota.capacity.syncedEstimateTokensOnly": 1,
+        "quota.capacity.syncedHelp": 0,
+        "quota.capacity.unverifiedWriter": 0,
         "quota.chat.allowanceLearningHelp": 0,
         "quota.chat.astraLimit": 0,
         "quota.chat.astraReset": 0,

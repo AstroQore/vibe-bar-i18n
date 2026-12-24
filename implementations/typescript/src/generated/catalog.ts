@@ -471,6 +471,11 @@ export type MessageKey =
   | "quota.capacity.estimate"
   | "quota.capacity.estimateTokensOnly"
   | "quota.capacity.help"
+  | "quota.capacity.localOnlyHelp"
+  | "quota.capacity.syncedEstimate"
+  | "quota.capacity.syncedEstimateTokensOnly"
+  | "quota.capacity.syncedHelp"
+  | "quota.capacity.unverifiedWriter"
   | "quota.chat.allowanceLearningHelp"
   | "quota.chat.astraLimit"
   | "quota.chat.astraReset"
@@ -3741,6 +3746,11 @@ export interface MessageParams {
   "quota.capacity.estimate": { "tokens": string; "cost": string };
   "quota.capacity.estimateTokensOnly": { "tokens": string };
   "quota.capacity.help": undefined;
+  "quota.capacity.localOnlyHelp": undefined;
+  "quota.capacity.syncedEstimate": { "tokens": string; "cost": string };
+  "quota.capacity.syncedEstimateTokensOnly": { "tokens": string };
+  "quota.capacity.syncedHelp": undefined;
+  "quota.capacity.unverifiedWriter": undefined;
   "quota.chat.allowanceLearningHelp": undefined;
   "quota.chat.astraLimit": undefined;
   "quota.chat.astraReset": undefined;
@@ -7012,6 +7022,11 @@ export const messages: {
     "quota.capacity.estimate": "Whole window ≈ {tokens} tokens · ≈ {cost} (this Mac's usage only)",
     "quota.capacity.estimateTokensOnly": "Whole window ≈ {tokens} tokens (this Mac's usage only)",
     "quota.capacity.help": "Requests this Mac logged since the window began, divided by the share of the window used, at API list prices. Use on the web, in the desktop app, in cloud tasks or on other machines draws on the same allowance unseen, so the real window is at least this large.",
+    "quota.capacity.localOnlyHelp": "This estimate uses only this Mac’s attributable usage. Other devices require account evidence covering the counted period.",
+    "quota.capacity.syncedEstimate": "Whole-window lower bound from synced usage · ≥ {tokens} tokens · ≥ {cost}",
+    "quota.capacity.syncedEstimateTokensOnly": "Whole-window lower bound from synced usage · ≥ {tokens} tokens",
+    "quota.capacity.syncedHelp": "Based on attributable usage and quota increase since the latest refill. Actual capacity may be higher if usage is delayed or missing. Cost uses API list prices.",
+    "quota.capacity.unverifiedWriter": "Includes usage from write-only devices whose subscription account could not be verified.",
     "quota.chat.allowanceLearningHelp": "Allowances are learned after resets. Changing your plan starts learning again.",
     "quota.chat.astraLimit": "GPT-6 Pro weekly limit",
     "quota.chat.astraReset": "Set GPT-6 Pro reset time",
@@ -10278,6 +10293,11 @@ export const messages: {
     "quota.capacity.estimate": "本窗口约 ≈ {tokens} tokens · ≈ {cost}（仅按本机用量估算）",
     "quota.capacity.estimateTokensOnly": "本窗口约 ≈ {tokens} tokens（仅按本机用量估算）",
     "quota.capacity.help": "按窗口开始以来本机记录的请求量除以已用比例估算，花费按 API 列表价折算。网页端、桌面应用、云端任务或其他电脑的用量也消耗同一额度但这里看不到，所以实际窗口至少有这么大。",
+    "quota.capacity.localOnlyHelp": "仅按本机可归属的用量估算。其他设备需有覆盖计数区间的账户证据才会计入。",
+    "quota.capacity.syncedEstimate": "按同步用量估算的整窗下界 · ≥ {tokens} tokens · ≥ {cost}",
+    "quota.capacity.syncedEstimateTokensOnly": "按同步用量估算的整窗下界 · ≥ {tokens} tokens",
+    "quota.capacity.syncedHelp": "按最近一次补满后可归属的用量和额度增量外推。如果用量延迟上报或缺失，实际额度可能更高。金额按 API 标价计算。",
+    "quota.capacity.unverifiedWriter": "包含订阅账户未经确认的只写设备用量。",
     "quota.chat.allowanceLearningHelp": "额度会在重置后自动学习，套餐变更后重新学习。",
     "quota.chat.astraLimit": "GPT-6 Pro 每周上限",
     "quota.chat.astraReset": "设置 GPT-6 Pro 重置时间",
