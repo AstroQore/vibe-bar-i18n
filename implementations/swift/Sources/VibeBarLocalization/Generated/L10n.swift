@@ -4171,6 +4171,36 @@ public enum L10n {
             /// Key: `quota.grant.usedUp`
             /// en: "Used up"
             public static var usedUp: String { L10nSupport.string("quota.grant.usedUp") }
+
+            public enum Forecast {
+                /// Shown below an API credit grant bar while it has too few readings for a forecast.
+                ///
+                /// Key: `quota.grant.forecast.collecting`
+                /// en: "Collecting readings for a forecast"
+                public static var collecting: String { L10nSupport.string("quota.grant.forecast.collecting") }
+
+                /// Prediction below an API credit grant bar. The remaining value is a formatted balance or a percentage when amounts are hidden.
+                ///
+                /// Key: `quota.grant.forecast.remaining`
+                /// en: "Projected to have {remaining} at expiry"
+                public static func remaining(remaining: String) -> String {
+                    L10nSupport.format("quota.grant.forecast.remaining", remaining)
+                }
+
+                /// Prediction below an API credit grant bar when recent consumption would exhaust the grant before its expiry date.
+                ///
+                /// Key: `quota.grant.forecast.runsOut`
+                /// en: "Projected to run out before expiry"
+                public static var runsOut: String { L10nSupport.string("quota.grant.forecast.runsOut") }
+
+                /// Prediction below an API credit grant bar. The date is already formatted for the current language.
+                ///
+                /// Key: `quota.grant.forecast.runsOutOn`
+                /// en: "Projected to run out around {date}"
+                public static func runsOutOn(date: String) -> String {
+                    L10nSupport.format("quota.grant.forecast.runsOutOn", date)
+                }
+            }
         }
 
         public enum Group {
@@ -22942,6 +22972,10 @@ enum L10nCatalogFacts {
         "quota.freshness.staleNeverUpdated",
         "quota.freshness.staleUpdatedAgo",
         "quota.grant.expired",
+        "quota.grant.forecast.collecting",
+        "quota.grant.forecast.remaining",
+        "quota.grant.forecast.runsOut",
+        "quota.grant.forecast.runsOutOn",
         "quota.grant.monthly",
         "quota.grant.more",
         "quota.grant.other",
@@ -26406,6 +26440,10 @@ enum L10nCatalogFacts {
         "quota.freshness.staleNeverUpdated": 0,
         "quota.freshness.staleUpdatedAgo": 1,
         "quota.grant.expired": 0,
+        "quota.grant.forecast.collecting": 0,
+        "quota.grant.forecast.remaining": 1,
+        "quota.grant.forecast.runsOut": 0,
+        "quota.grant.forecast.runsOutOn": 1,
         "quota.grant.monthly": 0,
         "quota.grant.more": 1,
         "quota.grant.other": 0,
