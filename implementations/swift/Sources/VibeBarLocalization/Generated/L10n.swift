@@ -822,7 +822,7 @@ public enum L10n {
         /// Console billing requests blocked by an edge challenge or access protection page.
         ///
         /// Key: `error.consoleAccessProtection`
-        /// en: "The site's access protection blocked this request. This is unrelated to sign-in."
+        /// en: "The site's access protection blocked this request. This is unrelated to sign-in. Open the console in your browser, then try again."
         public static var consoleAccessProtection: String { L10nSupport.string("error.consoleAccessProtection") }
 
         /// QuotaError: the provider rejected the key we hold
