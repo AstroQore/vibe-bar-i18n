@@ -196,6 +196,22 @@
 			<string>%lld recent intervals</string>
 		</dict>
 	</dict>
+	<key>quota.grant.more</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld more grant</string>
+			<key>other</key>
+			<string>%lld more grants</string>
+		</dict>
+	</dict>
 	<key>quota.history.curveCount</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>

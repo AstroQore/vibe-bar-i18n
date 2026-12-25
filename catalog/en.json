@@ -15489,6 +15489,101 @@
         "site": "string",
         "source": "string"
       }
+    },
+    "quota.amount.title": {
+      "value": "Amount",
+      "comment": "Label of the fact row that shows a quota bucket's money amount."
+    },
+    "quota.wallet.apiBalance": {
+      "value": "API balance",
+      "comment": "Label beside the balance of a provider's API (pay-as-you-go) wallet."
+    },
+    "quota.wallet.owed": {
+      "value": "Owed",
+      "comment": "Label beside a wallet whose balance is negative; the amount is shown as a positive value."
+    },
+    "quota.wallet.parts": {
+      "value": "{paid} paid · {granted} granted",
+      "comment": "Breakdown under a wallet balance: the part the person paid for and the part the provider granted. Both are formatted currency or credit amounts.",
+      "placeholders": {
+        "paid": "string",
+        "granted": "string"
+      }
+    },
+    "quota.grant.promotional": {
+      "value": "Promotional credit",
+      "comment": "Kind of a wallet grant: credit given by the provider as a promotion."
+    },
+    "quota.grant.subscription": {
+      "value": "Plan credit",
+      "comment": "Kind of a wallet grant: credit included in the subscription plan."
+    },
+    "quota.grant.purchased": {
+      "value": "Purchased credit",
+      "comment": "Kind of a wallet grant: credit the person bought."
+    },
+    "quota.grant.monthly": {
+      "value": "Monthly credit",
+      "comment": "Kind of a wallet grant: credit the provider renews every month."
+    },
+    "quota.grant.other": {
+      "value": "Other credit",
+      "comment": "Kind of a wallet grant the app does not recognise."
+    },
+    "quota.grant.usedUp": {
+      "value": "Used up",
+      "comment": "State of a wallet grant with nothing left."
+    },
+    "quota.grant.expired": {
+      "value": "Expired",
+      "comment": "State of a wallet grant whose expiry time has passed."
+    },
+    "quota.grant.more": {
+      "value": "{count, plural, one {# more grant} other {# more grants}}",
+      "comment": "Shown after the soonest-expiring wallet grant when the wallet holds further grants.",
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "quota.capacity.title": {
+      "value": "Whole window (estimate)",
+      "comment": "Label of the fact row that shows the estimated size of a whole quota window."
+    },
+    "quota.capacity.value": {
+      "value": "≈ {tokens} tokens · ≈ {cost}",
+      "comment": "Estimated size of a whole quota window; tokens is a compact number and cost a currency amount, both formatted by the client.",
+      "placeholders": {
+        "tokens": "string",
+        "cost": "string"
+      }
+    },
+    "quota.capacity.valueTokensOnly": {
+      "value": "≈ {tokens} tokens",
+      "comment": "Estimated size of a whole quota window when no cost is known; tokens is a compact number formatted by the client.",
+      "placeholders": {
+        "tokens": "string"
+      }
+    },
+    "quota.capacity.basis.device": {
+      "value": "{device}'s usage only",
+      "comment": "Basis of a window estimate: computed from the usage of one named device only.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "quota.capacity.basis.synced": {
+      "value": "Synced usage, from {device}",
+      "comment": "Basis of a window estimate: computed from usage synced across devices, published by the named device.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "quota.capacity.basis.authority": {
+      "value": "Account usage, from {device}",
+      "comment": "Basis of a window estimate: computed from the provider's own account-wide usage, published by the named device.",
+      "placeholders": {
+        "device": "string"
+      }
     }
   }
 }

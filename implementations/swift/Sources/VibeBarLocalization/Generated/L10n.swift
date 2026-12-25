@@ -3088,6 +3088,12 @@ public enum L10n {
                 L10nSupport.format("quota.amount.remaining", amount, total)
             }
 
+            /// Label of the fact row that shows a quota bucket's money amount.
+            ///
+            /// Key: `quota.amount.title`
+            /// en: "Amount"
+            public static var title: String { L10nSupport.string("quota.amount.title") }
+
             /// Quota amount display in used mode. Both amounts are preformatted strings.
             ///
             /// Key: `quota.amount.used`
@@ -3190,11 +3196,59 @@ public enum L10n {
             /// en: "An estimate based on attributable usage and quota increase since the latest refill. Actual capacity may be higher if usage is delayed or missing. Cost uses API list prices."
             public static var syncedHelp: String { L10nSupport.string("quota.capacity.syncedHelp") }
 
+            /// Label of the fact row that shows the estimated size of a whole quota window.
+            ///
+            /// Key: `quota.capacity.title`
+            /// en: "Whole window (estimate)"
+            public static var title: String { L10nSupport.string("quota.capacity.title") }
+
             /// Note shown with the synced capacity estimate when it includes usage from write-only devices with unverified subscription accounts.
             ///
             /// Key: `quota.capacity.unverifiedWriter`
             /// en: "Includes usage from write-only devices whose subscription account could not be verified."
             public static var unverifiedWriter: String { L10nSupport.string("quota.capacity.unverifiedWriter") }
+
+            /// Estimated size of a whole quota window; tokens is a compact number and cost a currency amount, both formatted by the client.
+            ///
+            /// Key: `quota.capacity.value`
+            /// en: "≈ {tokens} tokens · ≈ {cost}"
+            public static func value(tokens: String, cost: String) -> String {
+                L10nSupport.format("quota.capacity.value", tokens, cost)
+            }
+
+            /// Estimated size of a whole quota window when no cost is known; tokens is a compact number formatted by the client.
+            ///
+            /// Key: `quota.capacity.valueTokensOnly`
+            /// en: "≈ {tokens} tokens"
+            public static func valueTokensOnly(tokens: String) -> String {
+                L10nSupport.format("quota.capacity.valueTokensOnly", tokens)
+            }
+
+            public enum Basis {
+                /// Basis of a window estimate: computed from the provider's own account-wide usage, published by the named device.
+                ///
+                /// Key: `quota.capacity.basis.authority`
+                /// en: "Account usage, from {device}"
+                public static func authority(device: String) -> String {
+                    L10nSupport.format("quota.capacity.basis.authority", device)
+                }
+
+                /// Basis of a window estimate: computed from the usage of one named device only.
+                ///
+                /// Key: `quota.capacity.basis.device`
+                /// en: "{device}'s usage only"
+                public static func device(device: String) -> String {
+                    L10nSupport.format("quota.capacity.basis.device", device)
+                }
+
+                /// Basis of a window estimate: computed from usage synced across devices, published by the named device.
+                ///
+                /// Key: `quota.capacity.basis.synced`
+                /// en: "Synced usage, from {device}"
+                public static func synced(device: String) -> String {
+                    L10nSupport.format("quota.capacity.basis.synced", device)
+                }
+            }
         }
 
         public enum Chat {
@@ -4057,6 +4111,58 @@ public enum L10n {
             }
         }
 
+        public enum Grant {
+            /// State of a wallet grant whose expiry time has passed.
+            ///
+            /// Key: `quota.grant.expired`
+            /// en: "Expired"
+            public static var expired: String { L10nSupport.string("quota.grant.expired") }
+
+            /// Kind of a wallet grant: credit the provider renews every month.
+            ///
+            /// Key: `quota.grant.monthly`
+            /// en: "Monthly credit"
+            public static var monthly: String { L10nSupport.string("quota.grant.monthly") }
+
+            /// Shown after the soonest-expiring wallet grant when the wallet holds further grants.
+            ///
+            /// Key: `quota.grant.more`
+            /// en: "{count, plural, one {# more grant} other {# more grants}}"
+            public static func more(count: Int) -> String {
+                L10nSupport.localizedFormat("quota.grant.more", count)
+            }
+
+            /// Kind of a wallet grant the app does not recognise.
+            ///
+            /// Key: `quota.grant.other`
+            /// en: "Other credit"
+            public static var other: String { L10nSupport.string("quota.grant.other") }
+
+            /// Kind of a wallet grant: credit given by the provider as a promotion.
+            ///
+            /// Key: `quota.grant.promotional`
+            /// en: "Promotional credit"
+            public static var promotional: String { L10nSupport.string("quota.grant.promotional") }
+
+            /// Kind of a wallet grant: credit the person bought.
+            ///
+            /// Key: `quota.grant.purchased`
+            /// en: "Purchased credit"
+            public static var purchased: String { L10nSupport.string("quota.grant.purchased") }
+
+            /// Kind of a wallet grant: credit included in the subscription plan.
+            ///
+            /// Key: `quota.grant.subscription`
+            /// en: "Plan credit"
+            public static var subscription: String { L10nSupport.string("quota.grant.subscription") }
+
+            /// State of a wallet grant with nothing left.
+            ///
+            /// Key: `quota.grant.usedUp`
+            /// en: "Used up"
+            public static var usedUp: String { L10nSupport.string("quota.grant.usedUp") }
+        }
+
         public enum Group {
             /// Quota group covering every model on a plan
             ///
@@ -4697,6 +4803,28 @@ public enum L10n {
             /// Key: `quota.usedByProduct.title`
             /// en: "Used by product"
             public static var title: String { L10nSupport.string("quota.usedByProduct.title") }
+        }
+
+        public enum Wallet {
+            /// Label beside the balance of a provider's API (pay-as-you-go) wallet.
+            ///
+            /// Key: `quota.wallet.apiBalance`
+            /// en: "API balance"
+            public static var apiBalance: String { L10nSupport.string("quota.wallet.apiBalance") }
+
+            /// Label beside a wallet whose balance is negative; the amount is shown as a positive value.
+            ///
+            /// Key: `quota.wallet.owed`
+            /// en: "Owed"
+            public static var owed: String { L10nSupport.string("quota.wallet.owed") }
+
+            /// Breakdown under a wallet balance: the part the person paid for and the part the provider granted. Both are formatted currency or credit amounts.
+            ///
+            /// Key: `quota.wallet.parts`
+            /// en: "{paid} paid · {granted} granted"
+            public static func parts(paid: String, granted: String) -> String {
+                L10nSupport.format("quota.wallet.parts", paid, granted)
+            }
         }
 
         public enum Window {
@@ -22587,6 +22715,7 @@ enum L10nCatalogFacts {
         "quota.alert.usageThreshold.body",
         "quota.alert.usageThreshold.title",
         "quota.amount.remaining",
+        "quota.amount.title",
         "quota.amount.used",
         "quota.awaitingFirstObservation",
         "quota.bridge.empty",
@@ -22595,6 +22724,9 @@ enum L10nCatalogFacts {
         "quota.bridge.subtitleVersion",
         "quota.bridge.title",
         "quota.bucket.noResetInfo",
+        "quota.capacity.basis.authority",
+        "quota.capacity.basis.device",
+        "quota.capacity.basis.synced",
         "quota.capacity.estimate",
         "quota.capacity.estimateTokensOnly",
         "quota.capacity.help",
@@ -22602,7 +22734,10 @@ enum L10nCatalogFacts {
         "quota.capacity.syncedEstimate",
         "quota.capacity.syncedEstimateTokensOnly",
         "quota.capacity.syncedHelp",
+        "quota.capacity.title",
         "quota.capacity.unverifiedWriter",
+        "quota.capacity.value",
+        "quota.capacity.valueTokensOnly",
         "quota.chat.allowanceLearningHelp",
         "quota.chat.astraLimit",
         "quota.chat.astraReset",
@@ -22725,6 +22860,14 @@ enum L10nCatalogFacts {
         "quota.freshness.refreshFailedAgo",
         "quota.freshness.staleNeverUpdated",
         "quota.freshness.staleUpdatedAgo",
+        "quota.grant.expired",
+        "quota.grant.monthly",
+        "quota.grant.more",
+        "quota.grant.other",
+        "quota.grant.promotional",
+        "quota.grant.purchased",
+        "quota.grant.subscription",
+        "quota.grant.usedUp",
         "quota.group.allModels",
         "quota.group.daily",
         "quota.group.fiveHours",
@@ -22817,6 +22960,9 @@ enum L10nCatalogFacts {
         "quota.usedByProduct.belowOne",
         "quota.usedByProduct.title",
         "quota.usedPercent",
+        "quota.wallet.apiBalance",
+        "quota.wallet.owed",
+        "quota.wallet.parts",
         "quota.window.dayOfDays",
         "quota.window.elapsedOfWindow",
         "quota.window.notStarted",
@@ -25454,6 +25600,7 @@ enum L10nCatalogFacts {
         "popover.overview.devices.count",
         "quota.forecast.metric.comparableCycles",
         "quota.forecast.metric.recentIntervals",
+        "quota.grant.more",
         "quota.history.curveCount",
         "quota.history.providerCount",
         "quota.misc.independentCopies",
@@ -26021,6 +26168,7 @@ enum L10nCatalogFacts {
         "quota.alert.usageThreshold.body": 1,
         "quota.alert.usageThreshold.title": 3,
         "quota.amount.remaining": 2,
+        "quota.amount.title": 0,
         "quota.amount.used": 2,
         "quota.awaitingFirstObservation": 0,
         "quota.bridge.empty": 0,
@@ -26029,6 +26177,9 @@ enum L10nCatalogFacts {
         "quota.bridge.subtitleVersion": 1,
         "quota.bridge.title": 0,
         "quota.bucket.noResetInfo": 0,
+        "quota.capacity.basis.authority": 1,
+        "quota.capacity.basis.device": 1,
+        "quota.capacity.basis.synced": 1,
         "quota.capacity.estimate": 2,
         "quota.capacity.estimateTokensOnly": 1,
         "quota.capacity.help": 0,
@@ -26036,7 +26187,10 @@ enum L10nCatalogFacts {
         "quota.capacity.syncedEstimate": 2,
         "quota.capacity.syncedEstimateTokensOnly": 1,
         "quota.capacity.syncedHelp": 0,
+        "quota.capacity.title": 0,
         "quota.capacity.unverifiedWriter": 0,
+        "quota.capacity.value": 2,
+        "quota.capacity.valueTokensOnly": 1,
         "quota.chat.allowanceLearningHelp": 0,
         "quota.chat.astraLimit": 0,
         "quota.chat.astraReset": 0,
@@ -26159,6 +26313,14 @@ enum L10nCatalogFacts {
         "quota.freshness.refreshFailedAgo": 1,
         "quota.freshness.staleNeverUpdated": 0,
         "quota.freshness.staleUpdatedAgo": 1,
+        "quota.grant.expired": 0,
+        "quota.grant.monthly": 0,
+        "quota.grant.more": 1,
+        "quota.grant.other": 0,
+        "quota.grant.promotional": 0,
+        "quota.grant.purchased": 0,
+        "quota.grant.subscription": 0,
+        "quota.grant.usedUp": 0,
         "quota.group.allModels": 0,
         "quota.group.daily": 0,
         "quota.group.fiveHours": 0,
@@ -26251,6 +26413,9 @@ enum L10nCatalogFacts {
         "quota.usedByProduct.belowOne": 0,
         "quota.usedByProduct.title": 0,
         "quota.usedPercent": 1,
+        "quota.wallet.apiBalance": 0,
+        "quota.wallet.owed": 0,
+        "quota.wallet.parts": 2,
         "quota.window.dayOfDays": 3,
         "quota.window.elapsedOfWindow": 3,
         "quota.window.notStarted": 0,

@@ -1323,6 +1323,9 @@
 /* Quota amount display in remaining mode. Both amounts are preformatted strings. */
 "quota.amount.remaining" = "剩余 %1$@ / %2$@";
 
+/* Label of the fact row that shows a quota bucket's money amount. */
+"quota.amount.title" = "金额";
+
 /* Quota amount display in used mode. Both amounts are preformatted strings. */
 "quota.amount.used" = "已用 %1$@ / %2$@";
 
@@ -1347,6 +1350,15 @@
 /* Caption under a quota bar when the provider reported no reset time */
 "quota.bucket.noResetInfo" = "无重置信息";
 
+/* Basis of a window estimate: computed from the provider's own account-wide usage, published by the named device. */
+"quota.capacity.basis.authority" = "按账户用量，来自 %@";
+
+/* Basis of a window estimate: computed from the usage of one named device only. */
+"quota.capacity.basis.device" = "仅按 %@ 的用量";
+
+/* Basis of a window estimate: computed from usage synced across devices, published by the named device. */
+"quota.capacity.basis.synced" = "按同步用量，来自 %@";
+
 /* Window-size estimate under a quota bar; tokens is a compact number and cost a currency amount, both formatted by the client. */
 "quota.capacity.estimate" = "本窗口约 ≈ %1$@ tokens · ≈ %2$@（仅按本机用量估算）";
 
@@ -1368,8 +1380,17 @@
 /* Tooltip explaining how approximate whole-window capacity is calculated from synced usage and what may affect the estimate. */
 "quota.capacity.syncedHelp" = "按最近一次补满后可归属的用量和额度增量估算。如果用量延迟上报或缺失，实际额度可能更高。金额按 API 标价计算。";
 
+/* Label of the fact row that shows the estimated size of a whole quota window. */
+"quota.capacity.title" = "整窗额度（估算）";
+
 /* Note shown with the synced capacity estimate when it includes usage from write-only devices with unverified subscription accounts. */
 "quota.capacity.unverifiedWriter" = "包含订阅账户未经确认的只写设备用量。";
+
+/* Estimated size of a whole quota window; tokens is a compact number and cost a currency amount, both formatted by the client. */
+"quota.capacity.value" = "≈ %1$@ tokens · ≈ %2$@";
+
+/* Estimated size of a whole quota window when no cost is known; tokens is a compact number formatted by the client. */
+"quota.capacity.valueTokensOnly" = "≈ %@ tokens";
 
 /* ChatGPT Chat learned feature allowance display and settings. */
 "quota.chat.allowanceLearningHelp" = "额度会在重置后自动学习，套餐变更后重新学习。";
@@ -1731,6 +1752,27 @@
 /* Freshness badge; age is a very short span like 45s, 2m, 8h, 3d */
 "quota.freshness.staleUpdatedAgo" = "已过期 · %@前更新";
 
+/* State of a wallet grant whose expiry time has passed. */
+"quota.grant.expired" = "已过期";
+
+/* Kind of a wallet grant: credit the provider renews every month. */
+"quota.grant.monthly" = "每月赠额";
+
+/* Kind of a wallet grant the app does not recognise. */
+"quota.grant.other" = "其他额度";
+
+/* Kind of a wallet grant: credit given by the provider as a promotion. */
+"quota.grant.promotional" = "赠金";
+
+/* Kind of a wallet grant: credit the person bought. */
+"quota.grant.purchased" = "充值额度";
+
+/* Kind of a wallet grant: credit included in the subscription plan. */
+"quota.grant.subscription" = "套餐额度";
+
+/* State of a wallet grant with nothing left. */
+"quota.grant.usedUp" = "已用完";
+
 /* Quota group covering every model on a plan */
 "quota.group.allModels" = "全部模型";
 
@@ -1991,6 +2033,15 @@
 
 /* The forecast figure in Used mode, used inside the status line */
 "quota.usedPercent" = "已用 %lld%%";
+
+/* Label beside the balance of a provider's API (pay-as-you-go) wallet. */
+"quota.wallet.apiBalance" = "API 余额";
+
+/* Label beside a wallet whose balance is negative; the amount is shown as a positive value. */
+"quota.wallet.owed" = "欠款";
+
+/* Breakdown under a wallet balance: the part the person paid for and the part the provider granted. Both are formatted currency or credit amounts. */
+"quota.wallet.parts" = "充值 %1$@ · 赠送 %2$@";
 
 /* Window progress line for a window measured in whole days */
 "quota.window.dayOfDays" = "第 %1$lld/%2$lld 天 · %3$@";
