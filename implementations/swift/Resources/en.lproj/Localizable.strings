@@ -307,7 +307,7 @@
 "cost.refreshProvider" = "Refresh %@ cost";
 
 /* Empty cost card */
-"cost.spaceXAI.empty" = "No Grok or Cursor usage found yet.";
+"cost.spaceXAI.empty" = "No Grok or Grok Build usage found yet.";
 
 /* Card title; the company name is never translated */
 "cost.spaceXAI.title" = "SpaceXSI Cost";
@@ -979,7 +979,7 @@
 "onboarding.subscriptions.productLine.gemini" = "Gemini web · AntiGravity";
 
 /* Where this provider's quota can come from */
-"onboarding.subscriptions.productLine.grok" = "Grok CLI · grok.com · Cursor";
+"onboarding.subscriptions.productLine.grok" = "Grok Build · grok.com · cursor.com";
 
 /* Product line under Meta AI in the onboarding subscriptions list: its two SubProviders, the Muse Code CLI and Muse, the personal agent whose website and Mac app share one account. Replaces onboarding.subscriptions.productLine.muse, which named Muse Code only. */
 "onboarding.subscriptions.productLine.metaAI" = "Muse Code CLI · Muse (muse.ai, Muse app)";
@@ -1276,7 +1276,7 @@
 "popover.refreshGoogleAI" = "Refresh Gemini Web + AntiGravity";
 
 /* Tooltip on the SpaceXSI page's refresh button */
-"popover.refreshSpaceXAI" = "Refresh Grok + Cursor";
+"popover.refreshSpaceXAI" = "Refresh Grok + Grok Build";
 
 /* Tooltip on a page switcher button; page is the tab's own label */
 "popover.showPage" = "Show %@";
@@ -1482,8 +1482,14 @@
 /* ChatGPT Chat quota setup or quantity display; separate from Agentic quotas. */
 "quota.chat.used" = "%lld used";
 
+/* Credits that come with a subscription (ChatGPT credits, Claude extra usage and prepaid balance). Names the source switch in Settings and the balance row on a quota card. Always distinct from quota.wallet.apiBalance. */
+"quota.credits.subscription" = "Subscription credits";
+
 /* Caption under an empty reset-history strip explaining when a cycle is recorded */
 "quota.cycleRecordedOnRefill" = "A cycle is recorded when the quota refills";
+
+/* Shown where a saved mini window or custom canvas has nothing left to draw because every source it shows is switched off. */
+"quota.empty.hidden" = "Turned off in Settings";
 
 /* Empty state body; command is a CLI name such as codex or claude and is never translated */
 "quota.empty.needsLogin.detail" = "Run `%@ login` in your terminal, then refresh.";
@@ -5331,6 +5337,12 @@
 /* Caption under the privacy toggle */
 "settings.privacyModeDetail" = "Privacy mode keeps cost data off disk and clears local cost history, snapshots, and scan cache.";
 
+/* Context-menu command on a provider in the Settings sidebar. Opposite of settings.provider.show. */
+"settings.provider.hide" = "Hide this provider";
+
+/* Switch at the top of a company's Settings page, and on each provider in the setup assistant. Off hides the provider on every surface. */
+"settings.provider.show" = "Show this provider";
+
 /* Row label naming where one SubProvider's quota is read from, on a settings page that holds more than one; {provider} is the SubProvider name, e.g. Muse. */
 "settings.providerSource" = "%@ source";
 
@@ -5735,6 +5747,42 @@
 
 /* Tooltip on the toggle that removes a provider from the Overview */
 "settings.sidebar.hideFromOverview" = "Hide from Overview";
+
+/* Heading of the cursor.com cookie controls inside the Grok Build source. */
+"settings.sources.cursorSession" = "cursor.com session";
+
+/* Caption under settings.sources.cursorSession: what the cursor.com cookies are used for. */
+"settings.sources.cursorSessionHelp" = "Reads quota groups on older plans, Grok Bot when Grok cannot report it, and dashboard usage.";
+
+/* Caption under the list of data sources on a company's Settings page. */
+"settings.sources.help" = "Turning a source off hides it everywhere. Its sign-in and history are kept.";
+
+/* Button beside settings.sources.savedLayoutsOnly. */
+"settings.sources.hideInLayouts" = "Hide There Too";
+
+/* Status line of a source the signed-in account returned nothing for. */
+"settings.sources.notReported" = "Not reported for this account";
+
+/* Label of the field that takes the session token of platform.openai.com. It is not an API key. */
+"settings.sources.platformToken" = "OpenAI Platform session token";
+
+/* Caption under the OpenAI Platform session token field. {prefix} is the literal start of the token. */
+"settings.sources.platformTokenHelp" = "The token starting with %@ from a signed-in platform.openai.com session, not an API key. Stored in macOS Keychain.";
+
+/* Caption in the API credits source: unlike subscription quota, it is not fetched in the background while off. */
+"settings.sources.readWhileOn" = "Fetched only while this source is on.";
+
+/* Caption beside a company that was hidden before hiding applied to the menu bar, mini windows and E-ink panels. */
+"settings.sources.savedLayoutsOnly" = "Hidden, but still in layouts saved earlier";
+
+/* Caption in a source that has no sign-in of its own. {source} is the name of the source that has it. */
+"settings.sources.sharedSignIn" = "Read together with %@. Sign in under that source.";
+
+/* Names the source that is a subscription's usage windows, in the list of data sources on a company's Settings page. */
+"settings.sources.subscriptionQuota" = "Subscription quota";
+
+/* Heading of the list of data sources (subscription quota, credits, products) on a company's Settings page. */
+"settings.sources.title" = "Sources";
 
 /* Explanation on the SpaceXSI settings page */
 "settings.spaceXAIIntro" = "The SpaceXSI page combines Grok with Cursor. Grok reads `~/.grok/auth.json` or grok.com cookies; Cursor reads Cursor.app first, then cursor.com cookie slots. Grok Bot contributes quota, plus read-only sessions from its local cache — its cloud runs still add no token/cost rows.";

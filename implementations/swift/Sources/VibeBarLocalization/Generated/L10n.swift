@@ -747,7 +747,7 @@ public enum L10n {
             /// Empty cost card
             ///
             /// Key: `cost.spaceXAI.empty`
-            /// en: "No Grok or Cursor usage found yet."
+            /// en: "No Grok or Grok Build usage found yet."
             public static var empty: String { L10nSupport.string("cost.spaceXAI.empty") }
 
             /// Card title; the company name is never translated
@@ -2274,7 +2274,7 @@ public enum L10n {
                 /// Where this provider's quota can come from
                 ///
                 /// Key: `onboarding.subscriptions.productLine.grok`
-                /// en: "Grok CLI · grok.com · Cursor"
+                /// en: "Grok Build · grok.com · cursor.com"
                 public static var grok: String { L10nSupport.string("onboarding.subscriptions.productLine.grok") }
 
                 /// Product line under Meta AI in the onboarding subscriptions list: its two SubProviders, the Muse Code CLI and Muse, the personal agent whose website and Mac app share one account. Replaces onboarding.subscriptions.productLine.muse, which named Muse Code only.
@@ -2720,7 +2720,7 @@ public enum L10n {
         /// Tooltip on the SpaceXSI page's refresh button
         ///
         /// Key: `popover.refreshSpaceXAI`
-        /// en: "Refresh Grok + Cursor"
+        /// en: "Refresh Grok + Grok Build"
         public static var refreshSpaceXAI: String { L10nSupport.string("popover.refreshSpaceXAI") }
 
         /// Tooltip on a page switcher button; page is the tab's own label
@@ -3451,7 +3451,21 @@ public enum L10n {
             }
         }
 
+        public enum Credits {
+            /// Credits that come with a subscription (ChatGPT credits, Claude extra usage and prepaid balance). Names the source switch in Settings and the balance row on a quota card. Always distinct from quota.wallet.apiBalance.
+            ///
+            /// Key: `quota.credits.subscription`
+            /// en: "Subscription credits"
+            public static var subscription: String { L10nSupport.string("quota.credits.subscription") }
+        }
+
         public enum Empty {
+            /// Shown where a saved mini window or custom canvas has nothing left to draw because every source it shows is switched off.
+            ///
+            /// Key: `quota.empty.hidden`
+            /// en: "Turned off in Settings"
+            public static var hidden: String { L10nSupport.string("quota.empty.hidden") }
+
             public enum NeedsLogin {
                 /// Empty state body; command is a CLI name such as codex or claude and is never translated
                 ///
@@ -12265,6 +12279,20 @@ public enum L10n {
             }
         }
 
+        public enum Provider {
+            /// Context-menu command on a provider in the Settings sidebar. Opposite of settings.provider.show.
+            ///
+            /// Key: `settings.provider.hide`
+            /// en: "Hide this provider"
+            public static var hide: String { L10nSupport.string("settings.provider.hide") }
+
+            /// Switch at the top of a company's Settings page, and on each provider in the setup assistant. Off hides the provider on every surface.
+            ///
+            /// Key: `settings.provider.show`
+            /// en: "Show this provider"
+            public static var show: String { L10nSupport.string("settings.provider.show") }
+        }
+
         public enum QuotaAlerts {
             /// Note in Quota Alerts settings while demo mode is on.
             ///
@@ -13041,6 +13069,84 @@ public enum L10n {
             /// Key: `settings.sidebar.hideFromOverview`
             /// en: "Hide from Overview"
             public static var hideFromOverview: String { L10nSupport.string("settings.sidebar.hideFromOverview") }
+        }
+
+        public enum Sources {
+            /// Heading of the cursor.com cookie controls inside the Grok Build source.
+            ///
+            /// Key: `settings.sources.cursorSession`
+            /// en: "cursor.com session"
+            public static var cursorSession: String { L10nSupport.string("settings.sources.cursorSession") }
+
+            /// Caption under settings.sources.cursorSession: what the cursor.com cookies are used for.
+            ///
+            /// Key: `settings.sources.cursorSessionHelp`
+            /// en: "Reads quota groups on older plans, Grok Bot when Grok cannot report it, and dashboard usage."
+            public static var cursorSessionHelp: String { L10nSupport.string("settings.sources.cursorSessionHelp") }
+
+            /// Caption under the list of data sources on a company's Settings page.
+            ///
+            /// Key: `settings.sources.help`
+            /// en: "Turning a source off hides it everywhere. Its sign-in and history are kept."
+            public static var help: String { L10nSupport.string("settings.sources.help") }
+
+            /// Button beside settings.sources.savedLayoutsOnly.
+            ///
+            /// Key: `settings.sources.hideInLayouts`
+            /// en: "Hide There Too"
+            public static var hideInLayouts: String { L10nSupport.string("settings.sources.hideInLayouts") }
+
+            /// Status line of a source the signed-in account returned nothing for.
+            ///
+            /// Key: `settings.sources.notReported`
+            /// en: "Not reported for this account"
+            public static var notReported: String { L10nSupport.string("settings.sources.notReported") }
+
+            /// Label of the field that takes the session token of platform.openai.com. It is not an API key.
+            ///
+            /// Key: `settings.sources.platformToken`
+            /// en: "OpenAI Platform session token"
+            public static var platformToken: String { L10nSupport.string("settings.sources.platformToken") }
+
+            /// Caption under the OpenAI Platform session token field. {prefix} is the literal start of the token.
+            ///
+            /// Key: `settings.sources.platformTokenHelp`
+            /// en: "The token starting with {prefix} from a signed-in platform.openai.com session, not an API key. Stored in macOS Keychain."
+            public static func platformTokenHelp(`prefix`: String) -> String {
+                L10nSupport.format("settings.sources.platformTokenHelp", `prefix`)
+            }
+
+            /// Caption in the API credits source: unlike subscription quota, it is not fetched in the background while off.
+            ///
+            /// Key: `settings.sources.readWhileOn`
+            /// en: "Fetched only while this source is on."
+            public static var readWhileOn: String { L10nSupport.string("settings.sources.readWhileOn") }
+
+            /// Caption beside a company that was hidden before hiding applied to the menu bar, mini windows and E-ink panels.
+            ///
+            /// Key: `settings.sources.savedLayoutsOnly`
+            /// en: "Hidden, but still in layouts saved earlier"
+            public static var savedLayoutsOnly: String { L10nSupport.string("settings.sources.savedLayoutsOnly") }
+
+            /// Caption in a source that has no sign-in of its own. {source} is the name of the source that has it.
+            ///
+            /// Key: `settings.sources.sharedSignIn`
+            /// en: "Read together with {source}. Sign in under that source."
+            public static func sharedSignIn(source: String) -> String {
+                L10nSupport.format("settings.sources.sharedSignIn", source)
+            }
+
+            /// Names the source that is a subscription's usage windows, in the list of data sources on a company's Settings page.
+            ///
+            /// Key: `settings.sources.subscriptionQuota`
+            /// en: "Subscription quota"
+            public static var subscriptionQuota: String { L10nSupport.string("settings.sources.subscriptionQuota") }
+
+            /// Heading of the list of data sources (subscription quota, credits, products) on a company's Settings page.
+            ///
+            /// Key: `settings.sources.title`
+            /// en: "Sources"
+            public static var title: String { L10nSupport.string("settings.sources.title") }
         }
 
         public enum Terminal {
@@ -22878,7 +22984,9 @@ enum L10nCatalogFacts {
         "quota.chat.solLimit",
         "quota.chat.unknown",
         "quota.chat.used",
+        "quota.credits.subscription",
         "quota.cycleRecordedOnRefill",
+        "quota.empty.hidden",
         "quota.empty.needsLogin.detail",
         "quota.empty.network.detail",
         "quota.empty.noAccount.detail",
@@ -24193,6 +24301,8 @@ enum L10nCatalogFacts {
         "settings.privacyDetail",
         "settings.privacyMode",
         "settings.privacyModeDetail",
+        "settings.provider.hide",
+        "settings.provider.show",
         "settings.providerSource",
         "settings.quotaAlerts.demoMode",
         "settings.quotaAlerts.enable",
@@ -24328,6 +24438,18 @@ enum L10nCatalogFacts {
         "settings.sidebar.disableProvider",
         "settings.sidebar.enableProvider",
         "settings.sidebar.hideFromOverview",
+        "settings.sources.cursorSession",
+        "settings.sources.cursorSessionHelp",
+        "settings.sources.help",
+        "settings.sources.hideInLayouts",
+        "settings.sources.notReported",
+        "settings.sources.platformToken",
+        "settings.sources.platformTokenHelp",
+        "settings.sources.readWhileOn",
+        "settings.sources.savedLayoutsOnly",
+        "settings.sources.sharedSignIn",
+        "settings.sources.subscriptionQuota",
+        "settings.sources.title",
         "settings.spaceXAIIntro",
         "settings.subscriptionNameFormat",
         "settings.subscriptionNameFormatDetail",
@@ -26346,7 +26468,9 @@ enum L10nCatalogFacts {
         "quota.chat.solLimit": 0,
         "quota.chat.unknown": 0,
         "quota.chat.used": 1,
+        "quota.credits.subscription": 0,
         "quota.cycleRecordedOnRefill": 0,
+        "quota.empty.hidden": 0,
         "quota.empty.needsLogin.detail": 1,
         "quota.empty.network.detail": 0,
         "quota.empty.noAccount.detail": 0,
@@ -27661,6 +27785,8 @@ enum L10nCatalogFacts {
         "settings.privacyDetail": 0,
         "settings.privacyMode": 0,
         "settings.privacyModeDetail": 0,
+        "settings.provider.hide": 0,
+        "settings.provider.show": 0,
         "settings.providerSource": 1,
         "settings.quotaAlerts.demoMode": 0,
         "settings.quotaAlerts.enable": 0,
@@ -27796,6 +27922,18 @@ enum L10nCatalogFacts {
         "settings.sidebar.disableProvider": 0,
         "settings.sidebar.enableProvider": 0,
         "settings.sidebar.hideFromOverview": 0,
+        "settings.sources.cursorSession": 0,
+        "settings.sources.cursorSessionHelp": 0,
+        "settings.sources.help": 0,
+        "settings.sources.hideInLayouts": 0,
+        "settings.sources.notReported": 0,
+        "settings.sources.platformToken": 0,
+        "settings.sources.platformTokenHelp": 1,
+        "settings.sources.readWhileOn": 0,
+        "settings.sources.savedLayoutsOnly": 0,
+        "settings.sources.sharedSignIn": 1,
+        "settings.sources.subscriptionQuota": 0,
+        "settings.sources.title": 0,
         "settings.spaceXAIIntro": 0,
         "settings.subscriptionNameFormat": 0,
         "settings.subscriptionNameFormatDetail": 0,

@@ -516,7 +516,7 @@
       }
     },
     "cost.spaceXAI.empty": {
-      "value": "No Grok or Cursor usage found yet.",
+      "value": "No Grok or Grok Build usage found yet.",
       "comment": "Empty cost card"
     },
     "cost.spaceXAI.title": {
@@ -1497,7 +1497,7 @@
       "comment": "Where this provider's quota can come from"
     },
     "onboarding.subscriptions.productLine.grok": {
-      "value": "Grok CLI · grok.com · Cursor",
+      "value": "Grok Build · grok.com · cursor.com",
       "comment": "Where this provider's quota can come from"
     },
     "onboarding.subscriptions.productLine.muse": {
@@ -1771,7 +1771,7 @@
       "comment": "Tooltip on the Google AI page's refresh button; the SubProvider names are never translated"
     },
     "popover.refreshSpaceXAI": {
-      "value": "Refresh Grok + Cursor",
+      "value": "Refresh Grok + Grok Build",
       "comment": "Tooltip on the SpaceXSI page's refresh button"
     },
     "popover.showPage": {
@@ -15666,6 +15666,76 @@
       "placeholders": {
         "granted": "string"
       }
+    },
+    "quota.credits.subscription": {
+      "value": "Subscription credits",
+      "comment": "Credits that come with a subscription (ChatGPT credits, Claude extra usage and prepaid balance). Names the source switch in Settings and the balance row on a quota card. Always distinct from quota.wallet.apiBalance."
+    },
+    "quota.empty.hidden": {
+      "value": "Turned off in Settings",
+      "comment": "Shown where a saved mini window or custom canvas has nothing left to draw because every source it shows is switched off."
+    },
+    "settings.provider.show": {
+      "value": "Show this provider",
+      "comment": "Switch at the top of a company's Settings page, and on each provider in the setup assistant. Off hides the provider on every surface."
+    },
+    "settings.provider.hide": {
+      "value": "Hide this provider",
+      "comment": "Context-menu command on a provider in the Settings sidebar. Opposite of settings.provider.show."
+    },
+    "settings.sources.title": {
+      "value": "Sources",
+      "comment": "Heading of the list of data sources (subscription quota, credits, products) on a company's Settings page."
+    },
+    "settings.sources.subscriptionQuota": {
+      "value": "Subscription quota",
+      "comment": "Names the source that is a subscription's usage windows, in the list of data sources on a company's Settings page."
+    },
+    "settings.sources.help": {
+      "value": "Turning a source off hides it everywhere. Its sign-in and history are kept.",
+      "comment": "Caption under the list of data sources on a company's Settings page."
+    },
+    "settings.sources.readWhileOn": {
+      "value": "Fetched only while this source is on.",
+      "comment": "Caption in the API credits source: unlike subscription quota, it is not fetched in the background while off."
+    },
+    "settings.sources.sharedSignIn": {
+      "value": "Read together with {source}. Sign in under that source.",
+      "comment": "Caption in a source that has no sign-in of its own. {source} is the name of the source that has it.",
+      "placeholders": {
+        "source": "string"
+      }
+    },
+    "settings.sources.notReported": {
+      "value": "Not reported for this account",
+      "comment": "Status line of a source the signed-in account returned nothing for."
+    },
+    "settings.sources.savedLayoutsOnly": {
+      "value": "Hidden, but still in layouts saved earlier",
+      "comment": "Caption beside a company that was hidden before hiding applied to the menu bar, mini windows and E-ink panels."
+    },
+    "settings.sources.hideInLayouts": {
+      "value": "Hide There Too",
+      "comment": "Button beside settings.sources.savedLayoutsOnly."
+    },
+    "settings.sources.platformToken": {
+      "value": "OpenAI Platform session token",
+      "comment": "Label of the field that takes the session token of platform.openai.com. It is not an API key."
+    },
+    "settings.sources.platformTokenHelp": {
+      "value": "The token starting with {prefix} from a signed-in platform.openai.com session, not an API key. Stored in macOS Keychain.",
+      "comment": "Caption under the OpenAI Platform session token field. {prefix} is the literal start of the token.",
+      "placeholders": {
+        "prefix": "string"
+      }
+    },
+    "settings.sources.cursorSession": {
+      "value": "cursor.com session",
+      "comment": "Heading of the cursor.com cookie controls inside the Grok Build source."
+    },
+    "settings.sources.cursorSessionHelp": {
+      "value": "Reads quota groups on older plans, Grok Bot when Grok cannot report it, and dashboard usage.",
+      "comment": "Caption under settings.sources.cursorSession: what the cursor.com cookies are used for."
     }
   }
 }
