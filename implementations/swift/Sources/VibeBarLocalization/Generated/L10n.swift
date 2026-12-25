@@ -4171,6 +4171,22 @@ public enum L10n {
             /// Key: `quota.grant.usedUp`
             /// en: "Used up"
             public static var usedUp: String { L10nSupport.string("quota.grant.usedUp") }
+
+            public enum Forecast {
+                /// Prediction below an API credit grant bar. The remaining value is a formatted balance or a percentage when amounts are hidden.
+                ///
+                /// Key: `quota.grant.forecast.remaining`
+                /// en: "Projected to have {remaining} at expiry"
+                public static func remaining(remaining: String) -> String {
+                    L10nSupport.format("quota.grant.forecast.remaining", remaining)
+                }
+
+                /// Prediction below an API credit grant bar when recent consumption would exhaust the grant before its expiry date.
+                ///
+                /// Key: `quota.grant.forecast.runsOut`
+                /// en: "Projected to run out before expiry"
+                public static var runsOut: String { L10nSupport.string("quota.grant.forecast.runsOut") }
+            }
         }
 
         public enum Group {
@@ -22920,6 +22936,8 @@ enum L10nCatalogFacts {
         "quota.freshness.staleNeverUpdated",
         "quota.freshness.staleUpdatedAgo",
         "quota.grant.expired",
+        "quota.grant.forecast.remaining",
+        "quota.grant.forecast.runsOut",
         "quota.grant.monthly",
         "quota.grant.more",
         "quota.grant.other",
@@ -26381,6 +26399,8 @@ enum L10nCatalogFacts {
         "quota.freshness.staleNeverUpdated": 0,
         "quota.freshness.staleUpdatedAgo": 1,
         "quota.grant.expired": 0,
+        "quota.grant.forecast.remaining": 1,
+        "quota.grant.forecast.runsOut": 0,
         "quota.grant.monthly": 0,
         "quota.grant.more": 1,
         "quota.grant.other": 0,

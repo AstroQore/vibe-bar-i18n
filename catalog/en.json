@@ -15527,6 +15527,17 @@
       "value": "Used up",
       "comment": "State of a wallet grant with nothing left."
     },
+    "quota.grant.forecast.remaining": {
+      "value": "Projected to have {remaining} at expiry",
+      "comment": "Prediction below an API credit grant bar. The remaining value is a formatted balance or a percentage when amounts are hidden.",
+      "placeholders": {
+        "remaining": "string"
+      }
+    },
+    "quota.grant.forecast.runsOut": {
+      "value": "Projected to run out before expiry",
+      "comment": "Prediction below an API credit grant bar when recent consumption would exhaust the grant before its expiry date."
+    },
     "quota.grant.expired": {
       "value": "Expired",
       "comment": "State of a wallet grant whose expiry time has passed."
