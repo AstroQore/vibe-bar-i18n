@@ -172,6 +172,20 @@
 			<string>%lld 段</string>
 		</dict>
 	</dict>
+	<key>quota.grant.more</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>另有 %lld 笔赠额</string>
+		</dict>
+	</dict>
 	<key>quota.history.curveCount</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
