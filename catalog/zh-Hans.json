@@ -9898,6 +9898,60 @@
     },
     "settings.cookies.import.saved": {
       "value": "已从 {source} 导入 {site} 的登录会话。"
+    },
+    "quota.amount.title": {
+      "value": "金额"
+    },
+    "quota.wallet.apiBalance": {
+      "value": "API 余额"
+    },
+    "quota.wallet.owed": {
+      "value": "欠款"
+    },
+    "quota.wallet.parts": {
+      "value": "充值 {paid} · 赠送 {granted}"
+    },
+    "quota.grant.promotional": {
+      "value": "赠金"
+    },
+    "quota.grant.subscription": {
+      "value": "套餐额度"
+    },
+    "quota.grant.purchased": {
+      "value": "充值额度"
+    },
+    "quota.grant.monthly": {
+      "value": "每月赠额"
+    },
+    "quota.grant.other": {
+      "value": "其他额度"
+    },
+    "quota.grant.usedUp": {
+      "value": "已用完"
+    },
+    "quota.grant.expired": {
+      "value": "已过期"
+    },
+    "quota.grant.more": {
+      "value": "{count, plural, other {另有 # 笔额度}}"
+    },
+    "quota.capacity.title": {
+      "value": "整窗额度（估算）"
+    },
+    "quota.capacity.value": {
+      "value": "≈ {tokens} tokens · ≈ {cost}"
+    },
+    "quota.capacity.valueTokensOnly": {
+      "value": "≈ {tokens} tokens"
+    },
+    "quota.capacity.basis.device": {
+      "value": "仅按 {device} 的用量"
+    },
+    "quota.capacity.basis.synced": {
+      "value": "按同步用量，来自 {device}"
+    },
+    "quota.capacity.basis.authority": {
+      "value": "按账户用量，来自 {device}"
     }
   }
 }

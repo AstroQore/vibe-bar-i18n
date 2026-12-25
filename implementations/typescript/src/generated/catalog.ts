@@ -462,6 +462,7 @@ export type MessageKey =
   | "quota.alert.usageThreshold.body"
   | "quota.alert.usageThreshold.title"
   | "quota.amount.remaining"
+  | "quota.amount.title"
   | "quota.amount.used"
   | "quota.awaitingFirstObservation"
   | "quota.bridge.empty"
@@ -470,6 +471,9 @@ export type MessageKey =
   | "quota.bridge.subtitleVersion"
   | "quota.bridge.title"
   | "quota.bucket.noResetInfo"
+  | "quota.capacity.basis.authority"
+  | "quota.capacity.basis.device"
+  | "quota.capacity.basis.synced"
   | "quota.capacity.estimate"
   | "quota.capacity.estimateTokensOnly"
   | "quota.capacity.help"
@@ -477,7 +481,10 @@ export type MessageKey =
   | "quota.capacity.syncedEstimate"
   | "quota.capacity.syncedEstimateTokensOnly"
   | "quota.capacity.syncedHelp"
+  | "quota.capacity.title"
   | "quota.capacity.unverifiedWriter"
+  | "quota.capacity.value"
+  | "quota.capacity.valueTokensOnly"
   | "quota.chat.allowanceLearningHelp"
   | "quota.chat.astraLimit"
   | "quota.chat.astraReset"
@@ -600,6 +607,14 @@ export type MessageKey =
   | "quota.freshness.refreshFailedAgo"
   | "quota.freshness.staleNeverUpdated"
   | "quota.freshness.staleUpdatedAgo"
+  | "quota.grant.expired"
+  | "quota.grant.monthly"
+  | "quota.grant.more"
+  | "quota.grant.other"
+  | "quota.grant.promotional"
+  | "quota.grant.purchased"
+  | "quota.grant.subscription"
+  | "quota.grant.usedUp"
   | "quota.group.allModels"
   | "quota.group.daily"
   | "quota.group.fiveHours"
@@ -692,6 +707,9 @@ export type MessageKey =
   | "quota.usedByProduct.belowOne"
   | "quota.usedByProduct.title"
   | "quota.usedPercent"
+  | "quota.wallet.apiBalance"
+  | "quota.wallet.owed"
+  | "quota.wallet.parts"
   | "quota.window.dayOfDays"
   | "quota.window.elapsedOfWindow"
   | "quota.window.notStarted"
@@ -3767,6 +3785,7 @@ export interface MessageParams {
   "quota.alert.usageThreshold.body": { "threshold": number };
   "quota.alert.usageThreshold.title": { "provider": string; "window": string; "percent": number };
   "quota.amount.remaining": { "amount": string; "total": string };
+  "quota.amount.title": undefined;
   "quota.amount.used": { "amount": string; "total": string };
   "quota.awaitingFirstObservation": undefined;
   "quota.bridge.empty": undefined;
@@ -3775,6 +3794,9 @@ export interface MessageParams {
   "quota.bridge.subtitleVersion": { "version": string };
   "quota.bridge.title": undefined;
   "quota.bucket.noResetInfo": undefined;
+  "quota.capacity.basis.authority": { "device": string };
+  "quota.capacity.basis.device": { "device": string };
+  "quota.capacity.basis.synced": { "device": string };
   "quota.capacity.estimate": { "tokens": string; "cost": string };
   "quota.capacity.estimateTokensOnly": { "tokens": string };
   "quota.capacity.help": undefined;
@@ -3782,7 +3804,10 @@ export interface MessageParams {
   "quota.capacity.syncedEstimate": { "tokens": string; "cost": string };
   "quota.capacity.syncedEstimateTokensOnly": { "tokens": string };
   "quota.capacity.syncedHelp": undefined;
+  "quota.capacity.title": undefined;
   "quota.capacity.unverifiedWriter": undefined;
+  "quota.capacity.value": { "tokens": string; "cost": string };
+  "quota.capacity.valueTokensOnly": { "tokens": string };
   "quota.chat.allowanceLearningHelp": undefined;
   "quota.chat.astraLimit": undefined;
   "quota.chat.astraReset": undefined;
@@ -3905,6 +3930,14 @@ export interface MessageParams {
   "quota.freshness.refreshFailedAgo": { "age": string };
   "quota.freshness.staleNeverUpdated": undefined;
   "quota.freshness.staleUpdatedAgo": { "age": string };
+  "quota.grant.expired": undefined;
+  "quota.grant.monthly": undefined;
+  "quota.grant.more": { "count": number };
+  "quota.grant.other": undefined;
+  "quota.grant.promotional": undefined;
+  "quota.grant.purchased": undefined;
+  "quota.grant.subscription": undefined;
+  "quota.grant.usedUp": undefined;
   "quota.group.allModels": undefined;
   "quota.group.daily": undefined;
   "quota.group.fiveHours": undefined;
@@ -3997,6 +4030,9 @@ export interface MessageParams {
   "quota.usedByProduct.belowOne": undefined;
   "quota.usedByProduct.title": undefined;
   "quota.usedPercent": { "percent": number };
+  "quota.wallet.apiBalance": undefined;
+  "quota.wallet.owed": undefined;
+  "quota.wallet.parts": { "paid": string; "granted": string };
   "quota.window.dayOfDays": { "day": number; "total": number; "value": string };
   "quota.window.elapsedOfWindow": { "elapsed": string; "window": string; "value": string };
   "quota.window.notStarted": undefined;
@@ -7073,6 +7109,7 @@ export const messages: {
     "quota.alert.usageThreshold.body": "Past your {threshold}% alert.",
     "quota.alert.usageThreshold.title": "{provider}: {window} {percent}% used",
     "quota.amount.remaining": "{amount} / {total} remaining",
+    "quota.amount.title": "Amount",
     "quota.amount.used": "{amount} / {total} used",
     "quota.awaitingFirstObservation": "Waiting for the first quota observation",
     "quota.bridge.empty": "No enabled CodexBar-only provider returned a quota window. Overlapping providers remain on Vibe Bar's native cards.",
@@ -7081,6 +7118,9 @@ export const messages: {
     "quota.bridge.subtitleVersion": "CodexBar {version} · read-only",
     "quota.bridge.title": "CodexBar Bridge",
     "quota.bucket.noResetInfo": "No reset info",
+    "quota.capacity.basis.authority": "Account usage, from {device}",
+    "quota.capacity.basis.device": "{device}'s usage only",
+    "quota.capacity.basis.synced": "Synced usage, from {device}",
     "quota.capacity.estimate": "Whole window ≈ {tokens} tokens · ≈ {cost} (this Mac's usage only)",
     "quota.capacity.estimateTokensOnly": "Whole window ≈ {tokens} tokens (this Mac's usage only)",
     "quota.capacity.help": "Requests this Mac logged since the window began, divided by the share of the window used, at API list prices. Use on the web, in the desktop app, in cloud tasks or on other machines draws on the same allowance unseen, so the real window is at least this large.",
@@ -7088,7 +7128,10 @@ export const messages: {
     "quota.capacity.syncedEstimate": "Whole-window estimate from synced usage · ≈ {tokens} tokens · ≈ {cost}",
     "quota.capacity.syncedEstimateTokensOnly": "Whole-window estimate from synced usage · ≈ {tokens} tokens",
     "quota.capacity.syncedHelp": "An estimate based on attributable usage and quota increase since the latest refill. Actual capacity may be higher if usage is delayed or missing. Cost uses API list prices.",
+    "quota.capacity.title": "Whole window (estimate)",
     "quota.capacity.unverifiedWriter": "Includes usage from write-only devices whose subscription account could not be verified.",
+    "quota.capacity.value": "≈ {tokens} tokens · ≈ {cost}",
+    "quota.capacity.valueTokensOnly": "≈ {tokens} tokens",
     "quota.chat.allowanceLearningHelp": "Allowances are learned after resets. Changing your plan starts learning again.",
     "quota.chat.astraLimit": "GPT-6 Pro weekly limit",
     "quota.chat.astraReset": "Set GPT-6 Pro reset time",
@@ -7211,6 +7254,14 @@ export const messages: {
     "quota.freshness.refreshFailedAgo": "Refresh failed {age} ago",
     "quota.freshness.staleNeverUpdated": "Stale · never updated",
     "quota.freshness.staleUpdatedAgo": "Stale · updated {age} ago",
+    "quota.grant.expired": "Expired",
+    "quota.grant.monthly": "Monthly credit",
+    "quota.grant.more": "{count, plural, one {# more grant} other {# more grants}}",
+    "quota.grant.other": "Other credit",
+    "quota.grant.promotional": "Promotional credit",
+    "quota.grant.purchased": "Purchased credit",
+    "quota.grant.subscription": "Plan credit",
+    "quota.grant.usedUp": "Used up",
     "quota.group.allModels": "All Models",
     "quota.group.daily": "Daily",
     "quota.group.fiveHours": "5 Hours",
@@ -7303,6 +7354,9 @@ export const messages: {
     "quota.usedByProduct.belowOne": "<1%",
     "quota.usedByProduct.title": "Used by product",
     "quota.usedPercent": "{percent}% used",
+    "quota.wallet.apiBalance": "API balance",
+    "quota.wallet.owed": "Owed",
+    "quota.wallet.parts": "{paid} paid · {granted} granted",
     "quota.window.dayOfDays": "Day {day} of {total} · {value}",
     "quota.window.elapsedOfWindow": "{elapsed} of {window} · {value}",
     "quota.window.notStarted": "Not started · starts on first use",
@@ -10374,6 +10428,7 @@ export const messages: {
     "quota.alert.usageThreshold.body": "已超过你设置的 {threshold}% 提醒线。",
     "quota.alert.usageThreshold.title": "{provider}：{window} 已用 {percent}%",
     "quota.amount.remaining": "剩余 {amount} / {total}",
+    "quota.amount.title": "金额",
     "quota.amount.used": "已用 {amount} / {total}",
     "quota.awaitingFirstObservation": "等待首次额度观测",
     "quota.bridge.empty": "没有仅存在于 CodexBar 的厂商返回额度窗口。重叠的厂商仍显示在 Vibe Bar 自己的卡片上。",
@@ -10382,6 +10437,9 @@ export const messages: {
     "quota.bridge.subtitleVersion": "CodexBar {version} · 只读",
     "quota.bridge.title": "CodexBar 桥接",
     "quota.bucket.noResetInfo": "无重置信息",
+    "quota.capacity.basis.authority": "按账户用量，来自 {device}",
+    "quota.capacity.basis.device": "仅按 {device} 的用量",
+    "quota.capacity.basis.synced": "按同步用量，来自 {device}",
     "quota.capacity.estimate": "本窗口约 ≈ {tokens} tokens · ≈ {cost}（仅按本机用量估算）",
     "quota.capacity.estimateTokensOnly": "本窗口约 ≈ {tokens} tokens（仅按本机用量估算）",
     "quota.capacity.help": "按窗口开始以来本机记录的请求量除以已用比例估算，花费按 API 列表价折算。网页端、桌面应用、云端任务或其他电脑的用量也消耗同一额度但这里看不到，所以实际窗口至少有这么大。",
@@ -10389,7 +10447,10 @@ export const messages: {
     "quota.capacity.syncedEstimate": "按同步用量估算的整窗额度 · ≈ {tokens} tokens · ≈ {cost}",
     "quota.capacity.syncedEstimateTokensOnly": "按同步用量估算的整窗额度 · ≈ {tokens} tokens",
     "quota.capacity.syncedHelp": "按最近一次补满后可归属的用量和额度增量估算。如果用量延迟上报或缺失，实际额度可能更高。金额按 API 标价计算。",
+    "quota.capacity.title": "整窗额度（估算）",
     "quota.capacity.unverifiedWriter": "包含订阅账户未经确认的只写设备用量。",
+    "quota.capacity.value": "≈ {tokens} tokens · ≈ {cost}",
+    "quota.capacity.valueTokensOnly": "≈ {tokens} tokens",
     "quota.chat.allowanceLearningHelp": "额度会在重置后自动学习，套餐变更后重新学习。",
     "quota.chat.astraLimit": "GPT-6 Pro 每周上限",
     "quota.chat.astraReset": "设置 GPT-6 Pro 重置时间",
@@ -10512,6 +10573,14 @@ export const messages: {
     "quota.freshness.refreshFailedAgo": "{age}前刷新失败",
     "quota.freshness.staleNeverUpdated": "已过期 · 从未更新",
     "quota.freshness.staleUpdatedAgo": "已过期 · {age}前更新",
+    "quota.grant.expired": "已过期",
+    "quota.grant.monthly": "每月赠额",
+    "quota.grant.more": "{count, plural, other {另有 # 笔额度}}",
+    "quota.grant.other": "其他额度",
+    "quota.grant.promotional": "赠金",
+    "quota.grant.purchased": "充值额度",
+    "quota.grant.subscription": "套餐额度",
+    "quota.grant.usedUp": "已用完",
     "quota.group.allModels": "全部模型",
     "quota.group.daily": "每日",
     "quota.group.fiveHours": "5 小时",
@@ -10604,6 +10673,9 @@ export const messages: {
     "quota.usedByProduct.belowOne": "<1%",
     "quota.usedByProduct.title": "按产品用量",
     "quota.usedPercent": "已用 {percent}%",
+    "quota.wallet.apiBalance": "API 余额",
+    "quota.wallet.owed": "欠款",
+    "quota.wallet.parts": "充值 {paid} · 赠送 {granted}",
     "quota.window.dayOfDays": "第 {day}/{total} 天 · {value}",
     "quota.window.elapsedOfWindow": "{window} 已过 {elapsed} · {value}",
     "quota.window.notStarted": "未开始 · 首次使用后开始计时",

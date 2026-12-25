@@ -1317,6 +1317,9 @@
 /* Quota amount display in remaining mode. Both amounts are preformatted strings. */
 "quota.amount.remaining" = "%1$@ / %2$@ remaining";
 
+/* Label of the fact row that shows a quota bucket's money amount. */
+"quota.amount.title" = "Amount";
+
 /* Quota amount display in used mode. Both amounts are preformatted strings. */
 "quota.amount.used" = "%1$@ / %2$@ used";
 
@@ -1341,6 +1344,15 @@
 /* Caption under a quota bar when the provider reported no reset time */
 "quota.bucket.noResetInfo" = "No reset info";
 
+/* Basis of a window estimate: computed from the provider's own account-wide usage, published by the named device. */
+"quota.capacity.basis.authority" = "Account usage, from %@";
+
+/* Basis of a window estimate: computed from the usage of one named device only. */
+"quota.capacity.basis.device" = "%@'s usage only";
+
+/* Basis of a window estimate: computed from usage synced across devices, published by the named device. */
+"quota.capacity.basis.synced" = "Synced usage, from %@";
+
 /* Window-size estimate under a quota bar; tokens is a compact number and cost a currency amount, both formatted by the client. */
 "quota.capacity.estimate" = "Whole window ≈ %1$@ tokens · ≈ %2$@ (this Mac's usage only)";
 
@@ -1362,8 +1374,17 @@
 /* Tooltip explaining how approximate whole-window capacity is calculated from synced usage and what may affect the estimate. */
 "quota.capacity.syncedHelp" = "An estimate based on attributable usage and quota increase since the latest refill. Actual capacity may be higher if usage is delayed or missing. Cost uses API list prices.";
 
+/* Label of the fact row that shows the estimated size of a whole quota window. */
+"quota.capacity.title" = "Whole window (estimate)";
+
 /* Note shown with the synced capacity estimate when it includes usage from write-only devices with unverified subscription accounts. */
 "quota.capacity.unverifiedWriter" = "Includes usage from write-only devices whose subscription account could not be verified.";
+
+/* Estimated size of a whole quota window; tokens is a compact number and cost a currency amount, both formatted by the client. */
+"quota.capacity.value" = "≈ %1$@ tokens · ≈ %2$@";
+
+/* Estimated size of a whole quota window when no cost is known; tokens is a compact number formatted by the client. */
+"quota.capacity.valueTokensOnly" = "≈ %@ tokens";
 
 /* ChatGPT Chat learned feature allowance display and settings. */
 "quota.chat.allowanceLearningHelp" = "Allowances are learned after resets. Changing your plan starts learning again.";
@@ -1725,6 +1746,27 @@
 /* Freshness badge; age is a very short span like 45s, 2m, 8h, 3d */
 "quota.freshness.staleUpdatedAgo" = "Stale · updated %@ ago";
 
+/* State of a wallet grant whose expiry time has passed. */
+"quota.grant.expired" = "Expired";
+
+/* Kind of a wallet grant: credit the provider renews every month. */
+"quota.grant.monthly" = "Monthly credit";
+
+/* Kind of a wallet grant the app does not recognise. */
+"quota.grant.other" = "Other credit";
+
+/* Kind of a wallet grant: credit given by the provider as a promotion. */
+"quota.grant.promotional" = "Promotional credit";
+
+/* Kind of a wallet grant: credit the person bought. */
+"quota.grant.purchased" = "Purchased credit";
+
+/* Kind of a wallet grant: credit included in the subscription plan. */
+"quota.grant.subscription" = "Plan credit";
+
+/* State of a wallet grant with nothing left. */
+"quota.grant.usedUp" = "Used up";
+
 /* Quota group covering every model on a plan */
 "quota.group.allModels" = "All Models";
 
@@ -1985,6 +2027,15 @@
 
 /* The forecast figure in Used mode, used inside the status line */
 "quota.usedPercent" = "%lld%% used";
+
+/* Label beside the balance of a provider's API (pay-as-you-go) wallet. */
+"quota.wallet.apiBalance" = "API balance";
+
+/* Label beside a wallet whose balance is negative; the amount is shown as a positive value. */
+"quota.wallet.owed" = "Owed";
+
+/* Breakdown under a wallet balance: the part the person paid for and the part the provider granted. Both are formatted currency or credit amounts. */
+"quota.wallet.parts" = "%1$@ paid · %2$@ granted";
 
 /* Window progress line for a window measured in whole days */
 "quota.window.dayOfDays" = "Day %1$lld of %2$lld · %3$@";
