@@ -6799,7 +6799,7 @@ export const messages: {
     "cost.topModel.share": "{percent}% share",
     "cost.topModel.title": "TOP MODEL",
     "error.credentialRejected": "Credential rejected",
-    "error.exitRegion.blocked": "Not refreshed: this provider sees you in {country}, and only {allowed} is allowed.",
+    "error.exitRegion.blocked": "Not refreshed: this provider sees you in {country}. Allowed: {allowed}.",
     "error.exitRegion.unknown": "Not refreshed: the exit region could not be confirmed. Allowed: {allowed}.",
     "error.keychainRemove": "Could not confirm key removal from Keychain; try again.",
     "error.keychainSave": "Could not save to your Keychain.",

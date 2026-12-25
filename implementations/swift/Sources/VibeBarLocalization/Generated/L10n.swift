@@ -905,7 +905,7 @@ public enum L10n {
             /// Card message when the exit region check refused a refresh. Nothing was sent to the provider. {country} is one ISO country code, {allowed} a comma-separated list of them.
             ///
             /// Key: `error.exitRegion.blocked`
-            /// en: "Not refreshed: this provider sees you in {country}, and only {allowed} is allowed."
+            /// en: "Not refreshed: this provider sees you in {country}. Allowed: {allowed}."
             public static func blocked(country: String, allowed: String) -> String {
                 L10nSupport.format("error.exitRegion.blocked", country, allowed)
             }

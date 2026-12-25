@@ -346,7 +346,7 @@
 "error.credentialRejected" = "Credential rejected";
 
 /* Card message when the exit region check refused a refresh. Nothing was sent to the provider. {country} is one ISO country code, {allowed} a comma-separated list of them. */
-"error.exitRegion.blocked" = "Not refreshed: this provider sees you in %1$@, and only %2$@ is allowed.";
+"error.exitRegion.blocked" = "Not refreshed: this provider sees you in %1$@. Allowed: %2$@.";
 
 /* Card message when the exit region check got no usable country, so nothing was sent to the provider. {allowed} is a comma-separated list of ISO country codes. */
 "error.exitRegion.unknown" = "Not refreshed: the exit region could not be confirmed. Allowed: %@.";

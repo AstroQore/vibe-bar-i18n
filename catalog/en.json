@@ -15571,7 +15571,7 @@
       }
     },
     "error.exitRegion.blocked": {
-      "value": "Not refreshed: this provider sees you in {country}, and only {allowed} is allowed.",
+      "value": "Not refreshed: this provider sees you in {country}. Allowed: {allowed}.",
       "comment": "Card message when the exit region check refused a refresh. Nothing was sent to the provider. {country} is one ISO country code, {allowed} a comma-separated list of them.",
       "placeholders": {
         "country": "string",
