@@ -133,6 +133,7 @@ export type MessageKey =
   | "cost.title"
   | "cost.topModel.share"
   | "cost.topModel.title"
+  | "error.consoleAccessProtection"
   | "error.credentialRejected"
   | "error.exitRegion.blocked"
   | "error.exitRegion.unknown"
@@ -1638,6 +1639,7 @@ export type MessageKey =
   | "settings.misc.prompt.openCodeGo"
   | "settings.misc.prompt.openRouter"
   | "settings.misc.prompt.openRouterHost"
+  | "settings.misc.prompt.typeSafe"
   | "settings.misc.prompt.warp"
   | "settings.misc.prompt.workspace"
   | "settings.misc.prompt.zai"
@@ -3465,6 +3467,7 @@ export interface MessageParams {
   "cost.title": undefined;
   "cost.topModel.share": { "percent": number };
   "cost.topModel.title": undefined;
+  "error.consoleAccessProtection": undefined;
   "error.credentialRejected": undefined;
   "error.exitRegion.blocked": { "country": string; "allowed": string };
   "error.exitRegion.unknown": { "allowed": string };
@@ -4970,6 +4973,7 @@ export interface MessageParams {
   "settings.misc.prompt.openCodeGo": undefined;
   "settings.misc.prompt.openRouter": undefined;
   "settings.misc.prompt.openRouterHost": undefined;
+  "settings.misc.prompt.typeSafe": undefined;
   "settings.misc.prompt.warp": undefined;
   "settings.misc.prompt.workspace": undefined;
   "settings.misc.prompt.zai": undefined;
@@ -6798,6 +6802,7 @@ export const messages: {
     "cost.title": "Cost",
     "cost.topModel.share": "{percent}% share",
     "cost.topModel.title": "TOP MODEL",
+    "error.consoleAccessProtection": "The site's access protection blocked this request. This is unrelated to sign-in. Open the console in your browser, then try again.",
     "error.credentialRejected": "Credential rejected",
     "error.exitRegion.blocked": "Not refreshed: this provider sees you in {country}. Allowed: {allowed}.",
     "error.exitRegion.unknown": "Not refreshed: the exit region could not be confirmed. Allowed: {allowed}.",
@@ -8303,6 +8308,7 @@ export const messages: {
     "settings.misc.prompt.openCodeGo": "OpenCode Go API key",
     "settings.misc.prompt.openRouter": "Paste OpenRouter API key (sk-or-v1-...)",
     "settings.misc.prompt.openRouterHost": "OpenRouter API URL (optional, defaults to https://openrouter.ai/api/v1)",
+    "settings.misc.prompt.typeSafe": "Paste the console.typesafe.ai Cookie header",
     "settings.misc.prompt.warp": "Paste Warp API key (wk-...)",
     "settings.misc.prompt.workspace": "Workspace ID or URL (optional, wrk_... or /workspace/wrk_.../go)",
     "settings.misc.prompt.zai": "Paste Z.ai API key (zai-...)",
@@ -10126,6 +10132,7 @@ export const messages: {
     "cost.title": "花费",
     "cost.topModel.share": "占比 {percent}%",
     "cost.topModel.title": "最常用模型",
+    "error.consoleAccessProtection": "请求被站点的访问保护拦截，与登录状态无关。请先在浏览器中打开控制台，然后重试。",
     "error.credentialRejected": "凭据被拒绝",
     "error.exitRegion.blocked": "未刷新：该服务商看到的出口地区是 {country}，仅允许 {allowed}",
     "error.exitRegion.unknown": "未刷新：无法确认出口地区。允许：{allowed}",
@@ -11631,6 +11638,7 @@ export const messages: {
     "settings.misc.prompt.openCodeGo": "OpenCode Go API 密钥",
     "settings.misc.prompt.openRouter": "粘贴 OpenRouter API key（sk-or-v1-...）",
     "settings.misc.prompt.openRouterHost": "OpenRouter API URL（可选，默认为 https://openrouter.ai/api/v1）",
+    "settings.misc.prompt.typeSafe": "粘贴 console.typesafe.ai 的 Cookie 请求头",
     "settings.misc.prompt.warp": "粘贴 Warp API key（wk-...）",
     "settings.misc.prompt.workspace": "工作区 ID 或 URL（可选，wrk_... 或 /workspace/wrk_.../go）",
     "settings.misc.prompt.zai": "粘贴 Z.ai API key（zai-...）",

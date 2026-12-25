@@ -819,6 +819,12 @@ public enum L10n {
     }
 
     public enum Error {
+        /// Console billing requests blocked by an edge challenge or access protection page.
+        ///
+        /// Key: `error.consoleAccessProtection`
+        /// en: "The site's access protection blocked this request. This is unrelated to sign-in. Open the console in your browser, then try again."
+        public static var consoleAccessProtection: String { L10nSupport.string("error.consoleAccessProtection") }
+
         /// QuotaError: the provider rejected the key we hold
         ///
         /// Key: `error.credentialRejected`
@@ -11216,6 +11222,12 @@ public enum L10n {
                 /// Key: `settings.misc.prompt.openRouterHost`
                 /// en: "OpenRouter API URL (optional, defaults to https://openrouter.ai/api/v1)"
                 public static var openRouterHost: String { L10nSupport.string("settings.misc.prompt.openRouterHost") }
+
+                /// Secure input for a TypeSafe billing console Cookie header.
+                ///
+                /// Key: `settings.misc.prompt.typeSafe`
+                /// en: "Paste the console.typesafe.ai Cookie header"
+                public static var typeSafe: String { L10nSupport.string("settings.misc.prompt.typeSafe") }
 
                 /// Field placeholder
                 ///
@@ -22430,6 +22442,7 @@ enum L10nCatalogFacts {
         "cost.title",
         "cost.topModel.share",
         "cost.topModel.title",
+        "error.consoleAccessProtection",
         "error.credentialRejected",
         "error.exitRegion.blocked",
         "error.exitRegion.unknown",
@@ -23935,6 +23948,7 @@ enum L10nCatalogFacts {
         "settings.misc.prompt.openCodeGo",
         "settings.misc.prompt.openRouter",
         "settings.misc.prompt.openRouterHost",
+        "settings.misc.prompt.typeSafe",
         "settings.misc.prompt.warp",
         "settings.misc.prompt.workspace",
         "settings.misc.prompt.zai",
@@ -25889,6 +25903,7 @@ enum L10nCatalogFacts {
         "cost.title": 0,
         "cost.topModel.share": 1,
         "cost.topModel.title": 0,
+        "error.consoleAccessProtection": 0,
         "error.credentialRejected": 0,
         "error.exitRegion.blocked": 2,
         "error.exitRegion.unknown": 1,
@@ -27394,6 +27409,7 @@ enum L10nCatalogFacts {
         "settings.misc.prompt.openCodeGo": 0,
         "settings.misc.prompt.openRouter": 0,
         "settings.misc.prompt.openRouterHost": 0,
+        "settings.misc.prompt.typeSafe": 0,
         "settings.misc.prompt.warp": 0,
         "settings.misc.prompt.workspace": 0,
         "settings.misc.prompt.zai": 0,

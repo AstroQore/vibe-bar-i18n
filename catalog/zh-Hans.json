@@ -353,6 +353,9 @@
     "cost.topModel.title": {
       "value": "最常用模型"
     },
+    "error.consoleAccessProtection": {
+      "value": "请求被站点的访问保护拦截，与登录状态无关。请先在浏览器中打开控制台，然后重试。"
+    },
     "error.credentialRejected": {
       "value": "凭据被拒绝"
     },
@@ -2857,6 +2860,9 @@
     },
     "settings.misc.prompt.openRouterHost": {
       "value": "OpenRouter API URL（可选，默认为 https://openrouter.ai/api/v1）"
+    },
+    "settings.misc.prompt.typeSafe": {
+      "value": "粘贴 console.typesafe.ai 的 Cookie 请求头"
     },
     "settings.misc.prompt.warp": {
       "value": "粘贴 Warp API key（wk-...）"
