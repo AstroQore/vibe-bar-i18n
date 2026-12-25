@@ -15626,6 +15626,24 @@
       "placeholders": {
         "codes": "string"
       }
+    },
+    "quota.wallet.apiMonthlyUsed": {
+      "value": "API monthly spend",
+      "comment": "Label beside the monthly spend of a provider's API (pay-as-you-go) wallet, used when an account has more than one wallet."
+    },
+    "quota.wallet.partPaid": {
+      "value": "{paid} paid",
+      "comment": "Under a wallet balance when only the part the person paid for is known. The amount is a formatted currency or credit amount.",
+      "placeholders": {
+        "paid": "string"
+      }
+    },
+    "quota.wallet.partGranted": {
+      "value": "{granted} granted",
+      "comment": "Under a wallet balance when only the part the provider granted is known. The amount is a formatted currency or credit amount.",
+      "placeholders": {
+        "granted": "string"
+      }
     }
   }
 }

@@ -711,7 +711,10 @@ export type MessageKey =
   | "quota.usedByProduct.title"
   | "quota.usedPercent"
   | "quota.wallet.apiBalance"
+  | "quota.wallet.apiMonthlyUsed"
   | "quota.wallet.owed"
+  | "quota.wallet.partGranted"
+  | "quota.wallet.partPaid"
   | "quota.wallet.parts"
   | "quota.window.dayOfDays"
   | "quota.window.elapsedOfWindow"
@@ -4045,7 +4048,10 @@ export interface MessageParams {
   "quota.usedByProduct.title": undefined;
   "quota.usedPercent": { "percent": number };
   "quota.wallet.apiBalance": undefined;
+  "quota.wallet.apiMonthlyUsed": undefined;
   "quota.wallet.owed": undefined;
+  "quota.wallet.partGranted": { "granted": string };
+  "quota.wallet.partPaid": { "paid": string };
   "quota.wallet.parts": { "paid": string; "granted": string };
   "quota.window.dayOfDays": { "day": number; "total": number; "value": string };
   "quota.window.elapsedOfWindow": { "elapsed": string; "window": string; "value": string };
@@ -7380,7 +7386,10 @@ export const messages: {
     "quota.usedByProduct.title": "Used by product",
     "quota.usedPercent": "{percent}% used",
     "quota.wallet.apiBalance": "API balance",
+    "quota.wallet.apiMonthlyUsed": "API monthly spend",
     "quota.wallet.owed": "Owed",
+    "quota.wallet.partGranted": "{granted} granted",
+    "quota.wallet.partPaid": "{paid} paid",
     "quota.wallet.parts": "{paid} paid · {granted} granted",
     "quota.window.dayOfDays": "Day {day} of {total} · {value}",
     "quota.window.elapsedOfWindow": "{elapsed} of {window} · {value}",
@@ -10710,7 +10719,10 @@ export const messages: {
     "quota.usedByProduct.title": "按产品用量",
     "quota.usedPercent": "已用 {percent}%",
     "quota.wallet.apiBalance": "API 余额",
+    "quota.wallet.apiMonthlyUsed": "API 月度已用",
     "quota.wallet.owed": "欠款",
+    "quota.wallet.partGranted": "赠送 {granted}",
+    "quota.wallet.partPaid": "充值 {paid}",
     "quota.wallet.parts": "充值 {paid} · 赠送 {granted}",
     "quota.window.dayOfDays": "第 {day}/{total} 天 · {value}",
     "quota.window.elapsedOfWindow": "{window} 已过 {elapsed} · {value}",

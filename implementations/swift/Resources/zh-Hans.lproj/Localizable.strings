@@ -2040,8 +2040,17 @@
 /* Label beside the balance of a provider's API (pay-as-you-go) wallet. */
 "quota.wallet.apiBalance" = "API 余额";
 
+/* Label beside the monthly spend of a provider's API (pay-as-you-go) wallet, used when an account has more than one wallet. */
+"quota.wallet.apiMonthlyUsed" = "API 月度已用";
+
 /* Label beside a wallet whose balance is negative; the amount is shown as a positive value. */
 "quota.wallet.owed" = "欠款";
+
+/* Under a wallet balance when only the part the provider granted is known. The amount is a formatted currency or credit amount. */
+"quota.wallet.partGranted" = "赠送 %@";
+
+/* Under a wallet balance when only the part the person paid for is known. The amount is a formatted currency or credit amount. */
+"quota.wallet.partPaid" = "充值 %@";
 
 /* Breakdown under a wallet balance: the part the person paid for and the part the provider granted. Both are formatted currency or credit amounts. */
 "quota.wallet.parts" = "充值 %1$@ · 赠送 %2$@";
