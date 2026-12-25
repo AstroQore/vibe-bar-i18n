@@ -2052,8 +2052,17 @@
 /* Label beside the balance of a provider's API (pay-as-you-go) wallet. */
 "quota.wallet.apiBalance" = "API balance";
 
+/* Label beside the monthly spend of a provider's API (pay-as-you-go) wallet, used when an account has more than one wallet. */
+"quota.wallet.apiMonthlyUsed" = "API monthly spend";
+
 /* Label beside a wallet whose balance is negative; the amount is shown as a positive value. */
 "quota.wallet.owed" = "Owed";
+
+/* Under a wallet balance when only the part the provider granted is known. The amount is a formatted currency or credit amount. */
+"quota.wallet.partGranted" = "%@ granted";
+
+/* Under a wallet balance when only the part the person paid for is known. The amount is a formatted currency or credit amount. */
+"quota.wallet.partPaid" = "%@ paid";
 
 /* Breakdown under a wallet balance: the part the person paid for and the part the provider granted. Both are formatted currency or credit amounts. */
 "quota.wallet.parts" = "%1$@ paid · %2$@ granted";
