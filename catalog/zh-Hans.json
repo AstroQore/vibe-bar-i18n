@@ -10008,7 +10008,7 @@
       "value": "赠送 {granted}"
     },
     "quota.credits.subscription": {
-      "value": "订阅余额"
+      "value": "订阅积分"
     },
     "quota.empty.hidden": {
       "value": "已在设置中关闭"

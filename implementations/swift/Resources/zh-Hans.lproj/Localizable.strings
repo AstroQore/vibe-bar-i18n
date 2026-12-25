@@ -1483,7 +1483,7 @@
 "quota.chat.used" = "已用 %lld";
 
 /* Credits that come with a subscription (ChatGPT credits, Claude extra usage and prepaid balance). Names the source switch in Settings and the balance row on a quota card. Always distinct from quota.wallet.apiBalance. */
-"quota.credits.subscription" = "订阅余额";
+"quota.credits.subscription" = "订阅积分";
 
 /* Caption under an empty reset-history strip explaining when a cycle is recorded */
 "quota.cycleRecordedOnRefill" = "额度补满时记录一个周期";
