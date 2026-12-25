@@ -345,6 +345,12 @@
 /* QuotaError: the provider rejected the key we hold */
 "error.credentialRejected" = "Credential rejected";
 
+/* Card message when the exit region check refused a refresh. Nothing was sent to the provider. {country} is one ISO country code, {allowed} a comma-separated list of them. */
+"error.exitRegion.blocked" = "Not refreshed: this provider sees you in %1$@. Allowed: %2$@.";
+
+/* Card message when the exit region check got no usable country, so nothing was sent to the provider. {allowed} is a comma-separated list of ISO country codes. */
+"error.exitRegion.unknown" = "Not refreshed: the exit region could not be confirmed. Allowed: %@.";
+
 /* Shown beside an API key field when removal could not be confirmed; the saved state is retained. */
 "error.keychainRemove" = "Could not confirm key removal from Keychain; try again.";
 
@@ -4193,6 +4199,27 @@
 
 /* Button on an e-ink device group's header in Settings, and the title and destructive button of the confirmation dialog it opens. */
 "settings.eink.workflow.ungroup" = "Ungroup screens";
+
+/* Exit region result beside a host that has no way to say which country it sees. The provider still refreshes. */
+"settings.exitRegion.cannotVerify" = "Cannot verify";
+
+/* Button beside the allowed exit regions field: asks each host which country it sees, without using the account. */
+"settings.exitRegion.checkNow" = "Check now";
+
+/* Company page in Settings, under the allowed exit regions field. */
+"settings.exitRegion.help" = "Two-letter country codes, separated by commas. Before each refresh, Vibe Bar asks the provider's own hosts which country they see. Any other country, or no answer, stops the refresh before your account is used. Leave empty to skip the check.";
+
+/* Warning under the allowed exit regions field. {codes} is what was typed, comma-separated. */
+"settings.exitRegion.invalidCodes" = "Not a country code: %@. The list was not saved.";
+
+/* Exit region result beside a host that should say which country it sees but did not. Refreshes stay blocked while a list is set. */
+"settings.exitRegion.noAnswer" = "No usable answer";
+
+/* Company page in Settings. Label of the field that lists the countries this provider may be reached through. */
+"settings.exitRegion.title" = "Allowed exit regions";
+
+/* Company page in Settings, in place of the exit region help when none of the company's hosts can be checked. {company} is an L1 company name and is never translated. */
+"settings.exitRegion.unverifiable" = "%@ does not report which country it sees, so its exit region cannot be verified. It refreshes as usual, whatever is entered here.";
 
 /* Banner shown when a second client overwrote a setting this one had changed */
 "settings.externalChange.title" = "Another Vibe Bar replaced your change";

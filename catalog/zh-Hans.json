@@ -9952,6 +9952,33 @@
     },
     "quota.capacity.basis.authority": {
       "value": "按账户用量，来自 {device}"
+    },
+    "error.exitRegion.blocked": {
+      "value": "未刷新：该服务商看到的出口地区是 {country}，仅允许 {allowed}"
+    },
+    "error.exitRegion.unknown": {
+      "value": "未刷新：无法确认出口地区。允许：{allowed}"
+    },
+    "settings.exitRegion.title": {
+      "value": "允许的出口地区"
+    },
+    "settings.exitRegion.help": {
+      "value": "填写两位国家或地区代码，用逗号分隔。每次刷新前，Vibe Bar 会先向该服务商自己的域名查询看到的地区；地区不符或没有结果时，不会带账户信息发出刷新。留空则不检查。"
+    },
+    "settings.exitRegion.unverifiable": {
+      "value": "{company} 不提供出口地区信息，无法验证。无论此处填写什么，都会照常刷新。"
+    },
+    "settings.exitRegion.checkNow": {
+      "value": "立即检查"
+    },
+    "settings.exitRegion.cannotVerify": {
+      "value": "无法验证"
+    },
+    "settings.exitRegion.noAnswer": {
+      "value": "未获得有效结果"
+    },
+    "settings.exitRegion.invalidCodes": {
+      "value": "不是有效的国家或地区代码：{codes}。列表未保存。"
     }
   }
 }
