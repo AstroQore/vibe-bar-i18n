@@ -10585,7 +10585,7 @@ export const messages: {
     "quota.chat.solLimit": "GPT-5.6 Sol Pro 每日上限",
     "quota.chat.unknown": "额度未知",
     "quota.chat.used": "已用 {count}",
-    "quota.credits.subscription": "订阅积分",
+    "quota.credits.subscription": "订阅余额",
     "quota.cycleRecordedOnRefill": "额度补满时记录一个周期",
     "quota.empty.hidden": "已在设置中关闭",
     "quota.empty.needsLogin.detail": "在终端中运行 `{command} login`，然后刷新。",
