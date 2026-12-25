@@ -134,7 +134,6 @@ export type MessageKey =
   | "cost.topModel.share"
   | "cost.topModel.title"
   | "error.consoleAccessProtection"
-  | "error.consoleHTTPStatus"
   | "error.credentialRejected"
   | "error.keychainRemove"
   | "error.keychainSave"
@@ -3460,7 +3459,6 @@ export interface MessageParams {
   "cost.topModel.share": { "percent": number };
   "cost.topModel.title": undefined;
   "error.consoleAccessProtection": undefined;
-  "error.consoleHTTPStatus": { "status": number };
   "error.credentialRejected": undefined;
   "error.keychainRemove": undefined;
   "error.keychainSave": undefined;
@@ -6787,7 +6785,6 @@ export const messages: {
     "cost.topModel.share": "{percent}% share",
     "cost.topModel.title": "TOP MODEL",
     "error.consoleAccessProtection": "The site's access protection blocked this request. This is unrelated to sign-in.",
-    "error.consoleHTTPStatus": "Service returned {status}",
     "error.credentialRejected": "Credential rejected",
     "error.keychainRemove": "Could not confirm key removal from Keychain; try again.",
     "error.keychainSave": "Could not save to your Keychain.",
@@ -10109,7 +10106,6 @@ export const messages: {
     "cost.topModel.share": "占比 {percent}%",
     "cost.topModel.title": "最常用模型",
     "error.consoleAccessProtection": "请求被站点的访问保护拦截，与登录状态无关。",
-    "error.consoleHTTPStatus": "服务返回 {status}",
     "error.credentialRejected": "凭据被拒绝",
     "error.keychainRemove": "无法确认密钥已从 Keychain 移除，请重试。",
     "error.keychainSave": "无法写入 Keychain。",

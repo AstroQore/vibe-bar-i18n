@@ -345,9 +345,6 @@
 /* Console billing requests blocked by an edge challenge or access protection page. */
 "error.consoleAccessProtection" = "请求被站点的访问保护拦截，与登录状态无关。";
 
-/* Unexpected HTTP status from a console billing request. */
-"error.consoleHTTPStatus" = "服务返回 %lld";
-
 /* QuotaError: the provider rejected the key we hold */
 "error.credentialRejected" = "凭据被拒绝";
 
