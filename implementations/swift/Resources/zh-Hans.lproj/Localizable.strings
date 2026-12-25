@@ -342,6 +342,12 @@
 /* All-caps label on the tile showing the most-used model. English is set in caps by the copy itself; Chinese has no case, so the tile relies on weight and colour instead. */
 "cost.topModel.title" = "最常用模型";
 
+/* Console billing requests blocked by an edge challenge or access protection page. */
+"error.consoleAccessProtection" = "请求被站点的访问保护拦截，与登录状态无关。";
+
+/* Unexpected HTTP status from a console billing request. */
+"error.consoleHTTPStatus" = "服务返回 %lld";
+
 /* QuotaError: the provider rejected the key we hold */
 "error.credentialRejected" = "凭据被拒绝";
 

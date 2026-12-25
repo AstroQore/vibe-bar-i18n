@@ -353,6 +353,12 @@
     "cost.topModel.title": {
       "value": "最常用模型"
     },
+    "error.consoleAccessProtection": {
+      "value": "请求被站点的访问保护拦截，与登录状态无关。"
+    },
+    "error.consoleHTTPStatus": {
+      "value": "服务返回 {status}"
+    },
     "error.credentialRejected": {
       "value": "凭据被拒绝"
     },

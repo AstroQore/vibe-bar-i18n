@@ -819,6 +819,20 @@ public enum L10n {
     }
 
     public enum Error {
+        /// Console billing requests blocked by an edge challenge or access protection page.
+        ///
+        /// Key: `error.consoleAccessProtection`
+        /// en: "The site's access protection blocked this request. This is unrelated to sign-in."
+        public static var consoleAccessProtection: String { L10nSupport.string("error.consoleAccessProtection") }
+
+        /// Unexpected HTTP status from a console billing request.
+        ///
+        /// Key: `error.consoleHTTPStatus`
+        /// en: "Service returned {status}"
+        public static func consoleHTTPStatus(status: Int) -> String {
+            L10nSupport.format("error.consoleHTTPStatus", status)
+        }
+
         /// QuotaError: the provider rejected the key we hold
         ///
         /// Key: `error.credentialRejected`
@@ -22236,6 +22250,8 @@ enum L10nCatalogFacts {
         "cost.title",
         "cost.topModel.share",
         "cost.topModel.title",
+        "error.consoleAccessProtection",
+        "error.consoleHTTPStatus",
         "error.credentialRejected",
         "error.keychainRemove",
         "error.keychainSave",
@@ -25667,6 +25683,8 @@ enum L10nCatalogFacts {
         "cost.title": 0,
         "cost.topModel.share": 1,
         "cost.topModel.title": 0,
+        "error.consoleAccessProtection": 0,
+        "error.consoleHTTPStatus": 1,
         "error.credentialRejected": 0,
         "error.keychainRemove": 0,
         "error.keychainSave": 0,
