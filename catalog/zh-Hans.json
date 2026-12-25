@@ -318,7 +318,7 @@
       "value": "刷新 {provider} 花费"
     },
     "cost.spaceXAI.empty": {
-      "value": "暂未发现 Grok 或 Cursor 的用量。"
+      "value": "暂未发现 Grok 或 Grok Build 的用量。"
     },
     "cost.spaceXAI.title": {
       "value": "SpaceXSI 花费"
@@ -981,7 +981,7 @@
       "value": "Gemini 网页 · AntiGravity"
     },
     "onboarding.subscriptions.productLine.grok": {
-      "value": "Grok CLI · grok.com · Cursor"
+      "value": "Grok Build · grok.com · cursor.com"
     },
     "onboarding.subscriptions.productLine.muse": {
       "value": "Muse Code CLI"
@@ -1176,7 +1176,7 @@
       "value": "刷新 Gemini Web + AntiGravity"
     },
     "popover.refreshSpaceXAI": {
-      "value": "刷新 Grok + Cursor"
+      "value": "刷新 Grok + Grok Build"
     },
     "popover.showPage": {
       "value": "显示{page}"
@@ -10006,6 +10006,57 @@
     },
     "quota.wallet.partGranted": {
       "value": "赠送 {granted}"
+    },
+    "quota.credits.subscription": {
+      "value": "订阅余额"
+    },
+    "quota.credits.api": {
+      "value": "API 余额"
+    },
+    "quota.empty.hidden": {
+      "value": "已在设置中关闭"
+    },
+    "settings.provider.show": {
+      "value": "显示此厂商"
+    },
+    "settings.provider.hide": {
+      "value": "隐藏此厂商"
+    },
+    "settings.sources.title": {
+      "value": "数据来源"
+    },
+    "settings.sources.subscriptionQuota": {
+      "value": "订阅额度"
+    },
+    "settings.sources.help": {
+      "value": "关闭后，所有界面都不再显示该来源；登录信息和历史记录会保留。"
+    },
+    "settings.sources.readWhileOn": {
+      "value": "仅在开启时读取。"
+    },
+    "settings.sources.sharedSignIn": {
+      "value": "与「{source}」一同读取，请在该来源中登录。"
+    },
+    "settings.sources.notReported": {
+      "value": "此账号未提供"
+    },
+    "settings.sources.savedLayoutsOnly": {
+      "value": "已隐藏，但仍出现在先前保存的布局中"
+    },
+    "settings.sources.hideInLayouts": {
+      "value": "一并隐藏"
+    },
+    "settings.sources.platformToken": {
+      "value": "OpenAI Platform 会话令牌"
+    },
+    "settings.sources.platformTokenHelp": {
+      "value": "platform.openai.com 登录会话中以 {prefix} 开头的令牌，不是 API key。存储在 macOS Keychain 中。"
+    },
+    "settings.sources.cursorSession": {
+      "value": "cursor.com 会话"
+    },
+    "settings.sources.cursorSessionHelp": {
+      "value": "用于读取旧版套餐的额度分组、Grok 无法提供时的 Grok Bot 额度，以及控制台用量。"
     }
   }
 }

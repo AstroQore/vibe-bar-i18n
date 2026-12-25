@@ -307,7 +307,7 @@
 "cost.refreshProvider" = "刷新 %@ 花费";
 
 /* Empty cost card */
-"cost.spaceXAI.empty" = "暂未发现 Grok 或 Cursor 的用量。";
+"cost.spaceXAI.empty" = "暂未发现 Grok 或 Grok Build 的用量。";
 
 /* Card title; the company name is never translated */
 "cost.spaceXAI.title" = "SpaceXSI 花费";
@@ -979,7 +979,7 @@
 "onboarding.subscriptions.productLine.gemini" = "Gemini 网页 · AntiGravity";
 
 /* Where this provider's quota can come from */
-"onboarding.subscriptions.productLine.grok" = "Grok CLI · grok.com · Cursor";
+"onboarding.subscriptions.productLine.grok" = "Grok Build · grok.com · cursor.com";
 
 /* Product line under Meta AI in the onboarding subscriptions list: its two SubProviders, the Muse Code CLI and Muse, the personal agent whose website and Mac app share one account. Replaces onboarding.subscriptions.productLine.muse, which named Muse Code only. */
 "onboarding.subscriptions.productLine.metaAI" = "Muse Code CLI · Muse（muse.ai、Muse 桌面 app）";
@@ -1276,7 +1276,7 @@
 "popover.refreshGoogleAI" = "刷新 Gemini Web + AntiGravity";
 
 /* Tooltip on the SpaceXSI page's refresh button */
-"popover.refreshSpaceXAI" = "刷新 Grok + Cursor";
+"popover.refreshSpaceXAI" = "刷新 Grok + Grok Build";
 
 /* Tooltip on a page switcher button; page is the tab's own label */
 "popover.showPage" = "显示%@";
@@ -1482,8 +1482,17 @@
 /* ChatGPT Chat quota setup or quantity display; separate from Agentic quotas. */
 "quota.chat.used" = "已用 %lld";
 
+/* Balance of a provider's developer platform (OpenAI Platform, Claude Console). Names the source switch in Settings and the balance row on a quota card. Always distinct from quota.credits.subscription. */
+"quota.credits.api" = "API 余额";
+
+/* Credits that come with a subscription (ChatGPT credits, Claude extra usage and prepaid balance). Names the source switch in Settings and the balance row on a quota card. Always distinct from quota.credits.api. */
+"quota.credits.subscription" = "订阅余额";
+
 /* Caption under an empty reset-history strip explaining when a cycle is recorded */
 "quota.cycleRecordedOnRefill" = "额度补满时记录一个周期";
+
+/* Shown where a saved mini window or custom canvas has nothing left to draw because every source it shows is switched off. */
+"quota.empty.hidden" = "已在设置中关闭";
 
 /* Empty state body; command is a CLI name such as codex or claude and is never translated */
 "quota.empty.needsLogin.detail" = "在终端中运行 `%@ login`，然后刷新。";
@@ -5331,6 +5340,12 @@
 /* Caption under the privacy toggle */
 "settings.privacyModeDetail" = "隐私模式不将花费数据写入磁盘，并清除本地花费历史、快照与扫描缓存。";
 
+/* Context-menu command on a provider in the Settings sidebar. Opposite of settings.provider.show. */
+"settings.provider.hide" = "隐藏此厂商";
+
+/* Switch at the top of a company's Settings page, and on each provider in the setup assistant. Off hides the provider on every surface. */
+"settings.provider.show" = "显示此厂商";
+
 /* Row label naming where one SubProvider's quota is read from, on a settings page that holds more than one; {provider} is the SubProvider name, e.g. Muse. */
 "settings.providerSource" = "%@ 来源";
 
@@ -5735,6 +5750,42 @@
 
 /* Tooltip on the toggle that removes a provider from the Overview */
 "settings.sidebar.hideFromOverview" = "从总览中隐藏";
+
+/* Heading of the cursor.com cookie controls inside the Grok Build source. */
+"settings.sources.cursorSession" = "cursor.com 会话";
+
+/* Caption under settings.sources.cursorSession: what the cursor.com cookies are used for. */
+"settings.sources.cursorSessionHelp" = "用于读取旧版套餐的额度分组、Grok 无法提供时的 Grok Bot 额度，以及控制台用量。";
+
+/* Caption under the list of data sources on a company's Settings page. */
+"settings.sources.help" = "关闭后，所有界面都不再显示该来源；登录信息和历史记录会保留。";
+
+/* Button beside settings.sources.savedLayoutsOnly. */
+"settings.sources.hideInLayouts" = "一并隐藏";
+
+/* Status line of a source the signed-in account returned nothing for. */
+"settings.sources.notReported" = "此账号未提供";
+
+/* Label of the field that takes the session token of platform.openai.com. It is not an API key. */
+"settings.sources.platformToken" = "OpenAI Platform 会话令牌";
+
+/* Caption under the OpenAI Platform session token field. {prefix} is the literal start of the token. */
+"settings.sources.platformTokenHelp" = "platform.openai.com 登录会话中以 %@ 开头的令牌，不是 API key。存储在 macOS Keychain 中。";
+
+/* Caption in the API credits source: unlike subscription quota, it is not fetched in the background while off. */
+"settings.sources.readWhileOn" = "仅在开启时读取。";
+
+/* Caption beside a company that was hidden before hiding applied to the menu bar, mini windows and E-ink panels. */
+"settings.sources.savedLayoutsOnly" = "已隐藏，但仍出现在先前保存的布局中";
+
+/* Caption in a source that has no sign-in of its own. {source} is the name of the source that has it. */
+"settings.sources.sharedSignIn" = "与「%@」一同读取，请在该来源中登录。";
+
+/* Names the source that is a subscription's usage windows, in the list of data sources on a company's Settings page. */
+"settings.sources.subscriptionQuota" = "订阅额度";
+
+/* Heading of the list of data sources (subscription quota, credits, products) on a company's Settings page. */
+"settings.sources.title" = "数据来源";
 
 /* Explanation on the SpaceXSI settings page */
 "settings.spaceXAIIntro" = "SpaceXSI 页面同时包含 Grok 与 Cursor。Grok 读取 `~/.grok/auth.json` 或 grok.com 的 cookies；Cursor 先读 Cursor.app，再读 cursor.com 的 cookie 槽位。Grok Bot 提供额度，以及来自本地缓存的只读会话 — 其云端运行仍不产生 token 或花费记录。";

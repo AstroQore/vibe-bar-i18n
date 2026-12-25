@@ -517,7 +517,10 @@ export type MessageKey =
   | "quota.chat.solLimit"
   | "quota.chat.unknown"
   | "quota.chat.used"
+  | "quota.credits.api"
+  | "quota.credits.subscription"
   | "quota.cycleRecordedOnRefill"
+  | "quota.empty.hidden"
   | "quota.empty.needsLogin.detail"
   | "quota.empty.network.detail"
   | "quota.empty.noAccount.detail"
@@ -1832,6 +1835,8 @@ export type MessageKey =
   | "settings.privacyDetail"
   | "settings.privacyMode"
   | "settings.privacyModeDetail"
+  | "settings.provider.hide"
+  | "settings.provider.show"
   | "settings.providerSource"
   | "settings.quotaAlerts.demoMode"
   | "settings.quotaAlerts.enable"
@@ -1967,6 +1972,18 @@ export type MessageKey =
   | "settings.sidebar.disableProvider"
   | "settings.sidebar.enableProvider"
   | "settings.sidebar.hideFromOverview"
+  | "settings.sources.cursorSession"
+  | "settings.sources.cursorSessionHelp"
+  | "settings.sources.help"
+  | "settings.sources.hideInLayouts"
+  | "settings.sources.notReported"
+  | "settings.sources.platformToken"
+  | "settings.sources.platformTokenHelp"
+  | "settings.sources.readWhileOn"
+  | "settings.sources.savedLayoutsOnly"
+  | "settings.sources.sharedSignIn"
+  | "settings.sources.subscriptionQuota"
+  | "settings.sources.title"
   | "settings.spaceXAIIntro"
   | "settings.subscriptionNameFormat"
   | "settings.subscriptionNameFormatDetail"
@@ -3858,7 +3875,10 @@ export interface MessageParams {
   "quota.chat.solLimit": undefined;
   "quota.chat.unknown": undefined;
   "quota.chat.used": { "count": number };
+  "quota.credits.api": undefined;
+  "quota.credits.subscription": undefined;
   "quota.cycleRecordedOnRefill": undefined;
+  "quota.empty.hidden": undefined;
   "quota.empty.needsLogin.detail": { "command": string };
   "quota.empty.network.detail": undefined;
   "quota.empty.noAccount.detail": undefined;
@@ -5173,6 +5193,8 @@ export interface MessageParams {
   "settings.privacyDetail": undefined;
   "settings.privacyMode": undefined;
   "settings.privacyModeDetail": undefined;
+  "settings.provider.hide": undefined;
+  "settings.provider.show": undefined;
   "settings.providerSource": { "provider": string };
   "settings.quotaAlerts.demoMode": undefined;
   "settings.quotaAlerts.enable": undefined;
@@ -5308,6 +5330,18 @@ export interface MessageParams {
   "settings.sidebar.disableProvider": undefined;
   "settings.sidebar.enableProvider": undefined;
   "settings.sidebar.hideFromOverview": undefined;
+  "settings.sources.cursorSession": undefined;
+  "settings.sources.cursorSessionHelp": undefined;
+  "settings.sources.help": undefined;
+  "settings.sources.hideInLayouts": undefined;
+  "settings.sources.notReported": undefined;
+  "settings.sources.platformToken": undefined;
+  "settings.sources.platformTokenHelp": { "prefix": string };
+  "settings.sources.readWhileOn": undefined;
+  "settings.sources.savedLayoutsOnly": undefined;
+  "settings.sources.sharedSignIn": { "source": string };
+  "settings.sources.subscriptionQuota": undefined;
+  "settings.sources.title": undefined;
   "settings.spaceXAIIntro": undefined;
   "settings.subscriptionNameFormat": undefined;
   "settings.subscriptionNameFormatDetail": undefined;
@@ -6804,7 +6838,7 @@ export const messages: {
     "cost.providerFullCharts": "{provider} Cost — Full Charts",
     "cost.refreshData": "Refresh cost data",
     "cost.refreshProvider": "Refresh {provider} cost",
-    "cost.spaceXAI.empty": "No Grok or Cursor usage found yet.",
+    "cost.spaceXAI.empty": "No Grok or Grok Build usage found yet.",
     "cost.spaceXAI.title": "SpaceXSI Cost",
     "cost.timeframe.all": "All",
     "cost.timeframe.month": "30 days",
@@ -7030,7 +7064,7 @@ export const messages: {
     "onboarding.subscriptions.productLine.codex": "Codex CLI · ChatGPT web",
     "onboarding.subscriptions.productLine.devin": "Devin CLI · Devin app",
     "onboarding.subscriptions.productLine.gemini": "Gemini web · AntiGravity",
-    "onboarding.subscriptions.productLine.grok": "Grok CLI · grok.com · Cursor",
+    "onboarding.subscriptions.productLine.grok": "Grok Build · grok.com · cursor.com",
     "onboarding.subscriptions.productLine.metaAI": "Muse Code CLI · Muse (muse.ai, Muse app)",
     "onboarding.subscriptions.productLine.mistralVibe": "Mistral Vibe CLI · console.mistral.ai",
     "onboarding.subscriptions.productLine.muse": "Muse Code CLI",
@@ -7131,7 +7165,7 @@ export const messages: {
     "popover.overview.devices.note": "Each request counts once, on the device that made it. Devices you leave out of totals on the Devices page are not included.",
     "popover.overview.devices.scope": "Which devices to count",
     "popover.refreshGoogleAI": "Refresh Gemini Web + AntiGravity",
-    "popover.refreshSpaceXAI": "Refresh Grok + Cursor",
+    "popover.refreshSpaceXAI": "Refresh Grok + Grok Build",
     "popover.showPage": "Show {page}",
     "popover.tab.devices": "Devices",
     "popover.tab.machines": "Machines",
@@ -7200,7 +7234,10 @@ export const messages: {
     "quota.chat.solLimit": "GPT-5.6 Sol Pro daily limit",
     "quota.chat.unknown": "Allowance unknown",
     "quota.chat.used": "{count} used",
+    "quota.credits.api": "API credits",
+    "quota.credits.subscription": "Subscription credits",
     "quota.cycleRecordedOnRefill": "A cycle is recorded when the quota refills",
+    "quota.empty.hidden": "Turned off in Settings",
     "quota.empty.needsLogin.detail": "Run `{command} login` in your terminal, then refresh.",
     "quota.empty.network.detail": "Couldn't reach the official API. Check your internet connection and try again.",
     "quota.empty.noAccount.detail": "Log in with the official CLI on this Mac, then refresh.",
@@ -8515,6 +8552,8 @@ export const messages: {
     "settings.privacyDetail": "Tokens are read from local CLI credentials. Saved OpenAI and Claude Web cookies are stored in macOS Keychain, split by browser and WebView source. Legacy plaintext cookie files under ~/.vibebar/cookies are migrated once and deleted. Settings, quota cache, and cost summaries stay under ~/.vibebar.",
     "settings.privacyMode": "Privacy mode",
     "settings.privacyModeDetail": "Privacy mode keeps cost data off disk and clears local cost history, snapshots, and scan cache.",
+    "settings.provider.hide": "Hide this provider",
+    "settings.provider.show": "Show this provider",
     "settings.providerSource": "{provider} source",
     "settings.quotaAlerts.demoMode": "Demo mode never sends notifications.",
     "settings.quotaAlerts.enable": "Send quota alerts",
@@ -8650,6 +8689,18 @@ export const messages: {
     "settings.sidebar.disableProvider": "Disable Provider",
     "settings.sidebar.enableProvider": "Enable Provider",
     "settings.sidebar.hideFromOverview": "Hide from Overview",
+    "settings.sources.cursorSession": "cursor.com session",
+    "settings.sources.cursorSessionHelp": "Reads quota groups on older plans, Grok Bot when Grok cannot report it, and dashboard usage.",
+    "settings.sources.help": "Turning a source off hides it everywhere. Its sign-in and history are kept.",
+    "settings.sources.hideInLayouts": "Hide There Too",
+    "settings.sources.notReported": "Not reported for this account",
+    "settings.sources.platformToken": "OpenAI Platform session token",
+    "settings.sources.platformTokenHelp": "The token starting with {prefix} from a signed-in platform.openai.com session, not an API key. Stored in macOS Keychain.",
+    "settings.sources.readWhileOn": "Fetched only while this source is on.",
+    "settings.sources.savedLayoutsOnly": "Hidden, but still in layouts saved earlier",
+    "settings.sources.sharedSignIn": "Read together with {source}. Sign in under that source.",
+    "settings.sources.subscriptionQuota": "Subscription quota",
+    "settings.sources.title": "Sources",
     "settings.spaceXAIIntro": "The SpaceXSI page combines Grok with Cursor. Grok reads `~/.grok/auth.json` or grok.com cookies; Cursor reads Cursor.app first, then cursor.com cookie slots. Grok Bot contributes quota, plus read-only sessions from its local cache — its cloud runs still add no token/cost rows.",
     "settings.subscriptionNameFormat": "Subscription name format",
     "settings.subscriptionNameFormatDetail": "Applies to all subscription labels. Plans without a multiplier keep their name; custom labels stay unchanged.",
@@ -10141,7 +10192,7 @@ export const messages: {
     "cost.providerFullCharts": "{provider} 花费 — 完整图表",
     "cost.refreshData": "刷新花费数据",
     "cost.refreshProvider": "刷新 {provider} 花费",
-    "cost.spaceXAI.empty": "暂未发现 Grok 或 Cursor 的用量。",
+    "cost.spaceXAI.empty": "暂未发现 Grok 或 Grok Build 的用量。",
     "cost.spaceXAI.title": "SpaceXSI 花费",
     "cost.timeframe.all": "全部",
     "cost.timeframe.month": "30 天",
@@ -10367,7 +10418,7 @@ export const messages: {
     "onboarding.subscriptions.productLine.codex": "Codex CLI · ChatGPT 网页",
     "onboarding.subscriptions.productLine.devin": "Devin CLI · Devin 桌面 app",
     "onboarding.subscriptions.productLine.gemini": "Gemini 网页 · AntiGravity",
-    "onboarding.subscriptions.productLine.grok": "Grok CLI · grok.com · Cursor",
+    "onboarding.subscriptions.productLine.grok": "Grok Build · grok.com · cursor.com",
     "onboarding.subscriptions.productLine.metaAI": "Muse Code CLI · Muse（muse.ai、Muse 桌面 app）",
     "onboarding.subscriptions.productLine.mistralVibe": "Mistral Vibe CLI · console.mistral.ai",
     "onboarding.subscriptions.productLine.muse": "Muse Code CLI",
@@ -10468,7 +10519,7 @@ export const messages: {
     "popover.overview.devices.note": "每次请求只在发起它的设备上计一次。在「设备」页中设为不计入总计的设备不包含在内。",
     "popover.overview.devices.scope": "统计哪些设备",
     "popover.refreshGoogleAI": "刷新 Gemini Web + AntiGravity",
-    "popover.refreshSpaceXAI": "刷新 Grok + Cursor",
+    "popover.refreshSpaceXAI": "刷新 Grok + Grok Build",
     "popover.showPage": "显示{page}",
     "popover.tab.devices": "设备",
     "popover.tab.machines": "机器",
@@ -10537,7 +10588,10 @@ export const messages: {
     "quota.chat.solLimit": "GPT-5.6 Sol Pro 每日上限",
     "quota.chat.unknown": "额度未知",
     "quota.chat.used": "已用 {count}",
+    "quota.credits.api": "API 余额",
+    "quota.credits.subscription": "订阅余额",
     "quota.cycleRecordedOnRefill": "额度补满时记录一个周期",
+    "quota.empty.hidden": "已在设置中关闭",
     "quota.empty.needsLogin.detail": "在终端中运行 `{command} login`，然后刷新。",
     "quota.empty.network.detail": "无法连接官方 API，请检查网络后重试。",
     "quota.empty.noAccount.detail": "先在这台 Mac 上用官方 CLI 登录，然后刷新。",
@@ -11852,6 +11906,8 @@ export const messages: {
     "settings.privacyDetail": "token 从本地 CLI 凭据读取。已保存的 OpenAI 与 Claude 网页 cookies 存放在 macOS Keychain 中，按浏览器与 WebView 来源分开。~/.vibebar/cookies 下的旧版明文 cookie 文件会迁移一次并删除。设置、额度缓存与花费汇总保留在 ~/.vibebar 下。",
     "settings.privacyMode": "隐私模式",
     "settings.privacyModeDetail": "隐私模式不将花费数据写入磁盘，并清除本地花费历史、快照与扫描缓存。",
+    "settings.provider.hide": "隐藏此厂商",
+    "settings.provider.show": "显示此厂商",
     "settings.providerSource": "{provider} 来源",
     "settings.quotaAlerts.demoMode": "演示模式下不会发送通知。",
     "settings.quotaAlerts.enable": "发送额度提醒",
@@ -11987,6 +12043,18 @@ export const messages: {
     "settings.sidebar.disableProvider": "停用厂商",
     "settings.sidebar.enableProvider": "启用厂商",
     "settings.sidebar.hideFromOverview": "从总览中隐藏",
+    "settings.sources.cursorSession": "cursor.com 会话",
+    "settings.sources.cursorSessionHelp": "用于读取旧版套餐的额度分组、Grok 无法提供时的 Grok Bot 额度，以及控制台用量。",
+    "settings.sources.help": "关闭后，所有界面都不再显示该来源；登录信息和历史记录会保留。",
+    "settings.sources.hideInLayouts": "一并隐藏",
+    "settings.sources.notReported": "此账号未提供",
+    "settings.sources.platformToken": "OpenAI Platform 会话令牌",
+    "settings.sources.platformTokenHelp": "platform.openai.com 登录会话中以 {prefix} 开头的令牌，不是 API key。存储在 macOS Keychain 中。",
+    "settings.sources.readWhileOn": "仅在开启时读取。",
+    "settings.sources.savedLayoutsOnly": "已隐藏，但仍出现在先前保存的布局中",
+    "settings.sources.sharedSignIn": "与「{source}」一同读取，请在该来源中登录。",
+    "settings.sources.subscriptionQuota": "订阅额度",
+    "settings.sources.title": "数据来源",
     "settings.spaceXAIIntro": "SpaceXSI 页面同时包含 Grok 与 Cursor。Grok 读取 `~/.grok/auth.json` 或 grok.com 的 cookies；Cursor 先读 Cursor.app，再读 cursor.com 的 cookie 槽位。Grok Bot 提供额度，以及来自本地缓存的只读会话 — 其云端运行仍不产生 token 或花费记录。",
     "settings.subscriptionNameFormat": "订阅名称格式",
     "settings.subscriptionNameFormatDetail": "应用于所有订阅标签。没有倍率的套餐保留名称；自定义标签保持原样。",
