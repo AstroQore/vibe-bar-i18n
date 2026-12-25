@@ -3452,13 +3452,7 @@ public enum L10n {
         }
 
         public enum Credits {
-            /// Balance of a provider's developer platform (OpenAI Platform, Claude Console). Names the source switch in Settings and the balance row on a quota card. Always distinct from quota.credits.subscription.
-            ///
-            /// Key: `quota.credits.api`
-            /// en: "API credits"
-            public static var api: String { L10nSupport.string("quota.credits.api") }
-
-            /// Credits that come with a subscription (ChatGPT credits, Claude extra usage and prepaid balance). Names the source switch in Settings and the balance row on a quota card. Always distinct from quota.credits.api.
+            /// Credits that come with a subscription (ChatGPT credits, Claude extra usage and prepaid balance). Names the source switch in Settings and the balance row on a quota card. Always distinct from quota.wallet.apiBalance.
             ///
             /// Key: `quota.credits.subscription`
             /// en: "Subscription credits"
@@ -22990,7 +22984,6 @@ enum L10nCatalogFacts {
         "quota.chat.solLimit",
         "quota.chat.unknown",
         "quota.chat.used",
-        "quota.credits.api",
         "quota.credits.subscription",
         "quota.cycleRecordedOnRefill",
         "quota.empty.hidden",
@@ -26475,7 +26468,6 @@ enum L10nCatalogFacts {
         "quota.chat.solLimit": 0,
         "quota.chat.unknown": 0,
         "quota.chat.used": 1,
-        "quota.credits.api": 0,
         "quota.credits.subscription": 0,
         "quota.cycleRecordedOnRefill": 0,
         "quota.empty.hidden": 0,

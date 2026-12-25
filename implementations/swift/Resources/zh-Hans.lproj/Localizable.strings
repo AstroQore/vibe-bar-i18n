@@ -1482,10 +1482,7 @@
 /* ChatGPT Chat quota setup or quantity display; separate from Agentic quotas. */
 "quota.chat.used" = "已用 %lld";
 
-/* Balance of a provider's developer platform (OpenAI Platform, Claude Console). Names the source switch in Settings and the balance row on a quota card. Always distinct from quota.credits.subscription. */
-"quota.credits.api" = "API 余额";
-
-/* Credits that come with a subscription (ChatGPT credits, Claude extra usage and prepaid balance). Names the source switch in Settings and the balance row on a quota card. Always distinct from quota.credits.api. */
+/* Credits that come with a subscription (ChatGPT credits, Claude extra usage and prepaid balance). Names the source switch in Settings and the balance row on a quota card. Always distinct from quota.wallet.apiBalance. */
 "quota.credits.subscription" = "订阅余额";
 
 /* Caption under an empty reset-history strip explaining when a cycle is recorded */

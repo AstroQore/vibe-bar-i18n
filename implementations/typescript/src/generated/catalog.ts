@@ -517,7 +517,6 @@ export type MessageKey =
   | "quota.chat.solLimit"
   | "quota.chat.unknown"
   | "quota.chat.used"
-  | "quota.credits.api"
   | "quota.credits.subscription"
   | "quota.cycleRecordedOnRefill"
   | "quota.empty.hidden"
@@ -3875,7 +3874,6 @@ export interface MessageParams {
   "quota.chat.solLimit": undefined;
   "quota.chat.unknown": undefined;
   "quota.chat.used": { "count": number };
-  "quota.credits.api": undefined;
   "quota.credits.subscription": undefined;
   "quota.cycleRecordedOnRefill": undefined;
   "quota.empty.hidden": undefined;
@@ -7234,7 +7232,6 @@ export const messages: {
     "quota.chat.solLimit": "GPT-5.6 Sol Pro daily limit",
     "quota.chat.unknown": "Allowance unknown",
     "quota.chat.used": "{count} used",
-    "quota.credits.api": "API credits",
     "quota.credits.subscription": "Subscription credits",
     "quota.cycleRecordedOnRefill": "A cycle is recorded when the quota refills",
     "quota.empty.hidden": "Turned off in Settings",
@@ -10588,7 +10585,6 @@ export const messages: {
     "quota.chat.solLimit": "GPT-5.6 Sol Pro 每日上限",
     "quota.chat.unknown": "额度未知",
     "quota.chat.used": "已用 {count}",
-    "quota.credits.api": "API 余额",
     "quota.credits.subscription": "订阅余额",
     "quota.cycleRecordedOnRefill": "额度补满时记录一个周期",
     "quota.empty.hidden": "已在设置中关闭",

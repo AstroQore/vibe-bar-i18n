@@ -15669,11 +15669,7 @@
     },
     "quota.credits.subscription": {
       "value": "Subscription credits",
-      "comment": "Credits that come with a subscription (ChatGPT credits, Claude extra usage and prepaid balance). Names the source switch in Settings and the balance row on a quota card. Always distinct from quota.credits.api."
-    },
-    "quota.credits.api": {
-      "value": "API credits",
-      "comment": "Balance of a provider's developer platform (OpenAI Platform, Claude Console). Names the source switch in Settings and the balance row on a quota card. Always distinct from quota.credits.subscription."
+      "comment": "Credits that come with a subscription (ChatGPT credits, Claude extra usage and prepaid balance). Names the source switch in Settings and the balance row on a quota card. Always distinct from quota.wallet.apiBalance."
     },
     "quota.empty.hidden": {
       "value": "Turned off in Settings",

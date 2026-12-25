@@ -10010,9 +10010,6 @@
     "quota.credits.subscription": {
       "value": "订阅余额"
     },
-    "quota.credits.api": {
-      "value": "API 余额"
-    },
     "quota.empty.hidden": {
       "value": "已在设置中关闭"
     },
