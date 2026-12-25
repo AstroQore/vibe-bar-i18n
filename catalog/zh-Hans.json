@@ -9326,6 +9326,48 @@
     "settings.deviceSync.range.quota.detail": {
       "value": "各套餐的已用额度和重置时间，让每台设备都显示最新读数。"
     },
+    "settings.deviceSync.amounts.consent.title": {
+      "value": "同步金额和余额？"
+    },
+    "settings.deviceSync.amounts.consent.intro": {
+      "value": "开启后，这台 Mac 会把下面这些和额度百分比一起，加密同步给同步组里的其他设备，包括只读的 iPhone："
+    },
+    "settings.deviceSync.amounts.consent.item.balances": {
+      "value": "订阅余额和 API 平台余额，以及其中充值和赠送各多少"
+    },
+    "settings.deviceSync.amounts.consent.item.grants": {
+      "value": "每笔赠金的类型、额度、剩余和到期时间"
+    },
+    "settings.deviceSync.amounts.consent.item.spend": {
+      "value": "本月已花费和上限"
+    },
+    "settings.deviceSync.amounts.consent.item.resets": {
+      "value": "重置券的数量、到期时间，以及能重置哪些额度"
+    },
+    "settings.deviceSync.amounts.consent.item.bucketMoney": {
+      "value": "按金额计的额度，例如额外用量 $335 / $500"
+    },
+    "settings.deviceSync.amounts.consent.item.estimate": {
+      "value": "一个额度窗口大约值多少 token 和美元的估算"
+    },
+    "settings.deviceSync.amounts.consent.relay": {
+      "value": "中转服务器只看到密文，看不到金额；但能看出这项功能已开启，以及数据大约什么时候变化。"
+    },
+    "settings.deviceSync.amounts.consent.hidden": {
+      "value": "在其他设备上隐藏某一项只影响显示，数据仍会同步。"
+    },
+    "settings.deviceSync.amounts.consent.withdraw": {
+      "value": "可以随时在设置里关闭。关闭后这台 Mac 立即发布一份不含金额的记录，其他设备同步后不再显示。"
+    },
+    "settings.deviceSync.amounts.consent.confirm": {
+      "value": "同步金额"
+    },
+    "settings.deviceSync.amounts.toggle.title": {
+      "value": "同步金额和余额"
+    },
+    "settings.deviceSync.amounts.toggle.detail": {
+      "value": "余额、赠金、花费、重置券和按金额计的额度。同意之前保持关闭。"
+    },
     "settings.deviceSync.range.sessions.detail": {
       "value": "会话标题、项目、模型和时间，不含对话内容。"
     },

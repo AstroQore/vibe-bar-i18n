@@ -6294,6 +6294,98 @@ public enum L10n {
                 public static var writerDetail: String { L10nSupport.string("settings.deviceSync.add.writerDetail") }
             }
 
+            public enum Amounts {
+                public enum Consent {
+                    /// Primary button of the amounts consent sheet: agree.
+                    ///
+                    /// Key: `settings.deviceSync.amounts.consent.confirm`
+                    /// en: "Sync Amounts"
+                    public static var confirm: String { L10nSupport.string("settings.deviceSync.amounts.consent.confirm") }
+
+                    /// Paragraph in the amounts consent sheet: hiding is a display choice, not a privacy control.
+                    ///
+                    /// Key: `settings.deviceSync.amounts.consent.hidden`
+                    /// en: "Hiding an item on another device only changes what is shown there. The data is still synced."
+                    public static var hidden: String { L10nSupport.string("settings.deviceSync.amounts.consent.hidden") }
+
+                    /// Lead sentence of the amounts consent sheet, followed by a bulleted list of what is synced.
+                    ///
+                    /// Key: `settings.deviceSync.amounts.consent.intro`
+                    /// en: "When this is on, this Mac encrypts the following and syncs it, along with the quota percentages, to the other devices in your sync group, including a read-only iPhone:"
+                    public static var intro: String { L10nSupport.string("settings.deviceSync.amounts.consent.intro") }
+
+                    /// Paragraph in the amounts consent sheet about what the relay server can observe.
+                    ///
+                    /// Key: `settings.deviceSync.amounts.consent.relay`
+                    /// en: "The relay sees only ciphertext and cannot read the amounts. It can tell that this feature is on and roughly when the data changes."
+                    public static var relay: String { L10nSupport.string("settings.deviceSync.amounts.consent.relay") }
+
+                    /// Title of the one-time sheet that asks before this Mac starts syncing money amounts to the other devices of its sync group.
+                    ///
+                    /// Key: `settings.deviceSync.amounts.consent.title`
+                    /// en: "Sync amounts and balances?"
+                    public static var title: String { L10nSupport.string("settings.deviceSync.amounts.consent.title") }
+
+                    /// Paragraph in the amounts consent sheet about turning the feature off.
+                    ///
+                    /// Key: `settings.deviceSync.amounts.consent.withdraw`
+                    /// en: "You can turn this off in Settings at any time. This Mac then publishes a record without amounts right away, and other devices stop showing them once they sync."
+                    public static var withdraw: String { L10nSupport.string("settings.deviceSync.amounts.consent.withdraw") }
+
+                    public enum Item {
+                        /// Bullet in the amounts consent sheet: wallet balances.
+                        ///
+                        /// Key: `settings.deviceSync.amounts.consent.item.balances`
+                        /// en: "Subscription balances and API platform balances, and how much of each was paid for and how much was granted"
+                        public static var balances: String { L10nSupport.string("settings.deviceSync.amounts.consent.item.balances") }
+
+                        /// Bullet in the amounts consent sheet: a quota bar that has a money amount. The figures are an example and stay as written.
+                        ///
+                        /// Key: `settings.deviceSync.amounts.consent.item.bucketMoney`
+                        /// en: "Quotas that are counted in money, for example extra usage of $335 / $500"
+                        public static var bucketMoney: String { L10nSupport.string("settings.deviceSync.amounts.consent.item.bucketMoney") }
+
+                        /// Bullet in the amounts consent sheet: the estimated size of a quota window.
+                        ///
+                        /// Key: `settings.deviceSync.amounts.consent.item.estimate`
+                        /// en: "An estimate of roughly how many tokens and dollars one quota window is worth"
+                        public static var estimate: String { L10nSupport.string("settings.deviceSync.amounts.consent.item.estimate") }
+
+                        /// Bullet in the amounts consent sheet: promotional or granted credit entries.
+                        ///
+                        /// Key: `settings.deviceSync.amounts.consent.item.grants`
+                        /// en: "The kind, size, remainder and expiry of each grant"
+                        public static var grants: String { L10nSupport.string("settings.deviceSync.amounts.consent.item.grants") }
+
+                        /// Bullet in the amounts consent sheet: manual quota reset credits.
+                        ///
+                        /// Key: `settings.deviceSync.amounts.consent.item.resets`
+                        /// en: "How many reset credits you have, when they expire and which quotas they can reset"
+                        public static var resets: String { L10nSupport.string("settings.deviceSync.amounts.consent.item.resets") }
+
+                        /// Bullet in the amounts consent sheet: monthly spend and its cap.
+                        ///
+                        /// Key: `settings.deviceSync.amounts.consent.item.spend`
+                        /// en: "What you have spent this month and the limit"
+                        public static var spend: String { L10nSupport.string("settings.deviceSync.amounts.consent.item.spend") }
+                    }
+                }
+
+                public enum Toggle {
+                    /// Caption under the Settings switch for syncing money amounts.
+                    ///
+                    /// Key: `settings.deviceSync.amounts.toggle.detail`
+                    /// en: "Balances, grants, spend, reset credits and money-based quotas. Off until you agree."
+                    public static var detail: String { L10nSupport.string("settings.deviceSync.amounts.toggle.detail") }
+
+                    /// Label of the Settings switch, under device sync quota, that turns syncing of money amounts on or off.
+                    ///
+                    /// Key: `settings.deviceSync.amounts.toggle.title`
+                    /// en: "Sync amounts and balances"
+                    public static var title: String { L10nSupport.string("settings.deviceSync.amounts.toggle.title") }
+                }
+            }
+
             public enum Attention {
                 /// Button on a pending item offered by several devices: the choice and the device it takes the version from.
                 ///
@@ -22878,6 +22970,20 @@ enum L10nCatalogFacts {
         "settings.deviceSync.add.waiting",
         "settings.deviceSync.add.warning",
         "settings.deviceSync.add.writerDetail",
+        "settings.deviceSync.amounts.consent.confirm",
+        "settings.deviceSync.amounts.consent.hidden",
+        "settings.deviceSync.amounts.consent.intro",
+        "settings.deviceSync.amounts.consent.item.balances",
+        "settings.deviceSync.amounts.consent.item.bucketMoney",
+        "settings.deviceSync.amounts.consent.item.estimate",
+        "settings.deviceSync.amounts.consent.item.grants",
+        "settings.deviceSync.amounts.consent.item.resets",
+        "settings.deviceSync.amounts.consent.item.spend",
+        "settings.deviceSync.amounts.consent.relay",
+        "settings.deviceSync.amounts.consent.title",
+        "settings.deviceSync.amounts.consent.withdraw",
+        "settings.deviceSync.amounts.toggle.detail",
+        "settings.deviceSync.amounts.toggle.title",
         "settings.deviceSync.attention.choiceFrom",
         "settings.deviceSync.attention.detail",
         "settings.deviceSync.attention.differentSections",
@@ -26295,6 +26401,20 @@ enum L10nCatalogFacts {
         "settings.deviceSync.add.waiting": 0,
         "settings.deviceSync.add.warning": 0,
         "settings.deviceSync.add.writerDetail": 0,
+        "settings.deviceSync.amounts.consent.confirm": 0,
+        "settings.deviceSync.amounts.consent.hidden": 0,
+        "settings.deviceSync.amounts.consent.intro": 0,
+        "settings.deviceSync.amounts.consent.item.balances": 0,
+        "settings.deviceSync.amounts.consent.item.bucketMoney": 0,
+        "settings.deviceSync.amounts.consent.item.estimate": 0,
+        "settings.deviceSync.amounts.consent.item.grants": 0,
+        "settings.deviceSync.amounts.consent.item.resets": 0,
+        "settings.deviceSync.amounts.consent.item.spend": 0,
+        "settings.deviceSync.amounts.consent.relay": 0,
+        "settings.deviceSync.amounts.consent.title": 0,
+        "settings.deviceSync.amounts.consent.withdraw": 0,
+        "settings.deviceSync.amounts.toggle.detail": 0,
+        "settings.deviceSync.amounts.toggle.title": 0,
         "settings.deviceSync.attention.choiceFrom": 2,
         "settings.deviceSync.attention.detail": 0,
         "settings.deviceSync.attention.differentSections": 1,

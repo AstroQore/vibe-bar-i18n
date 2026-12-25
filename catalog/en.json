@@ -14481,6 +14481,62 @@
       "value": "How much of each plan is used and when it resets, so every device shows the newest reading.",
       "comment": "What the Quotas row sends."
     },
+    "settings.deviceSync.amounts.consent.title": {
+      "value": "Sync amounts and balances?",
+      "comment": "Title of the one-time sheet that asks before this Mac starts syncing money amounts to the other devices of its sync group."
+    },
+    "settings.deviceSync.amounts.consent.intro": {
+      "value": "When this is on, this Mac encrypts the following and syncs it, along with the quota percentages, to the other devices in your sync group, including a read-only iPhone:",
+      "comment": "Lead sentence of the amounts consent sheet, followed by a bulleted list of what is synced."
+    },
+    "settings.deviceSync.amounts.consent.item.balances": {
+      "value": "Subscription balances and API platform balances, and how much of each was paid for and how much was granted",
+      "comment": "Bullet in the amounts consent sheet: wallet balances."
+    },
+    "settings.deviceSync.amounts.consent.item.grants": {
+      "value": "The kind, size, remainder and expiry of each grant",
+      "comment": "Bullet in the amounts consent sheet: promotional or granted credit entries."
+    },
+    "settings.deviceSync.amounts.consent.item.spend": {
+      "value": "What you have spent this month and the limit",
+      "comment": "Bullet in the amounts consent sheet: monthly spend and its cap."
+    },
+    "settings.deviceSync.amounts.consent.item.resets": {
+      "value": "How many reset credits you have, when they expire and which quotas they can reset",
+      "comment": "Bullet in the amounts consent sheet: manual quota reset credits."
+    },
+    "settings.deviceSync.amounts.consent.item.bucketMoney": {
+      "value": "Quotas that are counted in money, for example extra usage of $335 / $500",
+      "comment": "Bullet in the amounts consent sheet: a quota bar that has a money amount. The figures are an example and stay as written."
+    },
+    "settings.deviceSync.amounts.consent.item.estimate": {
+      "value": "An estimate of roughly how many tokens and dollars one quota window is worth",
+      "comment": "Bullet in the amounts consent sheet: the estimated size of a quota window."
+    },
+    "settings.deviceSync.amounts.consent.relay": {
+      "value": "The relay sees only ciphertext and cannot read the amounts. It can tell that this feature is on and roughly when the data changes.",
+      "comment": "Paragraph in the amounts consent sheet about what the relay server can observe."
+    },
+    "settings.deviceSync.amounts.consent.hidden": {
+      "value": "Hiding an item on another device only changes what is shown there. The data is still synced.",
+      "comment": "Paragraph in the amounts consent sheet: hiding is a display choice, not a privacy control."
+    },
+    "settings.deviceSync.amounts.consent.withdraw": {
+      "value": "You can turn this off in Settings at any time. This Mac then publishes a record without amounts right away, and other devices stop showing them once they sync.",
+      "comment": "Paragraph in the amounts consent sheet about turning the feature off."
+    },
+    "settings.deviceSync.amounts.consent.confirm": {
+      "value": "Sync Amounts",
+      "comment": "Primary button of the amounts consent sheet: agree."
+    },
+    "settings.deviceSync.amounts.toggle.title": {
+      "value": "Sync amounts and balances",
+      "comment": "Label of the Settings switch, under device sync quota, that turns syncing of money amounts on or off."
+    },
+    "settings.deviceSync.amounts.toggle.detail": {
+      "value": "Balances, grants, spend, reset credits and money-based quotas. Off until you agree.",
+      "comment": "Caption under the Settings switch for syncing money amounts."
+    },
     "settings.deviceSync.range.sessions.detail": {
       "value": "Session titles, projects, models and times. Not what was said.",
       "comment": "What the Sessions row sends."

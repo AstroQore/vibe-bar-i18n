@@ -867,6 +867,20 @@ export type MessageKey =
   | "settings.deviceSync.add.waiting"
   | "settings.deviceSync.add.warning"
   | "settings.deviceSync.add.writerDetail"
+  | "settings.deviceSync.amounts.consent.confirm"
+  | "settings.deviceSync.amounts.consent.hidden"
+  | "settings.deviceSync.amounts.consent.intro"
+  | "settings.deviceSync.amounts.consent.item.balances"
+  | "settings.deviceSync.amounts.consent.item.bucketMoney"
+  | "settings.deviceSync.amounts.consent.item.estimate"
+  | "settings.deviceSync.amounts.consent.item.grants"
+  | "settings.deviceSync.amounts.consent.item.resets"
+  | "settings.deviceSync.amounts.consent.item.spend"
+  | "settings.deviceSync.amounts.consent.relay"
+  | "settings.deviceSync.amounts.consent.title"
+  | "settings.deviceSync.amounts.consent.withdraw"
+  | "settings.deviceSync.amounts.toggle.detail"
+  | "settings.deviceSync.amounts.toggle.title"
   | "settings.deviceSync.attention.choiceFrom"
   | "settings.deviceSync.attention.detail"
   | "settings.deviceSync.attention.differentSections"
@@ -4158,6 +4172,20 @@ export interface MessageParams {
   "settings.deviceSync.add.waiting": undefined;
   "settings.deviceSync.add.warning": undefined;
   "settings.deviceSync.add.writerDetail": undefined;
+  "settings.deviceSync.amounts.consent.confirm": undefined;
+  "settings.deviceSync.amounts.consent.hidden": undefined;
+  "settings.deviceSync.amounts.consent.intro": undefined;
+  "settings.deviceSync.amounts.consent.item.balances": undefined;
+  "settings.deviceSync.amounts.consent.item.bucketMoney": undefined;
+  "settings.deviceSync.amounts.consent.item.estimate": undefined;
+  "settings.deviceSync.amounts.consent.item.grants": undefined;
+  "settings.deviceSync.amounts.consent.item.resets": undefined;
+  "settings.deviceSync.amounts.consent.item.spend": undefined;
+  "settings.deviceSync.amounts.consent.relay": undefined;
+  "settings.deviceSync.amounts.consent.title": undefined;
+  "settings.deviceSync.amounts.consent.withdraw": undefined;
+  "settings.deviceSync.amounts.toggle.detail": undefined;
+  "settings.deviceSync.amounts.toggle.title": undefined;
   "settings.deviceSync.attention.choiceFrom": { "choice": string; "device": string };
   "settings.deviceSync.attention.detail": undefined;
   "settings.deviceSync.attention.differentSections": { "titles": string };
@@ -7450,6 +7478,20 @@ export const messages: {
     "settings.deviceSync.add.waiting": "Waiting for the new device…",
     "settings.deviceSync.add.warning": "If the number is different, don't approve. Someone else may have your code, and could then see your usage.",
     "settings.deviceSync.add.writerDetail": "It can send its own usage and status. It cannot read anything from the group.",
+    "settings.deviceSync.amounts.consent.confirm": "Sync Amounts",
+    "settings.deviceSync.amounts.consent.hidden": "Hiding an item on another device only changes what is shown there. The data is still synced.",
+    "settings.deviceSync.amounts.consent.intro": "When this is on, this Mac encrypts the following and syncs it, along with the quota percentages, to the other devices in your sync group, including a read-only iPhone:",
+    "settings.deviceSync.amounts.consent.item.balances": "Subscription balances and API platform balances, and how much of each was paid for and how much was granted",
+    "settings.deviceSync.amounts.consent.item.bucketMoney": "Quotas that are counted in money, for example extra usage of $335 / $500",
+    "settings.deviceSync.amounts.consent.item.estimate": "An estimate of roughly how many tokens and dollars one quota window is worth",
+    "settings.deviceSync.amounts.consent.item.grants": "The kind, size, remainder and expiry of each grant",
+    "settings.deviceSync.amounts.consent.item.resets": "How many reset credits you have, when they expire and which quotas they can reset",
+    "settings.deviceSync.amounts.consent.item.spend": "What you have spent this month and the limit",
+    "settings.deviceSync.amounts.consent.relay": "The relay sees only ciphertext and cannot read the amounts. It can tell that this feature is on and roughly when the data changes.",
+    "settings.deviceSync.amounts.consent.title": "Sync amounts and balances?",
+    "settings.deviceSync.amounts.consent.withdraw": "You can turn this off in Settings at any time. This Mac then publishes a record without amounts right away, and other devices stop showing them once they sync.",
+    "settings.deviceSync.amounts.toggle.detail": "Balances, grants, spend, reset credits and money-based quotas. Off until you agree.",
+    "settings.deviceSync.amounts.toggle.title": "Sync amounts and balances",
     "settings.deviceSync.attention.choiceFrom": "{choice} ({device})",
     "settings.deviceSync.attention.detail": "Each item says what happened and on which device. Choose here, or open it where it lives.",
     "settings.deviceSync.attention.differentSections": "Sections that differ: {titles}",
@@ -10737,6 +10779,20 @@ export const messages: {
     "settings.deviceSync.add.waiting": "正在等待新设备…",
     "settings.deviceSync.add.warning": "数字不一致就不要批准。可能有人拿到了你的配对码，批准后就能看到你的用量。",
     "settings.deviceSync.add.writerDetail": "它只能发送自己的用量和状态，读不到同步组里的任何内容。",
+    "settings.deviceSync.amounts.consent.confirm": "同步金额",
+    "settings.deviceSync.amounts.consent.hidden": "在其他设备上隐藏某一项只影响显示，数据仍会同步。",
+    "settings.deviceSync.amounts.consent.intro": "开启后，这台 Mac 会把下面这些和额度百分比一起，加密同步给同步组里的其他设备，包括只读的 iPhone：",
+    "settings.deviceSync.amounts.consent.item.balances": "订阅余额和 API 平台余额，以及其中充值和赠送各多少",
+    "settings.deviceSync.amounts.consent.item.bucketMoney": "按金额计的额度，例如额外用量 $335 / $500",
+    "settings.deviceSync.amounts.consent.item.estimate": "一个额度窗口大约值多少 token 和美元的估算",
+    "settings.deviceSync.amounts.consent.item.grants": "每笔赠金的类型、额度、剩余和到期时间",
+    "settings.deviceSync.amounts.consent.item.resets": "重置券的数量、到期时间，以及能重置哪些额度",
+    "settings.deviceSync.amounts.consent.item.spend": "本月已花费和上限",
+    "settings.deviceSync.amounts.consent.relay": "中转服务器只看到密文，看不到金额；但能看出这项功能已开启，以及数据大约什么时候变化。",
+    "settings.deviceSync.amounts.consent.title": "同步金额和余额？",
+    "settings.deviceSync.amounts.consent.withdraw": "可以随时在设置里关闭。关闭后这台 Mac 立即发布一份不含金额的记录，其他设备同步后不再显示。",
+    "settings.deviceSync.amounts.toggle.detail": "余额、赠金、花费、重置券和按金额计的额度。同意之前保持关闭。",
+    "settings.deviceSync.amounts.toggle.title": "同步金额和余额",
     "settings.deviceSync.attention.choiceFrom": "{choice}（{device}）",
     "settings.deviceSync.attention.detail": "每一项都写明发生了什么、涉及哪台设备。可以直接在这里选择，也可以前往对应位置处理。",
     "settings.deviceSync.attention.differentSections": "有差异的章节：{titles}",
