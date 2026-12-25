@@ -9941,6 +9941,12 @@
     "quota.grant.forecast.runsOut": {
       "value": "预计会在到期前用完"
     },
+    "quota.grant.forecast.runsOutOn": {
+      "value": "预计在 {date} 前后用完"
+    },
+    "quota.grant.forecast.collecting": {
+      "value": "正在收集读数，稍后给出预测"
+    },
     "quota.grant.expired": {
       "value": "已过期"
     },

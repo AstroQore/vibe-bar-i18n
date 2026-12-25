@@ -15538,6 +15538,17 @@
       "value": "Projected to run out before expiry",
       "comment": "Prediction below an API credit grant bar when recent consumption would exhaust the grant before its expiry date."
     },
+    "quota.grant.forecast.runsOutOn": {
+      "value": "Projected to run out around {date}",
+      "comment": "Prediction below an API credit grant bar. The date is already formatted for the current language.",
+      "placeholders": {
+        "date": "string"
+      }
+    },
+    "quota.grant.forecast.collecting": {
+      "value": "Collecting readings for a forecast",
+      "comment": "Shown below an API credit grant bar while it has too few readings for a forecast."
+    },
     "quota.grant.expired": {
       "value": "Expired",
       "comment": "State of a wallet grant whose expiry time has passed."

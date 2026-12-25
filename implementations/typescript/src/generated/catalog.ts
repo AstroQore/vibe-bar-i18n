@@ -611,8 +611,10 @@ export type MessageKey =
   | "quota.freshness.staleNeverUpdated"
   | "quota.freshness.staleUpdatedAgo"
   | "quota.grant.expired"
+  | "quota.grant.forecast.collecting"
   | "quota.grant.forecast.remaining"
   | "quota.grant.forecast.runsOut"
+  | "quota.grant.forecast.runsOutOn"
   | "quota.grant.monthly"
   | "quota.grant.more"
   | "quota.grant.other"
@@ -3947,8 +3949,10 @@ export interface MessageParams {
   "quota.freshness.staleNeverUpdated": undefined;
   "quota.freshness.staleUpdatedAgo": { "age": string };
   "quota.grant.expired": undefined;
+  "quota.grant.forecast.collecting": undefined;
   "quota.grant.forecast.remaining": { "remaining": string };
   "quota.grant.forecast.runsOut": undefined;
+  "quota.grant.forecast.runsOutOn": { "date": string };
   "quota.grant.monthly": undefined;
   "quota.grant.more": { "count": number };
   "quota.grant.other": undefined;
@@ -7284,8 +7288,10 @@ export const messages: {
     "quota.freshness.staleNeverUpdated": "Stale · never updated",
     "quota.freshness.staleUpdatedAgo": "Stale · updated {age} ago",
     "quota.grant.expired": "Expired",
+    "quota.grant.forecast.collecting": "Collecting readings for a forecast",
     "quota.grant.forecast.remaining": "Projected to have {remaining} at expiry",
     "quota.grant.forecast.runsOut": "Projected to run out before expiry",
+    "quota.grant.forecast.runsOutOn": "Projected to run out around {date}",
     "quota.grant.monthly": "Monthly credit",
     "quota.grant.more": "{count, plural, one {# more grant} other {# more grants}}",
     "quota.grant.other": "Other credit",
@@ -10616,8 +10622,10 @@ export const messages: {
     "quota.freshness.staleNeverUpdated": "已过期 · 从未更新",
     "quota.freshness.staleUpdatedAgo": "已过期 · {age}前更新",
     "quota.grant.expired": "已过期",
+    "quota.grant.forecast.collecting": "正在收集读数，稍后给出预测",
     "quota.grant.forecast.remaining": "预计到期时剩余 {remaining}",
     "quota.grant.forecast.runsOut": "预计会在到期前用完",
+    "quota.grant.forecast.runsOutOn": "预计在 {date} 前后用完",
     "quota.grant.monthly": "每月赠额",
     "quota.grant.more": "{count, plural, other {另有 # 笔额度}}",
     "quota.grant.other": "其他额度",

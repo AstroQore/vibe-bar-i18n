@@ -1758,11 +1758,17 @@
 /* State of a wallet grant whose expiry time has passed. */
 "quota.grant.expired" = "Expired";
 
+/* Shown below an API credit grant bar while it has too few readings for a forecast. */
+"quota.grant.forecast.collecting" = "Collecting readings for a forecast";
+
 /* Prediction below an API credit grant bar. The remaining value is a formatted balance or a percentage when amounts are hidden. */
 "quota.grant.forecast.remaining" = "Projected to have %@ at expiry";
 
 /* Prediction below an API credit grant bar when recent consumption would exhaust the grant before its expiry date. */
 "quota.grant.forecast.runsOut" = "Projected to run out before expiry";
+
+/* Prediction below an API credit grant bar. The date is already formatted for the current language. */
+"quota.grant.forecast.runsOutOn" = "Projected to run out around %@";
 
 /* Kind of a wallet grant: credit the provider renews every month. */
 "quota.grant.monthly" = "Monthly credit";
