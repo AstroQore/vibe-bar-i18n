@@ -4822,11 +4822,33 @@ public enum L10n {
             /// en: "API balance"
             public static var apiBalance: String { L10nSupport.string("quota.wallet.apiBalance") }
 
+            /// Label beside the monthly spend of a provider's API (pay-as-you-go) wallet, used when an account has more than one wallet.
+            ///
+            /// Key: `quota.wallet.apiMonthlyUsed`
+            /// en: "API monthly spend"
+            public static var apiMonthlyUsed: String { L10nSupport.string("quota.wallet.apiMonthlyUsed") }
+
             /// Label beside a wallet whose balance is negative; the amount is shown as a positive value.
             ///
             /// Key: `quota.wallet.owed`
             /// en: "Owed"
             public static var owed: String { L10nSupport.string("quota.wallet.owed") }
+
+            /// Under a wallet balance when only the part the provider granted is known. The amount is a formatted currency or credit amount.
+            ///
+            /// Key: `quota.wallet.partGranted`
+            /// en: "{granted} granted"
+            public static func partGranted(granted: String) -> String {
+                L10nSupport.format("quota.wallet.partGranted", granted)
+            }
+
+            /// Under a wallet balance when only the part the person paid for is known. The amount is a formatted currency or credit amount.
+            ///
+            /// Key: `quota.wallet.partPaid`
+            /// en: "{paid} paid"
+            public static func partPaid(paid: String) -> String {
+                L10nSupport.format("quota.wallet.partPaid", paid)
+            }
 
             /// Breakdown under a wallet balance: the part the person paid for and the part the provider granted. Both are formatted currency or credit amounts.
             ///
@@ -23020,7 +23042,10 @@ enum L10nCatalogFacts {
         "quota.usedByProduct.title",
         "quota.usedPercent",
         "quota.wallet.apiBalance",
+        "quota.wallet.apiMonthlyUsed",
         "quota.wallet.owed",
+        "quota.wallet.partGranted",
+        "quota.wallet.partPaid",
         "quota.wallet.parts",
         "quota.window.dayOfDays",
         "quota.window.elapsedOfWindow",
@@ -26481,7 +26506,10 @@ enum L10nCatalogFacts {
         "quota.usedByProduct.title": 0,
         "quota.usedPercent": 1,
         "quota.wallet.apiBalance": 0,
+        "quota.wallet.apiMonthlyUsed": 0,
         "quota.wallet.owed": 0,
+        "quota.wallet.partGranted": 1,
+        "quota.wallet.partPaid": 1,
         "quota.wallet.parts": 2,
         "quota.window.dayOfDays": 3,
         "quota.window.elapsedOfWindow": 3,

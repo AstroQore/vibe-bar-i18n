@@ -9985,6 +9985,15 @@
     },
     "settings.exitRegion.invalidCodes": {
       "value": "不是有效的国家或地区代码：{codes}。列表未保存。"
+    },
+    "quota.wallet.apiMonthlyUsed": {
+      "value": "API 月度已用"
+    },
+    "quota.wallet.partPaid": {
+      "value": "充值 {paid}"
+    },
+    "quota.wallet.partGranted": {
+      "value": "赠送 {granted}"
     }
   }
 }
