@@ -4677,6 +4677,9 @@
 /* Field placeholder */
 "settings.misc.prompt.openRouterHost" = "OpenRouter API URL（可选，默认为 https://openrouter.ai/api/v1）";
 
+/* Secure input for a TypeSafe billing console Cookie header. */
+"settings.misc.prompt.typeSafe" = "粘贴 console.typesafe.ai 的 Cookie 请求头";
+
 /* Field placeholder */
 "settings.misc.prompt.warp" = "粘贴 Warp API key（wk-...）";
 

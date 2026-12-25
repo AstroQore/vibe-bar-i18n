@@ -4501,6 +4501,10 @@
       "value": "OpenRouter API URL (optional, defaults to https://openrouter.ai/api/v1)",
       "comment": "Field placeholder"
     },
+    "settings.misc.prompt.typeSafe": {
+      "value": "Paste the console.typesafe.ai Cookie header",
+      "comment": "Secure input for a TypeSafe billing console Cookie header."
+    },
     "settings.misc.prompt.warp": {
       "value": "Paste Warp API key (wk-...)",
       "comment": "Field placeholder"

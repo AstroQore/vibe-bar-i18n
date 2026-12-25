@@ -1613,6 +1613,7 @@ export type MessageKey =
   | "settings.misc.prompt.openCodeGo"
   | "settings.misc.prompt.openRouter"
   | "settings.misc.prompt.openRouterHost"
+  | "settings.misc.prompt.typeSafe"
   | "settings.misc.prompt.warp"
   | "settings.misc.prompt.workspace"
   | "settings.misc.prompt.zai"
@@ -4920,6 +4921,7 @@ export interface MessageParams {
   "settings.misc.prompt.openCodeGo": undefined;
   "settings.misc.prompt.openRouter": undefined;
   "settings.misc.prompt.openRouterHost": undefined;
+  "settings.misc.prompt.typeSafe": undefined;
   "settings.misc.prompt.warp": undefined;
   "settings.misc.prompt.workspace": undefined;
   "settings.misc.prompt.zai": undefined;
@@ -8228,6 +8230,7 @@ export const messages: {
     "settings.misc.prompt.openCodeGo": "OpenCode Go API key",
     "settings.misc.prompt.openRouter": "Paste OpenRouter API key (sk-or-v1-...)",
     "settings.misc.prompt.openRouterHost": "OpenRouter API URL (optional, defaults to https://openrouter.ai/api/v1)",
+    "settings.misc.prompt.typeSafe": "Paste the console.typesafe.ai Cookie header",
     "settings.misc.prompt.warp": "Paste Warp API key (wk-...)",
     "settings.misc.prompt.workspace": "Workspace ID or URL (optional, wrk_... or /workspace/wrk_.../go)",
     "settings.misc.prompt.zai": "Paste Z.ai API key (zai-...)",
@@ -11531,6 +11534,7 @@ export const messages: {
     "settings.misc.prompt.openCodeGo": "OpenCode Go API 密钥",
     "settings.misc.prompt.openRouter": "粘贴 OpenRouter API key（sk-or-v1-...）",
     "settings.misc.prompt.openRouterHost": "OpenRouter API URL（可选，默认为 https://openrouter.ai/api/v1）",
+    "settings.misc.prompt.typeSafe": "粘贴 console.typesafe.ai 的 Cookie 请求头",
     "settings.misc.prompt.warp": "粘贴 Warp API key（wk-...）",
     "settings.misc.prompt.workspace": "工作区 ID 或 URL（可选，wrk_... 或 /workspace/wrk_.../go）",
     "settings.misc.prompt.zai": "粘贴 Z.ai API key（zai-...）",

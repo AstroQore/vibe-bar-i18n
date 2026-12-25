@@ -11037,6 +11037,12 @@ public enum L10n {
                 /// en: "OpenRouter API URL (optional, defaults to https://openrouter.ai/api/v1)"
                 public static var openRouterHost: String { L10nSupport.string("settings.misc.prompt.openRouterHost") }
 
+                /// Secure input for a TypeSafe billing console Cookie header.
+                ///
+                /// Key: `settings.misc.prompt.typeSafe`
+                /// en: "Paste the console.typesafe.ai Cookie header"
+                public static var typeSafe: String { L10nSupport.string("settings.misc.prompt.typeSafe") }
+
                 /// Field placeholder
                 ///
                 /// Key: `settings.misc.prompt.warp`
@@ -23730,6 +23736,7 @@ enum L10nCatalogFacts {
         "settings.misc.prompt.openCodeGo",
         "settings.misc.prompt.openRouter",
         "settings.misc.prompt.openRouterHost",
+        "settings.misc.prompt.typeSafe",
         "settings.misc.prompt.warp",
         "settings.misc.prompt.workspace",
         "settings.misc.prompt.zai",
@@ -27163,6 +27170,7 @@ enum L10nCatalogFacts {
         "settings.misc.prompt.openCodeGo": 0,
         "settings.misc.prompt.openRouter": 0,
         "settings.misc.prompt.openRouterHost": 0,
+        "settings.misc.prompt.typeSafe": 0,
         "settings.misc.prompt.warp": 0,
         "settings.misc.prompt.workspace": 0,
         "settings.misc.prompt.zai": 0,

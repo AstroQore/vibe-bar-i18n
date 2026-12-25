@@ -4677,6 +4677,9 @@
 /* Field placeholder */
 "settings.misc.prompt.openRouterHost" = "OpenRouter API URL (optional, defaults to https://openrouter.ai/api/v1)";
 
+/* Secure input for a TypeSafe billing console Cookie header. */
+"settings.misc.prompt.typeSafe" = "Paste the console.typesafe.ai Cookie header";
+
 /* Field placeholder */
 "settings.misc.prompt.warp" = "Paste Warp API key (wk-...)";
 
