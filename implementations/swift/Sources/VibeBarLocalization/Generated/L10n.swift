@@ -906,6 +906,24 @@ public enum L10n {
         public static func unknownDetail(reason: String) -> String {
             L10nSupport.format("error.unknownDetail", reason)
         }
+
+        public enum ExitRegion {
+            /// Card message when the exit region check refused a refresh. Nothing was sent to the provider. {country} is one ISO country code, {allowed} a comma-separated list of them.
+            ///
+            /// Key: `error.exitRegion.blocked`
+            /// en: "Not refreshed: this provider sees you in {country}. Allowed: {allowed}."
+            public static func blocked(country: String, allowed: String) -> String {
+                L10nSupport.format("error.exitRegion.blocked", country, allowed)
+            }
+
+            /// Card message when the exit region check got no usable country, so nothing was sent to the provider. {allowed} is a comma-separated list of ISO country codes.
+            ///
+            /// Key: `error.exitRegion.unknown`
+            /// en: "Not refreshed: the exit region could not be confirmed. Allowed: {allowed}."
+            public static func unknown(allowed: String) -> String {
+                L10nSupport.format("error.exitRegion.unknown", allowed)
+            }
+        }
     }
 
     public enum MenuBar {
@@ -10000,6 +10018,54 @@ public enum L10n {
                 /// Key: `settings.eink.workflow.ungroup`
                 /// en: "Ungroup screens"
                 public static var ungroup: String { L10nSupport.string("settings.eink.workflow.ungroup") }
+            }
+        }
+
+        public enum ExitRegion {
+            /// Exit region result beside a host that has no way to say which country it sees. The provider still refreshes.
+            ///
+            /// Key: `settings.exitRegion.cannotVerify`
+            /// en: "Cannot verify"
+            public static var cannotVerify: String { L10nSupport.string("settings.exitRegion.cannotVerify") }
+
+            /// Button beside the allowed exit regions field: asks each host which country it sees, without using the account.
+            ///
+            /// Key: `settings.exitRegion.checkNow`
+            /// en: "Check now"
+            public static var checkNow: String { L10nSupport.string("settings.exitRegion.checkNow") }
+
+            /// Company page in Settings, under the allowed exit regions field.
+            ///
+            /// Key: `settings.exitRegion.help`
+            /// en: "Two-letter country codes, separated by commas. Before each refresh, Vibe Bar asks the provider's own hosts which country they see. Any other country, or no answer, stops the refresh before your account is used. Leave empty to skip the check."
+            public static var help: String { L10nSupport.string("settings.exitRegion.help") }
+
+            /// Warning under the allowed exit regions field. {codes} is what was typed, comma-separated.
+            ///
+            /// Key: `settings.exitRegion.invalidCodes`
+            /// en: "Not a country code: {codes}. The list was not saved."
+            public static func invalidCodes(codes: String) -> String {
+                L10nSupport.format("settings.exitRegion.invalidCodes", codes)
+            }
+
+            /// Exit region result beside a host that should say which country it sees but did not. Refreshes stay blocked while a list is set.
+            ///
+            /// Key: `settings.exitRegion.noAnswer`
+            /// en: "No usable answer"
+            public static var noAnswer: String { L10nSupport.string("settings.exitRegion.noAnswer") }
+
+            /// Company page in Settings. Label of the field that lists the countries this provider may be reached through.
+            ///
+            /// Key: `settings.exitRegion.title`
+            /// en: "Allowed exit regions"
+            public static var title: String { L10nSupport.string("settings.exitRegion.title") }
+
+            /// Company page in Settings, in place of the exit region help when none of the company's hosts can be checked. {company} is an L1 company name and is never translated.
+            ///
+            /// Key: `settings.exitRegion.unverifiable`
+            /// en: "{company} does not report which country it sees, so its exit region cannot be verified. It refreshes as usual, whatever is entered here."
+            public static func unverifiable(company: String) -> String {
+                L10nSupport.format("settings.exitRegion.unverifiable", company)
             }
         }
 
@@ -22378,6 +22444,8 @@ enum L10nCatalogFacts {
         "cost.topModel.title",
         "error.consoleAccessProtection",
         "error.credentialRejected",
+        "error.exitRegion.blocked",
+        "error.exitRegion.unknown",
         "error.keychainRemove",
         "error.keychainSave",
         "error.needsReLogin",
@@ -23697,6 +23765,13 @@ enum L10nCatalogFacts {
         "settings.eink.workflow.splitSlides",
         "settings.eink.workflow.template",
         "settings.eink.workflow.ungroup",
+        "settings.exitRegion.cannotVerify",
+        "settings.exitRegion.checkNow",
+        "settings.exitRegion.help",
+        "settings.exitRegion.invalidCodes",
+        "settings.exitRegion.noAnswer",
+        "settings.exitRegion.title",
+        "settings.exitRegion.unverifiable",
         "settings.externalChange.title",
         "settings.geminiCookiesSaved",
         "settings.geminiShared",
@@ -25830,6 +25905,8 @@ enum L10nCatalogFacts {
         "cost.topModel.title": 0,
         "error.consoleAccessProtection": 0,
         "error.credentialRejected": 0,
+        "error.exitRegion.blocked": 2,
+        "error.exitRegion.unknown": 1,
         "error.keychainRemove": 0,
         "error.keychainSave": 0,
         "error.needsReLogin": 0,
@@ -27149,6 +27226,13 @@ enum L10nCatalogFacts {
         "settings.eink.workflow.splitSlides": 0,
         "settings.eink.workflow.template": 0,
         "settings.eink.workflow.ungroup": 0,
+        "settings.exitRegion.cannotVerify": 0,
+        "settings.exitRegion.checkNow": 0,
+        "settings.exitRegion.help": 0,
+        "settings.exitRegion.invalidCodes": 1,
+        "settings.exitRegion.noAnswer": 0,
+        "settings.exitRegion.title": 0,
+        "settings.exitRegion.unverifiable": 1,
         "settings.externalChange.title": 0,
         "settings.geminiCookiesSaved": 0,
         "settings.geminiShared": 0,

@@ -348,6 +348,12 @@
 /* QuotaError: the provider rejected the key we hold */
 "error.credentialRejected" = "凭据被拒绝";
 
+/* Card message when the exit region check refused a refresh. Nothing was sent to the provider. {country} is one ISO country code, {allowed} a comma-separated list of them. */
+"error.exitRegion.blocked" = "未刷新：该服务商看到的出口地区是 %1$@，仅允许 %2$@";
+
+/* Card message when the exit region check got no usable country, so nothing was sent to the provider. {allowed} is a comma-separated list of ISO country codes. */
+"error.exitRegion.unknown" = "未刷新：无法确认出口地区。允许：%@";
+
 /* Shown beside an API key field when removal could not be confirmed; the saved state is retained. */
 "error.keychainRemove" = "无法确认密钥已从 Keychain 移除，请重试。";
 
@@ -4196,6 +4202,27 @@
 
 /* Button on an e-ink device group's header in Settings, and the title and destructive button of the confirmation dialog it opens. */
 "settings.eink.workflow.ungroup" = "解散设备组";
+
+/* Exit region result beside a host that has no way to say which country it sees. The provider still refreshes. */
+"settings.exitRegion.cannotVerify" = "无法验证";
+
+/* Button beside the allowed exit regions field: asks each host which country it sees, without using the account. */
+"settings.exitRegion.checkNow" = "立即检查";
+
+/* Company page in Settings, under the allowed exit regions field. */
+"settings.exitRegion.help" = "填写两位国家或地区代码，用逗号分隔。每次刷新前，Vibe Bar 会先向该服务商自己的域名查询看到的地区；地区不符或没有结果时，不会带账户信息发出刷新。留空则不检查。";
+
+/* Warning under the allowed exit regions field. {codes} is what was typed, comma-separated. */
+"settings.exitRegion.invalidCodes" = "不是有效的国家或地区代码：%@。列表未保存。";
+
+/* Exit region result beside a host that should say which country it sees but did not. Refreshes stay blocked while a list is set. */
+"settings.exitRegion.noAnswer" = "未获得有效结果";
+
+/* Company page in Settings. Label of the field that lists the countries this provider may be reached through. */
+"settings.exitRegion.title" = "允许的出口地区";
+
+/* Company page in Settings, in place of the exit region help when none of the company's hosts can be checked. {company} is an L1 company name and is never translated. */
+"settings.exitRegion.unverifiable" = "%@ 不提供出口地区信息，无法验证。无论此处填写什么，都会照常刷新。";
 
 /* Banner shown when a second client overwrote a setting this one had changed */
 "settings.externalChange.title" = "另一个 Vibe Bar 覆盖了此处的修改";

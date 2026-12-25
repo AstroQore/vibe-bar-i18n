@@ -135,6 +135,8 @@ export type MessageKey =
   | "cost.topModel.title"
   | "error.consoleAccessProtection"
   | "error.credentialRejected"
+  | "error.exitRegion.blocked"
+  | "error.exitRegion.unknown"
   | "error.keychainRemove"
   | "error.keychainSave"
   | "error.needsReLogin"
@@ -1454,6 +1456,13 @@ export type MessageKey =
   | "settings.eink.workflow.splitSlides"
   | "settings.eink.workflow.template"
   | "settings.eink.workflow.ungroup"
+  | "settings.exitRegion.cannotVerify"
+  | "settings.exitRegion.checkNow"
+  | "settings.exitRegion.help"
+  | "settings.exitRegion.invalidCodes"
+  | "settings.exitRegion.noAnswer"
+  | "settings.exitRegion.title"
+  | "settings.exitRegion.unverifiable"
   | "settings.externalChange.title"
   | "settings.geminiCookiesSaved"
   | "settings.geminiShared"
@@ -3460,6 +3469,8 @@ export interface MessageParams {
   "cost.topModel.title": undefined;
   "error.consoleAccessProtection": undefined;
   "error.credentialRejected": undefined;
+  "error.exitRegion.blocked": { "country": string; "allowed": string };
+  "error.exitRegion.unknown": { "allowed": string };
   "error.keychainRemove": undefined;
   "error.keychainSave": undefined;
   "error.needsReLogin": undefined;
@@ -4779,6 +4790,13 @@ export interface MessageParams {
   "settings.eink.workflow.splitSlides": undefined;
   "settings.eink.workflow.template": undefined;
   "settings.eink.workflow.ungroup": undefined;
+  "settings.exitRegion.cannotVerify": undefined;
+  "settings.exitRegion.checkNow": undefined;
+  "settings.exitRegion.help": undefined;
+  "settings.exitRegion.invalidCodes": { "codes": string };
+  "settings.exitRegion.noAnswer": undefined;
+  "settings.exitRegion.title": undefined;
+  "settings.exitRegion.unverifiable": { "company": string };
   "settings.externalChange.title": undefined;
   "settings.geminiCookiesSaved": undefined;
   "settings.geminiShared": undefined;
@@ -6786,6 +6804,8 @@ export const messages: {
     "cost.topModel.title": "TOP MODEL",
     "error.consoleAccessProtection": "The site's access protection blocked this request. This is unrelated to sign-in.",
     "error.credentialRejected": "Credential rejected",
+    "error.exitRegion.blocked": "Not refreshed: this provider sees you in {country}. Allowed: {allowed}.",
+    "error.exitRegion.unknown": "Not refreshed: the exit region could not be confirmed. Allowed: {allowed}.",
     "error.keychainRemove": "Could not confirm key removal from Keychain; try again.",
     "error.keychainSave": "Could not save to your Keychain.",
     "error.needsReLogin": "Needs re-login",
@@ -8105,6 +8125,13 @@ export const messages: {
     "settings.eink.workflow.splitSlides": "Split into separate slides",
     "settings.eink.workflow.template": "Slide arrangement",
     "settings.eink.workflow.ungroup": "Ungroup screens",
+    "settings.exitRegion.cannotVerify": "Cannot verify",
+    "settings.exitRegion.checkNow": "Check now",
+    "settings.exitRegion.help": "Two-letter country codes, separated by commas. Before each refresh, Vibe Bar asks the provider's own hosts which country they see. Any other country, or no answer, stops the refresh before your account is used. Leave empty to skip the check.",
+    "settings.exitRegion.invalidCodes": "Not a country code: {codes}. The list was not saved.",
+    "settings.exitRegion.noAnswer": "No usable answer",
+    "settings.exitRegion.title": "Allowed exit regions",
+    "settings.exitRegion.unverifiable": "{company} does not report which country it sees, so its exit region cannot be verified. It refreshes as usual, whatever is entered here.",
     "settings.externalChange.title": "Another Vibe Bar replaced your change",
     "settings.geminiCookiesSaved": "Gemini cookies saved.",
     "settings.geminiShared": "Gemini and Antigravity share the same Google AI subscription quota. Cookie import is the only supported web path — there is no WebView login.",
@@ -10107,6 +10134,8 @@ export const messages: {
     "cost.topModel.title": "最常用模型",
     "error.consoleAccessProtection": "请求被站点的访问保护拦截，与登录状态无关。",
     "error.credentialRejected": "凭据被拒绝",
+    "error.exitRegion.blocked": "未刷新：该服务商看到的出口地区是 {country}，仅允许 {allowed}",
+    "error.exitRegion.unknown": "未刷新：无法确认出口地区。允许：{allowed}",
     "error.keychainRemove": "无法确认密钥已从 Keychain 移除，请重试。",
     "error.keychainSave": "无法写入 Keychain。",
     "error.needsReLogin": "需重新登录",
@@ -11426,6 +11455,13 @@ export const messages: {
     "settings.eink.workflow.splitSlides": "拆分为独立幻灯片",
     "settings.eink.workflow.template": "幻灯片组合",
     "settings.eink.workflow.ungroup": "解散设备组",
+    "settings.exitRegion.cannotVerify": "无法验证",
+    "settings.exitRegion.checkNow": "立即检查",
+    "settings.exitRegion.help": "填写两位国家或地区代码，用逗号分隔。每次刷新前，Vibe Bar 会先向该服务商自己的域名查询看到的地区；地区不符或没有结果时，不会带账户信息发出刷新。留空则不检查。",
+    "settings.exitRegion.invalidCodes": "不是有效的国家或地区代码：{codes}。列表未保存。",
+    "settings.exitRegion.noAnswer": "未获得有效结果",
+    "settings.exitRegion.title": "允许的出口地区",
+    "settings.exitRegion.unverifiable": "{company} 不提供出口地区信息，无法验证。无论此处填写什么，都会照常刷新。",
     "settings.externalChange.title": "另一个 Vibe Bar 覆盖了此处的修改",
     "settings.geminiCookiesSaved": "Gemini 的 cookies 已保存。",
     "settings.geminiShared": "Gemini 与 Antigravity 共用同一份 Google AI 订阅额度。网页端仅支持 cookie 导入，没有 WebView 登录途径。",
