@@ -183,7 +183,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>other</key>
-			<string>另有 %lld 笔赠额</string>
+			<string>另有 %lld 笔额度</string>
 		</dict>
 	</dict>
 	<key>quota.history.curveCount</key>

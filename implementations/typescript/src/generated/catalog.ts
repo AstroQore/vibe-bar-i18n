@@ -10575,7 +10575,7 @@ export const messages: {
     "quota.freshness.staleUpdatedAgo": "已过期 · {age}前更新",
     "quota.grant.expired": "已过期",
     "quota.grant.monthly": "每月赠额",
-    "quota.grant.more": "{count, plural, other {另有 # 笔赠额}}",
+    "quota.grant.more": "{count, plural, other {另有 # 笔额度}}",
     "quota.grant.other": "其他额度",
     "quota.grant.promotional": "赠金",
     "quota.grant.purchased": "充值额度",

@@ -9933,7 +9933,7 @@
       "value": "已过期"
     },
     "quota.grant.more": {
-      "value": "{count, plural, other {另有 # 笔赠额}}"
+      "value": "{count, plural, other {另有 # 笔额度}}"
     },
     "quota.capacity.title": {
       "value": "整窗额度（估算）"
