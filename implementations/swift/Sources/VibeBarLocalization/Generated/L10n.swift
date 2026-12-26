@@ -13157,7 +13157,7 @@ public enum L10n {
             /// Hint under the Import from Browser button of an API balance source when the browser's saved sign-in for that site has expired. site is the website name.
             ///
             /// Key: `settings.sources.platformSessionExpired`
-            /// en: "Your {site} sign-in has expired. Open {site} in your browser once, then import again."
+            /// en: "Your {site} sign-in has expired. Open the site in your browser once, then import again."
             public static func platformSessionExpired(site: String) -> String {
                 L10nSupport.format("settings.sources.platformSessionExpired", site)
             }

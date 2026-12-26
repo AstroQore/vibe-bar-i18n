@@ -10080,7 +10080,7 @@
       "value": "GCP 赠金"
     },
     "settings.sources.platformSessionExpired": {
-      "value": "{site} 的登录已过期。请在浏览器中打开一次 {site}，再重新导入。"
+      "value": "{site} 的登录已过期。请在浏览器中打开一次该网站，再重新导入。"
     }
   }
 }
