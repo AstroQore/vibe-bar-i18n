@@ -6119,6 +6119,26 @@ public enum L10n {
             }
         }
 
+        public enum CostRecovery {
+            /// Cost Data settings warning when a scan cannot safely publish Gemini CLI usage.
+            ///
+            /// Key: `settings.costRecovery.gemini`
+            /// en: "Gemini CLI usage updates are paused because the record linking chats to telemetry was lost."
+            public static var gemini: String { L10nSupport.string("settings.costRecovery.gemini") }
+
+            /// Cost Data settings warning that lossy scan-cache recovery blocks historical corrections.
+            ///
+            /// Key: `settings.costRecovery.history`
+            /// en: "Historical cost corrections are paused because some of the scan history was lost."
+            public static var history: String { L10nSupport.string("settings.costRecovery.history") }
+
+            /// Cost Data settings instructions for recovering from missing scan evidence.
+            ///
+            /// Key: `settings.costRecovery.instructions`
+            /// en: "Restore the scan cache and its matching markers from a backup. To start over instead, clear cost data, then rescan the logs. Only usage still present in the logs can be rebuilt."
+            public static var instructions: String { L10nSupport.string("settings.costRecovery.instructions") }
+        }
+
         public enum CredentialSource {
             /// Misc-provider credential source option
             ///
@@ -23317,6 +23337,9 @@ enum L10nCatalogFacts {
         "settings.cookies.retryHelp",
         "settings.cookies.retryToggle",
         "settings.costDataIntro",
+        "settings.costRecovery.gemini",
+        "settings.costRecovery.history",
+        "settings.costRecovery.instructions",
         "settings.couldNotDeleteCookies",
         "settings.couldNotDeleteGeminiCookies",
         "settings.couldNotDeleteGrokCookies",
@@ -26801,6 +26824,9 @@ enum L10nCatalogFacts {
         "settings.cookies.retryHelp": 0,
         "settings.cookies.retryToggle": 0,
         "settings.costDataIntro": 0,
+        "settings.costRecovery.gemini": 0,
+        "settings.costRecovery.history": 0,
+        "settings.costRecovery.instructions": 0,
         "settings.couldNotDeleteCookies": 0,
         "settings.couldNotDeleteGeminiCookies": 0,
         "settings.couldNotDeleteGrokCookies": 0,

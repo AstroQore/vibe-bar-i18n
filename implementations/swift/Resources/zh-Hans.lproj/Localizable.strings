@@ -2442,6 +2442,15 @@
 /* Intro under the Cost Data heading */
 "settings.costDataIntro" = "花费根据 ~/.codex/sessions 与 ~/.claude/projects 下的本地 CLI 会话 JSONL 日志计算。网页端与桌面端用量不计入。";
 
+/* Cost Data settings warning when a scan cannot safely publish Gemini CLI usage. */
+"settings.costRecovery.gemini" = "Gemini CLI 用量已暂停更新，因为用于核对聊天记录与遥测数据的覆盖记录已丢失。";
+
+/* Cost Data settings warning that lossy scan-cache recovery blocks historical corrections. */
+"settings.costRecovery.history" = "部分扫描历史已丢失，历史花费修正已暂停。";
+
+/* Cost Data settings instructions for recovering from missing scan evidence. */
+"settings.costRecovery.instructions" = "请从备份一起还原扫描缓存及配套标记。也可以清除花费数据，再重新扫描日志。只有仍留在日志里的用量可以重建。";
+
 /* Error under the delete-cookies button */
 "settings.couldNotDeleteCookies" = "无法删除已保存的 cookies。";
 

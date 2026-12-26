@@ -850,6 +850,9 @@ export type MessageKey =
   | "settings.cookies.retryHelp"
   | "settings.cookies.retryToggle"
   | "settings.costDataIntro"
+  | "settings.costRecovery.gemini"
+  | "settings.costRecovery.history"
+  | "settings.costRecovery.instructions"
   | "settings.couldNotDeleteCookies"
   | "settings.couldNotDeleteGeminiCookies"
   | "settings.couldNotDeleteGrokCookies"
@@ -4207,6 +4210,9 @@ export interface MessageParams {
   "settings.cookies.retryHelp": undefined;
   "settings.cookies.retryToggle": undefined;
   "settings.costDataIntro": undefined;
+  "settings.costRecovery.gemini": undefined;
+  "settings.costRecovery.history": undefined;
+  "settings.costRecovery.instructions": undefined;
   "settings.couldNotDeleteCookies": undefined;
   "settings.couldNotDeleteGeminiCookies": undefined;
   "settings.couldNotDeleteGrokCookies": undefined;
@@ -7565,6 +7571,9 @@ export const messages: {
     "settings.cookies.retryHelp": "When enabled, each failed cookie-based refresh gets one silent browser re-read, including when no saved cookie is available. Changed cookies are retried once. Manual cookies and Keychain denials are respected.",
     "settings.cookies.retryToggle": "Re-read browser cookies after each failed refresh",
     "settings.costDataIntro": "Cost is computed from local CLI session JSONL logs at ~/.codex/sessions and ~/.claude/projects. Web/desktop usage is not tracked.",
+    "settings.costRecovery.gemini": "Gemini CLI usage updates are paused because the record linking chats to telemetry was lost.",
+    "settings.costRecovery.history": "Historical cost corrections are paused because some of the scan history was lost.",
+    "settings.costRecovery.instructions": "Restore the scan cache and its matching markers from a backup. To start over instead, clear cost data, then rescan the logs. Only usage still present in the logs can be rebuilt.",
     "settings.couldNotDeleteCookies": "Could not delete saved cookies.",
     "settings.couldNotDeleteGeminiCookies": "Could not delete saved Gemini cookies.",
     "settings.couldNotDeleteGrokCookies": "Could not delete saved Grok cookies.",
@@ -10918,6 +10927,9 @@ export const messages: {
     "settings.cookies.retryHelp": "开启后，每次 Cookie 方式刷新失败都会静默重读一次浏览器，包括没有已保存 Cookie 的情况。Cookie 更新后仅重试一次，并遵循手动 Cookie 设置和 Keychain 拒绝状态。",
     "settings.cookies.retryToggle": "每次刷新失败后重新读取浏览器 Cookie",
     "settings.costDataIntro": "花费根据 ~/.codex/sessions 与 ~/.claude/projects 下的本地 CLI 会话 JSONL 日志计算。网页端与桌面端用量不计入。",
+    "settings.costRecovery.gemini": "Gemini CLI 用量已暂停更新，因为用于核对聊天记录与遥测数据的覆盖记录已丢失。",
+    "settings.costRecovery.history": "部分扫描历史已丢失，历史花费修正已暂停。",
+    "settings.costRecovery.instructions": "请从备份一起还原扫描缓存及配套标记。也可以清除花费数据，再重新扫描日志。只有仍留在日志里的用量可以重建。",
     "settings.couldNotDeleteCookies": "无法删除已保存的 cookies。",
     "settings.couldNotDeleteGeminiCookies": "无法删除已保存的 Gemini cookies。",
     "settings.couldNotDeleteGrokCookies": "无法删除已保存的 Grok cookies。",
