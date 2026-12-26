@@ -722,6 +722,7 @@ export type MessageKey =
   | "quota.usedPercent"
   | "quota.wallet.apiBalance"
   | "quota.wallet.apiMonthlyUsed"
+  | "quota.wallet.gcpCredits"
   | "quota.wallet.owed"
   | "quota.wallet.partGranted"
   | "quota.wallet.partPaid"
@@ -1983,6 +1984,7 @@ export type MessageKey =
   | "settings.sources.help"
   | "settings.sources.hideInLayouts"
   | "settings.sources.notReported"
+  | "settings.sources.platformSessionExpired"
   | "settings.sources.platformToken"
   | "settings.sources.platformTokenHelp"
   | "settings.sources.readWhileOn"
@@ -4086,6 +4088,7 @@ export interface MessageParams {
   "quota.usedPercent": { "percent": number };
   "quota.wallet.apiBalance": undefined;
   "quota.wallet.apiMonthlyUsed": undefined;
+  "quota.wallet.gcpCredits": undefined;
   "quota.wallet.owed": undefined;
   "quota.wallet.partGranted": { "granted": string };
   "quota.wallet.partPaid": { "paid": string };
@@ -5347,6 +5350,7 @@ export interface MessageParams {
   "settings.sources.help": undefined;
   "settings.sources.hideInLayouts": undefined;
   "settings.sources.notReported": undefined;
+  "settings.sources.platformSessionExpired": { "site": string };
   "settings.sources.platformToken": undefined;
   "settings.sources.platformTokenHelp": { "prefix": string };
   "settings.sources.readWhileOn": undefined;
@@ -7451,6 +7455,7 @@ export const messages: {
     "quota.usedPercent": "{percent}% used",
     "quota.wallet.apiBalance": "API balance",
     "quota.wallet.apiMonthlyUsed": "API monthly spend",
+    "quota.wallet.gcpCredits": "GCP credits",
     "quota.wallet.owed": "Owed",
     "quota.wallet.partGranted": "{granted} granted",
     "quota.wallet.partPaid": "{paid} paid",
@@ -8712,6 +8717,7 @@ export const messages: {
     "settings.sources.help": "Turning a source off hides it everywhere. Its sign-in and history are kept.",
     "settings.sources.hideInLayouts": "Hide There Too",
     "settings.sources.notReported": "Not reported for this account",
+    "settings.sources.platformSessionExpired": "Your {site} sign-in has expired. Open {site} in your browser once, then import again.",
     "settings.sources.platformToken": "OpenAI Platform session token",
     "settings.sources.platformTokenHelp": "The token starting with {prefix} from a signed-in platform.openai.com session, not an API key. Stored in macOS Keychain.",
     "settings.sources.readWhileOn": "Fetched only while this source is on.",
@@ -10811,6 +10817,7 @@ export const messages: {
     "quota.usedPercent": "已用 {percent}%",
     "quota.wallet.apiBalance": "API 余额",
     "quota.wallet.apiMonthlyUsed": "API 月度已用",
+    "quota.wallet.gcpCredits": "GCP 赠金",
     "quota.wallet.owed": "欠款",
     "quota.wallet.partGranted": "赠送 {granted}",
     "quota.wallet.partPaid": "充值 {paid}",
@@ -12072,6 +12079,7 @@ export const messages: {
     "settings.sources.help": "关闭后，所有界面都不再显示该来源；登录信息和历史记录会保留。",
     "settings.sources.hideInLayouts": "一并隐藏",
     "settings.sources.notReported": "此账号未提供",
+    "settings.sources.platformSessionExpired": "{site} 的登录已过期。请在浏览器中打开一次 {site}，再重新导入。",
     "settings.sources.platformToken": "OpenAI Platform 会话令牌",
     "settings.sources.platformTokenHelp": "platform.openai.com 登录会话中以 {prefix} 开头的令牌，不是 API key。存储在 macOS Keychain 中。",
     "settings.sources.readWhileOn": "仅在开启时读取。",

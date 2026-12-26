@@ -10075,6 +10075,12 @@
     },
     "settings.sources.cursorSessionHelp": {
       "value": "用于读取旧版套餐的额度分组、Grok 无法提供时的 Grok Bot 额度，以及控制台用量。"
+    },
+    "quota.wallet.gcpCredits": {
+      "value": "GCP 赠金"
+    },
+    "settings.sources.platformSessionExpired": {
+      "value": "{site} 的登录已过期。请在浏览器中打开一次 {site}，再重新导入。"
     }
   }
 }

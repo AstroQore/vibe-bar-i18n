@@ -2073,6 +2073,9 @@
 /* Label beside the monthly spend of a provider's API (pay-as-you-go) wallet, used when an account has more than one wallet. */
 "quota.wallet.apiMonthlyUsed" = "API 月度已用";
 
+/* Name of the Google Cloud credits data source: a row in Settings > Google AI > Sources and the group title above its credit rows on the Google AI card. GCP is not translated. */
+"quota.wallet.gcpCredits" = "GCP 赠金";
+
 /* Label beside a wallet whose balance is negative; the amount is shown as a positive value. */
 "quota.wallet.owed" = "欠款";
 
@@ -5783,6 +5786,9 @@
 
 /* Status line of a source the signed-in account returned nothing for. */
 "settings.sources.notReported" = "此账号未提供";
+
+/* Hint under the Import from Browser button of an API balance source when the browser's saved sign-in for that site has expired. site is the website name. */
+"settings.sources.platformSessionExpired" = "%@ 的登录已过期。请在浏览器中打开一次 %@，再重新导入。";
 
 /* Label of the field that takes the session token of platform.openai.com. It is not an API key. */
 "settings.sources.platformToken" = "OpenAI Platform 会话令牌";
