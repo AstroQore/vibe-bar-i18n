@@ -2191,6 +2191,10 @@
       "value": "Forecast at reset",
       "comment": "Forecast metric and bar legend entry: the projected figure at the next reset"
     },
+    "quota.forecast.metric.forecastAtExpiry": {
+      "value": "Forecast at expiry",
+      "comment": "Forecast metric and bar legend entry on a credit grant, which expires instead of resetting: the projected figure at the expiry"
+    },
     "quota.forecast.metric.forecastRange": {
       "value": "Forecast range",
       "comment": "Forecast metric: the spread the projection considers plausible"
@@ -2381,13 +2385,28 @@
       "value": "Projected to last until reset",
       "comment": "Use-up line when the model does not predict exhaustion before the refill"
     },
+    "quota.forecast.useUp.lastsUntilExpiry": {
+      "value": "Projected to last until expiry",
+      "comment": "Use-up line on a credit grant when the model does not predict exhaustion before the grant expires"
+    },
     "quota.forecast.useUp.uncertain": {
       "value": "Use-up time uncertain · may run short before reset",
       "comment": "Use-up line when no ETA can be derived"
     },
+    "quota.forecast.useUp.uncertainBeforeExpiry": {
+      "value": "Use-up time uncertain · may run short before expiry",
+      "comment": "Use-up line on a credit grant when no ETA can be derived"
+    },
     "quota.forecast.value.atReset": {
       "value": "{value} at reset",
       "comment": "A quota figure qualified as the projection for the next reset; value is one of the used/left figures",
+      "placeholders": {
+        "value": "string"
+      }
+    },
+    "quota.forecast.value.atExpiry": {
+      "value": "{value} at expiry",
+      "comment": "A figure qualified as the projection for when a credit grant expires; value is one of the used/left figures",
       "placeholders": {
         "value": "string"
       }

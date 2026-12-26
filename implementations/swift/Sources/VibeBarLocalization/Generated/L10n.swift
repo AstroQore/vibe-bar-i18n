@@ -3755,6 +3755,12 @@ public enum L10n {
                     L10nSupport.format("quota.forecast.metric.expectedUsed", percent)
                 }
 
+                /// Forecast metric and bar legend entry on a credit grant, which expires instead of resetting: the projected figure at the expiry
+                ///
+                /// Key: `quota.forecast.metric.forecastAtExpiry`
+                /// en: "Forecast at expiry"
+                public static var forecastAtExpiry: String { L10nSupport.string("quota.forecast.metric.forecastAtExpiry") }
+
                 /// Forecast metric and bar legend entry: the projected figure at the next reset
                 ///
                 /// Key: `quota.forecast.metric.forecastAtReset`
@@ -4003,6 +4009,12 @@ public enum L10n {
                     L10nSupport.format("quota.forecast.useUp.estimated", countdown)
                 }
 
+                /// Use-up line on a credit grant when the model does not predict exhaustion before the grant expires
+                ///
+                /// Key: `quota.forecast.useUp.lastsUntilExpiry`
+                /// en: "Projected to last until expiry"
+                public static var lastsUntilExpiry: String { L10nSupport.string("quota.forecast.useUp.lastsUntilExpiry") }
+
                 /// Use-up line when the model does not predict exhaustion before the refill
                 ///
                 /// Key: `quota.forecast.useUp.lastsUntilReset`
@@ -4014,9 +4026,23 @@ public enum L10n {
                 /// Key: `quota.forecast.useUp.uncertain`
                 /// en: "Use-up time uncertain · may run short before reset"
                 public static var uncertain: String { L10nSupport.string("quota.forecast.useUp.uncertain") }
+
+                /// Use-up line on a credit grant when no ETA can be derived
+                ///
+                /// Key: `quota.forecast.useUp.uncertainBeforeExpiry`
+                /// en: "Use-up time uncertain · may run short before expiry"
+                public static var uncertainBeforeExpiry: String { L10nSupport.string("quota.forecast.useUp.uncertainBeforeExpiry") }
             }
 
             public enum Value {
+                /// A figure qualified as the projection for when a credit grant expires; value is one of the used/left figures
+                ///
+                /// Key: `quota.forecast.value.atExpiry`
+                /// en: "{value} at expiry"
+                public static func atExpiry(value: String) -> String {
+                    L10nSupport.format("quota.forecast.value.atExpiry", value)
+                }
+
                 /// A quota figure qualified as the projection for the next reset; value is one of the used/left figures
                 ///
                 /// Key: `quota.forecast.value.atReset`
@@ -23046,6 +23072,7 @@ enum L10nCatalogFacts {
         "quota.forecast.metric.evidenceValue",
         "quota.forecast.metric.expectedLeft",
         "quota.forecast.metric.expectedUsed",
+        "quota.forecast.metric.forecastAtExpiry",
         "quota.forecast.metric.forecastAtReset",
         "quota.forecast.metric.forecastRange",
         "quota.forecast.metric.insideTarget",
@@ -23081,8 +23108,11 @@ enum L10nCatalogFacts {
         "quota.forecast.useUp.beforeReset",
         "quota.forecast.useUp.couldRunOut",
         "quota.forecast.useUp.estimated",
+        "quota.forecast.useUp.lastsUntilExpiry",
         "quota.forecast.useUp.lastsUntilReset",
         "quota.forecast.useUp.uncertain",
+        "quota.forecast.useUp.uncertainBeforeExpiry",
+        "quota.forecast.value.atExpiry",
         "quota.forecast.value.atReset",
         "quota.forecast.value.expectedNow",
         "quota.forecast.verdict.atRisk",
@@ -26533,6 +26563,7 @@ enum L10nCatalogFacts {
         "quota.forecast.metric.evidenceValue": 2,
         "quota.forecast.metric.expectedLeft": 1,
         "quota.forecast.metric.expectedUsed": 1,
+        "quota.forecast.metric.forecastAtExpiry": 0,
         "quota.forecast.metric.forecastAtReset": 0,
         "quota.forecast.metric.forecastRange": 0,
         "quota.forecast.metric.insideTarget": 0,
@@ -26568,8 +26599,11 @@ enum L10nCatalogFacts {
         "quota.forecast.useUp.beforeReset": 0,
         "quota.forecast.useUp.couldRunOut": 1,
         "quota.forecast.useUp.estimated": 1,
+        "quota.forecast.useUp.lastsUntilExpiry": 0,
         "quota.forecast.useUp.lastsUntilReset": 0,
         "quota.forecast.useUp.uncertain": 0,
+        "quota.forecast.useUp.uncertainBeforeExpiry": 0,
+        "quota.forecast.value.atExpiry": 1,
         "quota.forecast.value.atReset": 1,
         "quota.forecast.value.expectedNow": 1,
         "quota.forecast.verdict.atRisk": 0,
