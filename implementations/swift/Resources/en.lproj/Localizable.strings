@@ -1605,6 +1605,9 @@
 /* Detail under the forecast metric while the card shows remaining percentages */
 "quota.forecast.metric.expectedUsed" = "%lld%% expected used";
 
+/* Forecast metric and bar legend entry on a credit grant, which expires instead of resetting: the projected figure at the expiry */
+"quota.forecast.metric.forecastAtExpiry" = "Forecast at expiry";
+
 /* Forecast metric and bar legend entry: the projected figure at the next reset */
 "quota.forecast.metric.forecastAtReset" = "Forecast at reset";
 
@@ -1707,11 +1710,20 @@
 /* Use-up ETA from the personal forecast */
 "quota.forecast.useUp.estimated" = "Estimated to run out in %@";
 
+/* Use-up line on a credit grant when the model does not predict exhaustion before the grant expires */
+"quota.forecast.useUp.lastsUntilExpiry" = "Projected to last until expiry";
+
 /* Use-up line when the model does not predict exhaustion before the refill */
 "quota.forecast.useUp.lastsUntilReset" = "Projected to last until reset";
 
 /* Use-up line when no ETA can be derived */
 "quota.forecast.useUp.uncertain" = "Use-up time uncertain · may run short before reset";
+
+/* Use-up line on a credit grant when no ETA can be derived */
+"quota.forecast.useUp.uncertainBeforeExpiry" = "Use-up time uncertain · may run short before expiry";
+
+/* A figure qualified as the projection for when a credit grant expires; value is one of the used/left figures */
+"quota.forecast.value.atExpiry" = "%@ at expiry";
 
 /* A quota figure qualified as the projection for the next reset; value is one of the used/left figures */
 "quota.forecast.value.atReset" = "%@ at reset";

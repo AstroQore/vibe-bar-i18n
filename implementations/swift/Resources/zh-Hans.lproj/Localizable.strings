@@ -1605,6 +1605,9 @@
 /* Detail under the forecast metric while the card shows remaining percentages */
 "quota.forecast.metric.expectedUsed" = "预计已用 %lld%%";
 
+/* Forecast metric and bar legend entry on a credit grant, which expires instead of resetting: the projected figure at the expiry */
+"quota.forecast.metric.forecastAtExpiry" = "到期时预测";
+
 /* Forecast metric and bar legend entry: the projected figure at the next reset */
 "quota.forecast.metric.forecastAtReset" = "重置时预测";
 
@@ -1707,11 +1710,20 @@
 /* Use-up ETA from the personal forecast */
 "quota.forecast.useUp.estimated" = "预计 %@后耗尽";
 
+/* Use-up line on a credit grant when the model does not predict exhaustion before the grant expires */
+"quota.forecast.useUp.lastsUntilExpiry" = "到期前预计够用";
+
 /* Use-up line when the model does not predict exhaustion before the refill */
 "quota.forecast.useUp.lastsUntilReset" = "预计可用到重置";
 
 /* Use-up line when no ETA can be derived */
 "quota.forecast.useUp.uncertain" = "耗尽时间不确定 · 可能在重置前不足";
+
+/* Use-up line on a credit grant when no ETA can be derived */
+"quota.forecast.useUp.uncertainBeforeExpiry" = "耗尽时间不确定 · 可能在到期前不足";
+
+/* A figure qualified as the projection for when a credit grant expires; value is one of the used/left figures */
+"quota.forecast.value.atExpiry" = "到期时%@";
 
 /* A quota figure qualified as the projection for the next reset; value is one of the used/left figures */
 "quota.forecast.value.atReset" = "重置时%@";

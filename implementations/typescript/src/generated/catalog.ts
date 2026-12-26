@@ -559,6 +559,7 @@ export type MessageKey =
   | "quota.forecast.metric.evidenceValue"
   | "quota.forecast.metric.expectedLeft"
   | "quota.forecast.metric.expectedUsed"
+  | "quota.forecast.metric.forecastAtExpiry"
   | "quota.forecast.metric.forecastAtReset"
   | "quota.forecast.metric.forecastRange"
   | "quota.forecast.metric.insideTarget"
@@ -594,8 +595,11 @@ export type MessageKey =
   | "quota.forecast.useUp.beforeReset"
   | "quota.forecast.useUp.couldRunOut"
   | "quota.forecast.useUp.estimated"
+  | "quota.forecast.useUp.lastsUntilExpiry"
   | "quota.forecast.useUp.lastsUntilReset"
   | "quota.forecast.useUp.uncertain"
+  | "quota.forecast.useUp.uncertainBeforeExpiry"
+  | "quota.forecast.value.atExpiry"
   | "quota.forecast.value.atReset"
   | "quota.forecast.value.expectedNow"
   | "quota.forecast.verdict.atRisk"
@@ -3919,6 +3923,7 @@ export interface MessageParams {
   "quota.forecast.metric.evidenceValue": { "observations": number; "cycles": number };
   "quota.forecast.metric.expectedLeft": { "percent": number };
   "quota.forecast.metric.expectedUsed": { "percent": number };
+  "quota.forecast.metric.forecastAtExpiry": undefined;
   "quota.forecast.metric.forecastAtReset": undefined;
   "quota.forecast.metric.forecastRange": undefined;
   "quota.forecast.metric.insideTarget": undefined;
@@ -3954,8 +3959,11 @@ export interface MessageParams {
   "quota.forecast.useUp.beforeReset": undefined;
   "quota.forecast.useUp.couldRunOut": { "countdown": string };
   "quota.forecast.useUp.estimated": { "countdown": string };
+  "quota.forecast.useUp.lastsUntilExpiry": undefined;
   "quota.forecast.useUp.lastsUntilReset": undefined;
   "quota.forecast.useUp.uncertain": undefined;
+  "quota.forecast.useUp.uncertainBeforeExpiry": undefined;
+  "quota.forecast.value.atExpiry": { "value": string };
   "quota.forecast.value.atReset": { "value": string };
   "quota.forecast.value.expectedNow": { "value": string };
   "quota.forecast.verdict.atRisk": undefined;
@@ -7280,6 +7288,7 @@ export const messages: {
     "quota.forecast.metric.evidenceValue": "{observations} obs · {cycles} cycles",
     "quota.forecast.metric.expectedLeft": "{percent}% expected left",
     "quota.forecast.metric.expectedUsed": "{percent}% expected used",
+    "quota.forecast.metric.forecastAtExpiry": "Forecast at expiry",
     "quota.forecast.metric.forecastAtReset": "Forecast at reset",
     "quota.forecast.metric.forecastRange": "Forecast range",
     "quota.forecast.metric.insideTarget": "inside the target range",
@@ -7315,8 +7324,11 @@ export const messages: {
     "quota.forecast.useUp.beforeReset": "Expected to run out before reset",
     "quota.forecast.useUp.couldRunOut": "Could run out in {countdown}",
     "quota.forecast.useUp.estimated": "Estimated to run out in {countdown}",
+    "quota.forecast.useUp.lastsUntilExpiry": "Projected to last until expiry",
     "quota.forecast.useUp.lastsUntilReset": "Projected to last until reset",
     "quota.forecast.useUp.uncertain": "Use-up time uncertain · may run short before reset",
+    "quota.forecast.useUp.uncertainBeforeExpiry": "Use-up time uncertain · may run short before expiry",
+    "quota.forecast.value.atExpiry": "{value} at expiry",
     "quota.forecast.value.atReset": "{value} at reset",
     "quota.forecast.value.expectedNow": "{value} expected now",
     "quota.forecast.verdict.atRisk": "At risk",
@@ -10636,6 +10648,7 @@ export const messages: {
     "quota.forecast.metric.evidenceValue": "{observations} 次观测 · {cycles} 个周期",
     "quota.forecast.metric.expectedLeft": "预计剩余 {percent}%",
     "quota.forecast.metric.expectedUsed": "预计已用 {percent}%",
+    "quota.forecast.metric.forecastAtExpiry": "到期时预测",
     "quota.forecast.metric.forecastAtReset": "重置时预测",
     "quota.forecast.metric.forecastRange": "预测区间",
     "quota.forecast.metric.insideTarget": "在目标区间内",
@@ -10671,8 +10684,11 @@ export const messages: {
     "quota.forecast.useUp.beforeReset": "预计将在重置前耗尽",
     "quota.forecast.useUp.couldRunOut": "可能在 {countdown}后耗尽",
     "quota.forecast.useUp.estimated": "预计 {countdown}后耗尽",
+    "quota.forecast.useUp.lastsUntilExpiry": "到期前预计够用",
     "quota.forecast.useUp.lastsUntilReset": "预计可用到重置",
     "quota.forecast.useUp.uncertain": "耗尽时间不确定 · 可能在重置前不足",
+    "quota.forecast.useUp.uncertainBeforeExpiry": "耗尽时间不确定 · 可能在到期前不足",
+    "quota.forecast.value.atExpiry": "到期时{value}",
     "quota.forecast.value.atReset": "重置时{value}",
     "quota.forecast.value.expectedNow": "当前预期{value}",
     "quota.forecast.verdict.atRisk": "有风险",
