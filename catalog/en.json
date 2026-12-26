@@ -15767,6 +15767,17 @@
     "settings.sources.cursorSessionHelp": {
       "value": "Reads quota groups on older plans, Grok Bot when Grok cannot report it, and dashboard usage.",
       "comment": "Caption under settings.sources.cursorSession: what the cursor.com cookies are used for."
+    },
+    "quota.wallet.gcpCredits": {
+      "value": "GCP credits",
+      "comment": "Name of the Google Cloud credits data source: a row in Settings > Google AI > Sources and the group title above its credit rows on the Google AI card. GCP is not translated."
+    },
+    "settings.sources.platformSessionExpired": {
+      "value": "Your {site} sign-in has expired. Open the site in your browser once, then import again.",
+      "comment": "Hint under the Import from Browser button of an API balance source when the browser's saved sign-in for that site has expired. site is the website name.",
+      "placeholders": {
+        "site": "string"
+      }
     }
   }
 }

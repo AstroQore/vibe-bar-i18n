@@ -4898,6 +4898,12 @@ public enum L10n {
             /// en: "API monthly spend"
             public static var apiMonthlyUsed: String { L10nSupport.string("quota.wallet.apiMonthlyUsed") }
 
+            /// Name of the Google Cloud credits data source: a row in Settings > Google AI > Sources and the group title above its credit rows on the Google AI card. GCP is not translated.
+            ///
+            /// Key: `quota.wallet.gcpCredits`
+            /// en: "GCP credits"
+            public static var gcpCredits: String { L10nSupport.string("quota.wallet.gcpCredits") }
+
             /// Label beside a wallet whose balance is negative; the amount is shown as a positive value.
             ///
             /// Key: `quota.wallet.owed`
@@ -13147,6 +13153,14 @@ public enum L10n {
             /// Key: `settings.sources.notReported`
             /// en: "Not reported for this account"
             public static var notReported: String { L10nSupport.string("settings.sources.notReported") }
+
+            /// Hint under the Import from Browser button of an API balance source when the browser's saved sign-in for that site has expired. site is the website name.
+            ///
+            /// Key: `settings.sources.platformSessionExpired`
+            /// en: "Your {site} sign-in has expired. Open the site in your browser once, then import again."
+            public static func platformSessionExpired(site: String) -> String {
+                L10nSupport.format("settings.sources.platformSessionExpired", site)
+            }
 
             /// Label of the field that takes the session token of platform.openai.com. It is not an API key.
             ///
@@ -23235,6 +23249,7 @@ enum L10nCatalogFacts {
         "quota.usedPercent",
         "quota.wallet.apiBalance",
         "quota.wallet.apiMonthlyUsed",
+        "quota.wallet.gcpCredits",
         "quota.wallet.owed",
         "quota.wallet.partGranted",
         "quota.wallet.partPaid",
@@ -24496,6 +24511,7 @@ enum L10nCatalogFacts {
         "settings.sources.help",
         "settings.sources.hideInLayouts",
         "settings.sources.notReported",
+        "settings.sources.platformSessionExpired",
         "settings.sources.platformToken",
         "settings.sources.platformTokenHelp",
         "settings.sources.readWhileOn",
@@ -26726,6 +26742,7 @@ enum L10nCatalogFacts {
         "quota.usedPercent": 1,
         "quota.wallet.apiBalance": 0,
         "quota.wallet.apiMonthlyUsed": 0,
+        "quota.wallet.gcpCredits": 0,
         "quota.wallet.owed": 0,
         "quota.wallet.partGranted": 1,
         "quota.wallet.partPaid": 1,
@@ -27987,6 +28004,7 @@ enum L10nCatalogFacts {
         "settings.sources.help": 0,
         "settings.sources.hideInLayouts": 0,
         "settings.sources.notReported": 0,
+        "settings.sources.platformSessionExpired": 1,
         "settings.sources.platformToken": 0,
         "settings.sources.platformTokenHelp": 1,
         "settings.sources.readWhileOn": 0,
