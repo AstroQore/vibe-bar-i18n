@@ -10149,7 +10149,7 @@
       "value": "共享 {device} 的历史？"
     },
     "settings.deviceSync.unified.share.detail": {
-      "value": "同步组里的所有设备，包括 iPhone，都能读取并保存这台机器的名称、用量历史和模型名称。以后停止共享或移除设备，已经保存的副本也收不回来。"
+      "value": "同步组里的所有设备，包括 iPhone，都能读取并保存这台机器的名称、时区、用量历史和模型名称。以后停止共享或移除设备，已经保存的副本也收不回来。"
     },
     "settings.deviceSync.unified.share.confirm": {
       "value": "共享历史"

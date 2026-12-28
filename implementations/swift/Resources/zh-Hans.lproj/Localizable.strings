@@ -3586,7 +3586,7 @@
 "settings.deviceSync.unified.share.confirm" = "共享历史";
 
 /* Consent shown before sharing a Linux machine’s history. The facts stated here are required. */
-"settings.deviceSync.unified.share.detail" = "同步组里的所有设备，包括 iPhone，都能读取并保存这台机器的名称、用量历史和模型名称。以后停止共享或移除设备，已经保存的副本也收不回来。";
+"settings.deviceSync.unified.share.detail" = "同步组里的所有设备，包括 iPhone，都能读取并保存这台机器的名称、时区、用量历史和模型名称。以后停止共享或移除设备，已经保存的副本也收不回来。";
 
 /* Explanation above the per-machine history sharing switches. */
 "settings.deviceSync.unified.share.intro" = "打开后，这台机器的历史会共享给同步组，并计入所有设备的合计。";

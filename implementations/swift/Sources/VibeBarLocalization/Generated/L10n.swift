@@ -8731,7 +8731,7 @@ public enum L10n {
                     /// Consent shown before sharing a Linux machine’s history. The facts stated here are required.
                     ///
                     /// Key: `settings.deviceSync.unified.share.detail`
-                    /// en: "Every device in the group, including iPhones, can read and store this machine’s name, usage history and model names. Copies already saved can’t be taken back, even if you later stop sharing or remove a device."
+                    /// en: "Every device in the group, including iPhones, can read and store this machine’s name, time zone, usage history and model names. Copies already saved can’t be taken back, even if you later stop sharing or remove a device."
                     public static var detail: String { L10nSupport.string("settings.deviceSync.unified.share.detail") }
 
                     /// Explanation above the per-machine history sharing switches.
