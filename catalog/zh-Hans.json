@@ -10081,6 +10081,105 @@
     },
     "settings.sources.platformSessionExpired": {
       "value": "{site} 的登录已过期。请在浏览器中打开一次该网站，再重新导入。"
+    },
+    "settings.deviceSync.unified.title": {
+      "value": "统一统计"
+    },
+    "settings.deviceSync.unified.detail": {
+      "value": "由一台 Mac 合并所有设备的用量并去掉重复，每台设备看到同一组数字。"
+    },
+    "settings.deviceSync.unified.pick": {
+      "value": "建议在平时开着的 Mac 上打开。"
+    },
+    "settings.deviceSync.unified.countedBy": {
+      "value": "由 {device} 统计"
+    },
+    "settings.deviceSync.unified.countHere": {
+      "value": "改由本机统计"
+    },
+    "settings.deviceSync.unified.off.title": {
+      "value": "关闭统一统计？"
+    },
+    "settings.deviceSync.unified.off.detail": {
+      "value": "现在由本机统计。关闭后，其他设备的合计不再更新，直到你在另一台 Mac 上选「改由本机统计」。"
+    },
+    "settings.deviceSync.unified.price.title": {
+      "value": "两台 Mac 的价格不同，合计会跟着变"
+    },
+    "settings.deviceSync.unified.price.detail": {
+      "value": "所有设备上的合计会从 {before} 变为 {after}（{change}）。"
+    },
+    "settings.deviceSync.unified.price.split": {
+      "value": "其中价格带来 {price}，新到的数据和去重带来 {other}。"
+    },
+    "settings.deviceSync.unified.price.confirm": {
+      "value": "使用本机价格"
+    },
+    "settings.deviceSync.unified.removed": {
+      "value": "{device} 已移出同步组，合计不再更新。"
+    },
+    "settings.deviceSync.unified.update": {
+      "value": "更新 Vibe Bar 后才能看到最新合计。"
+    },
+    "settings.deviceSync.unified.lost.title": {
+      "value": "以前的合计读不到了"
+    },
+    "settings.deviceSync.unified.lost.detail": {
+      "value": "本机可以用同步组里现有的数据重新统计。"
+    },
+    "settings.deviceSync.unified.lost.through": {
+      "value": "{day}及更早的合计找不回来，会显示为短横线，不会算成 0。"
+    },
+    "settings.deviceSync.unified.lost.confirm": {
+      "value": "重新统计"
+    },
+    "settings.deviceSync.unified.conflict": {
+      "value": "两台 Mac 的统计记录互相矛盾，没法合并。"
+    },
+    "settings.deviceSync.unified.useLocal": {
+      "value": "本机单独计算"
+    },
+    "settings.deviceSync.unified.elsewhere": {
+      "value": "有一项需要在 {device} 上确认。"
+    },
+    "settings.deviceSync.unified.share.intro": {
+      "value": "打开后，这台机器的历史会共享给同步组，并计入所有设备的合计。"
+    },
+    "settings.deviceSync.unified.share.title": {
+      "value": "共享 {device} 的历史？"
+    },
+    "settings.deviceSync.unified.share.detail": {
+      "value": "同步组里的所有设备，包括 iPhone，都能读取并保存这台机器的名称、用量历史和模型名称。以后停止共享或移除设备，已经保存的副本也收不回来。"
+    },
+    "settings.deviceSync.unified.share.confirm": {
+      "value": "共享历史"
+    },
+    "settings.deviceSync.unified.share.stop.title": {
+      "value": "停止共享 {device} 的历史？"
+    },
+    "settings.deviceSync.unified.share.stop.detail": {
+      "value": "合计不再包含它共享的历史，但其他设备已经保存的副本收不回来。约 400 天前的合计如果包含它，会显示为短横线，重新共享也不会恢复。"
+    },
+    "settings.deviceSync.unified.share.stop.confirm": {
+      "value": "停止共享"
+    },
+    "settings.deviceSync.unified.link.question": {
+      "value": "「{writer}」和「{machine}」是同一台机器吗？你回答后，它从 {when} 起的用量才会计入合计。"
+    },
+    "settings.deviceSync.unified.link.same": {
+      "value": "是同一台"
+    },
+    "settings.deviceSync.unified.link.different": {
+      "value": "不是同一台"
+    },
+    "popover.overview.devices.unifiedNote": {
+      "value": "合计已去掉各设备之间的重复，可能小于各台相加。在「设备」页中设为不计入总计的设备不包含在内。"
+    },
+    "popover.overview.devices.incomplete": {
+      "value": "{device} 的历史不完整，合计可能偏低。"
+    },
+    "settings.deviceSync.unified.off.confirm": {
+      "value": "关闭"
     }
   }
 }

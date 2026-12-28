@@ -1266,11 +1266,17 @@
 /* Tooltip of the Overview devices chip. */
 "popover.overview.devices.help" = "These totals cover all your devices. Click to see each device or to count this Mac only.";
 
+/* Extra note under the per-device list in the popover overview. */
+"popover.overview.devices.incomplete" = "The history of %@ is incomplete, so the total may be low.";
+
 /* Footnote of the Overview devices breakdown. */
 "popover.overview.devices.note" = "Each request counts once, on the device that made it. Devices you leave out of totals on the Devices page are not included.";
 
 /* Accessibility label of the device scope picker. */
 "popover.overview.devices.scope" = "Which devices to count";
+
+/* Note under the per-device list in the popover overview while shared totals are on. */
+"popover.overview.devices.unifiedNote" = "The total leaves out duplicates between devices, so it can be lower than the sum of the rows. Devices you leave out of totals on the Devices page are not included.";
 
 /* Tooltip on the Google AI page's refresh button; the SubProvider names are never translated */
 "popover.refreshGoogleAI" = "Refresh Gemini Web + AntiGravity";
@@ -3512,6 +3518,99 @@
 
 /* The Mac Vibe Bar is running on: heading, tag on its device card, filter entry. */
 "settings.deviceSync.thisMac" = "This Mac";
+
+/* Notice shown when shared totals cannot be resolved automatically. */
+"settings.deviceSync.unified.conflict" = "Two Macs’ records contradict each other, so totals can’t be combined.";
+
+/* Link and button that move the counting to this Mac. */
+"settings.deviceSync.unified.countHere" = "Count on This Mac";
+
+/* Line under the shared totals switch. device is the name of the Mac that does the counting. */
+"settings.deviceSync.unified.countedBy" = "Counted by %@";
+
+/* Description under the shared totals switch. */
+"settings.deviceSync.unified.detail" = "One Mac adds up all devices without duplicates, so they all show the same numbers.";
+
+/* Line under the shared totals switch when another Mac has a pending question. */
+"settings.deviceSync.unified.elsewhere" = "Something needs your answer on %@.";
+
+/* Answer to the same-machine question. */
+"settings.deviceSync.unified.link.different" = "Different Machine";
+
+/* Item in the needs-attention list after a Linux machine starts reporting in the new way. when is a formatted date and time. */
+"settings.deviceSync.unified.link.question" = "Is “%1$@” the same machine as “%2$@”? Its usage since %3$@ is counted once you answer.";
+
+/* Answer to the same-machine question. */
+"settings.deviceSync.unified.link.same" = "Same Machine";
+
+/* Button that counts shared totals again. */
+"settings.deviceSync.unified.lost.confirm" = "Count Again";
+
+/* Body of the count-again confirmation. */
+"settings.deviceSync.unified.lost.detail" = "This Mac can count again from the data still in the group.";
+
+/* Second line of the count-again confirmation, shown when days are lost. day is a formatted date. */
+"settings.deviceSync.unified.lost.through" = "Totals for %@ and earlier can’t be recovered. They show as a dash, not as 0.";
+
+/* Notice and confirmation title when earlier shared totals can no longer be verified. */
+"settings.deviceSync.unified.lost.title" = "Earlier totals can’t be read";
+
+/* Destructive button that turns shared totals off on the counting Mac. */
+"settings.deviceSync.unified.off.confirm" = "Turn Off";
+
+/* Body of the confirmation shown when the counting Mac turns shared totals off. */
+"settings.deviceSync.unified.off.detail" = "This Mac does the counting. After you turn it off, totals on your other devices stop updating until you choose Count on This Mac on another Mac.";
+
+/* Title of the confirmation shown when the counting Mac turns shared totals off. */
+"settings.deviceSync.unified.off.title" = "Turn off shared totals?";
+
+/* Hint under the shared totals switch while no Mac does the counting yet. */
+"settings.deviceSync.unified.pick" = "Best turned on from a Mac that is usually awake.";
+
+/* Confirm button of the price confirmation. */
+"settings.deviceSync.unified.price.confirm" = "Use This Mac’s Prices";
+
+/* Body of the price confirmation. All values are formatted amounts of money; change carries its sign. */
+"settings.deviceSync.unified.price.detail" = "The total will go from %1$@ to %2$@ (%3$@) on all devices.";
+
+/* Second line of the price confirmation, shown only when the difference can be split. Values are signed amounts of money. */
+"settings.deviceSync.unified.price.split" = "Prices account for %1$@; new data and removed duplicates account for %2$@.";
+
+/* Title of the confirmation shown when moving the counting to a Mac with different model prices. */
+"settings.deviceSync.unified.price.title" = "Prices differ, so totals will change";
+
+/* Notice under the shared totals switch. device is the Mac that used to count. */
+"settings.deviceSync.unified.removed" = "%@ is no longer in the group, so totals have stopped updating.";
+
+/* Confirm button of the sharing consent. */
+"settings.deviceSync.unified.share.confirm" = "Share History";
+
+/* Consent shown before sharing a Linux machine’s history. The facts stated here are required. */
+"settings.deviceSync.unified.share.detail" = "Every device in the group, including iPhones, can read and store this machine’s name, usage history and model names. Copies already saved can’t be taken back, even if you later stop sharing or remove a device.";
+
+/* Explanation above the per-machine history sharing switches. */
+"settings.deviceSync.unified.share.intro" = "When on, a machine’s history is shared with the group and counted in the totals on all devices.";
+
+/* Confirm button before stopping history sharing. */
+"settings.deviceSync.unified.share.stop.confirm" = "Stop Sharing";
+
+/* Body of the confirmation before stopping history sharing. */
+"settings.deviceSync.unified.share.stop.detail" = "Totals no longer include the history it shared, but copies other devices already saved can’t be taken back. Totals from about 400 days ago or earlier that include it show as a dash, even if you share it again.";
+
+/* Title of the confirmation before stopping history sharing. */
+"settings.deviceSync.unified.share.stop.title" = "Stop sharing the history of %@?";
+
+/* Title of the consent shown before sharing a Linux machine’s history. */
+"settings.deviceSync.unified.share.title" = "Share the history of %@?";
+
+/* Settings > Device Sync > What syncs: name of the row and switch that lets one Mac add up usage for the whole group. */
+"settings.deviceSync.unified.title" = "Shared totals";
+
+/* Notice shown when shared totals were made by a newer version. */
+"settings.deviceSync.unified.update" = "Update Vibe Bar to see the latest totals.";
+
+/* Button that turns shared totals off on this Mac after an unresolvable problem. */
+"settings.deviceSync.unified.useLocal" = "Count This Mac Separately";
 
 /* A device that has not sent its name. {id} is the first characters of its identifier. */
 "settings.deviceSync.unnamedDevice" = "Unnamed device %@";

@@ -15778,6 +15778,173 @@
       "placeholders": {
         "site": "string"
       }
+    },
+    "settings.deviceSync.unified.title": {
+      "value": "Shared totals",
+      "comment": "Settings > Device Sync > What syncs: name of the row and switch that lets one Mac add up usage for the whole group."
+    },
+    "settings.deviceSync.unified.detail": {
+      "value": "One Mac adds up all devices without duplicates, so they all show the same numbers.",
+      "comment": "Description under the shared totals switch."
+    },
+    "settings.deviceSync.unified.pick": {
+      "value": "Best turned on from a Mac that is usually awake.",
+      "comment": "Hint under the shared totals switch while no Mac does the counting yet."
+    },
+    "settings.deviceSync.unified.countedBy": {
+      "value": "Counted by {device}",
+      "comment": "Line under the shared totals switch. device is the name of the Mac that does the counting.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "settings.deviceSync.unified.countHere": {
+      "value": "Count on This Mac",
+      "comment": "Link and button that move the counting to this Mac."
+    },
+    "settings.deviceSync.unified.off.title": {
+      "value": "Turn off shared totals?",
+      "comment": "Title of the confirmation shown when the counting Mac turns shared totals off."
+    },
+    "settings.deviceSync.unified.off.detail": {
+      "value": "This Mac does the counting. After you turn it off, totals on your other devices stop updating until you choose Count on This Mac on another Mac.",
+      "comment": "Body of the confirmation shown when the counting Mac turns shared totals off."
+    },
+    "settings.deviceSync.unified.price.title": {
+      "value": "Prices differ, so totals will change",
+      "comment": "Title of the confirmation shown when moving the counting to a Mac with different model prices."
+    },
+    "settings.deviceSync.unified.price.detail": {
+      "value": "The total will go from {before} to {after} ({change}) on all devices.",
+      "comment": "Body of the price confirmation. All values are formatted amounts of money; change carries its sign.",
+      "placeholders": {
+        "before": "string",
+        "after": "string",
+        "change": "string"
+      }
+    },
+    "settings.deviceSync.unified.price.split": {
+      "value": "Prices account for {price}; new data and removed duplicates account for {other}.",
+      "comment": "Second line of the price confirmation, shown only when the difference can be split. Values are signed amounts of money.",
+      "placeholders": {
+        "price": "string",
+        "other": "string"
+      }
+    },
+    "settings.deviceSync.unified.price.confirm": {
+      "value": "Use This Mac’s Prices",
+      "comment": "Confirm button of the price confirmation."
+    },
+    "settings.deviceSync.unified.removed": {
+      "value": "{device} is no longer in the group, so totals have stopped updating.",
+      "comment": "Notice under the shared totals switch. device is the Mac that used to count.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "settings.deviceSync.unified.update": {
+      "value": "Update Vibe Bar to see the latest totals.",
+      "comment": "Notice shown when shared totals were made by a newer version."
+    },
+    "settings.deviceSync.unified.lost.title": {
+      "value": "Earlier totals can’t be read",
+      "comment": "Notice and confirmation title when earlier shared totals can no longer be verified."
+    },
+    "settings.deviceSync.unified.lost.detail": {
+      "value": "This Mac can count again from the data still in the group.",
+      "comment": "Body of the count-again confirmation."
+    },
+    "settings.deviceSync.unified.lost.through": {
+      "value": "Totals for {day} and earlier can’t be recovered. They show as a dash, not as 0.",
+      "comment": "Second line of the count-again confirmation, shown when days are lost. day is a formatted date.",
+      "placeholders": {
+        "day": "string"
+      }
+    },
+    "settings.deviceSync.unified.lost.confirm": {
+      "value": "Count Again",
+      "comment": "Button that counts shared totals again."
+    },
+    "settings.deviceSync.unified.conflict": {
+      "value": "Two Macs’ records contradict each other, so totals can’t be combined.",
+      "comment": "Notice shown when shared totals cannot be resolved automatically."
+    },
+    "settings.deviceSync.unified.useLocal": {
+      "value": "Count This Mac Separately",
+      "comment": "Button that turns shared totals off on this Mac after an unresolvable problem."
+    },
+    "settings.deviceSync.unified.elsewhere": {
+      "value": "Something needs your answer on {device}.",
+      "comment": "Line under the shared totals switch when another Mac has a pending question.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "settings.deviceSync.unified.share.intro": {
+      "value": "When on, a machine’s history is shared with the group and counted in the totals on all devices.",
+      "comment": "Explanation above the per-machine history sharing switches."
+    },
+    "settings.deviceSync.unified.share.title": {
+      "value": "Share the history of {device}?",
+      "comment": "Title of the consent shown before sharing a Linux machine’s history.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "settings.deviceSync.unified.share.detail": {
+      "value": "Every device in the group, including iPhones, can read and store this machine’s name, usage history and model names. Copies already saved can’t be taken back, even if you later stop sharing or remove a device.",
+      "comment": "Consent shown before sharing a Linux machine’s history. The facts stated here are required."
+    },
+    "settings.deviceSync.unified.share.confirm": {
+      "value": "Share History",
+      "comment": "Confirm button of the sharing consent."
+    },
+    "settings.deviceSync.unified.share.stop.title": {
+      "value": "Stop sharing the history of {device}?",
+      "comment": "Title of the confirmation before stopping history sharing.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "settings.deviceSync.unified.share.stop.detail": {
+      "value": "Totals no longer include the history it shared, but copies other devices already saved can’t be taken back. Totals from about 400 days ago or earlier that include it show as a dash, even if you share it again.",
+      "comment": "Body of the confirmation before stopping history sharing."
+    },
+    "settings.deviceSync.unified.share.stop.confirm": {
+      "value": "Stop Sharing",
+      "comment": "Confirm button before stopping history sharing."
+    },
+    "settings.deviceSync.unified.link.question": {
+      "value": "Is “{writer}” the same machine as “{machine}”? Its usage since {when} is counted once you answer.",
+      "comment": "Item in the needs-attention list after a Linux machine starts reporting in the new way. when is a formatted date and time.",
+      "placeholders": {
+        "writer": "string",
+        "machine": "string",
+        "when": "string"
+      }
+    },
+    "settings.deviceSync.unified.link.same": {
+      "value": "Same Machine",
+      "comment": "Answer to the same-machine question."
+    },
+    "settings.deviceSync.unified.link.different": {
+      "value": "Different Machine",
+      "comment": "Answer to the same-machine question."
+    },
+    "popover.overview.devices.unifiedNote": {
+      "value": "The total leaves out duplicates between devices, so it can be lower than the sum of the rows. Devices you leave out of totals on the Devices page are not included.",
+      "comment": "Note under the per-device list in the popover overview while shared totals are on."
+    },
+    "popover.overview.devices.incomplete": {
+      "value": "The history of {device} is incomplete, so the total may be low.",
+      "comment": "Extra note under the per-device list in the popover overview.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "settings.deviceSync.unified.off.confirm": {
+      "value": "Turn Off",
+      "comment": "Destructive button that turns shared totals off on the counting Mac."
     }
   }
 }
