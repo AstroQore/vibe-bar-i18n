@@ -3534,11 +3534,17 @@
 /* Line under the shared totals switch when another Mac has a pending question. */
 "settings.deviceSync.unified.elsewhere" = "Something needs your answer on %@.";
 
+/* Line under a Linux machine whose history is still being imported. */
+"settings.deviceSync.unified.importing" = "The history of %@ is still being imported.";
+
 /* Answer to the same-machine question. */
 "settings.deviceSync.unified.link.different" = "Different Machine";
 
 /* Item in the needs-attention list after a Linux machine starts reporting in the new way. when is a formatted date and time. */
 "settings.deviceSync.unified.link.question" = "Is “%1$@” the same machine as “%2$@”? Its usage since %3$@ is counted once you answer.";
+
+/* Shown above the same-machine question when the previous answer can no longer be verified. */
+"settings.deviceSync.unified.link.reconfirm" = "An earlier answer was lost. Please answer again.";
 
 /* Answer to the same-machine question. */
 "settings.deviceSync.unified.link.same" = "Same Machine";
@@ -3554,6 +3560,9 @@
 
 /* Notice and confirmation title when earlier shared totals can no longer be verified. */
 "settings.deviceSync.unified.lost.title" = "Earlier totals can’t be read";
+
+/* Notice when shared totals cannot be turned on because usage sync is off. range is the name of the usage row on the same page. */
+"settings.deviceSync.unified.needsUsage" = "Turn on “%@” first.";
 
 /* Destructive button that turns shared totals off on the counting Mac. */
 "settings.deviceSync.unified.off.confirm" = "Turn Off";
@@ -3573,11 +3582,20 @@
 /* Body of the price confirmation. All values are formatted amounts of money; change carries its sign. */
 "settings.deviceSync.unified.price.detail" = "The total will go from %1$@ to %2$@ (%3$@) on all devices.";
 
+/* Second line of the price confirmation, shown in place of the split when it cannot be worked out. */
+"settings.deviceSync.unified.price.partial" = "Usage for some days is incomplete, so the effect of prices can’t be shown separately.";
+
+/* Body of the price confirmation when the total is the same but days differ. total is a formatted amount of money. */
+"settings.deviceSync.unified.price.sameTotal" = "The total stays at %@, but amounts on some days will change.";
+
 /* Second line of the price confirmation, shown only when the difference can be split. Values are signed amounts of money. */
 "settings.deviceSync.unified.price.split" = "Prices account for %1$@; new data and removed duplicates account for %2$@.";
 
 /* Title of the confirmation shown when moving the counting to a Mac with different model prices. */
 "settings.deviceSync.unified.price.title" = "Prices differ, so totals will change";
+
+/* Line under the shared totals switch while moving the counting to this Mac. device has not finished sending its usage. */
+"settings.deviceSync.unified.price.waiting" = "Waiting for usage from %@.";
 
 /* Notice under the shared totals switch. device is the Mac that used to count. */
 "settings.deviceSync.unified.removed" = "%@ is no longer in the group, so totals have stopped updating.";

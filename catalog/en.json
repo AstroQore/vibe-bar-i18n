@@ -15945,6 +15945,42 @@
     "settings.deviceSync.unified.off.confirm": {
       "value": "Turn Off",
       "comment": "Destructive button that turns shared totals off on the counting Mac."
+    },
+    "settings.deviceSync.unified.price.sameTotal": {
+      "value": "The total stays at {total}, but amounts on some days will change.",
+      "comment": "Body of the price confirmation when the total is the same but days differ. total is a formatted amount of money.",
+      "placeholders": {
+        "total": "string"
+      }
+    },
+    "settings.deviceSync.unified.price.partial": {
+      "value": "Usage for some days is incomplete, so the effect of prices can’t be shown separately.",
+      "comment": "Second line of the price confirmation, shown in place of the split when it cannot be worked out."
+    },
+    "settings.deviceSync.unified.price.waiting": {
+      "value": "Waiting for usage from {device}.",
+      "comment": "Line under the shared totals switch while moving the counting to this Mac. device has not finished sending its usage.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "settings.deviceSync.unified.needsUsage": {
+      "value": "Turn on “{range}” first.",
+      "comment": "Notice when shared totals cannot be turned on because usage sync is off. range is the name of the usage row on the same page.",
+      "placeholders": {
+        "range": "string"
+      }
+    },
+    "settings.deviceSync.unified.importing": {
+      "value": "The history of {device} is still being imported.",
+      "comment": "Line under a Linux machine whose history is still being imported.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "settings.deviceSync.unified.link.reconfirm": {
+      "value": "An earlier answer was lost. Please answer again.",
+      "comment": "Shown above the same-machine question when the previous answer can no longer be verified."
     }
   }
 }
