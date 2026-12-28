@@ -2925,6 +2925,14 @@ public enum L10n {
                 /// en: "These totals cover all your devices. Click to see each device or to count this Mac only."
                 public static var help: String { L10nSupport.string("popover.overview.devices.help") }
 
+                /// Extra note under the per-device list in the popover overview.
+                ///
+                /// Key: `popover.overview.devices.incomplete`
+                /// en: "The history of {device} is incomplete, so the total may be low."
+                public static func incomplete(device: String) -> String {
+                    L10nSupport.format("popover.overview.devices.incomplete", device)
+                }
+
                 /// Footnote of the Overview devices breakdown.
                 ///
                 /// Key: `popover.overview.devices.note`
@@ -2936,6 +2944,12 @@ public enum L10n {
                 /// Key: `popover.overview.devices.scope`
                 /// en: "Which devices to count"
                 public static var scope: String { L10nSupport.string("popover.overview.devices.scope") }
+
+                /// Note under the per-device list in the popover overview while shared totals are on.
+                ///
+                /// Key: `popover.overview.devices.unifiedNote`
+                /// en: "The total leaves out duplicates between devices, so it can be lower than the sum of the rows. Devices you leave out of totals on the Devices page are not included."
+                public static var unifiedNote: String { L10nSupport.string("popover.overview.devices.unifiedNote") }
             }
         }
 
@@ -8538,6 +8552,224 @@ public enum L10n {
                 /// Key: `settings.deviceSync.summary.waitingDetail`
                 /// en: "Changes go out on the next check, within a minute."
                 public static var waitingDetail: String { L10nSupport.string("settings.deviceSync.summary.waitingDetail") }
+            }
+
+            public enum Unified {
+                /// Notice shown when shared totals cannot be resolved automatically.
+                ///
+                /// Key: `settings.deviceSync.unified.conflict`
+                /// en: "Two Macs’ records contradict each other, so totals can’t be combined."
+                public static var conflict: String { L10nSupport.string("settings.deviceSync.unified.conflict") }
+
+                /// Link and button that move the counting to this Mac.
+                ///
+                /// Key: `settings.deviceSync.unified.countHere`
+                /// en: "Count on This Mac"
+                public static var countHere: String { L10nSupport.string("settings.deviceSync.unified.countHere") }
+
+                /// Line under the shared totals switch. device is the name of the Mac that does the counting.
+                ///
+                /// Key: `settings.deviceSync.unified.countedBy`
+                /// en: "Counted by {device}"
+                public static func countedBy(device: String) -> String {
+                    L10nSupport.format("settings.deviceSync.unified.countedBy", device)
+                }
+
+                /// Description under the shared totals switch.
+                ///
+                /// Key: `settings.deviceSync.unified.detail`
+                /// en: "One Mac adds up all devices without duplicates, so they all show the same numbers."
+                public static var detail: String { L10nSupport.string("settings.deviceSync.unified.detail") }
+
+                /// Line under the shared totals switch when another Mac has a pending question.
+                ///
+                /// Key: `settings.deviceSync.unified.elsewhere`
+                /// en: "Something needs your answer on {device}."
+                public static func elsewhere(device: String) -> String {
+                    L10nSupport.format("settings.deviceSync.unified.elsewhere", device)
+                }
+
+                /// Hint under the shared totals switch while no Mac does the counting yet.
+                ///
+                /// Key: `settings.deviceSync.unified.pick`
+                /// en: "Best turned on from a Mac that is usually awake."
+                public static var pick: String { L10nSupport.string("settings.deviceSync.unified.pick") }
+
+                /// Notice under the shared totals switch. device is the Mac that used to count.
+                ///
+                /// Key: `settings.deviceSync.unified.removed`
+                /// en: "{device} is no longer in the group, so totals have stopped updating."
+                public static func removed(device: String) -> String {
+                    L10nSupport.format("settings.deviceSync.unified.removed", device)
+                }
+
+                /// Settings > Device Sync > What syncs: name of the row and switch that lets one Mac add up usage for the whole group.
+                ///
+                /// Key: `settings.deviceSync.unified.title`
+                /// en: "Shared totals"
+                public static var title: String { L10nSupport.string("settings.deviceSync.unified.title") }
+
+                /// Notice shown when shared totals were made by a newer version.
+                ///
+                /// Key: `settings.deviceSync.unified.update`
+                /// en: "Update Vibe Bar to see the latest totals."
+                public static var update: String { L10nSupport.string("settings.deviceSync.unified.update") }
+
+                /// Button that turns shared totals off on this Mac after an unresolvable problem.
+                ///
+                /// Key: `settings.deviceSync.unified.useLocal`
+                /// en: "Count This Mac Separately"
+                public static var useLocal: String { L10nSupport.string("settings.deviceSync.unified.useLocal") }
+
+                public enum Link {
+                    /// Answer to the same-machine question.
+                    ///
+                    /// Key: `settings.deviceSync.unified.link.different`
+                    /// en: "Different Machine"
+                    public static var different: String { L10nSupport.string("settings.deviceSync.unified.link.different") }
+
+                    /// Item in the needs-attention list after a Linux machine starts reporting in the new way. when is a formatted date and time.
+                    ///
+                    /// Key: `settings.deviceSync.unified.link.question`
+                    /// en: "Is “{writer}” the same machine as “{machine}”? Its usage since {when} is counted once you answer."
+                    public static func question(writer: String, machine: String, when: String) -> String {
+                        L10nSupport.format("settings.deviceSync.unified.link.question", writer, machine, when)
+                    }
+
+                    /// Answer to the same-machine question.
+                    ///
+                    /// Key: `settings.deviceSync.unified.link.same`
+                    /// en: "Same Machine"
+                    public static var same: String { L10nSupport.string("settings.deviceSync.unified.link.same") }
+                }
+
+                public enum Lost {
+                    /// Button that counts shared totals again.
+                    ///
+                    /// Key: `settings.deviceSync.unified.lost.confirm`
+                    /// en: "Count Again"
+                    public static var confirm: String { L10nSupport.string("settings.deviceSync.unified.lost.confirm") }
+
+                    /// Body of the count-again confirmation.
+                    ///
+                    /// Key: `settings.deviceSync.unified.lost.detail`
+                    /// en: "This Mac can count again from the data still in the group."
+                    public static var detail: String { L10nSupport.string("settings.deviceSync.unified.lost.detail") }
+
+                    /// Second line of the count-again confirmation, shown when days are lost. day is a formatted date.
+                    ///
+                    /// Key: `settings.deviceSync.unified.lost.through`
+                    /// en: "Totals for {day} and earlier can’t be recovered. They show as a dash, not as 0."
+                    public static func through(day: String) -> String {
+                        L10nSupport.format("settings.deviceSync.unified.lost.through", day)
+                    }
+
+                    /// Notice and confirmation title when earlier shared totals can no longer be verified.
+                    ///
+                    /// Key: `settings.deviceSync.unified.lost.title`
+                    /// en: "Earlier totals can’t be read"
+                    public static var title: String { L10nSupport.string("settings.deviceSync.unified.lost.title") }
+                }
+
+                public enum Off {
+                    /// Destructive button that turns shared totals off on the counting Mac.
+                    ///
+                    /// Key: `settings.deviceSync.unified.off.confirm`
+                    /// en: "Turn Off"
+                    public static var confirm: String { L10nSupport.string("settings.deviceSync.unified.off.confirm") }
+
+                    /// Body of the confirmation shown when the counting Mac turns shared totals off.
+                    ///
+                    /// Key: `settings.deviceSync.unified.off.detail`
+                    /// en: "This Mac does the counting. After you turn it off, totals on your other devices stop updating until you choose Count on This Mac on another Mac."
+                    public static var detail: String { L10nSupport.string("settings.deviceSync.unified.off.detail") }
+
+                    /// Title of the confirmation shown when the counting Mac turns shared totals off.
+                    ///
+                    /// Key: `settings.deviceSync.unified.off.title`
+                    /// en: "Turn off shared totals?"
+                    public static var title: String { L10nSupport.string("settings.deviceSync.unified.off.title") }
+                }
+
+                public enum Price {
+                    /// Confirm button of the price confirmation.
+                    ///
+                    /// Key: `settings.deviceSync.unified.price.confirm`
+                    /// en: "Use This Mac’s Prices"
+                    public static var confirm: String { L10nSupport.string("settings.deviceSync.unified.price.confirm") }
+
+                    /// Body of the price confirmation. All values are formatted amounts of money; change carries its sign.
+                    ///
+                    /// Key: `settings.deviceSync.unified.price.detail`
+                    /// en: "The total will go from {before} to {after} ({change}) on all devices."
+                    public static func detail(before: String, after: String, change: String) -> String {
+                        L10nSupport.format("settings.deviceSync.unified.price.detail", before, after, change)
+                    }
+
+                    /// Second line of the price confirmation, shown only when the difference can be split. Values are signed amounts of money.
+                    ///
+                    /// Key: `settings.deviceSync.unified.price.split`
+                    /// en: "Prices account for {price}; new data and removed duplicates account for {other}."
+                    public static func split(price: String, other: String) -> String {
+                        L10nSupport.format("settings.deviceSync.unified.price.split", price, other)
+                    }
+
+                    /// Title of the confirmation shown when moving the counting to a Mac with different model prices.
+                    ///
+                    /// Key: `settings.deviceSync.unified.price.title`
+                    /// en: "Prices differ, so totals will change"
+                    public static var title: String { L10nSupport.string("settings.deviceSync.unified.price.title") }
+                }
+
+                public enum Share {
+                    /// Confirm button of the sharing consent.
+                    ///
+                    /// Key: `settings.deviceSync.unified.share.confirm`
+                    /// en: "Share History"
+                    public static var confirm: String { L10nSupport.string("settings.deviceSync.unified.share.confirm") }
+
+                    /// Consent shown before sharing a Linux machine’s history. The facts stated here are required.
+                    ///
+                    /// Key: `settings.deviceSync.unified.share.detail`
+                    /// en: "Every device in the group, including iPhones, can read and store this machine’s name, time zone, usage history and model names. Copies already saved can’t be taken back, even if you later stop sharing or remove a device."
+                    public static var detail: String { L10nSupport.string("settings.deviceSync.unified.share.detail") }
+
+                    /// Explanation above the per-machine history sharing switches.
+                    ///
+                    /// Key: `settings.deviceSync.unified.share.intro`
+                    /// en: "When on, a machine’s history is shared with the group and counted in the totals on all devices."
+                    public static var intro: String { L10nSupport.string("settings.deviceSync.unified.share.intro") }
+
+                    /// Title of the consent shown before sharing a Linux machine’s history.
+                    ///
+                    /// Key: `settings.deviceSync.unified.share.title`
+                    /// en: "Share the history of {device}?"
+                    public static func title(device: String) -> String {
+                        L10nSupport.format("settings.deviceSync.unified.share.title", device)
+                    }
+
+                    public enum Stop {
+                        /// Confirm button before stopping history sharing.
+                        ///
+                        /// Key: `settings.deviceSync.unified.share.stop.confirm`
+                        /// en: "Stop Sharing"
+                        public static var confirm: String { L10nSupport.string("settings.deviceSync.unified.share.stop.confirm") }
+
+                        /// Body of the confirmation before stopping history sharing.
+                        ///
+                        /// Key: `settings.deviceSync.unified.share.stop.detail`
+                        /// en: "Totals no longer include the history it shared, but copies other devices already saved can’t be taken back. Totals from about 400 days ago or earlier that include it show as a dash, even if you share it again."
+                        public static var detail: String { L10nSupport.string("settings.deviceSync.unified.share.stop.detail") }
+
+                        /// Title of the confirmation before stopping history sharing.
+                        ///
+                        /// Key: `settings.deviceSync.unified.share.stop.title`
+                        /// en: "Stop sharing the history of {device}?"
+                        public static func title(device: String) -> String {
+                            L10nSupport.format("settings.deviceSync.unified.share.stop.title", device)
+                        }
+                    }
+                }
             }
         }
 
@@ -22972,8 +23204,10 @@ enum L10nCatalogFacts {
         "popover.overview.devices.all",
         "popover.overview.devices.count",
         "popover.overview.devices.help",
+        "popover.overview.devices.incomplete",
         "popover.overview.devices.note",
         "popover.overview.devices.scope",
+        "popover.overview.devices.unifiedNote",
         "popover.refreshGoogleAI",
         "popover.refreshSpaceXAI",
         "popover.showPage",
@@ -23747,6 +23981,37 @@ enum L10nCatalogFacts {
         "settings.deviceSync.summary.waiting",
         "settings.deviceSync.summary.waitingDetail",
         "settings.deviceSync.thisMac",
+        "settings.deviceSync.unified.conflict",
+        "settings.deviceSync.unified.countHere",
+        "settings.deviceSync.unified.countedBy",
+        "settings.deviceSync.unified.detail",
+        "settings.deviceSync.unified.elsewhere",
+        "settings.deviceSync.unified.link.different",
+        "settings.deviceSync.unified.link.question",
+        "settings.deviceSync.unified.link.same",
+        "settings.deviceSync.unified.lost.confirm",
+        "settings.deviceSync.unified.lost.detail",
+        "settings.deviceSync.unified.lost.through",
+        "settings.deviceSync.unified.lost.title",
+        "settings.deviceSync.unified.off.confirm",
+        "settings.deviceSync.unified.off.detail",
+        "settings.deviceSync.unified.off.title",
+        "settings.deviceSync.unified.pick",
+        "settings.deviceSync.unified.price.confirm",
+        "settings.deviceSync.unified.price.detail",
+        "settings.deviceSync.unified.price.split",
+        "settings.deviceSync.unified.price.title",
+        "settings.deviceSync.unified.removed",
+        "settings.deviceSync.unified.share.confirm",
+        "settings.deviceSync.unified.share.detail",
+        "settings.deviceSync.unified.share.intro",
+        "settings.deviceSync.unified.share.stop.confirm",
+        "settings.deviceSync.unified.share.stop.detail",
+        "settings.deviceSync.unified.share.stop.title",
+        "settings.deviceSync.unified.share.title",
+        "settings.deviceSync.unified.title",
+        "settings.deviceSync.unified.update",
+        "settings.deviceSync.unified.useLocal",
         "settings.deviceSync.unnamedDevice",
         "settings.devin.noCache",
         "settings.displayMode.remaining",
@@ -26465,8 +26730,10 @@ enum L10nCatalogFacts {
         "popover.overview.devices.all": 1,
         "popover.overview.devices.count": 1,
         "popover.overview.devices.help": 0,
+        "popover.overview.devices.incomplete": 1,
         "popover.overview.devices.note": 0,
         "popover.overview.devices.scope": 0,
+        "popover.overview.devices.unifiedNote": 0,
         "popover.refreshGoogleAI": 0,
         "popover.refreshSpaceXAI": 0,
         "popover.showPage": 1,
@@ -27240,6 +27507,37 @@ enum L10nCatalogFacts {
         "settings.deviceSync.summary.waiting": 1,
         "settings.deviceSync.summary.waitingDetail": 0,
         "settings.deviceSync.thisMac": 0,
+        "settings.deviceSync.unified.conflict": 0,
+        "settings.deviceSync.unified.countHere": 0,
+        "settings.deviceSync.unified.countedBy": 1,
+        "settings.deviceSync.unified.detail": 0,
+        "settings.deviceSync.unified.elsewhere": 1,
+        "settings.deviceSync.unified.link.different": 0,
+        "settings.deviceSync.unified.link.question": 3,
+        "settings.deviceSync.unified.link.same": 0,
+        "settings.deviceSync.unified.lost.confirm": 0,
+        "settings.deviceSync.unified.lost.detail": 0,
+        "settings.deviceSync.unified.lost.through": 1,
+        "settings.deviceSync.unified.lost.title": 0,
+        "settings.deviceSync.unified.off.confirm": 0,
+        "settings.deviceSync.unified.off.detail": 0,
+        "settings.deviceSync.unified.off.title": 0,
+        "settings.deviceSync.unified.pick": 0,
+        "settings.deviceSync.unified.price.confirm": 0,
+        "settings.deviceSync.unified.price.detail": 3,
+        "settings.deviceSync.unified.price.split": 2,
+        "settings.deviceSync.unified.price.title": 0,
+        "settings.deviceSync.unified.removed": 1,
+        "settings.deviceSync.unified.share.confirm": 0,
+        "settings.deviceSync.unified.share.detail": 0,
+        "settings.deviceSync.unified.share.intro": 0,
+        "settings.deviceSync.unified.share.stop.confirm": 0,
+        "settings.deviceSync.unified.share.stop.detail": 0,
+        "settings.deviceSync.unified.share.stop.title": 1,
+        "settings.deviceSync.unified.share.title": 1,
+        "settings.deviceSync.unified.title": 0,
+        "settings.deviceSync.unified.update": 0,
+        "settings.deviceSync.unified.useLocal": 0,
         "settings.deviceSync.unnamedDevice": 1,
         "settings.devin.noCache": 0,
         "settings.displayMode.remaining": 0,
