@@ -10180,6 +10180,24 @@
     },
     "settings.deviceSync.unified.off.confirm": {
       "value": "关闭"
+    },
+    "settings.deviceSync.unified.price.sameTotal": {
+      "value": "合计仍是 {total}，但有些日子的金额会变。"
+    },
+    "settings.deviceSync.unified.price.partial": {
+      "value": "有些日子的用量不完整，没法单独算出价格的影响。"
+    },
+    "settings.deviceSync.unified.price.waiting": {
+      "value": "正在等 {device} 的用量。"
+    },
+    "settings.deviceSync.unified.needsUsage": {
+      "value": "先打开「{range}」。"
+    },
+    "settings.deviceSync.unified.importing": {
+      "value": "正在导入 {device} 的历史。"
+    },
+    "settings.deviceSync.unified.link.reconfirm": {
+      "value": "之前的回答丢失了，请再答一次。"
     }
   }
 }
