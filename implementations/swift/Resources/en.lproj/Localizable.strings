@@ -3519,6 +3519,9 @@
 /* The Mac Vibe Bar is running on: heading, tag on its device card, filter entry. */
 "settings.deviceSync.thisMac" = "This Mac";
 
+/* Notice when a shared totals action was not accepted because another one is running. */
+"settings.deviceSync.unified.busy" = "Another change is still in progress. Try again in a moment.";
+
 /* Notice shown when shared totals cannot be resolved automatically. */
 "settings.deviceSync.unified.conflict" = "Two Macs’ records contradict each other, so totals can’t be combined.";
 
@@ -3549,6 +3552,9 @@
 /* Answer to the same-machine question. */
 "settings.deviceSync.unified.link.same" = "Same Machine";
 
+/* Item in the needs-attention list when a machine question has no answer the person can give. */
+"settings.deviceSync.unified.link.stuck" = "%1$@ and %2$@ can’t be matched automatically, so some usage isn’t counted.";
+
 /* Button that counts shared totals again. */
 "settings.deviceSync.unified.lost.confirm" = "Count Again";
 
@@ -3568,10 +3574,16 @@
 "settings.deviceSync.unified.off.confirm" = "Turn Off";
 
 /* Body of the confirmation shown when the counting Mac turns shared totals off. */
-"settings.deviceSync.unified.off.detail" = "This Mac does the counting. After you turn it off, totals on your other devices stop updating until you choose Count on This Mac on another Mac.";
+"settings.deviceSync.unified.off.detail" = "This Mac does the counting. After you turn it off, shared totals stop updating until you choose Count on This Mac on another Mac. Macs that follow them go back to their own figures.";
 
 /* Title of the confirmation shown when the counting Mac turns shared totals off. */
 "settings.deviceSync.unified.off.title" = "Turn off shared totals?";
+
+/* Line under the shared totals switch while this Mac has stopped using the shared totals because they lack newer usage. device is the Mac that counts. */
+"settings.deviceSync.unified.ownFigures" = "Totals from %@ are behind, so this Mac is showing its own for now.";
+
+/* Line under the shared totals switch while this Mac uses its own figures because the shared totals cannot be verified. */
+"settings.deviceSync.unified.ownFigures.unreadable" = "Shared totals can’t be read right now, so this Mac is showing its own.";
 
 /* Hint under the shared totals switch while no Mac does the counting yet. */
 "settings.deviceSync.unified.pick" = "Best turned on from a Mac that is usually awake.";
@@ -3584,6 +3596,9 @@
 
 /* Second line of the price confirmation, shown in place of the split when it cannot be worked out. */
 "settings.deviceSync.unified.price.partial" = "Usage for some days is incomplete, so the effect of prices can’t be shown separately.";
+
+/* Title of the price confirmation when the total stays the same. */
+"settings.deviceSync.unified.price.sameTitle" = "Prices differ between the two Macs";
 
 /* Body of the price confirmation when the total is the same but days differ. total is a formatted amount of money. */
 "settings.deviceSync.unified.price.sameTotal" = "The total stays at %@, but amounts on some days will change.";
@@ -3599,6 +3614,9 @@
 
 /* Notice under the shared totals switch. device is the Mac that used to count. */
 "settings.deviceSync.unified.removed" = "%@ is no longer in the group, so totals have stopped updating.";
+
+/* Same as removed, when the name of the Mac is no longer known. */
+"settings.deviceSync.unified.removed.unnamed" = "The Mac that was counting is no longer in the group, so totals have stopped updating.";
 
 /* Confirm button of the sharing consent. */
 "settings.deviceSync.unified.share.confirm" = "Share History";
@@ -3617,6 +3635,9 @@
 
 /* Title of the confirmation before stopping history sharing. */
 "settings.deviceSync.unified.share.stop.title" = "Stop sharing the history of %@?";
+
+/* Line in the history sharing consent. timeZone is the name of the time zone used to assign usage to days. */
+"settings.deviceSync.unified.share.timeZone" = "Days are split by %@.";
 
 /* Title of the consent shown before sharing a Linux machine’s history. */
 "settings.deviceSync.unified.share.title" = "Share the history of %@?";

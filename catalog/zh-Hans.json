@@ -10101,7 +10101,7 @@
       "value": "关闭统一统计？"
     },
     "settings.deviceSync.unified.off.detail": {
-      "value": "现在由本机统计。关闭后，其他设备的合计不再更新，直到你在另一台 Mac 上选「改由本机统计」。"
+      "value": "现在由本机统计。关闭后，统一的合计不再更新，直到你在另一台 Mac 上选「改由本机统计」。自动跟随的 Mac 会改回显示自己算的数字。"
     },
     "settings.deviceSync.unified.price.title": {
       "value": "两台 Mac 的价格不同，合计会跟着变"
@@ -10198,6 +10198,27 @@
     },
     "settings.deviceSync.unified.link.reconfirm": {
       "value": "之前的回答丢失了，请再答一次。"
+    },
+    "settings.deviceSync.unified.ownFigures": {
+      "value": "{device} 的合计落后了，本机暂时显示自己算的数字。"
+    },
+    "settings.deviceSync.unified.ownFigures.unreadable": {
+      "value": "统一统计暂时读不出来，本机显示自己算的数字。"
+    },
+    "settings.deviceSync.unified.price.sameTitle": {
+      "value": "两台 Mac 的价格不同"
+    },
+    "settings.deviceSync.unified.busy": {
+      "value": "还有一项更改正在进行，请稍后再试。"
+    },
+    "settings.deviceSync.unified.removed.unnamed": {
+      "value": "负责统计的 Mac 已移出同步组，合计不再更新。"
+    },
+    "settings.deviceSync.unified.link.stuck": {
+      "value": "没法自动判断 {machine} 和 {writer} 是不是同一台，有一部分用量没有计入。"
+    },
+    "settings.deviceSync.unified.share.timeZone": {
+      "value": "按 {timeZone} 划分日期。"
     }
   }
 }

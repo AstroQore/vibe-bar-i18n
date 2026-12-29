@@ -15807,7 +15807,7 @@
       "comment": "Title of the confirmation shown when the counting Mac turns shared totals off."
     },
     "settings.deviceSync.unified.off.detail": {
-      "value": "This Mac does the counting. After you turn it off, totals on your other devices stop updating until you choose Count on This Mac on another Mac.",
+      "value": "This Mac does the counting. After you turn it off, shared totals stop updating until you choose Count on This Mac on another Mac. Macs that follow them go back to their own figures.",
       "comment": "Body of the confirmation shown when the counting Mac turns shared totals off."
     },
     "settings.deviceSync.unified.price.title": {
@@ -15981,6 +15981,44 @@
     "settings.deviceSync.unified.link.reconfirm": {
       "value": "An earlier answer was lost. Please answer again.",
       "comment": "Shown above the same-machine question when the previous answer can no longer be verified."
+    },
+    "settings.deviceSync.unified.ownFigures": {
+      "value": "Totals from {device} are behind, so this Mac is showing its own for now.",
+      "comment": "Line under the shared totals switch while this Mac has stopped using the shared totals because they lack newer usage. device is the Mac that counts.",
+      "placeholders": {
+        "device": "string"
+      }
+    },
+    "settings.deviceSync.unified.ownFigures.unreadable": {
+      "value": "Shared totals can’t be read right now, so this Mac is showing its own.",
+      "comment": "Line under the shared totals switch while this Mac uses its own figures because the shared totals cannot be verified."
+    },
+    "settings.deviceSync.unified.price.sameTitle": {
+      "value": "Prices differ between the two Macs",
+      "comment": "Title of the price confirmation when the total stays the same."
+    },
+    "settings.deviceSync.unified.busy": {
+      "value": "Another change is still in progress. Try again in a moment.",
+      "comment": "Notice when a shared totals action was not accepted because another one is running."
+    },
+    "settings.deviceSync.unified.removed.unnamed": {
+      "value": "The Mac that was counting is no longer in the group, so totals have stopped updating.",
+      "comment": "Same as removed, when the name of the Mac is no longer known."
+    },
+    "settings.deviceSync.unified.link.stuck": {
+      "value": "{machine} and {writer} can’t be matched automatically, so some usage isn’t counted.",
+      "comment": "Item in the needs-attention list when a machine question has no answer the person can give.",
+      "placeholders": {
+        "machine": "string",
+        "writer": "string"
+      }
+    },
+    "settings.deviceSync.unified.share.timeZone": {
+      "value": "Days are split by {timeZone}.",
+      "comment": "Line in the history sharing consent. timeZone is the name of the time zone used to assign usage to days.",
+      "placeholders": {
+        "timeZone": "string"
+      }
     }
   }
 }

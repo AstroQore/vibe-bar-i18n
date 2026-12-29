@@ -1222,6 +1222,7 @@ export type MessageKey =
   | "settings.deviceSync.summary.waiting"
   | "settings.deviceSync.summary.waitingDetail"
   | "settings.deviceSync.thisMac"
+  | "settings.deviceSync.unified.busy"
   | "settings.deviceSync.unified.conflict"
   | "settings.deviceSync.unified.countHere"
   | "settings.deviceSync.unified.countedBy"
@@ -1232,6 +1233,7 @@ export type MessageKey =
   | "settings.deviceSync.unified.link.question"
   | "settings.deviceSync.unified.link.reconfirm"
   | "settings.deviceSync.unified.link.same"
+  | "settings.deviceSync.unified.link.stuck"
   | "settings.deviceSync.unified.lost.confirm"
   | "settings.deviceSync.unified.lost.detail"
   | "settings.deviceSync.unified.lost.through"
@@ -1240,21 +1242,26 @@ export type MessageKey =
   | "settings.deviceSync.unified.off.confirm"
   | "settings.deviceSync.unified.off.detail"
   | "settings.deviceSync.unified.off.title"
+  | "settings.deviceSync.unified.ownFigures"
+  | "settings.deviceSync.unified.ownFigures.unreadable"
   | "settings.deviceSync.unified.pick"
   | "settings.deviceSync.unified.price.confirm"
   | "settings.deviceSync.unified.price.detail"
   | "settings.deviceSync.unified.price.partial"
+  | "settings.deviceSync.unified.price.sameTitle"
   | "settings.deviceSync.unified.price.sameTotal"
   | "settings.deviceSync.unified.price.split"
   | "settings.deviceSync.unified.price.title"
   | "settings.deviceSync.unified.price.waiting"
   | "settings.deviceSync.unified.removed"
+  | "settings.deviceSync.unified.removed.unnamed"
   | "settings.deviceSync.unified.share.confirm"
   | "settings.deviceSync.unified.share.detail"
   | "settings.deviceSync.unified.share.intro"
   | "settings.deviceSync.unified.share.stop.confirm"
   | "settings.deviceSync.unified.share.stop.detail"
   | "settings.deviceSync.unified.share.stop.title"
+  | "settings.deviceSync.unified.share.timeZone"
   | "settings.deviceSync.unified.share.title"
   | "settings.deviceSync.unified.title"
   | "settings.deviceSync.unified.update"
@@ -4627,6 +4634,7 @@ export interface MessageParams {
   "settings.deviceSync.summary.waiting": { "count": number };
   "settings.deviceSync.summary.waitingDetail": undefined;
   "settings.deviceSync.thisMac": undefined;
+  "settings.deviceSync.unified.busy": undefined;
   "settings.deviceSync.unified.conflict": undefined;
   "settings.deviceSync.unified.countHere": undefined;
   "settings.deviceSync.unified.countedBy": { "device": string };
@@ -4637,6 +4645,7 @@ export interface MessageParams {
   "settings.deviceSync.unified.link.question": { "writer": string; "machine": string; "when": string };
   "settings.deviceSync.unified.link.reconfirm": undefined;
   "settings.deviceSync.unified.link.same": undefined;
+  "settings.deviceSync.unified.link.stuck": { "machine": string; "writer": string };
   "settings.deviceSync.unified.lost.confirm": undefined;
   "settings.deviceSync.unified.lost.detail": undefined;
   "settings.deviceSync.unified.lost.through": { "day": string };
@@ -4645,21 +4654,26 @@ export interface MessageParams {
   "settings.deviceSync.unified.off.confirm": undefined;
   "settings.deviceSync.unified.off.detail": undefined;
   "settings.deviceSync.unified.off.title": undefined;
+  "settings.deviceSync.unified.ownFigures": { "device": string };
+  "settings.deviceSync.unified.ownFigures.unreadable": undefined;
   "settings.deviceSync.unified.pick": undefined;
   "settings.deviceSync.unified.price.confirm": undefined;
   "settings.deviceSync.unified.price.detail": { "before": string; "after": string; "change": string };
   "settings.deviceSync.unified.price.partial": undefined;
+  "settings.deviceSync.unified.price.sameTitle": undefined;
   "settings.deviceSync.unified.price.sameTotal": { "total": string };
   "settings.deviceSync.unified.price.split": { "price": string; "other": string };
   "settings.deviceSync.unified.price.title": undefined;
   "settings.deviceSync.unified.price.waiting": { "device": string };
   "settings.deviceSync.unified.removed": { "device": string };
+  "settings.deviceSync.unified.removed.unnamed": undefined;
   "settings.deviceSync.unified.share.confirm": undefined;
   "settings.deviceSync.unified.share.detail": undefined;
   "settings.deviceSync.unified.share.intro": undefined;
   "settings.deviceSync.unified.share.stop.confirm": undefined;
   "settings.deviceSync.unified.share.stop.detail": undefined;
   "settings.deviceSync.unified.share.stop.title": { "device": string };
+  "settings.deviceSync.unified.share.timeZone": { "timeZone": string };
   "settings.deviceSync.unified.share.title": { "device": string };
   "settings.deviceSync.unified.title": undefined;
   "settings.deviceSync.unified.update": undefined;
@@ -8033,6 +8047,7 @@ export const messages: {
     "settings.deviceSync.summary.waiting": "{count, plural, one {# waiting to send} other {# waiting to send}}",
     "settings.deviceSync.summary.waitingDetail": "Changes go out on the next check, within a minute.",
     "settings.deviceSync.thisMac": "This Mac",
+    "settings.deviceSync.unified.busy": "Another change is still in progress. Try again in a moment.",
     "settings.deviceSync.unified.conflict": "Two Macs’ records contradict each other, so totals can’t be combined.",
     "settings.deviceSync.unified.countHere": "Count on This Mac",
     "settings.deviceSync.unified.countedBy": "Counted by {device}",
@@ -8043,29 +8058,35 @@ export const messages: {
     "settings.deviceSync.unified.link.question": "Is “{writer}” the same machine as “{machine}”? Its usage since {when} is counted once you answer.",
     "settings.deviceSync.unified.link.reconfirm": "An earlier answer was lost. Please answer again.",
     "settings.deviceSync.unified.link.same": "Same Machine",
+    "settings.deviceSync.unified.link.stuck": "{machine} and {writer} can’t be matched automatically, so some usage isn’t counted.",
     "settings.deviceSync.unified.lost.confirm": "Count Again",
     "settings.deviceSync.unified.lost.detail": "This Mac can count again from the data still in the group.",
     "settings.deviceSync.unified.lost.through": "Totals for {day} and earlier can’t be recovered. They show as a dash, not as 0.",
     "settings.deviceSync.unified.lost.title": "Earlier totals can’t be read",
     "settings.deviceSync.unified.needsUsage": "Turn on “{range}” first.",
     "settings.deviceSync.unified.off.confirm": "Turn Off",
-    "settings.deviceSync.unified.off.detail": "This Mac does the counting. After you turn it off, totals on your other devices stop updating until you choose Count on This Mac on another Mac.",
+    "settings.deviceSync.unified.off.detail": "This Mac does the counting. After you turn it off, shared totals stop updating until you choose Count on This Mac on another Mac. Macs that follow them go back to their own figures.",
     "settings.deviceSync.unified.off.title": "Turn off shared totals?",
+    "settings.deviceSync.unified.ownFigures": "Totals from {device} are behind, so this Mac is showing its own for now.",
+    "settings.deviceSync.unified.ownFigures.unreadable": "Shared totals can’t be read right now, so this Mac is showing its own.",
     "settings.deviceSync.unified.pick": "Best turned on from a Mac that is usually awake.",
     "settings.deviceSync.unified.price.confirm": "Use This Mac’s Prices",
     "settings.deviceSync.unified.price.detail": "The total will go from {before} to {after} ({change}) on all devices.",
     "settings.deviceSync.unified.price.partial": "Usage for some days is incomplete, so the effect of prices can’t be shown separately.",
+    "settings.deviceSync.unified.price.sameTitle": "Prices differ between the two Macs",
     "settings.deviceSync.unified.price.sameTotal": "The total stays at {total}, but amounts on some days will change.",
     "settings.deviceSync.unified.price.split": "Prices account for {price}; new data and removed duplicates account for {other}.",
     "settings.deviceSync.unified.price.title": "Prices differ, so totals will change",
     "settings.deviceSync.unified.price.waiting": "Waiting for usage from {device}.",
     "settings.deviceSync.unified.removed": "{device} is no longer in the group, so totals have stopped updating.",
+    "settings.deviceSync.unified.removed.unnamed": "The Mac that was counting is no longer in the group, so totals have stopped updating.",
     "settings.deviceSync.unified.share.confirm": "Share History",
     "settings.deviceSync.unified.share.detail": "Every device in the group, including iPhones, can read and store this machine’s name, time zone, usage history and model names. Copies already saved can’t be taken back, even if you later stop sharing or remove a device.",
     "settings.deviceSync.unified.share.intro": "When on, a machine’s history is shared with the group and counted in the totals on all devices.",
     "settings.deviceSync.unified.share.stop.confirm": "Stop Sharing",
     "settings.deviceSync.unified.share.stop.detail": "Totals no longer include the history it shared, but copies other devices already saved can’t be taken back. Totals from about 400 days ago or earlier that include it show as a dash, even if you share it again.",
     "settings.deviceSync.unified.share.stop.title": "Stop sharing the history of {device}?",
+    "settings.deviceSync.unified.share.timeZone": "Days are split by {timeZone}.",
     "settings.deviceSync.unified.share.title": "Share the history of {device}?",
     "settings.deviceSync.unified.title": "Shared totals",
     "settings.deviceSync.unified.update": "Update Vibe Bar to see the latest totals.",
@@ -11434,6 +11455,7 @@ export const messages: {
     "settings.deviceSync.summary.waiting": "{count, plural, other {# 项待发送}}",
     "settings.deviceSync.summary.waitingDetail": "有变化的内容会在下次检查时发出，一分钟内完成。",
     "settings.deviceSync.thisMac": "本机",
+    "settings.deviceSync.unified.busy": "还有一项更改正在进行，请稍后再试。",
     "settings.deviceSync.unified.conflict": "两台 Mac 的统计记录互相矛盾，没法合并。",
     "settings.deviceSync.unified.countHere": "改由本机统计",
     "settings.deviceSync.unified.countedBy": "由 {device} 统计",
@@ -11444,29 +11466,35 @@ export const messages: {
     "settings.deviceSync.unified.link.question": "「{writer}」和「{machine}」是同一台机器吗？你回答后，它从 {when} 起的用量才会计入合计。",
     "settings.deviceSync.unified.link.reconfirm": "之前的回答丢失了，请再答一次。",
     "settings.deviceSync.unified.link.same": "是同一台",
+    "settings.deviceSync.unified.link.stuck": "没法自动判断 {machine} 和 {writer} 是不是同一台，有一部分用量没有计入。",
     "settings.deviceSync.unified.lost.confirm": "重新统计",
     "settings.deviceSync.unified.lost.detail": "本机可以用同步组里现有的数据重新统计。",
     "settings.deviceSync.unified.lost.through": "{day}及更早的合计找不回来，会显示为短横线，不会算成 0。",
     "settings.deviceSync.unified.lost.title": "以前的合计读不到了",
     "settings.deviceSync.unified.needsUsage": "先打开「{range}」。",
     "settings.deviceSync.unified.off.confirm": "关闭",
-    "settings.deviceSync.unified.off.detail": "现在由本机统计。关闭后，其他设备的合计不再更新，直到你在另一台 Mac 上选「改由本机统计」。",
+    "settings.deviceSync.unified.off.detail": "现在由本机统计。关闭后，统一的合计不再更新，直到你在另一台 Mac 上选「改由本机统计」。自动跟随的 Mac 会改回显示自己算的数字。",
     "settings.deviceSync.unified.off.title": "关闭统一统计？",
+    "settings.deviceSync.unified.ownFigures": "{device} 的合计落后了，本机暂时显示自己算的数字。",
+    "settings.deviceSync.unified.ownFigures.unreadable": "统一统计暂时读不出来，本机显示自己算的数字。",
     "settings.deviceSync.unified.pick": "建议在平时开着的 Mac 上打开。",
     "settings.deviceSync.unified.price.confirm": "使用本机价格",
     "settings.deviceSync.unified.price.detail": "所有设备上的合计会从 {before} 变为 {after}（{change}）。",
     "settings.deviceSync.unified.price.partial": "有些日子的用量不完整，没法单独算出价格的影响。",
+    "settings.deviceSync.unified.price.sameTitle": "两台 Mac 的价格不同",
     "settings.deviceSync.unified.price.sameTotal": "合计仍是 {total}，但有些日子的金额会变。",
     "settings.deviceSync.unified.price.split": "其中价格带来 {price}，新到的数据和去重带来 {other}。",
     "settings.deviceSync.unified.price.title": "两台 Mac 的价格不同，合计会跟着变",
     "settings.deviceSync.unified.price.waiting": "正在等 {device} 的用量。",
     "settings.deviceSync.unified.removed": "{device} 已移出同步组，合计不再更新。",
+    "settings.deviceSync.unified.removed.unnamed": "负责统计的 Mac 已移出同步组，合计不再更新。",
     "settings.deviceSync.unified.share.confirm": "共享历史",
     "settings.deviceSync.unified.share.detail": "同步组里的所有设备，包括 iPhone，都能读取并保存这台机器的名称、时区、用量历史和模型名称。以后停止共享或移除设备，已经保存的副本也收不回来。",
     "settings.deviceSync.unified.share.intro": "打开后，这台机器的历史会共享给同步组，并计入所有设备的合计。",
     "settings.deviceSync.unified.share.stop.confirm": "停止共享",
     "settings.deviceSync.unified.share.stop.detail": "合计不再包含它共享的历史，但其他设备已经保存的副本收不回来。约 400 天前的合计如果包含它，会显示为短横线，重新共享也不会恢复。",
     "settings.deviceSync.unified.share.stop.title": "停止共享 {device} 的历史？",
+    "settings.deviceSync.unified.share.timeZone": "按 {timeZone} 划分日期。",
     "settings.deviceSync.unified.share.title": "共享 {device} 的历史？",
     "settings.deviceSync.unified.title": "统一统计",
     "settings.deviceSync.unified.update": "更新 Vibe Bar 后才能看到最新合计。",
