@@ -3519,6 +3519,9 @@
 /* The Mac Vibe Bar is running on: heading, tag on its device card, filter entry. */
 "settings.deviceSync.thisMac" = "本机";
 
+/* Notice when a shared totals action was not accepted because another one is running. */
+"settings.deviceSync.unified.busy" = "还有一项更改正在进行，请稍后再试。";
+
 /* Notice shown when shared totals cannot be resolved automatically. */
 "settings.deviceSync.unified.conflict" = "两台 Mac 的统计记录互相矛盾，没法合并。";
 
@@ -3549,6 +3552,9 @@
 /* Answer to the same-machine question. */
 "settings.deviceSync.unified.link.same" = "是同一台";
 
+/* Item in the needs-attention list when a machine question has no answer the person can give. */
+"settings.deviceSync.unified.link.stuck" = "没法自动判断 %1$@ 和 %2$@ 是不是同一台，有一部分用量没有计入。";
+
 /* Button that counts shared totals again. */
 "settings.deviceSync.unified.lost.confirm" = "重新统计";
 
@@ -3568,10 +3574,16 @@
 "settings.deviceSync.unified.off.confirm" = "关闭";
 
 /* Body of the confirmation shown when the counting Mac turns shared totals off. */
-"settings.deviceSync.unified.off.detail" = "现在由本机统计。关闭后，其他设备的合计不再更新，直到你在另一台 Mac 上选「改由本机统计」。";
+"settings.deviceSync.unified.off.detail" = "现在由本机统计。关闭后，统一的合计不再更新，直到你在另一台 Mac 上选「改由本机统计」。自动跟随的 Mac 会改回显示自己算的数字。";
 
 /* Title of the confirmation shown when the counting Mac turns shared totals off. */
 "settings.deviceSync.unified.off.title" = "关闭统一统计？";
+
+/* Line under the shared totals switch while this Mac has stopped using the shared totals because they lack newer usage. device is the Mac that counts. */
+"settings.deviceSync.unified.ownFigures" = "%@ 的合计落后了，本机暂时显示自己算的数字。";
+
+/* Line under the shared totals switch while this Mac uses its own figures because the shared totals cannot be verified. */
+"settings.deviceSync.unified.ownFigures.unreadable" = "统一统计暂时读不出来，本机显示自己算的数字。";
 
 /* Hint under the shared totals switch while no Mac does the counting yet. */
 "settings.deviceSync.unified.pick" = "建议在平时开着的 Mac 上打开。";
@@ -3584,6 +3596,9 @@
 
 /* Second line of the price confirmation, shown in place of the split when it cannot be worked out. */
 "settings.deviceSync.unified.price.partial" = "有些日子的用量不完整，没法单独算出价格的影响。";
+
+/* Title of the price confirmation when the total stays the same. */
+"settings.deviceSync.unified.price.sameTitle" = "两台 Mac 的价格不同";
 
 /* Body of the price confirmation when the total is the same but days differ. total is a formatted amount of money. */
 "settings.deviceSync.unified.price.sameTotal" = "合计仍是 %@，但有些日子的金额会变。";
@@ -3599,6 +3614,9 @@
 
 /* Notice under the shared totals switch. device is the Mac that used to count. */
 "settings.deviceSync.unified.removed" = "%@ 已移出同步组，合计不再更新。";
+
+/* Same as removed, when the name of the Mac is no longer known. */
+"settings.deviceSync.unified.removed.unnamed" = "负责统计的 Mac 已移出同步组，合计不再更新。";
 
 /* Confirm button of the sharing consent. */
 "settings.deviceSync.unified.share.confirm" = "共享历史";
@@ -3617,6 +3635,9 @@
 
 /* Title of the confirmation before stopping history sharing. */
 "settings.deviceSync.unified.share.stop.title" = "停止共享 %@ 的历史？";
+
+/* Line in the history sharing consent. timeZone is the name of the time zone used to assign usage to days. */
+"settings.deviceSync.unified.share.timeZone" = "按 %@ 划分日期。";
 
 /* Title of the consent shown before sharing a Linux machine’s history. */
 "settings.deviceSync.unified.share.title" = "共享 %@ 的历史？";

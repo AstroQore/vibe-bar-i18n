@@ -8555,6 +8555,12 @@ public enum L10n {
             }
 
             public enum Unified {
+                /// Notice when a shared totals action was not accepted because another one is running.
+                ///
+                /// Key: `settings.deviceSync.unified.busy`
+                /// en: "Another change is still in progress. Try again in a moment."
+                public static var busy: String { L10nSupport.string("settings.deviceSync.unified.busy") }
+
                 /// Notice shown when shared totals cannot be resolved automatically.
                 ///
                 /// Key: `settings.deviceSync.unified.conflict`
@@ -8603,6 +8609,14 @@ public enum L10n {
                 /// en: "Turn on “{range}” first."
                 public static func needsUsage(range: String) -> String {
                     L10nSupport.format("settings.deviceSync.unified.needsUsage", range)
+                }
+
+                /// Line under the shared totals switch while this Mac has stopped using the shared totals because they lack newer usage. device is the Mac that counts.
+                ///
+                /// Key: `settings.deviceSync.unified.ownFigures`
+                /// en: "Totals from {device} are behind, so this Mac is showing its own for now."
+                public static func ownFigures(device: String) -> String {
+                    L10nSupport.format("settings.deviceSync.unified.ownFigures", device)
                 }
 
                 /// Hint under the shared totals switch while no Mac does the counting yet.
@@ -8663,6 +8677,14 @@ public enum L10n {
                     /// Key: `settings.deviceSync.unified.link.same`
                     /// en: "Same Machine"
                     public static var same: String { L10nSupport.string("settings.deviceSync.unified.link.same") }
+
+                    /// Item in the needs-attention list when a machine question has no answer the person can give.
+                    ///
+                    /// Key: `settings.deviceSync.unified.link.stuck`
+                    /// en: "{machine} and {writer} can’t be matched automatically, so some usage isn’t counted."
+                    public static func stuck(machine: String, writer: String) -> String {
+                        L10nSupport.format("settings.deviceSync.unified.link.stuck", machine, writer)
+                    }
                 }
 
                 public enum Lost {
@@ -8703,7 +8725,7 @@ public enum L10n {
                     /// Body of the confirmation shown when the counting Mac turns shared totals off.
                     ///
                     /// Key: `settings.deviceSync.unified.off.detail`
-                    /// en: "This Mac does the counting. After you turn it off, totals on your other devices stop updating until you choose Count on This Mac on another Mac."
+                    /// en: "This Mac does the counting. After you turn it off, shared totals stop updating until you choose Count on This Mac on another Mac. Macs that follow them go back to their own figures."
                     public static var detail: String { L10nSupport.string("settings.deviceSync.unified.off.detail") }
 
                     /// Title of the confirmation shown when the counting Mac turns shared totals off.
@@ -8711,6 +8733,14 @@ public enum L10n {
                     /// Key: `settings.deviceSync.unified.off.title`
                     /// en: "Turn off shared totals?"
                     public static var title: String { L10nSupport.string("settings.deviceSync.unified.off.title") }
+                }
+
+                public enum OwnFigures {
+                    /// Line under the shared totals switch while this Mac uses its own figures because the shared totals cannot be verified.
+                    ///
+                    /// Key: `settings.deviceSync.unified.ownFigures.unreadable`
+                    /// en: "Shared totals can’t be read right now, so this Mac is showing its own."
+                    public static var unreadable: String { L10nSupport.string("settings.deviceSync.unified.ownFigures.unreadable") }
                 }
 
                 public enum Price {
@@ -8733,6 +8763,12 @@ public enum L10n {
                     /// Key: `settings.deviceSync.unified.price.partial`
                     /// en: "Usage for some days is incomplete, so the effect of prices can’t be shown separately."
                     public static var partial: String { L10nSupport.string("settings.deviceSync.unified.price.partial") }
+
+                    /// Title of the price confirmation when the total stays the same.
+                    ///
+                    /// Key: `settings.deviceSync.unified.price.sameTitle`
+                    /// en: "Prices differ between the two Macs"
+                    public static var sameTitle: String { L10nSupport.string("settings.deviceSync.unified.price.sameTitle") }
 
                     /// Body of the price confirmation when the total is the same but days differ. total is a formatted amount of money.
                     ///
@@ -8765,6 +8801,14 @@ public enum L10n {
                     }
                 }
 
+                public enum Removed {
+                    /// Same as removed, when the name of the Mac is no longer known.
+                    ///
+                    /// Key: `settings.deviceSync.unified.removed.unnamed`
+                    /// en: "The Mac that was counting is no longer in the group, so totals have stopped updating."
+                    public static var unnamed: String { L10nSupport.string("settings.deviceSync.unified.removed.unnamed") }
+                }
+
                 public enum Share {
                     /// Confirm button of the sharing consent.
                     ///
@@ -8783,6 +8827,14 @@ public enum L10n {
                     /// Key: `settings.deviceSync.unified.share.intro`
                     /// en: "When on, a machine’s history is shared with the group and counted in the totals on all devices."
                     public static var intro: String { L10nSupport.string("settings.deviceSync.unified.share.intro") }
+
+                    /// Line in the history sharing consent. timeZone is the name of the time zone used to assign usage to days.
+                    ///
+                    /// Key: `settings.deviceSync.unified.share.timeZone`
+                    /// en: "Days are split by {timeZone}."
+                    public static func timeZone(timeZone: String) -> String {
+                        L10nSupport.format("settings.deviceSync.unified.share.timeZone", timeZone)
+                    }
 
                     /// Title of the consent shown before sharing a Linux machine’s history.
                     ///
@@ -24025,6 +24077,7 @@ enum L10nCatalogFacts {
         "settings.deviceSync.summary.waiting",
         "settings.deviceSync.summary.waitingDetail",
         "settings.deviceSync.thisMac",
+        "settings.deviceSync.unified.busy",
         "settings.deviceSync.unified.conflict",
         "settings.deviceSync.unified.countHere",
         "settings.deviceSync.unified.countedBy",
@@ -24035,6 +24088,7 @@ enum L10nCatalogFacts {
         "settings.deviceSync.unified.link.question",
         "settings.deviceSync.unified.link.reconfirm",
         "settings.deviceSync.unified.link.same",
+        "settings.deviceSync.unified.link.stuck",
         "settings.deviceSync.unified.lost.confirm",
         "settings.deviceSync.unified.lost.detail",
         "settings.deviceSync.unified.lost.through",
@@ -24043,21 +24097,26 @@ enum L10nCatalogFacts {
         "settings.deviceSync.unified.off.confirm",
         "settings.deviceSync.unified.off.detail",
         "settings.deviceSync.unified.off.title",
+        "settings.deviceSync.unified.ownFigures",
+        "settings.deviceSync.unified.ownFigures.unreadable",
         "settings.deviceSync.unified.pick",
         "settings.deviceSync.unified.price.confirm",
         "settings.deviceSync.unified.price.detail",
         "settings.deviceSync.unified.price.partial",
+        "settings.deviceSync.unified.price.sameTitle",
         "settings.deviceSync.unified.price.sameTotal",
         "settings.deviceSync.unified.price.split",
         "settings.deviceSync.unified.price.title",
         "settings.deviceSync.unified.price.waiting",
         "settings.deviceSync.unified.removed",
+        "settings.deviceSync.unified.removed.unnamed",
         "settings.deviceSync.unified.share.confirm",
         "settings.deviceSync.unified.share.detail",
         "settings.deviceSync.unified.share.intro",
         "settings.deviceSync.unified.share.stop.confirm",
         "settings.deviceSync.unified.share.stop.detail",
         "settings.deviceSync.unified.share.stop.title",
+        "settings.deviceSync.unified.share.timeZone",
         "settings.deviceSync.unified.share.title",
         "settings.deviceSync.unified.title",
         "settings.deviceSync.unified.update",
@@ -27557,6 +27616,7 @@ enum L10nCatalogFacts {
         "settings.deviceSync.summary.waiting": 1,
         "settings.deviceSync.summary.waitingDetail": 0,
         "settings.deviceSync.thisMac": 0,
+        "settings.deviceSync.unified.busy": 0,
         "settings.deviceSync.unified.conflict": 0,
         "settings.deviceSync.unified.countHere": 0,
         "settings.deviceSync.unified.countedBy": 1,
@@ -27567,6 +27627,7 @@ enum L10nCatalogFacts {
         "settings.deviceSync.unified.link.question": 3,
         "settings.deviceSync.unified.link.reconfirm": 0,
         "settings.deviceSync.unified.link.same": 0,
+        "settings.deviceSync.unified.link.stuck": 2,
         "settings.deviceSync.unified.lost.confirm": 0,
         "settings.deviceSync.unified.lost.detail": 0,
         "settings.deviceSync.unified.lost.through": 1,
@@ -27575,21 +27636,26 @@ enum L10nCatalogFacts {
         "settings.deviceSync.unified.off.confirm": 0,
         "settings.deviceSync.unified.off.detail": 0,
         "settings.deviceSync.unified.off.title": 0,
+        "settings.deviceSync.unified.ownFigures": 1,
+        "settings.deviceSync.unified.ownFigures.unreadable": 0,
         "settings.deviceSync.unified.pick": 0,
         "settings.deviceSync.unified.price.confirm": 0,
         "settings.deviceSync.unified.price.detail": 3,
         "settings.deviceSync.unified.price.partial": 0,
+        "settings.deviceSync.unified.price.sameTitle": 0,
         "settings.deviceSync.unified.price.sameTotal": 1,
         "settings.deviceSync.unified.price.split": 2,
         "settings.deviceSync.unified.price.title": 0,
         "settings.deviceSync.unified.price.waiting": 1,
         "settings.deviceSync.unified.removed": 1,
+        "settings.deviceSync.unified.removed.unnamed": 0,
         "settings.deviceSync.unified.share.confirm": 0,
         "settings.deviceSync.unified.share.detail": 0,
         "settings.deviceSync.unified.share.intro": 0,
         "settings.deviceSync.unified.share.stop.confirm": 0,
         "settings.deviceSync.unified.share.stop.detail": 0,
         "settings.deviceSync.unified.share.stop.title": 1,
+        "settings.deviceSync.unified.share.timeZone": 1,
         "settings.deviceSync.unified.share.title": 1,
         "settings.deviceSync.unified.title": 0,
         "settings.deviceSync.unified.update": 0,
