@@ -368,6 +368,10 @@
       "value": "hourly n/a · showing daily",
       "comment": "Note under the cost chart when hourly buckets were asked for but only daily ones exist that far back"
     },
+    "cost.history.readingTotals": {
+      "value": "Reading totals…",
+      "comment": "In place of the cost figures right after launch, until the totals of all devices in the sync group have been read"
+    },
     "cost.history.metricAverage": {
       "value": "Avg/{granularity}",
       "comment": "Summary figure under the cost chart: the per-bucket average; granularity is the bucket width",
