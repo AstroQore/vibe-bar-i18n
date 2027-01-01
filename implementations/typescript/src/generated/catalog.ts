@@ -98,6 +98,7 @@ export type MessageKey =
   | "cost.history.modelsAt"
   | "cost.history.moreModels"
   | "cost.history.navigator"
+  | "cost.history.readingTotals"
   | "cost.history.title"
   | "cost.history.weekOf"
   | "cost.history.weekShortOf"
@@ -3510,6 +3511,7 @@ export interface MessageParams {
   "cost.history.modelsAt": { "when": string };
   "cost.history.moreModels": { "count": number };
   "cost.history.navigator": undefined;
+  "cost.history.readingTotals": undefined;
   "cost.history.title": undefined;
   "cost.history.weekOf": { "date": string };
   "cost.history.weekShortOf": { "date": string };
@@ -6923,6 +6925,7 @@ export const messages: {
     "cost.history.modelsAt": "Models · {when}",
     "cost.history.moreModels": "+{count} more · click to inspect",
     "cost.history.navigator": "Cost history range navigator",
+    "cost.history.readingTotals": "Reading totals…",
     "cost.history.title": "Cost History",
     "cost.history.weekOf": "Week of {date}",
     "cost.history.weekShortOf": "wk {date}",
@@ -10331,6 +10334,7 @@ export const messages: {
     "cost.history.modelsAt": "模型 · {when}",
     "cost.history.moreModels": "另有 {count} 项 · 点击查看",
     "cost.history.navigator": "花费历史范围导航",
+    "cost.history.readingTotals": "正在读取合计…",
     "cost.history.title": "花费历史",
     "cost.history.weekOf": "{date} 当周",
     "cost.history.weekShortOf": "{date} 当周",

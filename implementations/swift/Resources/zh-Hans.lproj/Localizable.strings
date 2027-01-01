@@ -237,6 +237,9 @@
 /* Accessibility label for the range navigator under the cost history chart */
 "cost.history.navigator" = "花费历史范围导航";
 
+/* In place of the cost figures right after launch, until the totals of all devices in the sync group have been read */
+"cost.history.readingTotals" = "正在读取合计…";
+
 /* Title of the navigable cost history chart */
 "cost.history.title" = "花费历史";
 

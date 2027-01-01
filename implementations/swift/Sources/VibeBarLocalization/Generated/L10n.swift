@@ -628,6 +628,12 @@ public enum L10n {
             /// en: "Cost history range navigator"
             public static var navigator: String { L10nSupport.string("cost.history.navigator") }
 
+            /// In place of the cost figures right after launch, until the totals of all devices in the sync group have been read
+            ///
+            /// Key: `cost.history.readingTotals`
+            /// en: "Reading totals…"
+            public static var readingTotals: String { L10nSupport.string("cost.history.readingTotals") }
+
             /// Title of the navigable cost history chart
             ///
             /// Key: `cost.history.title`
@@ -22953,6 +22959,7 @@ enum L10nCatalogFacts {
         "cost.history.modelsAt",
         "cost.history.moreModels",
         "cost.history.navigator",
+        "cost.history.readingTotals",
         "cost.history.title",
         "cost.history.weekOf",
         "cost.history.weekShortOf",
@@ -26492,6 +26499,7 @@ enum L10nCatalogFacts {
         "cost.history.modelsAt": 1,
         "cost.history.moreModels": 1,
         "cost.history.navigator": 0,
+        "cost.history.readingTotals": 0,
         "cost.history.title": 0,
         "cost.history.weekOf": 1,
         "cost.history.weekShortOf": 1,

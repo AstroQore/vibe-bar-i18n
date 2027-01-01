@@ -227,6 +227,9 @@
     "cost.history.hourlyFallback": {
       "value": "无按小时数据 · 改按天显示"
     },
+    "cost.history.readingTotals": {
+      "value": "正在读取合计…"
+    },
     "cost.history.metricAverage": {
       "value": "平均/{granularity}"
     },
